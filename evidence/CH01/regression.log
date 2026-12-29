@@ -1,0 +1,285 @@
+# CH01 regression
+command: python3 common/scripts/run.py CH01
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 16, defects: 8, unexpected results: 0
+
+$ python3 CH01/model/gen_vectors.py
+seed 20261229: 1120 mask-unit vectors, 208 bit-mask vectors (200 random)
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH01/model
+..................                                                       [100%]
+18 passed in 0.27s
+[exit 0]
+
+=== RTL01-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_logic_unit -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=4
+./tb_common.svh:15: $finish called at 4000 (1ps)
+
+=== RTL01-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_logic_unit -o simv CH01/rtl/edurv32_logic_unit.sv CH01/tb/tb_edurv32_logic_unit.sv && ./obj_dir/simv
+RESULT PASS checks=4
+- tb_common.svh:15: Verilog $finish
+
+=== RTL01-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_logic_unit CH01/rtl/edurv32_logic_unit.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.001, cvt=0.006, bld=0.000); cpu 0.017 s on 1 threads; allocated 23.258 MB
+
+=== RTL01-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH01/rtl/edurv32_logic_unit.sv; hierarchy -check -top edurv32_logic_unit; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_logic_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+        9 wire bits
+        9 public wires
+        9 public wire bits
+        9 ports
+        9 port bits
+        7 cells
+        1   $_AND_
+        1   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_OR_
+        1   $_XNOR_
+        1   $_XOR_
+
+=== RTL01-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_mask_unit -o simv -c f.cmd && vvp simv +VCD
+CH01/rtl/edurv32_mask_unit.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1120
+./tb_common.svh:15: $finish called at 1120000 (1ps)
+
+=== RTL01-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_mask_unit -o simv CH01/rtl/edurv32_mask_unit.sv CH01/tb/tb_edurv32_mask_unit.sv && ./obj_dir/simv
+RESULT PASS checks=1120
+- tb_common.svh:15: Verilog $finish
+
+=== RTL01-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_mask_unit CH01/rtl/edurv32_mask_unit.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.010 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.010 s on 1 threads; allocated 23.203 MB
+
+=== RTL01-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH01/rtl/edurv32_mask_unit.sv; hierarchy -check -top edurv32_mask_unit; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_mask_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      196 wires
+      290 wire bits
+        4 public wires
+       98 public wire bits
+        4 ports
+       98 port bits
+      224 cells
+       32   $_ANDNOT_
+       32   $_AND_
+       32   $_MUX_
+       32   $_NAND_
+       32   $_NOR_
+       64   $_OR_
+
+=== RTL01-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_ch01_width_review -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== RTL01-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_ch01_width_review -o simv CH01/rtl/ch01_width_review.sv CH01/tb/tb_ch01_width_review.sv && ./obj_dir/simv
+RESULT PASS checks=327680
+- tb_common.svh:15: Verilog $finish
+
+=== RTL01-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module ch01_width_review CH01/rtl/ch01_width_review.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.021 s (elab=0.001, cvt=0.015, bld=0.000); cpu 0.021 s on 1 threads; allocated 23.207 MB
+
+=== RTL01-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH01/rtl/ch01_width_review.sv; hierarchy -check -top ch01_width_review; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== ch01_width_review ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       63 wires
+      123 wire bits
+        7 public wires
+       67 public wire bits
+        7 ports
+       67 port bits
+       67 cells
+       16   $_AND_
+       22   $_NAND_
+        9   $_ORNOT_
+        6   $_OR_
+        2   $_XNOR_
+       12   $_XOR_
+
+=== Bitfield Inspector | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_bit_mask -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=208
+./tb_common.svh:15: $finish called at 208000 (1ps)
+
+=== Bitfield Inspector | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_bit_mask -o simv CH01/rtl/edurv32_bit_mask.sv CH01/tb/tb_edurv32_bit_mask.sv && ./obj_dir/simv
+RESULT PASS checks=208
+- tb_common.svh:15: Verilog $finish
+
+=== Bitfield Inspector | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_bit_mask CH01/rtl/edurv32_bit_mask.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.021 s (elab=0.000, cvt=0.015, bld=0.000); cpu 0.021 s on 1 threads; allocated 23.004 MB
+
+=== Bitfield Inspector | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH01/rtl/edurv32_bit_mask.sv; hierarchy -check -top edurv32_bit_mask; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_bit_mask ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+      127 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       63 cells
+       46   $_AND_
+        1   $_NAND_
+       16   $_NOR_
+
+=== RTL01-001 | DEFECT: XOR replaced by OR | FAIL (expected FAIL)
+--- CH01/rtl/edurv32_logic_unit.sv
+- xor_o   = a_i ^ b_i
++ xor_o   = a_i | b_i
+MISMATCH t=4000 a=1 b=1 outputs expected=61 actual=71
+RESULT FAIL checks=4 errors=1
+./tb_common.svh:15: $finish called at 4000 (1ps)
+=== RTL01-001 | REPAIRED | PASS
+RESULT PASS checks=4
+./tb_common.svh:15: $finish called at 4000 (1ps)
+
+=== RTL01-002 | DEFECT: Wrong operation selected: XOR code gives OR | FAIL (expected FAIL)
+--- CH01/rtl/edurv32_mask_unit.sv
+- a_i ^ b_i
++ a_i | b_i
+CH01/rtl/edurv32_mask_unit.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=566000 op=2 a=ffffffff b=ffffffff expected=0 actual=ffffffff
+MISMATCH t=567000 op=2 a=ffffffff b=aaaaaaaa expected=55555555 actual=ffffffff
+MISMATCH t=568000 op=2 a=ffffffff b=55555555 expected=aaaaaaaa actual=ffffffff
+MISMATCH t=570000 op=2 a=aaaaaaaa b=ffffffff expected=55555555 actual=ffffffff
+MISMATCH t=571000 op=2 a=aaaaaaaa b=aaaaaaaa expected=0 actual=aaaaaaaa
+RESULT FAIL checks=1120 errors=271
+./tb_common.svh:15: $finish called at 1120000 (1ps)
+=== RTL01-002 | REPAIRED | PASS
+CH01/rtl/edurv32_mask_unit.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1120
+./tb_common.svh:15: $finish called at 1120000 (1ps)
+
+=== RTL01-003 | DEFECT: Case 1 implicit truncation | FAIL (expected FAIL)
+--- CH01/rtl/ch01_width_review.sv
+- sum_o       = {1'b0, a_i} + {1'b0, b_i}
++ sum_o       = {1'b0, a_i + b_i}
+MISMATCH t=512000 case1 sum a=1 b=255 expected=100 actual=0
+MISMATCH t=767000 case1 sum a=2 b=254 expected=100 actual=0
+MISMATCH t=768000 case1 sum a=2 b=255 expected=101 actual=1
+MISMATCH t=1022000 case1 sum a=3 b=253 expected=100 actual=0
+MISMATCH t=1023000 case1 sum a=3 b=254 expected=101 actual=1
+RESULT FAIL checks=327680 errors=32640
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+=== RTL01-003 | REPAIRED | PASS
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== RTL01-003 | DEFECT: Case 2 unintended zero extension | FAIL (expected FAIL)
+--- CH01/rtl/ch01_width_review.sv
+- {{24{a_i[7]}}, a_i}
++ 32'(a_i)
+MISMATCH t=32769000 case2 sign extension a=128 expected=ffffff80 actual=80
+MISMATCH t=32770000 case2 sign extension a=128 expected=ffffff80 actual=80
+MISMATCH t=32771000 case2 sign extension a=128 expected=ffffff80 actual=80
+MISMATCH t=32772000 case2 sign extension a=128 expected=ffffff80 actual=80
+MISMATCH t=32773000 case2 sign extension a=128 expected=ffffff80 actual=80
+RESULT FAIL checks=327680 errors=32768
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+=== RTL01-003 | REPAIRED | PASS
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== RTL01-003 | DEFECT: Case 3 mixed signed and unsigned | FAIL (expected FAIL)
+--- CH01/rtl/ch01_width_review.sv
+- $signed(a_i) < $signed(b_i)
++ $signed(a_i) < b_i
+MISMATCH t=129000 case3 signed less-than a=0 b=-128 expected=0 actual=1
+MISMATCH t=130000 case3 signed less-than a=0 b=-127 expected=0 actual=1
+MISMATCH t=131000 case3 signed less-than a=0 b=-126 expected=0 actual=1
+MISMATCH t=132000 case3 signed less-than a=0 b=-125 expected=0 actual=1
+MISMATCH t=133000 case3 signed less-than a=0 b=-124 expected=0 actual=1
+RESULT FAIL checks=327680 errors=32768
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+=== RTL01-003 | REPAIRED | PASS
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== RTL01-003 | DEFECT: Case 4 unsized constant | FAIL (expected FAIL)
+--- CH01/rtl/ch01_width_review.sv
+- (a_i + 8'd1) == 8'd0
++ (a_i + 1) == 0
+MISMATCH t=65281000 case4 next is zero a=255 expected=1 actual=0
+MISMATCH t=65282000 case4 next is zero a=255 expected=1 actual=0
+MISMATCH t=65283000 case4 next is zero a=255 expected=1 actual=0
+MISMATCH t=65284000 case4 next is zero a=255 expected=1 actual=0
+MISMATCH t=65285000 case4 next is zero a=255 expected=1 actual=0
+RESULT FAIL checks=327680 errors=256
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+=== RTL01-003 | REPAIRED | PASS
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== RTL01-003 | DEFECT: Case 5 narrow intermediate | FAIL (expected FAIL)
+--- CH01/rtl/ch01_width_review.sv
+- 8'(({1'b0, a_i} + {1'b0, b_i}) >> 1)
++ (a_i + b_i) >> 1
+MISMATCH t=512000 case5 average a=1 b=255 expected=80 actual=0
+MISMATCH t=767000 case5 average a=2 b=254 expected=80 actual=0
+MISMATCH t=768000 case5 average a=2 b=255 expected=80 actual=0
+MISMATCH t=1022000 case5 average a=3 b=253 expected=80 actual=0
+MISMATCH t=1023000 case5 average a=3 b=254 expected=80 actual=0
+RESULT FAIL checks=327680 errors=32640
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+=== RTL01-003 | REPAIRED | PASS
+RESULT PASS checks=327680
+./tb_common.svh:15: $finish called at 65536000 (1ps)
+
+=== Bitfield Inspector | DEFECT: Mask width: upper 16 mask bits lost | FAIL (expected FAIL)
+--- CH01/rtl/edurv32_bit_mask.sv
+- word_i & mask_i
++ word_i & WIDTH'(mask_i[15:0])
+MISMATCH t=5000 word=ffffffff mask=ffffffff {nonzero,masked} expected=1ffffffff actual=10000ffff
+MISMATCH t=7000 word=80000000 mask=80000000 {nonzero,masked} expected=180000000 actual=0
+MISMATCH t=9000 word=b1c474c8 mask=2178e220 {nonzero,masked} expected=121406000 actual=100006000
+MISMATCH t=10000 word=4c20f999 mask=6aaded75 {nonzero,masked} expected=14820e911 actual=10000e911
+MISMATCH t=11000 word=52f65c9c mask=3a4c5655 {nonzero,masked} expected=112445414 actual=100005414
+RESULT FAIL checks=208 errors=200
+./tb_common.svh:15: $finish called at 208000 (1ps)
+=== Bitfield Inspector | REPAIRED | PASS
+RESULT PASS checks=208
+./tb_common.svh:15: $finish called at 208000 (1ps)

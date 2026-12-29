@@ -24,7 +24,10 @@ def read(f):
 def hx(v, w): return "x" if re.search("[xzXZ]", v) else f"{int(v, 2):0{(w + 3) // 4}X}"
 def plot(vcd, out, sigs, note, tn=None, win=None):
     ids, ch, end = read(vcd); t0, t1 = win or (0, end)
-    if win is None and tn is not None and end > 160: t0, t1 = max(0, tn - 60), min(end, tn + 40)
+    if win is None and tn is not None:
+        ts = sorted({t for e in ch.values() for t, _ in e}); gap = sorted(b - a for a, b in zip(ts, ts[1:]))[max(0, len(ts) // 2 - 1)] if len(ts) > 1 else 1
+        if gap < 3 and end > 12: t0, t1 = max(0, tn - 5), min(end, tn + 4)
+        elif end > 160: t0, t1 = max(0, tn - 60), min(end, tn + 40)
     fig, ax = plt.subplots(figsize=(7.2, 0.36 * len(sigs) + 1.0)); y = len(sigs)
     for s in sigs:
         y -= 1; full = next((n for n in ids if n == s or n.endswith("." + s)), None)

@@ -1,0 +1,9 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL01-001,XOR replaced by OR,PASS,FAIL,PASS,MISMATCH t=4000 a=1 b=1 outputs expected=61 actual=71,DETECTED
+RTL01-002,Wrong operation selected: XOR code gives OR,PASS,FAIL,PASS,MISMATCH t=566000 op=2 a=ffffffff b=ffffffff expected=0 actual=ffffffff,DETECTED
+RTL01-003,Case 1 implicit truncation,PASS,FAIL,PASS,MISMATCH t=512000 case1 sum a=1 b=255 expected=100 actual=0,DETECTED
+RTL01-003,Case 2 unintended zero extension,PASS,FAIL,PASS,MISMATCH t=32769000 case2 sign extension a=128 expected=ffffff80 actual=80,DETECTED
+RTL01-003,Case 3 mixed signed and unsigned,PASS,FAIL,PASS,MISMATCH t=129000 case3 signed less-than a=0 b=-128 expected=0 actual=1,DETECTED
+RTL01-003,Case 4 unsized constant,PASS,FAIL,PASS,MISMATCH t=65281000 case4 next is zero a=255 expected=1 actual=0,DETECTED
+RTL01-003,Case 5 narrow intermediate,PASS,FAIL,PASS,MISMATCH t=512000 case5 average a=1 b=255 expected=80 actual=0,DETECTED
+Bitfield Inspector,Mask width: upper 16 mask bits lost,PASS,FAIL,PASS,"MISMATCH t=5000 word=ffffffff mask=ffffffff {nonzero,masked} expected=1ffffffff actual=10000ffff",DETECTED

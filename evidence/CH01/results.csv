@@ -1,0 +1,17 @@
+exercise,check,result,detail
+RTL01-001,"simulation, icarus",PASS,checks=4
+RTL01-001,"simulation, verilator",PASS,checks=4
+RTL01-001,"lint, verilator -Wall",PASS,0 warnings
+RTL01-001,"synthesis, yosys",PASS,"0 latches, 7 cells"
+RTL01-002,"simulation, icarus",PASS,checks=1120
+RTL01-002,"simulation, verilator",PASS,checks=1120
+RTL01-002,"lint, verilator -Wall",PASS,0 warnings
+RTL01-002,"synthesis, yosys",PASS,"0 latches, 224 cells"
+RTL01-003,"simulation, icarus",PASS,checks=327680
+RTL01-003,"simulation, verilator",PASS,checks=327680
+RTL01-003,"lint, verilator -Wall",PASS,0 warnings
+RTL01-003,"synthesis, yosys",PASS,"0 latches, 67 cells"
+Bitfield Inspector,"simulation, icarus",PASS,checks=208
+Bitfield Inspector,"simulation, verilator",PASS,checks=208
+Bitfield Inspector,"lint, verilator -Wall",PASS,0 warnings
+Bitfield Inspector,"synthesis, yosys",PASS,"0 latches, 63 cells"

@@ -10,8 +10,10 @@ o = ["# WBS 4-Day - Day 1 Report", "", "**Logic to Instruction Decode, Chapters 
 for i, t in enumerate(T):
     c = f"CH{i:02d}"; g = [r for r in rows if r["chapter"] == c]; ex = [r for r in g if r["type"] == "exercise"]; mp = [r["status"] for r in g if r["type"] == "mini-project"][0]
     f = R / f"evidence/{c}/defects.csv"; d = list(csv.DictReader(open(f))) if c in done and f.exists() else []
-    n = sum(r["status"] == "PASS" for r in ex)
-    o.append(f"| PR-D1.{i:02d} | {i}. {t} | {f'{n} of {len(ex)}' if ex else 'No numbered exercises'} | {mp} | {f'{sum(r['verdict'] == 'DETECTED' for r in d)} of {len(d)}' if d else '-'} | {[r['status'] for r in g if r['type'] == 'confidence'][0]} |")
+    n = sum(r["status"] == "PASS" for r in ex); k = sum(r["verdict"] == "DETECTED" for r in d)
+    e = f"{n} of {len(ex)}" if ex else "No numbered exercises"; q = f"{k} of {len(d)}" if d else "-"
+    conf = [r["status"] for r in g if r["type"] == "confidence"][0]
+    o.append(f"| PR-D1.{i:02d} | {i}. {t} | {e} | {mp} | {q} | {conf} |")
 gate = [r["status"] for r in rows if r["item"] == "Day 1 gate"][0]
 o += ["", f"**Day 1 gate: {gate}.** Derive the components from their specifications and show a machine word activating the correct ALU operation.", "",
       "## How to read this report", "", "- PASS means the declared tests passed. It does not mean timing, FPGA or ASIC proof.",

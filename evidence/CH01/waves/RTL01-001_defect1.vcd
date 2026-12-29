@@ -1,0 +1,84 @@
+$date
+	Tue Dec 29 16:01:37 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_edurv32_logic_unit $end
+$var wire 1 ! xor_o $end
+$var wire 1 " xnor_o $end
+$var wire 1 # or_o $end
+$var wire 1 $ not_a_o $end
+$var wire 1 % nor_o $end
+$var wire 1 & nand_o $end
+$var wire 1 ' and_o $end
+$var reg 1 ( a_i $end
+$var reg 1 ) b_i $end
+$var integer 32 * checks [31:0] $end
+$var integer 32 + errors [31:0] $end
+$scope module dut $end
+$var wire 1 ( a_i $end
+$var wire 1 ) b_i $end
+$var reg 1 ' and_o $end
+$var reg 1 & nand_o $end
+$var reg 1 % nor_o $end
+$var reg 1 $ not_a_o $end
+$var reg 1 # or_o $end
+$var reg 1 " xnor_o $end
+$var reg 1 ! xor_o $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 , v [31:0] $end
+$upscope $end
+$scope task chk $end
+$upscope $end
+$scope task finish_test $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 ,
+b0 +
+b0 *
+0)
+0(
+0'
+1&
+1%
+1$
+0#
+1"
+0!
+$end
+#1000
+0"
+0%
+1!
+1#
+1)
+b1 ,
+b1 *
+#2000
+0$
+1(
+0)
+b10 ,
+b10 *
+#3000
+1"
+0&
+1'
+1)
+b11 ,
+b11 *
+#4000
+b100 ,
+b1 +
+b100 *
