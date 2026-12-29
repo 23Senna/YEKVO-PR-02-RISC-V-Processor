@@ -1,6 +1,6 @@
 day,chapter,item,type,status,evidence
-1,CH00,Reproducible Engineering Baseline,mini-project,NOT RUN,
-1,CH00,Confidence check,confidence,NOT RUN,
+1,CH00,Reproducible Engineering Baseline,mini-project,PASS,CH00/ and evidence/CH00/
+1,CH00,Confidence check,confidence,OPEN,CH00/confidence_check.md
 1,CH01,NB01-001,exercise,NOT RUN,
 1,CH01,NB01-002,exercise,NOT RUN,
 1,CH01,RTL01-001,exercise,NOT RUN,

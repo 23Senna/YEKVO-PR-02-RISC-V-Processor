@@ -50,6 +50,8 @@ def simulate(ch, t, tool, mutant=None, keep=None):
         out = "\n".join(l for l in out.splitlines() if not re.match(r"VCD info|- S i m|- Verilator", l))
         ok = rc == 0 and built and bool(re.search(r"^(RESULT )?PASS", out, re.M)) and not re.search(r"RESULT FAIL|MISMATCH|%Error|^ERROR|FATAL", out, re.M)
         verdict = "PASS" if ok else ("FAIL" if built else "BUILD-ERROR")
+        if ok and not mutant and tool == "icarus":
+            for f in t.get("keep", []): shutil.copy(d / f, ROOT / "evidence" / ch / f)
         if keep and (d / "wave.vcd").exists(): shutil.copy(d / "wave.vcd", keep)
         return dict(verdict=verdict, log=out.strip(), cmd=" ".join(cmd) + " && " + " ".join(run), sec=time.time() - t0)
     finally: shutil.rmtree(d, ignore_errors=True)
@@ -116,6 +118,10 @@ def run_chapter(ch):
     for n, h, rs in (("results.csv", ("exercise", "check", "result", "detail"), rows),
                      ("defects.csv", ("exercise", "defect", "before", "with_defect", "repaired", "first_divergence", "verdict"), drows)):
         with open(ev / n, "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(h); w.writerows(rs)
+    print(f"{'exercise':<24}{'icarus':<9}{'verilator':<11}{'lint':<7}{'synthesis':<11}defects detected / repaired")
+    for t in m.TESTS:
+        g = {r[1].split(", ")[1].split()[0] + r[1][:1]: r[2] for r in rows if r[0] == t["id"]}; q = [r[6] == "DETECTED" for r in drows if r[0] == t["id"]]
+        print(f"{t['id']:<24}{g.get('icaruss', '-'):<9}{g.get('verilators', '-'):<11}{g.get('verilatorl', '-'):<7}{g.get('yosyss', '-'):<11}{sum(q)}/{len(q)}")
     print(f"{ch}: clean {sum(r[2] == 'PASS' for r in rows)}/{len(rows)} PASS | defects detected and repaired {sum(r[6] == 'DETECTED' for r in drows)}/{len(drows)} | {time.time() - t0:.0f} s")
     for r in bad: print("  UNEXPECTED", r)
     return not bad

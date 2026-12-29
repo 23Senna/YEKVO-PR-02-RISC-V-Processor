@@ -1,0 +1,5 @@
+host 7517bcc27bab, revision cad4e06, directory /tmp/tmp.b8FRhRJbq1/pr02
+clean checkout: yes
+CH00: clean 4/4 PASS | defects detected and repaired 1/1 | 14 s
+OVERALL PASS
+reproduction exit code 0

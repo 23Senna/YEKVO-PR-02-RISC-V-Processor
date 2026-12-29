@@ -13,7 +13,7 @@ if kind == "term":
     done = tempfile.mktemp(); rows = 48
     p = subprocess.Popen(["xterm", "-bg", "white", "-fg", "black", "-fa", "Liberation Mono", "-fs", "10", "-geometry", f"122x{rows}+0+0",
                           "-e", "bash", "-c", f"{sys.argv[3]}; touch {done}; sleep 60"], env=env, stderr=subprocess.DEVNULL)
-    for _ in range(280):
+    for _ in range(1400):
         if os.path.exists(done): break
         time.sleep(.25)
     time.sleep(.7)
