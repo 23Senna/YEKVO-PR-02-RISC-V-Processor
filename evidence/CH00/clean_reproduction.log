@@ -1,5 +1,16 @@
-host 7517bcc27bab, revision cad4e06, directory /tmp/tmp.b8FRhRJbq1/pr02
+host a86017fdbba4, revision 79ac8ac, directory /tmp/tmp.aH8gWlmoa1/pr02
 clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+CH00 AND gate           PASS     PASS       PASS   PASS       1/1
 CH00: clean 4/4 PASS | defects detected and repaired 1/1 | 14 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL01-001               PASS     PASS       PASS   PASS       1/1
+RTL01-002               PASS     PASS       PASS   PASS       1/1
+RTL01-003               PASS     PASS       PASS   PASS       5/5
+Bitfield Inspector      PASS     PASS       PASS   PASS       1/1
+CH01: clean 16/16 PASS | defects detected and repaired 8/8 | 14 s
 OVERALL PASS
+ISA01 PASS
+NB01-001 PASS
+NB01-002 PASS
 reproduction exit code 0
