@@ -1,0 +1,29 @@
+exercise,check,result,detail
+RTL3-001,"simulation, icarus",PASS,checks=160
+RTL3-001,"simulation, verilator",PASS,checks=160
+RTL3-001,"lint, verilator -Wall",PASS,0 warnings
+RTL3-001,"synthesis, yosys",PASS,"0 latches, 1 cells"
+RTL3-002,"simulation, icarus",PASS,checks=618
+RTL3-002,"simulation, verilator",PASS,checks=618
+RTL3-002,"lint, verilator -Wall",PASS,0 warnings
+RTL3-002,"synthesis, yosys",PASS,"0 latches, 32 cells"
+RTL3-003,"simulation, icarus",PASS,checks=3360
+RTL3-003,"simulation, verilator",PASS,checks=3360
+RTL3-003,"lint, verilator -Wall",PASS,0 warnings
+RTL3-003,"synthesis, yosys",PASS,"0 latches, 94 cells"
+RTL3-004,"simulation, icarus",PASS,checks=347
+RTL3-004,"simulation, verilator",PASS,checks=347
+RTL3-004,"lint, verilator -Wall",PASS,0 warnings
+RTL3-004,"synthesis, yosys",PASS,"0 latches, 18 cells"
+RTL3-005,"simulation, icarus",PASS,checks=336
+RTL3-005,"simulation, verilator",PASS,checks=336
+RTL3-005,"lint, verilator -Wall",PASS,0 warnings
+RTL3-005,"synthesis, yosys",PASS,"0 latches, 10 cells"
+RTL3-006,"simulation, icarus",PASS,checks=122
+RTL3-006,"simulation, verilator",PASS,checks=122
+RTL3-006,"lint, verilator -Wall",PASS,0 warnings
+RTL3-006,"synthesis, yosys",PASS,"0 latches, 2 cells"
+Control Sequencer,"simulation, icarus",PASS,checks=358
+Control Sequencer,"simulation, verilator",PASS,checks=358
+Control Sequencer,"lint, verilator -Wall",PASS,0 warnings
+Control Sequencer,"synthesis, yosys",PASS,"0 latches, 15 cells"

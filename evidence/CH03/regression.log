@@ -1,0 +1,519 @@
+# CH03 regression
+command: python3 common/scripts/run.py CH03
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 28, defects: 16, unexpected results: 0
+
+$ python3 CH03/model/gen_vectors.py
+seed 20261229: all required transitions of both state machines are present in the vectors
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH03/model
+.....                                                                    [100%]
+5 passed in 0.26s
+[exit 0]
+
+=== RTL3-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_dff -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=160
+./tb_common.svh:15: $finish called at 802000 (1ps)
+
+=== RTL3-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_dff -o simv CH03/rtl/edurv32_dff.sv CH03/sva/dff_sva.sv CH03/tb/tb_dff.sv && ./obj_dir/simv
+RESULT PASS checks=160
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_dff CH03/rtl/edurv32_dff.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.019 s (elab=0.000, cvt=0.011, bld=0.000); cpu 0.018 s on 1 threads; allocated 23.074 MB
+
+=== RTL3-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_dff.sv; hierarchy -check -top edurv32_dff; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_dff ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+        3 wire bits
+        3 public wires
+        3 public wire bits
+        3 ports
+        3 port bits
+        1 cells
+        1   $_DFF_P_
+
+=== RTL3-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_register -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=618
+./tb_common.svh:15: $finish called at 2066000 (1ps)
+
+=== RTL3-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_register -o simv CH03/rtl/edurv32_register.sv CH03/sva/register_sva.sv CH03/tb/tb_register.sv && ./obj_dir/simv
+RESULT PASS checks=618
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_register CH03/rtl/edurv32_register.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.014 s (elab=0.002, cvt=0.003, bld=0.000); cpu 0.014 s on 1 threads; allocated 23.438 MB
+
+=== RTL3-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_register.sv; hierarchy -check -top edurv32_register; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_register ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+       32 cells
+       32   $_SDFFE_PP0P_
+
+=== RTL3-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_counter -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=3360
+./tb_common.svh:15: $finish called at 4806000 (1ps)
+
+=== RTL3-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_counter -o simv CH03/rtl/edurv32_counter.sv CH03/sva/counter_sva.sv CH03/tb/tb_counter.sv && ./obj_dir/simv
+RESULT PASS checks=3360
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_counter CH03/rtl/edurv32_counter.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.018 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.009 s (elab=0.000, cvt=0.003, bld=0.000); cpu 0.009 s on 1 threads; allocated 23.039 MB
+
+=== RTL3-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_counter.sv; hierarchy -check -top edurv32_counter; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_counter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      129 wire bits
+        4 public wires
+       35 public wire bits
+        4 ports
+       35 port bits
+       94 cells
+       29   $_AND_
+        1   $_NAND_
+        1   $_NOT_
+       32   $_SDFFE_PP0P_
+        1   $_XNOR_
+       30   $_XOR_
+
+=== RTL3-004 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_updown -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=347
+./tb_common.svh:15: $finish called at 3476000 (1ps)
+
+=== RTL3-004 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_updown -o simv CH03/rtl/edurv32_updown_counter.sv CH03/sva/updown_sva.sv CH03/tb/tb_updown.sv && ./obj_dir/simv
+RESULT PASS checks=347
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-004 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_updown_counter CH03/rtl/edurv32_updown_counter.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.020 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.014 s (elab=0.001, cvt=0.003, bld=0.000); cpu 0.010 s on 1 threads; allocated 23.234 MB
+
+=== RTL3-004 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_updown_counter.sv; hierarchy -check -top edurv32_updown_counter; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_updown_counter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+       26 wire bits
+        5 public wires
+        8 public wire bits
+        5 ports
+        8 port bits
+       18 cells
+        2   $_AND_
+        3   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_ORNOT_
+        1   $_OR_
+        4   $_SDFFE_PP0P_
+        5   $_XNOR_
+
+=== RTL3-005 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_fsm3 -o simv -c f.cmd && vvp simv +VCD
+CH03/rtl/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=336
+./tb_common.svh:15: $finish called at 3186000 (1ps)
+
+=== RTL3-005 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_fsm3 -o simv CH03/rtl/edurv32_fsm3.sv CH03/sva/fsm3_sva.sv CH03/tb/tb_fsm3.sv && ./obj_dir/simv
+RESULT PASS checks=336
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-005 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_fsm3 CH03/rtl/edurv32_fsm3.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.021 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.027 s (elab=0.005, cvt=0.017, bld=0.000); cpu 0.011 s on 1 threads; allocated 23.914 MB
+
+=== RTL3-005 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_fsm3.sv; hierarchy -check -top edurv32_fsm3; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_fsm3 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       15 wires
+       18 wire bits
+       10 public wires
+       13 public wire bits
+        8 ports
+        9 port bits
+       10 cells
+        6   $_ANDNOT_
+        1   $_NOR_
+        1   $_ORNOT_
+        2   $_SDFFE_PP0P_
+
+=== RTL3-006 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_sync2 -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=122
+./tb_common.svh:15: $finish called at 1226000 (1ps)
+
+=== RTL3-006 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_sync2 -o simv CH03/rtl/edurv32_sync2.sv CH03/sva/sync2_sva.sv CH03/tb/tb_sync2.sv && ./obj_dir/simv
+RESULT PASS checks=122
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-006 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_sync2 CH03/rtl/edurv32_sync2.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.018 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.045 s (elab=0.000, cvt=0.021, bld=0.000); cpu 0.011 s on 1 threads; allocated 23.156 MB
+
+=== RTL3-006 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_sync2.sv; hierarchy -check -top edurv32_sync2; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_sync2 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        4 ports
+        4 port bits
+        2 cells
+        2   $_SDFF_PP0_
+
+=== Control Sequencer | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_sequencer -o simv -c f.cmd && vvp simv +VCD
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=358
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+
+=== Control Sequencer | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_sequencer -o simv CH03/rtl/edurv32_sequencer.sv CH03/sva/sequencer_sva.sv CH03/tb/tb_sequencer.sv && ./obj_dir/simv
+RESULT PASS checks=358
+- tb_common.svh:15: Verilog $finish
+
+=== Control Sequencer | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_sequencer CH03/rtl/edurv32_sequencer.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.024 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.011 s on 1 threads; allocated 23.555 MB
+
+=== Control Sequencer | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH03/rtl/edurv32_sequencer.sv; hierarchy -check -top edurv32_sequencer; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_sequencer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+       25 wire bits
+       11 public wires
+       17 public wire bits
+        9 ports
+       11 port bits
+       15 cells
+        3   $_AND_
+        1   $_NAND_
+        3   $_NOT_
+        2   $_ORNOT_
+        4   $_OR_
+        2   $_SDFFE_PP0P_
+
+=== RTL3-001 | DEFECT: Wrong active edge | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_dff.sv
+- posedge
++ negedge
+MISMATCH t=21000 q after falling edge expected=0 actual=1
+MISMATCH t=22000 q while data moves, clock low expected=0 actual=1
+MISMATCH t=36000 q after rising edge expected=1 actual=0
+MISMATCH t=38000 q while data moves, clock high expected=1 actual=0
+MISMATCH t=41000 q after falling edge expected=1 actual=0
+RESULT FAIL checks=160 errors=118
+./tb_common.svh:15: $finish called at 802000 (1ps)
+=== RTL3-001 | REPAIRED | PASS
+RESULT PASS checks=160
+./tb_common.svh:15: $finish called at 802000 (1ps)
+
+=== RTL3-001 | DEFECT: Transparent latch | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_dff.sv
+- always_ff @(posedge clk_i) q_o <= d_i;
++ always @* if (clk_i) q_o = d_i;
+MISMATCH t=18000 q while data moves, clock high expected=0 actual=1
+MISMATCH t=21000 q after falling edge expected=0 actual=1
+MISMATCH t=22000 q while data moves, clock low expected=0 actual=1
+MISMATCH t=38000 q while data moves, clock high expected=1 actual=0
+MISMATCH t=41000 q after falling edge expected=1 actual=0
+RESULT FAIL checks=160 errors=120
+./tb_common.svh:15: $finish called at 802000 (1ps)
+=== RTL3-001 | REPAIRED | PASS
+RESULT PASS checks=160
+./tb_common.svh:15: $finish called at 802000 (1ps)
+
+=== RTL3-002 | DEFECT: Enable missing | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_register.sv
+- else if (enable_i)
++ else
+MISMATCH t=36000 hold, 32 bits expected=a5a5a5a5 actual=12345678
+MISMATCH t=36000 hold, 8 bits expected=a5 actual=78
+MISMATCH t=36000 hold, 1 bit expected=1 actual=0
+MISMATCH t=46000 hold, 32 bits expected=a5a5a5a5 actual=ffffffff
+MISMATCH t=46000 hold, 8 bits expected=a5 actual=ff
+RESULT FAIL checks=618 errors=242
+./tb_common.svh:15: $finish called at 2066000 (1ps)
+=== RTL3-002 | REPAIRED | PASS
+RESULT PASS checks=618
+./tb_common.svh:15: $finish called at 2066000 (1ps)
+
+=== RTL3-002 | DEFECT: Reset polarity reversed | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_register.sv
+- if (reset_i)
++ if (!reset_i)
+MISMATCH t=16000 reset, 32 bits expected=0 actual=xxxxxxxx
+MISMATCH t=16000 reset, 8 bits expected=0 actual=xx
+MISMATCH t=16000 reset, 1 bit expected=0 actual=X
+MISMATCH t=26000 capture, 32 bits expected=a5a5a5a5 actual=0
+MISMATCH t=26000 capture, 8 bits expected=a5 actual=0
+RESULT FAIL checks=618 errors=453
+./tb_common.svh:15: $finish called at 2066000 (1ps)
+=== RTL3-002 | REPAIRED | PASS
+RESULT PASS checks=618
+./tb_common.svh:15: $finish called at 2066000 (1ps)
+
+=== RTL3-003 | DEFECT: Stops at maximum instead of wrapping | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_counter.sv
+- count_o + WIDTH'(1)
++ count_o + WIDTH'(!(&count_o))
+MISMATCH t=66000 reset=0 enable=1 width 2 count expected=0 actual=3
+MISMATCH t=76000 reset=0 enable=1 width 2 count expected=1 actual=3
+MISMATCH t=86000 reset=0 enable=1 width 2 count expected=2 actual=3
+MISMATCH t=106000 reset=0 enable=1 width 2 count expected=0 actual=3
+MISMATCH t=106000 reset=0 enable=1 width 3 count expected=0 actual=7
+RESULT FAIL checks=3360 errors=1479
+./tb_common.svh:15: $finish called at 4806000 (1ps)
+=== RTL3-003 | REPAIRED | PASS
+RESULT PASS checks=3360
+./tb_common.svh:15: $finish called at 4806000 (1ps)
+
+=== RTL3-003 | DEFECT: Enable missing (assertion run) | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_counter.sv
+- else if (enable_i)
++ else
+MISMATCH t=2586000 reset=0 enable=0 width 2 count expected=3 actual=0
+MISMATCH t=2586000 reset=0 enable=0 width 3 count expected=7 actual=0
+MISMATCH t=2586000 reset=0 enable=0 width 4 count expected=f actual=0
+MISMATCH t=2586000 reset=0 enable=0 width 5 count expected=1f actual=0
+MISMATCH t=2586000 reset=0 enable=0 width 6 count expected=3f actual=0
+[2595000] %Error: counter_sva.sv:3: Assertion failed in tb_counter.g[8].dut.u_sva.a_hold: 'assert' failed.
+%Error: CH03/sva/counter_sva.sv:3: Verilog $stop
+Aborting...
+=== RTL3-003 | REPAIRED | PASS
+RESULT PASS checks=3360
+- tb_common.svh:15: Verilog $finish
+
+=== RTL3-004 | DEFECT: Down count stops at zero | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_updown_counter.sv
+- count_o - WIDTH'(1)
++ count_o - WIDTH'(|count_o)
+MISMATCH t=26000 reset=0 enable=1 up=0 count expected=f actual=0
+MISMATCH t=36000 reset=0 enable=1 up=1 count expected=0 actual=1
+MISMATCH t=46000 reset=0 enable=1 up=0 count expected=f actual=0
+MISMATCH t=56000 reset=0 enable=1 up=0 count expected=e actual=0
+MISMATCH t=66000 reset=0 enable=0 up=1 count expected=e actual=0
+RESULT FAIL checks=347 errors=159
+./tb_common.svh:15: $finish called at 3476000 (1ps)
+=== RTL3-004 | REPAIRED | PASS
+RESULT PASS checks=347
+./tb_common.svh:15: $finish called at 3476000 (1ps)
+
+=== RTL3-004 | DEFECT: Enable has priority over reset | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_updown_counter.sv
+- if (reset_i)
++ if (reset_i && !enable_i)
+MISMATCH t=126000 reset=1 enable=1 up=1 count expected=0 actual=1
+MISMATCH t=776000 reset=1 enable=1 up=1 count expected=0 actual=1
+MISMATCH t=786000 reset=0 enable=1 up=1 count expected=1 actual=2
+MISMATCH t=796000 reset=0 enable=1 up=0 count expected=0 actual=1
+MISMATCH t=806000 reset=0 enable=1 up=1 count expected=1 actual=2
+RESULT FAIL checks=347 errors=85
+./tb_common.svh:15: $finish called at 3476000 (1ps)
+=== RTL3-004 | REPAIRED | PASS
+RESULT PASS checks=347
+./tb_common.svh:15: $finish called at 3476000 (1ps)
+
+=== RTL3-005 | DEFECT: Illegal-state recovery removed | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_fsm3.sv
+- default: state_d = IDLE
++ default: state_d = state_q
+CH03/rtl/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=116000 reset=0 forced=1 start=1 complete=1 ack=1 {busy,done,state} expected=0 actual=3
+MISMATCH t=126000 reset=0 forced=0 start=1 complete=0 ack=0 {busy,done,state} expected=9 actual=3
+MISMATCH t=136000 reset=0 forced=1 start=0 complete=0 ack=0 {busy,done,state} expected=0 actual=3
+MISMATCH t=146000 reset=0 forced=0 start=1 complete=0 ack=0 {busy,done,state} expected=9 actual=3
+MISMATCH t=356000 reset=0 forced=1 start=1 complete=0 ack=0 {busy,done,state} expected=0 actual=3
+RESULT FAIL checks=336 errors=155
+./tb_common.svh:15: $finish called at 3186000 (1ps)
+=== RTL3-005 | REPAIRED | PASS
+CH03/rtl/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=336
+./tb_common.svh:15: $finish called at 3186000 (1ps)
+
+=== RTL3-005 | DEFECT: Missing transition WORK to DONE | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_fsm3.sv
+- if (complete_i) state_d = DONE
++ if (complete_i) state_d = WORK
+CH03/rtl/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=76000 reset=0 forced=0 start=0 complete=1 ack=0 {busy,done,state} expected=6 actual=9
+MISMATCH t=86000 reset=0 forced=0 start=1 complete=1 ack=0 {busy,done,state} expected=6 actual=9
+MISMATCH t=96000 reset=0 forced=0 start=0 complete=0 ack=0 {busy,done,state} expected=6 actual=9
+MISMATCH t=106000 reset=0 forced=0 start=0 complete=0 ack=1 {busy,done,state} expected=0 actual=9
+MISMATCH t=176000 reset=0 forced=0 start=0 complete=1 ack=0 {busy,done,state} expected=6 actual=9
+RESULT FAIL checks=336 errors=161
+./tb_common.svh:15: $finish called at 3186000 (1ps)
+=== RTL3-005 | REPAIRED | PASS
+CH03/rtl/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=336
+./tb_common.svh:15: $finish called at 3186000 (1ps)
+
+=== RTL3-006 | DEFECT: Blocking assignments, one stage lost | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sync2.sv
+- meta_q <= async_i;
+      sync_o <= meta_q;
++ meta_q = async_i;
+      sync_o = meta_q;
+MISMATCH t=36000 output two flip-flops after the sampled input expected=0 actual=1
+MISMATCH t=66000 output two flip-flops after the sampled input expected=1 actual=0
+MISMATCH t=96000 output two flip-flops after the sampled input expected=0 actual=1
+MISMATCH t=126000 output two flip-flops after the sampled input expected=1 actual=0
+MISMATCH t=156000 output two flip-flops after the sampled input expected=0 actual=1
+RESULT FAIL checks=122 errors=57
+./tb_common.svh:15: $finish called at 1226000 (1ps)
+=== RTL3-006 | REPAIRED | PASS
+RESULT PASS checks=122
+./tb_common.svh:15: $finish called at 1226000 (1ps)
+
+=== RTL3-006 | DEFECT: One stage only | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sync2.sv
+- sync_o <= meta_q
++ sync_o <= async_i
+MISMATCH t=36000 output two flip-flops after the sampled input expected=0 actual=1
+MISMATCH t=66000 output two flip-flops after the sampled input expected=1 actual=0
+MISMATCH t=96000 output two flip-flops after the sampled input expected=0 actual=1
+MISMATCH t=126000 output two flip-flops after the sampled input expected=1 actual=0
+MISMATCH t=156000 output two flip-flops after the sampled input expected=0 actual=1
+RESULT FAIL checks=122 errors=57
+./tb_common.svh:15: $finish called at 1226000 (1ps)
+=== RTL3-006 | REPAIRED | PASS
+RESULT PASS checks=122
+./tb_common.svh:15: $finish called at 1226000 (1ps)
+
+=== Control Sequencer | DEFECT: Transition LOAD to EXECUTE removed | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sequencer.sv
+- if (load_complete_i)    state_d = EXECUTE
++ if (load_complete_i)    state_d = LOAD
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=66000 reset=0 forced=0 start=0 load=1 execute=0 {load,execute,done,state} expected=12 actual=21
+MISMATCH t=76000 reset=0 forced=0 start=1 load=1 execute=0 {load,execute,done,state} expected=12 actual=21
+MISMATCH t=86000 reset=0 forced=0 start=0 load=0 execute=1 {load,execute,done,state} expected=b actual=21
+MISMATCH t=96000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=0 actual=21
+MISMATCH t=106000 reset=0 forced=0 start=0 load=0 execute=0 {load,execute,done,state} expected=0 actual=21
+RESULT FAIL checks=358 errors=154
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+=== Control Sequencer | REPAIRED | PASS
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=358
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+
+=== Control Sequencer | DEFECT: Output condition of done reversed | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sequencer.sv
+- (state_q == DONE)
++ (state_q != DONE)
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=16000 reset=1 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=0 actual=8
+MISMATCH t=26000 reset=0 forced=0 start=0 load=1 execute=1 {load,execute,done,state} expected=0 actual=8
+MISMATCH t=36000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=21 actual=29
+MISMATCH t=46000 reset=0 forced=0 start=1 load=0 execute=1 {load,execute,done,state} expected=21 actual=29
+MISMATCH t=56000 reset=0 forced=0 start=0 load=0 execute=0 {load,execute,done,state} expected=21 actual=29
+RESULT FAIL checks=358 errors=358
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+=== Control Sequencer | REPAIRED | PASS
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=358
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+
+=== Control Sequencer | DEFECT: Wrong active edge | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sequencer.sv
+- posedge
++ negedge
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=36000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=21 actual=0
+MISMATCH t=66000 reset=0 forced=0 start=0 load=1 execute=0 {load,execute,done,state} expected=12 actual=21
+MISMATCH t=86000 reset=0 forced=0 start=0 load=0 execute=1 {load,execute,done,state} expected=b actual=12
+MISMATCH t=96000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=0 actual=b
+MISMATCH t=116000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=21 actual=0
+RESULT FAIL checks=358 errors=187
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+=== Control Sequencer | REPAIRED | PASS
+CH03/rtl/edurv32_sequencer.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=358
+./tb_common.svh:15: $finish called at 3396000 (1ps)
+
+=== Control Sequencer | DEFECT: Illegal-state recovery removed (assertion run) | FAIL (expected FAIL)
+--- CH03/rtl/edurv32_sequencer.sv
+- default: state_d = IDLE
++ default: state_d = state_q
+MISMATCH t=216000 reset=0 forced=4 start=1 load=1 execute=1 {load,execute,done,state} expected=0 actual=4
+[225000] %Error: sequencer_sva.sv:4: Assertion failed in tb_sequencer.dut.u_sva.a_recover: 'assert' failed.
+%Error: CH03/sva/sequencer_sva.sv:4: Verilog $stop
+Aborting...
+=== Control Sequencer | REPAIRED | PASS
+RESULT PASS checks=358
+- tb_common.svh:15: Verilog $finish

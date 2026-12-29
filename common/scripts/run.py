@@ -111,7 +111,9 @@ def run_chapter(ch):
     files = sorted({f for t in m.TESTS for f in t["src"] + t["tb"] + t.get("sva", [])})
     ver = [sh(["iverilog", "-V"], ROOT)[1].splitlines()[0], sh(["verilator", "--version"], ROOT)[1].strip(), sh(["yosys", "-V"], ROOT)[1].strip()]
     bad = [r for r in rows if r[2] != "PASS"] + [r for r in drows if r[6] != "DETECTED"]
-    head = [f"# {ch} regression", f"command: python3 common/scripts/run.py {ch}", *ver, f"seed: {getattr(m, 'SEED', 'not used')}",
+    g = ["git", "-c", "safe.directory=*"]; rev = sh(g + ["rev-parse", "--short", "HEAD"], ROOT)[1].strip()
+    dirty = sh(g + ["status", "--porcelain", ch, "common/scripts/run.py", "common/tb"], ROOT)[1].strip()
+    head = [f"# {ch} regression", f"source revision: {rev}{' with uncommitted changes' if dirty else ''}", f"command: python3 common/scripts/run.py {ch}", *ver, f"seed: {getattr(m, 'SEED', 'not used')}",
             f"clean checks: {len(rows)}, defects: {len(drows)}, unexpected results: {len(bad)}", ""]
     (ev / "regression.log").write_text("\n".join(head) + "\n" + "\n".join(log))
     (ev / "source_hashes.txt").write_text("".join(f"{sha(ROOT / f)}  {f}\n" for f in files))

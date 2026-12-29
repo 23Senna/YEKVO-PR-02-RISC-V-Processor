@@ -1,0 +1,17 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL3-001,Wrong active edge,PASS,FAIL,PASS,MISMATCH t=21000 q after falling edge expected=0 actual=1,DETECTED
+RTL3-001,Transparent latch,PASS,FAIL,PASS,"MISMATCH t=18000 q while data moves, clock high expected=0 actual=1",DETECTED
+RTL3-002,Enable missing,PASS,FAIL,PASS,"MISMATCH t=36000 hold, 32 bits expected=a5a5a5a5 actual=12345678",DETECTED
+RTL3-002,Reset polarity reversed,PASS,FAIL,PASS,"MISMATCH t=16000 reset, 32 bits expected=0 actual=xxxxxxxx",DETECTED
+RTL3-003,Stops at maximum instead of wrapping,PASS,FAIL,PASS,MISMATCH t=66000 reset=0 enable=1 width 2 count expected=0 actual=3,DETECTED
+RTL3-003,Enable missing (assertion run),PASS,FAIL,PASS,MISMATCH t=2586000 reset=0 enable=0 width 2 count expected=3 actual=0,DETECTED
+RTL3-004,Down count stops at zero,PASS,FAIL,PASS,MISMATCH t=26000 reset=0 enable=1 up=0 count expected=f actual=0,DETECTED
+RTL3-004,Enable has priority over reset,PASS,FAIL,PASS,MISMATCH t=126000 reset=1 enable=1 up=1 count expected=0 actual=1,DETECTED
+RTL3-005,Illegal-state recovery removed,PASS,FAIL,PASS,"MISMATCH t=116000 reset=0 forced=1 start=1 complete=1 ack=1 {busy,done,state} expected=0 actual=3",DETECTED
+RTL3-005,Missing transition WORK to DONE,PASS,FAIL,PASS,"MISMATCH t=76000 reset=0 forced=0 start=0 complete=1 ack=0 {busy,done,state} expected=6 actual=9",DETECTED
+RTL3-006,"Blocking assignments, one stage lost",PASS,FAIL,PASS,MISMATCH t=36000 output two flip-flops after the sampled input expected=0 actual=1,DETECTED
+RTL3-006,One stage only,PASS,FAIL,PASS,MISMATCH t=36000 output two flip-flops after the sampled input expected=0 actual=1,DETECTED
+Control Sequencer,Transition LOAD to EXECUTE removed,PASS,FAIL,PASS,"MISMATCH t=66000 reset=0 forced=0 start=0 load=1 execute=0 {load,execute,done,state} expected=12 actual=21",DETECTED
+Control Sequencer,Output condition of done reversed,PASS,FAIL,PASS,"MISMATCH t=16000 reset=1 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=0 actual=8",DETECTED
+Control Sequencer,Wrong active edge,PASS,FAIL,PASS,"MISMATCH t=36000 reset=0 forced=0 start=1 load=0 execute=0 {load,execute,done,state} expected=21 actual=0",DETECTED
+Control Sequencer,Illegal-state recovery removed (assertion run),PASS,FAIL,PASS,"MISMATCH t=216000 reset=0 forced=4 start=1 load=1 execute=1 {load,execute,done,state} expected=0 actual=4",DETECTED

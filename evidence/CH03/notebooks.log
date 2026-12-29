@@ -1,0 +1,56 @@
+=== ISA3 | PASS
+0x00000000  reset active     0x00000000
+0x00000000  normal advance   0x00000004
+0x00000004  normal advance   0x00000008
+0x00000008  branch selected  0x00000020
+no write               stored x5 = 7   combinational = None
+unrelated instruction  stored x5 = 7   combinational = None
+write x5 = 42          stored x5 = 42   combinational = 42
+read x5                stored x5 = 42   combinational = None
+retired -> 15
+stalled -> 15
+retired -> 0
+retired -> 1
+stalled -> 1
+
+=== NB3-001 | PASS
+accepted values by edge: {5: 1, 15: 1, 25: 0, 35: 0}
+extra pulse between edges: no change
+
+=== NB3-002 | PASS
+d=5 enable=1 -> q=5 (capture)
+d=6 enable=0 -> q=5 (hold)
+d=7 enable=0 -> q=5 (hold)
+d=8 enable=1 -> q=8 (capture)
+d=9 enable=0 -> q=8 (hold)
+first difference at cycle 2
+
+=== NB3-003 | PASS
+width period  max->next  hold at max  hold at 0  reset at max-1
+    2      4  3->0             3          0          0
+    3      8  7->0             7          0          0
+    4     16  15->0            15          0          0
+    5     32  31->0            31          0          0
+    6     64  63->0            63          0          0
+    7    128  127->0           127          0          0
+    8    256  255->0           255          0          0
+
+=== NB3-004 | PASS
+legal              IDLE -> WORK -> DONE -> IDLE
+delayed complete   IDLE -> WORK -> WORK -> WORK -> DONE -> IDLE
+repeated start     IDLE -> WORK -> WORK -> DONE -> DONE -> IDLE
+illegal recovery   ILLEGAL -> IDLE -> WORK
+
+=== NB3-005 | PASS
+minimum period 2160 ps, frequency 463.0 MHz
+combinational 900 ps -> 1260 ps, 794 MHz
+combinational 1800 ps -> 2160 ps, 463 MHz
+combinational 3600 ps -> 3960 ps, 253 MHz
+
+=== NB3-006 | PASS
+baseline           relative failure rate 1.000000  relative MTBF 1.0
+clock x2           relative failure rate 2.000000  relative MTBF 0.5
+event rate x2      relative failure rate 2.000000  relative MTBF 0.5
++1 time constant   relative failure rate 0.367879  relative MTBF 2.7
++5                 relative failure rate 0.006738  relative MTBF 148.4
++10                relative failure rate 0.000045  relative MTBF 22026.5

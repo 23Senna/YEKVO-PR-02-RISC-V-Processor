@@ -1,0 +1,3 @@
+digraph s { rankdir=LR; fontname="Liberation Serif"; node [shape=circle fontname="Liberation Serif" fontsize=12 width=1]; edge [fontname="Liberation Serif" fontsize=11];
+  r [shape=point]; r -> IDLE [label="reset"]; IDLE -> LOAD [label="start"]; LOAD -> LOAD [label="wait"]; LOAD -> EXECUTE [label="load complete"]; EXECUTE -> EXECUTE [label="wait"]; EXECUTE -> DONE [label="execute complete"]; DONE -> IDLE [label="always"]; IDLE -> IDLE [label="no start"];
+  x [label="illegal\n4 to 7"]; x -> IDLE [label="next edge"]; }
