@@ -1,0 +1,9 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL02-001,Selector mapping reversed,PASS,FAIL,PASS,MISMATCH t=1000 2-input sel=0 expected=0 actual=ffffffff,DETECTED
+RTL02-001,Illegal-selector flag removed,PASS,FAIL,PASS,"MISMATCH t=4000 3-input sel=3 {illegal,y} expected=100 actual=0",DETECTED
+RTL02-002,Decoder alias: index 31 drives line 30,PASS,FAIL,PASS,MISMATCH t=64000 enable=1 index=31 output bit 30 expected=0 actual=1,DETECTED
+RTL02-002,Enable ignored (assertion run),PASS,FAIL,PASS,[0] %Error: edurv32_decoder_sva.sv:5: Assertion failed in tb_edurv32_decoder.dut_small.u_sva.a_disabled_zero: 'assert' failed.,DETECTED
+RTL02-003,Priority reversed,PASS,FAIL,PASS,"MISMATCH t=4000 request=00000011 {valid,index} expected=9 actual=8",DETECTED
+RTL02-004,Signed interpretation missing,PASS,FAIL,PASS,"MISMATCH t=4000 a=00000000 b=80000000 {eq,ltu,lt} expected=2 actual=3",DETECTED
+Field Router,Swapped fields: rs1 and rs2,PASS,FAIL,PASS,"MISMATCH t=1000 word=003100b3 sel=0 {illegal,field,onehot} expected=200000004 actual=300000008",DETECTED
+Field Router,Decoder alias: index 31 drives line 30,PASS,FAIL,PASS,"MISMATCH t=18000 word=01f003b3 sel=1 {illegal,field,onehot} expected=1f80000000 actual=1f40000000",DETECTED

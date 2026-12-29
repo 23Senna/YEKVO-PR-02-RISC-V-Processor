@@ -1,0 +1,365 @@
+# CH02 regression
+command: python3 common/scripts/run.py CH02
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 20, defects: 8, unexpected results: 0
+
+$ python3 CH02/model/gen_vectors.py
+seed 20261229: 345 compare vectors (169 where signed and unsigned differ), 384 router vectors
+router vectors cover all 32 indices on each legal selector
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH02/model
+.....                                                                    [100%]
+5 passed in 0.28s
+[exit 0]
+
+$ bash CH02/reject_bad_config.sh
+NUM=1 WIDTH=32: reject (expected reject) edurv32_mux: NUM must be 2..16 and WIDTH at least 1
+NUM=17 WIDTH=32: reject (expected reject) edurv32_mux: NUM must be 2..16 and WIDTH at least 1
+NUM=4 WIDTH=0: reject (expected reject) edurv32_mux: NUM must be 2..16 and WIDTH at least 1
+NUM=2 WIDTH=1: accept (expected accept) 
+NUM=16 WIDTH=32: accept (expected accept)
+[exit 0]
+
+=== RTL02-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_mux -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=2460
+./tb_common.svh:15: $finish called at 820000 (1ps)
+
+=== RTL02-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_mux -o simv CH02/rtl/edurv32_mux.sv CH02/tb/tb_edurv32_mux.sv && ./obj_dir/simv
+RESULT PASS checks=2460
+- tb_common.svh:15: Verilog $finish
+
+=== RTL02-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_mux CH02/rtl/edurv32_mux.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.046 s (elab=0.002, cvt=0.009, bld=0.000); cpu 0.021 s on 1 threads; allocated 23.637 MB
+
+=== RTL02-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH02/rtl/edurv32_mux.sv; hierarchy -check -top edurv32_mux; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_mux ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      200 wires
+      359 wire bits
+        4 public wires
+      163 public wire bits
+        4 ports
+      163 port bits
+      228 cells
+        2   $_ANDNOT_
+       65   $_AND_
+      160   $_NAND_
+        1   $_NOR_
+
+=== RTL02-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_decoder -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=2368
+./tb_common.svh:15: $finish called at 64000 (1ps)
+
+=== RTL02-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_decoder -o simv CH02/rtl/edurv32_decoder.sv CH02/sva/edurv32_decoder_sva.sv CH02/tb/tb_edurv32_decoder.sv && ./obj_dir/simv
+RESULT PASS checks=2368
+- tb_common.svh:15: Verilog $finish
+
+=== RTL02-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_decoder CH02/rtl/edurv32_decoder.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.026 s (elab=0.001, cvt=0.008, bld=0.000); cpu 0.014 s on 1 threads; allocated 23.102 MB
+
+=== RTL02-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH02/rtl/edurv32_decoder.sv; hierarchy -check -top edurv32_decoder; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+       72 wire bits
+        3 public wires
+       38 public wire bits
+        3 ports
+       38 port bits
+       66 cells
+       15   $_ANDNOT_
+       46   $_AND_
+        2   $_NOR_
+        1   $_ORNOT_
+        2   $_XNOR_
+
+=== RTL02-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_priority8 -o simv -c f.cmd && vvp simv +VCD
+CH02/rtl/edurv32_priority8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+RESULT PASS checks=256
+./tb_common.svh:15: $finish called at 256000 (1ps)
+
+=== RTL02-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_priority8 -o simv CH02/rtl/edurv32_priority8.sv CH02/tb/tb_edurv32_priority8.sv && ./obj_dir/simv
+RESULT PASS checks=256
+- tb_common.svh:15: Verilog $finish
+
+=== RTL02-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_priority8 CH02/rtl/edurv32_priority8.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.044 s (elab=0.000, cvt=0.021, bld=0.000); cpu 0.022 s on 1 threads; allocated 23.828 MB
+
+=== RTL02-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH02/rtl/edurv32_priority8.sv; hierarchy -check -top edurv32_priority8; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_priority8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       23 wire bits
+        3 public wires
+       12 public wire bits
+        3 ports
+       12 port bits
+       15 cells
+        1   $_ANDNOT_
+        3   $_NAND_
+        6   $_NOR_
+        5   $_OR_
+
+=== RTL02-004 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_compare -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=345
+./tb_common.svh:15: $finish called at 345000 (1ps)
+
+=== RTL02-004 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_compare -o simv CH02/rtl/edurv32_compare.sv CH02/tb/tb_edurv32_compare.sv && ./obj_dir/simv
+RESULT PASS checks=345
+- tb_common.svh:15: Verilog $finish
+
+=== RTL02-004 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_compare CH02/rtl/edurv32_compare.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.014 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.039 s (elab=0.000, cvt=0.014, bld=0.000); cpu 0.017 s on 1 threads; allocated 23.449 MB
+
+=== RTL02-004 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH02/rtl/edurv32_compare.sv; hierarchy -check -top edurv32_compare; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      176 wires
+      238 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+      174 cells
+        6   $_ANDNOT_
+       44   $_AND_
+       53   $_NAND_
+        8   $_NOR_
+       57   $_ORNOT_
+        1   $_OR_
+        5   $_XNOR_
+
+=== Field Router | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_field_router -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=384
+./tb_common.svh:15: $finish called at 384000 (1ps)
+
+=== Field Router | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_field_router -o simv CH02/rtl/edurv32_mux.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv CH02/sva/edurv32_decoder_sva.sv CH02/tb/tb_edurv32_field_router.sv && ./obj_dir/simv
+RESULT PASS checks=384
+- tb_common.svh:15: Verilog $finish
+
+=== Field Router | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_field_router CH02/rtl/edurv32_mux.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.061 MB sources in 5 modules, into 0.019 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.037 s (elab=0.002, cvt=0.015, bld=0.000); cpu 0.019 s on 1 threads; allocated 23.668 MB
+
+=== Field Router | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH02/rtl/edurv32_mux.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv; hierarchy -check -top edurv32_field_router; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+9. Printing statistics.
+
+=== edurv32_field_router ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       70 wires
+      172 wire bits
+       13 public wires
+      115 public wire bits
+        7 ports
+       55 port bits
+       97 cells
+        5   $_ANDNOT_
+       65   $_AND_
+       18   $_NAND_
+        2   $_NOR_
+        3   $_NOT_
+        2   $_XNOR_
+        2   $scopeinfo
+
+=== RTL02-001 | DEFECT: Selector mapping reversed | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_mux.sv
+- data_i[i*WIDTH +: WIDTH]
++ data_i[(NUM-1-i)*WIDTH +: WIDTH]
+MISMATCH t=1000 2-input sel=0 expected=0 actual=ffffffff
+MISMATCH t=1000 4-input sel=0 expected=0 actual=55555555
+MISMATCH t=1000 3-input sel=0 {illegal,y} expected=0 actual=aa
+MISMATCH t=2000 2-input sel=1 expected=ffffffff actual=0
+MISMATCH t=2000 4-input sel=1 expected=ffffffff actual=aaaaaaaa
+RESULT FAIL checks=2460 errors=2046
+./tb_common.svh:15: $finish called at 820000 (1ps)
+=== RTL02-001 | REPAIRED | PASS
+RESULT PASS checks=2460
+./tb_common.svh:15: $finish called at 820000 (1ps)
+
+=== RTL02-001 | DEFECT: Illegal-selector flag removed | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_mux.sv
+- sel_illegal_o = 1'b1;
++ sel_illegal_o = 1'b0;
+MISMATCH t=4000 3-input sel=3 {illegal,y} expected=100 actual=0
+MISMATCH t=8000 3-input sel=3 {illegal,y} expected=100 actual=0
+MISMATCH t=12000 3-input sel=3 {illegal,y} expected=100 actual=0
+MISMATCH t=16000 3-input sel=3 {illegal,y} expected=100 actual=0
+MISMATCH t=20000 3-input sel=3 {illegal,y} expected=100 actual=0
+RESULT FAIL checks=2460 errors=205
+./tb_common.svh:15: $finish called at 820000 (1ps)
+=== RTL02-001 | REPAIRED | PASS
+RESULT PASS checks=2460
+./tb_common.svh:15: $finish called at 820000 (1ps)
+
+=== RTL02-002 | DEFECT: Decoder alias: index 31 drives line 30 | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_decoder.sv
+- onehot_o[index_i] = 1'b1
++ onehot_o[(M == 32 && &index_i) ? index_i - 1'b1 : index_i] = 1'b1
+MISMATCH t=64000 enable=1 index=31 output bit 30 expected=0 actual=1
+MISMATCH t=64000 enable=1 index=31 output bit 31 expected=1 actual=0
+RESULT FAIL checks=2368 errors=2
+./tb_common.svh:15: $finish called at 64000 (1ps)
+=== RTL02-002 | REPAIRED | PASS
+RESULT PASS checks=2368
+./tb_common.svh:15: $finish called at 64000 (1ps)
+
+=== RTL02-002 | DEFECT: Enable ignored (assertion run) | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_decoder.sv
+- if (enable_i)
++ if (enable_i || 1'b1)
+[0] %Error: edurv32_decoder_sva.sv:5: Assertion failed in tb_edurv32_decoder.dut_small.u_sva.a_disabled_zero: 'assert' failed.
+%Error: CH02/sva/edurv32_decoder_sva.sv:5: Verilog $stop
+Aborting...
+=== RTL02-002 | REPAIRED | PASS
+RESULT PASS checks=2368
+- tb_common.svh:15: Verilog $finish
+
+=== RTL02-003 | DEFECT: Priority reversed | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_priority8.sv
+-     if      (request_i[7]) index_o = 3'd7;
+    else if (request_i[6]) index_o = 3'd6;
+    else if (request_i[5]) index_o = 3'd5;
+    else if (request_i[4]) index_o = 3'd4;
+    else if (request_i[3]) index_o = 3'd3;
+    else if (request_i[2]) index_o = 3'd2;
+    else if (request_i[1]) index_o = 3'd1;
+    else if (request_i[0]) index_o = 3'd0;
+
++     if      (request_i[0]) index_o = 3'd0;
+    else if (request_i[1]) index_o = 3'd1;
+    else if (request_i[2]) index_o = 3'd2;
+    else if (request_i[3]) index_o = 3'd3;
+    else if (request_i[4]) index_o = 3'd4;
+    else if (request_i[5]) index_o = 3'd5;
+    else if (request_i[6]) index_o = 3'd6;
+    else if (request_i[7]) index_o = 3'd7;
+
+CH02/rtl/edurv32_priority8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+MISMATCH t=4000 request=00000011 {valid,index} expected=9 actual=8
+MISMATCH t=6000 request=00000101 {valid,index} expected=a actual=8
+MISMATCH t=7000 request=00000110 {valid,index} expected=a actual=9
+MISMATCH t=8000 request=00000111 {valid,index} expected=a actual=8
+MISMATCH t=10000 request=00001001 {valid,index} expected=b actual=8
+RESULT FAIL checks=256 errors=247
+./tb_common.svh:15: $finish called at 256000 (1ps)
+=== RTL02-003 | REPAIRED | PASS
+CH02/rtl/edurv32_priority8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+RESULT PASS checks=256
+./tb_common.svh:15: $finish called at 256000 (1ps)
+
+=== RTL02-004 | DEFECT: Signed interpretation missing | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_compare.sv
+- $signed(a_i) < $signed(b_i)
++ a_i < b_i
+MISMATCH t=4000 a=00000000 b=80000000 {eq,ltu,lt} expected=2 actual=3
+MISMATCH t=5000 a=00000000 b=ffffffff {eq,ltu,lt} expected=2 actual=3
+MISMATCH t=9000 a=00000001 b=80000000 {eq,ltu,lt} expected=2 actual=3
+MISMATCH t=10000 a=00000001 b=ffffffff {eq,ltu,lt} expected=2 actual=3
+MISMATCH t=14000 a=7fffffff b=80000000 {eq,ltu,lt} expected=2 actual=3
+RESULT FAIL checks=345 errors=169
+./tb_common.svh:15: $finish called at 345000 (1ps)
+=== RTL02-004 | REPAIRED | PASS
+RESULT PASS checks=345
+./tb_common.svh:15: $finish called at 345000 (1ps)
+
+=== Field Router | DEFECT: Swapped fields: rs1 and rs2 | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_field_router.sv
+- {rd_i, rs2_i, rs1_i}
++ {rd_i, rs1_i, rs2_i}
+MISMATCH t=1000 word=003100b3 sel=0 {illegal,field,onehot} expected=200000004 actual=300000008
+MISMATCH t=2000 word=003100b3 sel=1 {illegal,field,onehot} expected=300000008 actual=200000004
+MISMATCH t=5000 word=00012083 sel=0 {illegal,field,onehot} expected=200000004 actual=1
+MISMATCH t=6000 word=00012083 sel=1 {illegal,field,onehot} expected=1 actual=200000004
+MISMATCH t=9000 word=00112223 sel=0 {illegal,field,onehot} expected=200000004 actual=100000002
+RESULT FAIL checks=384 errors=188
+./tb_common.svh:15: $finish called at 384000 (1ps)
+=== Field Router | REPAIRED | PASS
+RESULT PASS checks=384
+./tb_common.svh:15: $finish called at 384000 (1ps)
+
+=== Field Router | DEFECT: Decoder alias: index 31 drives line 30 | FAIL (expected FAIL)
+--- CH02/rtl/edurv32_decoder.sv
+- onehot_o[index_i] = 1'b1
++ onehot_o[(M == 32 && &index_i) ? index_i - 1'b1 : index_i] = 1'b1
+MISMATCH t=18000 word=01f003b3 sel=1 {illegal,field,onehot} expected=1f80000000 actual=1f40000000
+MISMATCH t=115000 word=007c0fb3 sel=2 {illegal,field,onehot} expected=1f80000000 actual=1f40000000
+MISMATCH t=141000 word=000f8333 sel=0 {illegal,field,onehot} expected=1f80000000 actual=1f40000000
+MISMATCH t=263000 word=801daf87 sel=2 {illegal,field,onehot} expected=1f80000000 actual=1f40000000
+MISMATCH t=266000 word=27fa20ac sel=1 {illegal,field,onehot} expected=1f80000000 actual=1f40000000
+RESULT FAIL checks=384 errors=9
+./tb_common.svh:15: $finish called at 384000 (1ps)
+=== Field Router | REPAIRED | PASS
+RESULT PASS checks=384
+./tb_common.svh:15: $finish called at 384000 (1ps)

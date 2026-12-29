@@ -11,18 +11,18 @@ day,chapter,item,type,status,evidence
 1,CH01,ISA01-003,exercise,PASS,CH01/ and evidence/CH01/
 1,CH01,Bitfield Inspector,mini-project,PASS,CH01/ and evidence/CH01/
 1,CH01,Confidence check,confidence,OPEN,CH01/confidence_check.md
-1,CH02,NB02-001,exercise,NOT RUN,
-1,CH02,NB02-002,exercise,NOT RUN,
-1,CH02,NB02-003,exercise,NOT RUN,
-1,CH02,RTL02-001,exercise,NOT RUN,
-1,CH02,RTL02-002,exercise,NOT RUN,
-1,CH02,RTL02-003,exercise,NOT RUN,
-1,CH02,RTL02-004,exercise,NOT RUN,
-1,CH02,ISA02-001,exercise,NOT RUN,
-1,CH02,ISA02-002,exercise,NOT RUN,
-1,CH02,ISA02-003,exercise,NOT RUN,
-1,CH02,Instruction Field Router,mini-project,NOT RUN,
-1,CH02,Confidence check,confidence,NOT RUN,
+1,CH02,NB02-001,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,NB02-002,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,NB02-003,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,RTL02-001,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,RTL02-002,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,RTL02-003,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,RTL02-004,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,ISA02-001,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,ISA02-002,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,ISA02-003,exercise,PASS,CH02/ and evidence/CH02/
+1,CH02,Instruction Field Router,mini-project,PASS,CH02/ and evidence/CH02/
+1,CH02,Confidence check,confidence,OPEN,CH02/confidence_check.md
 1,CH03,NB3-001,exercise,NOT RUN,
 1,CH03,NB3-002,exercise,NOT RUN,
 1,CH03,NB3-003,exercise,NOT RUN,

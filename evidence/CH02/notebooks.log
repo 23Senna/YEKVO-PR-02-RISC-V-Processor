@@ -1,0 +1,38 @@
+=== ISA02 | PASS
+0x003100B3 [6:0] = 0110011  one-hot category 0001
+0x00012083 [6:0] = 0000011  one-hot category 1000
+0x00112223 [6:0] = 0100011  one-hot category 0010
+0x00000013 [6:0] = 0010011  one-hot category 0100
+0x003100B3 {'[19:15]': 2, '[24:20]': 3, '[11:7]': 1} word unchanged: True
+0x00012083 {'[19:15]': 2, '[24:20]': 0, '[11:7]': 1} word unchanged: True
+0x00112223 {'[19:15]': 2, '[24:20]': 1, '[11:7]': 4} word unchanged: True
+0x00000013 {'[19:15]': 0, '[24:20]': 0, '[11:7]': 0} word unchanged: True
+select 0 (zero-extended): 0x00000FFD
+select 1 (sign-extended): 0xFFFFFFFD
+
+=== NB02-001 | PASS
+sel 0 -> 0xa0
+sel 1 -> 0xb1
+sel 2 -> 0xc2
+sel 3 -> 0xd3
+enable 0 index 0 outputs 3..0: 0000
+enable 0 index 1 outputs 3..0: 0000
+enable 0 index 2 outputs 3..0: 0000
+enable 0 index 3 outputs 3..0: 0000
+enable 1 index 0 outputs 3..0: 0001
+enable 1 index 1 outputs 3..0: 0010
+enable 1 index 2 outputs 3..0: 0100
+enable 1 index 3 outputs 3..0: 1000
+one-hot when enabled, zero when disabled: holds for N = 1 to 5
+first failing index: 0 | affected indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+router.txt 384 vectors
+compare.txt 345 vectors
+
+=== NB02-002 | PASS
+canonical vs simplified: equivalent, all 8 inputs checked
+canonical vs wrong: counterexample a,b,c = [1, 0, 0] | canonical 0 wrong 1
+
+=== NB02-003 | PASS
+serial    total delay 3 | source a | destination g3 | path a -> g1 -> g2 -> g3
+balanced  total delay 2 | source a | destination g3 | path a -> g1 -> g3
+router: total 7 path sel -> cmp -> andor -> decode

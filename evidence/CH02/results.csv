@@ -1,0 +1,21 @@
+exercise,check,result,detail
+RTL02-001,"simulation, icarus",PASS,checks=2460
+RTL02-001,"simulation, verilator",PASS,checks=2460
+RTL02-001,"lint, verilator -Wall",PASS,0 warnings
+RTL02-001,"synthesis, yosys",PASS,"0 latches, 228 cells"
+RTL02-002,"simulation, icarus",PASS,checks=2368
+RTL02-002,"simulation, verilator",PASS,checks=2368
+RTL02-002,"lint, verilator -Wall",PASS,0 warnings
+RTL02-002,"synthesis, yosys",PASS,"0 latches, 66 cells"
+RTL02-003,"simulation, icarus",PASS,checks=256
+RTL02-003,"simulation, verilator",PASS,checks=256
+RTL02-003,"lint, verilator -Wall",PASS,0 warnings
+RTL02-003,"synthesis, yosys",PASS,"0 latches, 15 cells"
+RTL02-004,"simulation, icarus",PASS,checks=345
+RTL02-004,"simulation, verilator",PASS,checks=345
+RTL02-004,"lint, verilator -Wall",PASS,0 warnings
+RTL02-004,"synthesis, yosys",PASS,"0 latches, 174 cells"
+Field Router,"simulation, icarus",PASS,checks=384
+Field Router,"simulation, verilator",PASS,checks=384
+Field Router,"lint, verilator -Wall",PASS,0 warnings
+Field Router,"synthesis, yosys",PASS,"0 latches, 97 cells"

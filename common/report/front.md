@@ -8,7 +8,7 @@
 | Work packages | PR-D1.00 to PR-D1.06 |
 | Date | 29 December 2026 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Chapters in this report | CH00, CH01 |
+| Chapters in this report | CH00, CH01, CH02 |
 
 ## Status
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | PR-D1.00 | 0. Reproducible baseline | No numbered exercises | PASS | 1 of 1 | OPEN |
 | PR-D1.01 | 1. Bits Become Hardware | 8 of 8 | PASS | 8 of 8 | OPEN |
-| PR-D1.02 | 2. Combinational Logic | 0 of 10 | NOT RUN | - | NOT RUN |
+| PR-D1.02 | 2. Combinational Logic | 10 of 10 | PASS | 8 of 8 | OPEN |
 | PR-D1.03 | 3. Sequential Logic | 0 of 16 | NOT RUN | - | NOT RUN |
 | PR-D1.04 | 4. Arithmetic Logic Unit | 0 of 13 | NOT RUN | - | NOT RUN |
 | PR-D1.05 | 5. Register File | 0 of 13 | NOT RUN | - | NOT RUN |
@@ -29,3 +29,4 @@
 - PASS means the declared tests passed. It does not mean timing, FPGA or ASIC proof.
 - PASS-FAIL-PASS means the clean design passed, a deliberate defect made the test fail, and the repaired design passed again.
 - Confidence checks are OPEN because only the participant can answer them.
+- The reference models and the RTL come from the same workflow. The book treats such agreement as weaker evidence than a review by a second person, so an independent review is still open.

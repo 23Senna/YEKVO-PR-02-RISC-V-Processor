@@ -18,5 +18,6 @@ gate = [r["status"] for r in rows if r["item"] == "Day 1 gate"][0]
 o += ["", f"**Day 1 gate: {gate}.** Derive the components from their specifications and show a machine word activating the correct ALU operation.", "",
       "## How to read this report", "", "- PASS means the declared tests passed. It does not mean timing, FPGA or ASIC proof.",
       "- PASS-FAIL-PASS means the clean design passed, a deliberate defect made the test fail, and the repaired design passed again.",
-      "- Confidence checks are OPEN because only the participant can answer them.", ""]
+      "- Confidence checks are OPEN because only the participant can answer them.",
+      "- The reference models and the RTL come from the same workflow. The book treats such agreement as weaker evidence than a review by a second person, so an independent review is still open.", ""]
 (R / "common/report").mkdir(exist_ok=True); (R / "common/report/front.md").write_text("\n".join(o), encoding="utf-8")
