@@ -56,21 +56,21 @@ day,chapter,item,type,status,evidence
 1,CH04,ISA4-004,exercise,PASS,CH04/ and evidence/CH04/
 1,CH04,Verified ALU Release Candidate,mini-project,PASS,CH04/ and evidence/CH04/
 1,CH04,Confidence check,confidence,OPEN,CH04/confidence_check.md
-1,CH05,NB5-001,exercise,NOT RUN,
-1,CH05,NB5-002,exercise,NOT RUN,
-1,CH05,NB5-003,exercise,NOT RUN,
-1,CH05,NB5-004,exercise,NOT RUN,
-1,CH05,RTL5-001,exercise,NOT RUN,
-1,CH05,RTL5-002,exercise,NOT RUN,
-1,CH05,RTL5-003,exercise,NOT RUN,
-1,CH05,RTL5-004,exercise,NOT RUN,
-1,CH05,RTL5-005,exercise,NOT RUN,
-1,CH05,ISA5-001,exercise,NOT RUN,
-1,CH05,ISA5-002,exercise,NOT RUN,
-1,CH05,ISA5-003,exercise,NOT RUN,
-1,CH05,ISA5-004,exercise,NOT RUN,
-1,CH05,Verified Register-ALU Slice,mini-project,NOT RUN,
-1,CH05,Confidence check,confidence,NOT RUN,
+1,CH05,NB5-001,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,NB5-002,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,NB5-003,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,NB5-004,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,RTL5-001,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,RTL5-002,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,RTL5-003,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,RTL5-004,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,RTL5-005,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,ISA5-001,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,ISA5-002,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,ISA5-003,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,ISA5-004,exercise,PASS,CH05/ and evidence/CH05/
+1,CH05,Verified Register-ALU Slice,mini-project,PASS,CH05/ and evidence/CH05/
+1,CH05,Confidence check,confidence,OPEN,CH05/confidence_check.md
 1,CH06,NB6-001,exercise,NOT RUN,
 1,CH06,NB6-002,exercise,NOT RUN,
 1,CH06,NB6-003,exercise,NOT RUN,

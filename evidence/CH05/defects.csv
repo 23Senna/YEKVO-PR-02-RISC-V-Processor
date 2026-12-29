@@ -1,0 +1,15 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL5-001,Write enable ignored,PASS,FAIL,PASS,MISMATCH t=376000 we=0 index 0 keeps value expected=0 actual=7,DETECTED
+RTL5-001,Write on the falling edge,PASS,FAIL,PASS,MISMATCH t=386000 we=1 index 0 after edge expected=7 actual=0,DETECTED
+RTL5-002,Port 2 uses the port 1 address,PASS,FAIL,PASS,"MISMATCH t=333000 port 2 with addresses 0,1 expected=1010101 actual=0",DETECTED
+RTL5-003,Writable x0,PASS,FAIL,PASS,MISMATCH t=1000 x0 port 1 before any write expected=0 actual=xxxxxxxx,DETECTED
+RTL5-003,Writable x0 (assertion run),PASS,FAIL,PASS,MISMATCH t=26000 x0 port 1 after write to x0 expected=0 actual=deadbeef,DETECTED
+RTL5-004,Read bypasses the write (wrong collision),PASS,FAIL,PASS,"MISMATCH t=382000 port 1 before edge, cycle 38 ra1=5 we=1 wa=5 expected=12345678 actual=9",DETECTED
+RTL5-004,Writable x0,PASS,FAIL,PASS,"MISMATCH t=1000 port 1 before edge, cycle 0 ra1=0 we=1 wa=1 expected=0 actual=xxxxxxxx",DETECTED
+RTL5-004,Port 2 uses the port 1 address,PASS,FAIL,PASS,"MISMATCH t=312000 port 2 before edge, cycle 31 ra2=2 we=1 wa=5 expected=2020202 actual=1010101",DETECTED
+RTL5-004,Write enable ignored,PASS,FAIL,PASS,"MISMATCH t=376000 port 1 after edge, cycle 37 ra1=5 we=0 wa=5 expected=12345678 actual=ffffffff",DETECTED
+RTL5-004,Write index off by one,PASS,FAIL,PASS,"MISMATCH t=12000 port 1 before edge, cycle 1 ra1=1 we=1 wa=2 expected=1010101 actual=xxxxxxxx",DETECTED
+RTL5-004,Unknown address masked as zero,PASS,FAIL,PASS,MISMATCH t=10432000 unknown address 1 gives unknown data expected=1 actual=0,DETECTED
+RTL5-005 Slice,Port 2 uses the port 1 address,PASS,FAIL,PASS,MISMATCH t=86000 rs1=x5 rs2=x12 rs2 data expected=b actual=7,DETECTED
+RTL5-005 Slice,ALU operands swapped,PASS,FAIL,PASS,"MISMATCH t=106000 op=1 x1,x2 {result,z,n,c,v,illegal} expected=44 actual=1fffffffc8",DETECTED
+RTL5-005 Slice,Write index off by one,PASS,FAIL,PASS,MISMATCH t=86000 rs1=x5 data expected=7 actual=80000000,DETECTED

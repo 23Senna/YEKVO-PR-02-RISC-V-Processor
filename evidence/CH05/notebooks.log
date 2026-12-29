@@ -1,0 +1,28 @@
+=== ISA5 | PASS
+rs1=x1 -> 00001   rs2=x2 -> 00010
+rs1=x5 -> 00101   rs2=x12 -> 01100
+rs1=x0 -> 00000   rs2=x31 -> 11111
+rs1=x10 -> 01010   rs2=x10 -> 01010
+ADD rs1=x5(7) rs2=x12(11) result=18 rd=x7 -> x7 now 18
+SUB rs1=x7(18) rs2=x5(7) result=11 rd=x8 -> x8 now 11
+XOR rs1=x8(11) rs2=x8(11) result=0 rd=x9 -> x9 now 0
+ADD rs1=x5(7) rs2=x12(11) result=18 rd=x0 -> x0 now 0
+ADD rs1=x0(0) rs2=x7(18) result=18 rd=x6 -> x6 now 18
+
+=== NB5-001 | PASS
+x5 before any write: None
+32 indices checked; x0 = 0 | x0 stored: False | x5,x5 = (105, 105)
+
+=== NB5-002 | PASS
+cycle addr we  old  write data  read before edge  read after edge
+    0   x5  1    7           9                 7                9
+    1   x5  0    9          33                 9                9
+    2   x5  1    9          12                 9               12
+
+=== NB5-003 | PASS
+correct: no mismatch in 1000 cycles
+write enable ignored: first mismatch: cycle 9, addresses x9,x24, last write x19=E106CB15 we=1, expected (9, 3433274429), actual (9, 4206489107)
+
+=== NB5-004 | PASS
+writable x0: 1 write(s) ['x0=1'], read x0,x0: expected (0, 0), broken (1, 1)
+port 2 uses port 1 address: 1 write(s) ['x1=1'], read x0,x1: expected (0, 1), broken (0, 0)

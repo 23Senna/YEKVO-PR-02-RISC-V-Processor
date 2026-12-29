@@ -1,0 +1,504 @@
+# CH05 regression
+source revision: 81d6fcf
+command: python3 common/scripts/run.py CH05
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 20, defects: 14, unexpected results: 0
+
+$ python3 CH05/model/gen_vectors.py
+seed 20261229: 1043 register-file cycles (43 directed, 1000 random), 661 slice cycles
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH05/model
+...................................                                      [100%]
+35 passed in 0.33s
+[exit 0]
+
+=== RTL5-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_bank_1r1w -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=128
+./tb_common.svh:15: $finish called at 1006000 (1ps)
+
+=== RTL5-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_bank_1r1w -o simv CH05/rtl/edurv32_bank_1r1w.sv CH05/tb/tb_bank_1r1w.sv && ./obj_dir/simv
+RESULT PASS checks=128
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_bank_1r1w CH05/rtl/edurv32_bank_1r1w.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.022 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.017 s (elab=0.000, cvt=0.008, bld=0.000); cpu 0.015 s on 1 threads; allocated 22.953 MB
+
+=== RTL5-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH05/rtl/edurv32_bank_1r1w.sv; hierarchy -check -top edurv32_bank_1r1w; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_bank_1r1w ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1760 wires
+     2822 wire bits
+       38 public wires
+     1100 public wire bits
+        6 ports
+       76 port bits
+     2778 cells
+      131   $_ANDNOT_
+      241   $_AND_
+     1024   $_DFFE_PP_
+      640   $_MUX_
+      352   $_NAND_
+      193   $_NOR_
+        5   $_NOT_
+      160   $_ORNOT_
+       32   $_OR_
+
+=== RTL5-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_bank_2r1w -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=2048
+./tb_common.svh:15: $finish called at 1355000 (1ps)
+
+=== RTL5-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_bank_2r1w -o simv CH05/rtl/edurv32_bank_2r1w.sv CH05/tb/tb_bank_2r1w.sv && ./obj_dir/simv
+RESULT PASS checks=2048
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_bank_2r1w CH05/rtl/edurv32_bank_2r1w.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.024 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.011 s (elab=0.000, cvt=0.003, bld=0.000); cpu 0.011 s on 1 threads; allocated 23.086 MB
+
+=== RTL5-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH05/rtl/edurv32_bank_2r1w.sv; hierarchy -check -top edurv32_bank_2r1w; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_bank_2r1w ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3426 wires
+     4523 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4474 cells
+      259   $_ANDNOT_
+      433   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      704   $_NAND_
+      385   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       64   $_OR_
+
+=== RTL5-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_regfile_x0 -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=82
+./tb_common.svh:15: $finish called at 217000 (1ps)
+
+=== RTL5-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_regfile_x0 -o simv CH05/rtl/edurv32_regfile.sv CH05/sva/regfile_sva.sv CH05/tb/tb_regfile_x0.sv && ./obj_dir/simv
+RESULT PASS checks=82
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_regfile CH05/rtl/edurv32_regfile.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.002, cvt=0.006, bld=0.000); cpu 0.016 s on 1 threads; allocated 23.098 MB
+
+=== RTL5-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH05/rtl/edurv32_regfile.sv; hierarchy -check -top edurv32_regfile; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3443 wires
+     4633 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+=== RTL5-004 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_regfile -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_regfile -o simv CH05/rtl/edurv32_regfile.sv CH05/sva/regfile_sva.sv CH05/tb/tb_edurv32_regfile.sv && ./obj_dir/simv
+RESULT PASS checks=4188
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-004 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_regfile CH05/rtl/edurv32_regfile.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.000, cvt=0.010, bld=0.000); cpu 0.016 s on 1 threads; allocated 23.262 MB
+
+=== RTL5-004 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH05/rtl/edurv32_regfile.sv; hierarchy -check -top edurv32_regfile; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3443 wires
+     4633 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+=== RTL5-005 Slice | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_rf_alu_slice -o simv -c f.cmd && vvp simv +VCD
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1983
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+
+=== RTL5-005 Slice | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_rf_alu_slice -o simv CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv CH05/sva/regfile_sva.sv CH04/sva/alu_sva.sv CH05/tb/tb_rf_alu_slice.sv && ./obj_dir/simv
+RESULT PASS checks=1983
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-005 Slice | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_rf_alu_slice CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.065 MB sources in 5 modules, into 0.051 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.063 s (elab=0.001, cvt=0.026, bld=0.000); cpu 0.063 s on 1 threads; allocated 23.617 MB
+
+=== RTL5-005 Slice | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv; hierarchy -check -top edurv32_rf_alu_slice; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+9. Printing statistics.
+
+=== edurv32_rf_alu_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4797 wires
+     6129 wire bits
+       64 public wires
+     1396 public wire bits
+       15 ports
+      154 port bits
+     5859 cells
+      303   $_ANDNOT_
+      791   $_AND_
+     1024   $_DFFE_PP_
+     1504   $_MUX_
+     1130   $_NAND_
+      406   $_NOR_
+       15   $_NOT_
+      366   $_ORNOT_
+      213   $_OR_
+       76   $_XNOR_
+       29   $_XOR_
+        2   $scopeinfo
+
+=== RTL5-001 | DEFECT: Write enable ignored | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_bank_1r1w.sv
+- if (we_i) mem_q
++ mem_q
+MISMATCH t=376000 we=0 index 0 keeps value expected=0 actual=7
+MISMATCH t=382000 we=1 index 0 before edge expected=0 actual=7
+MISMATCH t=396000 we=0 index 1 keeps value expected=1010101 actual=1010108
+MISMATCH t=402000 we=1 index 1 before edge expected=1010101 actual=1010108
+MISMATCH t=416000 we=0 index 2 keeps value expected=2020202 actual=2020209
+RESULT FAIL checks=128 errors=64
+./tb_common.svh:15: $finish called at 1006000 (1ps)
+=== RTL5-001 | REPAIRED | PASS
+RESULT PASS checks=128
+./tb_common.svh:15: $finish called at 1006000 (1ps)
+
+=== RTL5-001 | DEFECT: Write on the falling edge | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_bank_1r1w.sv
+- posedge
++ negedge
+MISMATCH t=386000 we=1 index 0 after edge expected=7 actual=0
+MISMATCH t=406000 we=1 index 1 after edge expected=1010108 actual=1010101
+MISMATCH t=426000 we=1 index 2 after edge expected=2020209 actual=2020202
+MISMATCH t=446000 we=1 index 3 after edge expected=303030a actual=3030303
+MISMATCH t=466000 we=1 index 4 after edge expected=404040b actual=4040404
+RESULT FAIL checks=128 errors=32
+./tb_common.svh:15: $finish called at 1006000 (1ps)
+=== RTL5-001 | REPAIRED | PASS
+RESULT PASS checks=128
+./tb_common.svh:15: $finish called at 1006000 (1ps)
+
+=== RTL5-002 | DEFECT: Port 2 uses the port 1 address | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_bank_2r1w.sv
+- mem_q[raddr2_i]
++ mem_q[raddr1_i]
+MISMATCH t=333000 port 2 with addresses 0,1 expected=1010101 actual=0
+MISMATCH t=334000 port 2 with addresses 0,2 expected=2020202 actual=0
+MISMATCH t=335000 port 2 with addresses 0,3 expected=3030303 actual=0
+MISMATCH t=336000 port 2 with addresses 0,4 expected=4040404 actual=0
+MISMATCH t=337000 port 2 with addresses 0,5 expected=5050505 actual=0
+RESULT FAIL checks=2048 errors=992
+./tb_common.svh:15: $finish called at 1355000 (1ps)
+=== RTL5-002 | REPAIRED | PASS
+RESULT PASS checks=2048
+./tb_common.svh:15: $finish called at 1355000 (1ps)
+
+=== RTL5-003 | DEFECT: Writable x0 | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- we_i && (waddr_i != 5'd0)
++ we_i
+- if (raddr1_i == 5'd0) rdata1_o = 32'h0000_0000;
+    else                  rdata1_o
++ rdata1_o
+- if (raddr2_i == 5'd0) rdata2_o = 32'h0000_0000;
+    else                  rdata2_o
++ rdata2_o
+MISMATCH t=1000 x0 port 1 before any write expected=0 actual=xxxxxxxx
+MISMATCH t=1000 x0 port 2 before any write expected=0 actual=xxxxxxxx
+MISMATCH t=22000 x0 port 1 during write to x0 expected=0 actual=xxxxxxxx
+MISMATCH t=26000 x0 port 1 after write to x0 expected=0 actual=deadbeef
+MISMATCH t=26000 x0 port 2 after write to x0 expected=0 actual=deadbeef
+RESULT FAIL checks=82 errors=62
+./tb_common.svh:15: $finish called at 217000 (1ps)
+=== RTL5-003 | REPAIRED | PASS
+RESULT PASS checks=82
+./tb_common.svh:15: $finish called at 217000 (1ps)
+
+=== RTL5-003 | DEFECT: Writable x0 (assertion run) | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- we_i && (waddr_i != 5'd0)
++ we_i
+- if (raddr1_i == 5'd0) rdata1_o = 32'h0000_0000;
+    else                  rdata1_o
++ rdata1_o
+- if (raddr2_i == 5'd0) rdata2_o = 32'h0000_0000;
+    else                  rdata2_o
++ rdata2_o
+MISMATCH t=26000 x0 port 1 after write to x0 expected=0 actual=deadbeef
+MISMATCH t=26000 x0 port 2 after write to x0 expected=0 actual=deadbeef
+MISMATCH t=32000 x0 port 1 during write to x0 expected=0 actual=deadbeef
+[35000] %Error: regfile_sva.sv:3: Assertion failed in tb_regfile_x0.dut.u_sva.a_x0_port2: 'assert' failed.
+%Error: CH05/sva/regfile_sva.sv:3: Verilog $stop
+Aborting...
+=== RTL5-003 | REPAIRED | PASS
+RESULT PASS checks=82
+- tb_common.svh:15: Verilog $finish
+
+=== RTL5-004 | DEFECT: Read bypasses the write (wrong collision) | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- else                  rdata1_o = regs_q[raddr1_i]
++ else                  rdata1_o = (we_i && waddr_i == raddr1_i) ? wdata_i : regs_q[raddr1_i]
+MISMATCH t=382000 port 1 before edge, cycle 38 ra1=5 we=1 wa=5 expected=12345678 actual=9
+MISMATCH t=402000 port 1 before edge, cycle 40 ra1=7 we=1 wa=7 expected=7070707 actual=a5a5a5a5
+MISMATCH t=422000 port 1 before edge, cycle 42 ra1=31 we=1 wa=31 expected=1f1f1f1f actual=80000001
+MISMATCH t=472000 port 1 before edge, cycle 47 ra1=28 we=1 wa=28 expected=1c1c1c1c actual=33af5801
+MISMATCH t=522000 port 1 before edge, cycle 52 ra1=22 we=1 wa=22 expected=e5a47a41 actual=7cdcb865
+RESULT FAIL checks=4192 errors=139
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | DEFECT: Writable x0 | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- we_i && (waddr_i != 5'd0)
++ we_i
+- if (raddr1_i == 5'd0) rdata1_o = 32'h0000_0000;
+    else                  rdata1_o
++ rdata1_o
+- if (raddr2_i == 5'd0) rdata2_o = 32'h0000_0000;
+    else                  rdata2_o
++ rdata2_o
+MISMATCH t=1000 port 1 before edge, cycle 0 ra1=0 we=1 wa=1 expected=0 actual=xxxxxxxx
+MISMATCH t=1000 port 2 before edge, cycle 0 ra2=0 we=1 wa=1 expected=0 actual=xxxxxxxx
+MISMATCH t=6000 port 1 after edge, cycle 0 ra1=0 we=1 wa=1 expected=0 actual=xxxxxxxx
+MISMATCH t=6000 port 2 after edge, cycle 0 ra2=0 we=1 wa=1 expected=0 actual=xxxxxxxx
+MISMATCH t=12000 port 2 before edge, cycle 1 ra2=0 we=1 wa=2 expected=0 actual=xxxxxxxx
+RESULT FAIL checks=4192 errors=202
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | DEFECT: Port 2 uses the port 1 address | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- regs_q[raddr2_i]
++ regs_q[raddr1_i]
+MISMATCH t=312000 port 2 before edge, cycle 31 ra2=2 we=1 wa=5 expected=2020202 actual=1010101
+MISMATCH t=316000 port 2 after edge, cycle 31 ra2=2 we=1 wa=5 expected=2020202 actual=1010101
+MISMATCH t=322000 port 2 before edge, cycle 32 ra2=2 we=1 wa=12 expected=2020202 actual=1010101
+MISMATCH t=326000 port 2 after edge, cycle 32 ra2=2 we=1 wa=12 expected=2020202 actual=1010101
+MISMATCH t=332000 port 2 before edge, cycle 33 ra2=12 we=0 wa=0 expected=cafebabe actual=12345678
+RESULT FAIL checks=4192 errors=1586
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | DEFECT: Write enable ignored | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- we_i && (waddr_i
++ (waddr_i
+MISMATCH t=376000 port 1 after edge, cycle 37 ra1=5 we=0 wa=5 expected=12345678 actual=ffffffff
+MISMATCH t=382000 port 1 before edge, cycle 38 ra1=5 we=1 wa=5 expected=12345678 actual=ffffffff
+MISMATCH t=572000 port 1 before edge, cycle 57 ra1=8 we=1 wa=26 expected=c483f38b actual=ee3fb09a
+MISMATCH t=576000 port 1 after edge, cycle 57 ra1=8 we=1 wa=26 expected=c483f38b actual=ee3fb09a
+MISMATCH t=602000 port 2 before edge, cycle 60 ra2=3 we=1 wa=29 expected=3030303 actual=c4976921
+RESULT FAIL checks=4192 errors=1036
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | DEFECT: Write index off by one | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- regs_q[waddr_i] <=
++ regs_q[waddr_i + 5'd1] <=
+MISMATCH t=12000 port 1 before edge, cycle 1 ra1=1 we=1 wa=2 expected=1010101 actual=xxxxxxxx
+MISMATCH t=16000 port 1 after edge, cycle 1 ra1=1 we=1 wa=2 expected=1010101 actual=xxxxxxxx
+MISMATCH t=22000 port 1 before edge, cycle 2 ra1=2 we=1 wa=3 expected=2020202 actual=1010101
+MISMATCH t=26000 port 1 after edge, cycle 2 ra1=2 we=1 wa=3 expected=2020202 actual=1010101
+MISMATCH t=32000 port 1 before edge, cycle 3 ra1=3 we=1 wa=4 expected=3030303 actual=2020202
+RESULT FAIL checks=4192 errors=3970
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-004 | DEFECT: Unknown address masked as zero | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- if (raddr1_i == 5'd0)
++ if (raddr1_i == 5'd0 || $isunknown(raddr1_i))
+MISMATCH t=10432000 unknown address 1 gives unknown data expected=1 actual=0
+RESULT FAIL checks=4192 errors=1
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+=== RTL5-004 | REPAIRED | PASS
+RESULT PASS checks=4192
+./tb_common.svh:15: $finish called at 10446000 (1ps)
+
+=== RTL5-005 Slice | DEFECT: Port 2 uses the port 1 address | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- regs_q[raddr2_i]
++ regs_q[raddr1_i]
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=86000 rs1=x5 rs2=x12 rs2 data expected=b actual=7
+MISMATCH t=86000 op=0 x5,x12 {result,z,n,c,v,illegal} expected=240 actual=1c0
+MISMATCH t=96000 rs1=x1 rs2=x2 rs2 data expected=3 actual=5
+MISMATCH t=96000 op=0 x1,x2 {result,z,n,c,v,illegal} expected=100 actual=140
+MISMATCH t=106000 rs1=x1 rs2=x2 rs2 data expected=3 actual=5
+RESULT FAIL checks=1983 errors=945
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+=== RTL5-005 Slice | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1983
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+
+=== RTL5-005 Slice | DEFECT: ALU operands swapped | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_rf_alu_slice.sv
+- .a_i(rs1_data_o), .b_i(rs2_data_o)
++ .a_i(rs2_data_o), .b_i(rs1_data_o)
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=106000 op=1 x1,x2 {result,z,n,c,v,illegal} expected=44 actual=1fffffffc8
+MISMATCH t=116000 op=1 x2,x1 {result,z,n,c,v,illegal} expected=1fffffffc8 actual=44
+MISMATCH t=156000 op=5 x1,x11 {result,z,n,c,v,illegal} expected=a00 actual=1000
+MISMATCH t=166000 op=6 x3,x11 {result,z,n,c,v,illegal} expected=1ffffffe0 actual=10
+MISMATCH t=176000 op=6 x4,x11 {result,z,n,c,v,illegal} expected=100000000 actual=80
+RESULT FAIL checks=1983 errors=241
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+=== RTL5-005 Slice | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1983
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+
+=== RTL5-005 Slice | DEFECT: Write index off by one | FAIL (expected FAIL)
+--- CH05/rtl/edurv32_regfile.sv
+- regs_q[waddr_i] <=
++ regs_q[waddr_i + 5'd1] <=
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=86000 rs1=x5 data expected=7 actual=80000000
+MISMATCH t=86000 rs1=x5 rs2=x12 rs2 data expected=b actual=4
+MISMATCH t=86000 op=0 x5,x12 {result,z,n,c,v,illegal} expected=240 actual=1000000088
+MISMATCH t=96000 rs1=x1 data expected=5 actual=xxxxxxxx
+MISMATCH t=96000 rs1=x1 rs2=x2 rs2 data expected=3 actual=5
+RESULT FAIL checks=1983 errors=1634
+./tb_common.svh:15: $finish called at 6611000 (1ps)
+=== RTL5-005 Slice | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1983
+./tb_common.svh:15: $finish called at 6611000 (1ps)

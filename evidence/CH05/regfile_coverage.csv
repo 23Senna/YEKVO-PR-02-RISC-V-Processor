@@ -1,0 +1,16 @@
+coverage_point,hits
+port 1 reads x0,34
+port 2 reads x0,67
+port 1 reads x31,36
+port 2 reads x31,31
+write x1,19
+write x31,29
+attempt to write x0,21
+both ports same address,192
+ports different addresses,851
+write address equals port 1,144
+write address equals port 2,154
+write address equals both,49
+write disabled,289
+write enabled,754
+indices read on both ports and written,32 of 32
