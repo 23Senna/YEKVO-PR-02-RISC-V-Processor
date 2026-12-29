@@ -1,0 +1,33 @@
+# PR-02 Bramantio - EduRV-32 portfolio, Chapters 0-18
+
+Educational RV32I processor work for the YEKVO 4-day WBS. Profile: EduRV-32, 37 executable RV32I
+instructions. FENCE, ECALL and EBREAK are deferred.
+
+## Setup
+
+1. Install Docker (WSL2 on Windows) and pull the pinned image: `docker pull hpretl/iic-osic-tools:2026.12`
+2. Open a shell with this folder mounted, for example:
+   `docker run --rm -it -v "<this folder>:/foss/designs" hpretl/iic-osic-tools:2026.12 --skip bash`
+3. `cd /foss/designs`
+
+No other packages are needed.
+
+## Run
+
+| Purpose | Command |
+|---|---|
+| One chapter: clean, defect and repaired runs, lint, synthesis | `python3 common/scripts/run.py CH00` |
+| Several chapters | `python3 common/scripts/run.py CH00 CH01 CH02` |
+| Execute a chapter's notebooks | `python3 common/scripts/nb.py CH01` |
+| Record tool versions | `bash common/scripts/versions.sh` |
+
+Expected: every line ends in PASS and the last line is `OVERALL PASS`. Exit code 0 means pass.
+Results are written to `evidence/CHxx/`.
+
+## Layout
+
+- `CHxx/`: answers, predictions, notebooks, models, RTL, testbenches, confidence check
+- `requirements/`: interface tables, HDS, decision records, traceability, task status
+- `evidence/`: commands, versions, hashes, logs, waveforms, captures
+- `final/`: P0/P1 ledger and release evidence (Day 4)
+- `common/`: shared scripts and testbench helpers

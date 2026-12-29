@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Chapter regression runner: clean PASS -> injected defect FAIL -> repaired PASS.
+
+Usage: python3 common/scripts/run.py CH01 [CH02 ...]     (inside IIC-OSIC-TOOLS)
+Each chapter describes its tests in CHxx/tests.py. Jobs run in parallel, each in its own
+temporary directory, so an injected defect never touches the real source files.
+"""
+import csv, hashlib, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "common/scripts"))
+WORKERS = 6
+
+def sh(cmd, cwd, timeout=240):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    return r.returncode, r.stdout + r.stderr
+
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def workdir(ch, t, mutant=None):
+    d = Path(tempfile.mkdtemp(prefix="ed_"))
+    for f in t["src"] + t["tb"] + t.get("sva", []):
+        dst = d / f; dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy(ROOT / f, dst)
+    shutil.copy(ROOT / "common/tb/tb_common.svh", d)
+    v = ROOT / "evidence" / ch / "vectors"
+    if v.exists(): os.symlink(v, d / "vec")
+    if mutant:
+        p = d / mutant["file"]; s = p.read_text()
+        n = s.count(mutant["old"])
+        if n != 1: raise SystemExit(f"{t['id']} mutant {mutant['name']}: pattern found {n} times")
+        p.write_text(s.replace(mutant["old"], mutant["new"]))
+    return d
+
+def simulate(ch, t, tool, mutant=None, keep=None):
+    d = workdir(ch, t, mutant); t0 = time.time()
+    try:
+        if tool == "icarus":
+            (d / "f.cmd").write_text("+timescale+1ns/1ps\n" + "\n".join(t["src"] + t["tb"]) + "\n")
+            cmd = ["iverilog", "-g2012", "-I.", "-s", t["top"], "-o", "simv", "-c", "f.cmd"]
+            rc, out = sh(cmd, d); run = ["vvp", "simv", "+VCD"]
+        else:
+            cmd = ["verilator", "--binary", "--timing", "--assert", "--trace-vcd", "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint",
+                   "-Wno-style", "-I.", "--top-module", t["top"], "-o", "simv"] + t["src"] + t.get("sva", []) + t["tb"]
+            rc, out = sh(cmd, d); run = ["./obj_dir/simv"]
+            if rc == 0: out = ""
+        if rc == 0:
+            rc, o2 = sh(run, d); out += o2; built = True
+        else: built = False
+        out = "\n".join(l for l in out.splitlines() if not re.match(r"VCD info|- S i m|- Verilator", l))
+        ok = rc == 0 and built and bool(re.search(r"^(RESULT )?PASS", out, re.M)) and not re.search(r"RESULT FAIL|MISMATCH|%Error|^ERROR|FATAL", out, re.M)
+        verdict = "PASS" if ok else ("FAIL" if built else "BUILD-ERROR")
+        if keep and (d / "wave.vcd").exists(): shutil.copy(d / "wave.vcd", keep)
+        return dict(verdict=verdict, log=out.strip(), cmd=" ".join(cmd) + " && " + " ".join(run), sec=time.time() - t0)
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+def lint(ch, t):
+    d = workdir(ch, t)
+    try:
+        cmd = ["verilator", "--lint-only", "-Wall", "-Wno-DECLFILENAME", "--timescale", "1ns/1ps", "--top-module", t["synth"]] + t["src"]
+        rc, out = sh(cmd, d); warn = out.count("%Warning")
+        return dict(verdict="PASS" if rc == 0 else "FAIL", log=out.strip() or "no warnings", cmd=" ".join(cmd), note=f"{warn} warnings")
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+def synth(ch, t):
+    d = workdir(ch, t)
+    try:
+        s = (f"read_verilog -sv {' '.join(t['src'])}; hierarchy -check -top {t['synth']}; proc; "
+             "select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat")
+        rc, out = sh(["yosys", "-q", "-p", s], d); st = (d / "stat.txt").read_text() if (d / "stat.txt").exists() else ""
+        m = re.findall(r"^\s+(\d+)\s+cells$|Number of cells:\s+(\d+)", st, re.M)
+        cells = (m[-1][0] or m[-1][1]) if m else "?"
+        return dict(verdict="PASS" if rc == 0 else "FAIL", log=(out + st).strip(), cmd=f'yosys -p "{s}"', note=f"0 latches, {cells} cells" if rc == 0 else "see log")
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+def first_div(log):
+    for l in log.splitlines():
+        if re.search(r"MISMATCH|Assertion failed|FAIL a=|%Error", l): return re.sub(r"\s+", " ", l).strip()[:170]
+    return ""
+
+def run_chapter(ch):
+    spec = importlib.util.spec_from_file_location("tests_" + ch, ROOT / ch / "tests.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    ev = ROOT / "evidence" / ch; ev.mkdir(parents=True, exist_ok=True); (ev / "waves").mkdir(exist_ok=True)
+    log = []; rows = []; drows = []; t0 = time.time()
+    for c in getattr(m, "PRE", []):
+        rc, out = sh(c, ROOT); log.append(f"$ {' '.join(c)}\n{out.strip()}\n[exit {rc}]\n")
+        if rc: print(out); raise SystemExit(f"{ch} preparation failed")
+    with ThreadPoolExecutor(WORKERS) as ex:
+        first = []
+        for t in m.TESTS:
+            for tool in t.get("tools", ["icarus", "verilator"]): first.append((t, "simulation, " + tool, ex.submit(simulate, ch, t, tool)))
+            if t.get("synth"): first += [(t, "lint, verilator -Wall", ex.submit(lint, ch, t)), (t, "synthesis, yosys", ex.submit(synth, ch, t))]
+        for t, k, f in first:
+            r = f.result(); note = r.get("note") or (re.search(r"checks=\d+", r["log"]) or [""])[0]
+            rows.append((t["id"], k, r["verdict"], note)); log.append(f"=== {t['id']} | {k} | {r['verdict']}\n$ {r['cmd']}\n{r['log']}\n")
+        # defects start only after the clean baseline is known; the repaired run starts only after its defect run
+        def defect(t, i, mu):
+            vcd = ev / "waves" / f"{t['id']}_defect{i}.vcd"
+            tool = mu.get("tool", "icarus")
+            bad = simulate(ch, t, tool, mu, keep=vcd if i == 1 else None); good = simulate(ch, t, tool)
+            return bad, good
+        for t, i, mu, f in [(t, i, mu, ex.submit(defect, t, i, mu)) for t in m.TESTS for i, mu in enumerate(t.get("mutants", []), 1)]:
+            bad, good = f.result(); base = all(r[2] == "PASS" for r in rows if r[0] == t["id"])
+            ok = base and bad["verdict"] == "FAIL" and good["verdict"] == "PASS"
+            drows.append((t["id"], mu["name"], "PASS" if base else "FAIL", bad["verdict"], good["verdict"], first_div(bad["log"]), "DETECTED" if ok else "NOT DETECTED"))
+            log.append(f"=== {t['id']} | DEFECT: {mu['name']} | {bad['verdict']} (expected FAIL)\n--- {mu['file']}\n- {mu['old']}\n+ {mu['new']}\n{bad['log']}\n"
+                       f"=== {t['id']} | REPAIRED | {good['verdict']}\n{good['log']}\n")
+    files = sorted({f for t in m.TESTS for f in t["src"] + t["tb"] + t.get("sva", [])})
+    ver = [sh(["iverilog", "-V"], ROOT)[1].splitlines()[0], sh(["verilator", "--version"], ROOT)[1].strip(), sh(["yosys", "-V"], ROOT)[1].strip()]
+    bad = [r for r in rows if r[2] != "PASS"] + [r for r in drows if r[6] != "DETECTED"]
+    head = [f"# {ch} regression", f"command: python3 common/scripts/run.py {ch}", *ver, f"seed: {getattr(m, 'SEED', 'not used')}",
+            f"clean checks: {len(rows)}, defects: {len(drows)}, unexpected results: {len(bad)}", ""]
+    (ev / "regression.log").write_text("\n".join(head) + "\n" + "\n".join(log))
+    (ev / "source_hashes.txt").write_text("".join(f"{sha(ROOT / f)}  {f}\n" for f in files))
+    for n, h, rs in (("results.csv", ("exercise", "check", "result", "detail"), rows),
+                     ("defects.csv", ("exercise", "defect", "before", "with_defect", "repaired", "first_divergence", "verdict"), drows)):
+        with open(ev / n, "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(h); w.writerows(rs)
+    print(f"{ch}: clean {sum(r[2] == 'PASS' for r in rows)}/{len(rows)} PASS | defects detected and repaired {sum(r[6] == 'DETECTED' for r in drows)}/{len(drows)} | {time.time() - t0:.0f} s")
+    for r in bad: print("  UNEXPECTED", r)
+    return not bad
+
+if __name__ == "__main__":
+    res = [run_chapter(c) for c in sys.argv[1:]]
+    print("OVERALL", "PASS" if all(res) else "FAIL"); sys.exit(0 if all(res) else 1)
