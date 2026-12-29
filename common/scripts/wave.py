@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Annotated black-and-white waveform from a VCD.
 Usage: wave.py FILE.vcd OUT.png sig1,sig2 "note" [time_ns_of_note] [t0:t1 in ns]"""
-import re, sys
+import re, sys, textwrap
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "Liberation Serif"
@@ -26,7 +26,7 @@ def plot(vcd, out, sigs, note, tn=None, win=None):
     ids, ch, end = read(vcd); t0, t1 = win or (0, end)
     if win is None and tn is not None:
         ts = sorted({t for e in ch.values() for t, _ in e}); gap = sorted(b - a for a, b in zip(ts, ts[1:]))[max(0, len(ts) // 2 - 1)] if len(ts) > 1 else 1
-        if gap < 3 and end > 12: t0, t1 = max(0, tn - 5), min(end, tn + 4)
+        if gap < 3 and end > 12 and "clk" not in sigs: t0, t1 = max(0, tn - 5), min(end, tn + 4)
         elif end > 160: t0, t1 = max(0, tn - 60), min(end, tn + 40)
     fig, ax = plt.subplots(figsize=(7.2, 0.36 * len(sigs) + 1.0)); y = len(sigs)
     for s in sigs:
@@ -46,6 +46,6 @@ def plot(vcd, out, sigs, note, tn=None, win=None):
     if tn is not None: ax.axvline(tn, color="k", ls="--", lw=.9)
     ax.set_xlim(t0, t1); ax.set_ylim(-.2, len(sigs)); ax.set_yticks([]); ax.set_xlabel("time (ns)", fontsize=9); ax.tick_params(labelsize=8)
     for q in ("top", "left", "right"): ax.spines[q].set_visible(False)
-    ax.set_title(note, fontsize=9, loc="left", wrap=True); fig.savefig(out, dpi=170, bbox_inches="tight"); plt.close(fig)
+    ax.set_title("\n".join(textwrap.fill(l, 95) for l in note.split("\n")), fontsize=9, loc="left"); fig.savefig(out, dpi=170, bbox_inches="tight"); plt.close(fig)
 if __name__ == "__main__":
     a = sys.argv; plot(a[1], a[2], a[3].split(","), a[4], float(a[5]) if len(a) > 5 and a[5] else None, tuple(map(float, a[6].split(":"))) if len(a) > 6 else None)

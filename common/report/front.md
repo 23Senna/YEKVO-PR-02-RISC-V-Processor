@@ -22,7 +22,7 @@
 | PR-D1.05 | 5. Register File | 13 of 13 | PASS | 14 of 14 | OPEN |
 | PR-D1.06 | 6. Instruction Encoding and Decode | 14 of 14 | PASS | 13 of 13 | OPEN |
 
-**Day 1 gate: OPEN.** Derive the components from their specifications and show a machine word activating the correct ALU operation.
+**Day 1 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Derive the components from their specifications and show a machine word activating the correct ALU operation.
 
 ## How to read this report
 

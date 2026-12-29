@@ -13,12 +13,7 @@ The third case is why equal inputs are a poor test: a stuck selector would pass.
 
 ## Logic diagram of the field router
 
-```
-word[19:15] rs1 --|0
-word[24:20] rs2 --|1  3-input mux ---- field_o ---- 5-to-32 decoder ---- onehot_o
-word[11:7]  rd  --|2       |                              |
-sel_i ---------------------+---- sel = 3 ---- illegal_o --+ (disables decoder)
-```
+See evidence/CH02/captures/field_router.png (source: CH02/field_router.dot).
 
 ## ISA02-001 opcode patterns
 

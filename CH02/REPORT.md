@@ -29,12 +29,7 @@
 
 ## 2.3 Logic diagram of the field router
 
-```
-word[19:15] rs1 --|0
-word[24:20] rs2 --|1  3-input mux ---- field_o ---- 5-to-32 decoder ---- onehot_o
-word[11:7]  rd  --|2       |                              |
-sel_i ---------------------+---- sel = 3 ---- illegal_o --+ (disables decoder)
-```
+![Logic diagram of the field router](evidence/CH02/captures/field_router.png)
 
 ## 2.4 Contracts
 

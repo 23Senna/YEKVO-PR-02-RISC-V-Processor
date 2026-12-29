@@ -32,6 +32,8 @@ Prediction: with the OR defect, the first failure is at a=0, b=1. Observed: the 
 
 ![PASS-FAIL-PASS run with the book's commands](evidence/CH00/captures/pass_fail_pass.png)
 
+![GTKWave capture of the clean gate: y is 1 only when a and b are 1](evidence/CH00/captures/gtkwave_clean.png)
+
 ![GTKWave capture of the defective gate](evidence/CH00/captures/gtkwave_defect.png)
 
 ![Annotated waveform of the defective gate](evidence/CH00/waves/CH00 AND gate_defect1.png)

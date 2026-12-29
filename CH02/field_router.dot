@@ -1,0 +1,4 @@
+digraph r { rankdir=LR; fontname="Liberation Serif"; node [shape=box fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12];
+  a [shape=plaintext label="word[19:15]  rs1"]; b [shape=plaintext label="word[24:20]  rs2"]; c [shape=plaintext label="word[11:7]  rd"]; s [shape=plaintext label="sel_i"];
+  mux [label="3-input\nmultiplexer" height=1.3]; dec [label="5-to-32\ndecoder" height=1.3]; f [shape=plaintext label="field_o"]; o [shape=plaintext label="onehot_o"]; i [shape=plaintext label="illegal_o"];
+  a -> mux [label="0"]; b -> mux [label="1"]; c -> mux [label="2"]; s -> mux [label="select"]; mux -> dec [label="field, 5 bits"]; mux -> dec [label="disable when select = 3" style=dashed]; mux -> f; dec -> o [label="32 bits"]; mux -> i [label="select = 3"]; }

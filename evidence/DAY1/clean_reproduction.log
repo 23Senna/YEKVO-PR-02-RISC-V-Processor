@@ -1,0 +1,85 @@
+Clean reproduction of Day 1: two new containers, each cloned the committed files into a new directory
+host 2bbb5216ce80, revision 738492c, directory /tmp/tmp.Xxmuyvgvg0/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+CH00 AND gate           PASS     PASS       PASS   PASS       1/1
+CH00: clean 4/4 PASS | defects detected and repaired 1/1 | 35 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL01-001               PASS     PASS       PASS   PASS       1/1
+RTL01-002               PASS     PASS       PASS   PASS       1/1
+RTL01-003               PASS     PASS       PASS   PASS       5/5
+Bitfield Inspector      PASS     PASS       PASS   PASS       1/1
+CH01: clean 16/16 PASS | defects detected and repaired 8/8 | 27 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL02-001               PASS     PASS       PASS   PASS       2/2
+RTL02-002               PASS     PASS       PASS   PASS       2/2
+RTL02-003               PASS     PASS       PASS   PASS       1/1
+RTL02-004               PASS     PASS       PASS   PASS       1/1
+Field Router            PASS     PASS       PASS   PASS       2/2
+CH02: clean 20/20 PASS | defects detected and repaired 8/8 | 15 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL3-001                PASS     PASS       PASS   PASS       2/2
+RTL3-002                PASS     PASS       PASS   PASS       2/2
+RTL3-003                PASS     PASS       PASS   PASS       2/2
+RTL3-004                PASS     PASS       PASS   PASS       2/2
+RTL3-005                PASS     PASS       PASS   PASS       2/2
+RTL3-006                PASS     PASS       PASS   PASS       2/2
+Control Sequencer       PASS     PASS       PASS   PASS       4/4
+CH03: clean 28/28 PASS | defects detected and repaired 16/16 | 23 s
+OVERALL PASS
+ISA01 PASS
+NB01-001 PASS
+NB01-002 PASS
+ISA02 PASS
+NB02-001 PASS
+NB02-002 PASS
+NB02-003 PASS
+ISA3 PASS
+NB3-001 PASS
+NB3-002 PASS
+NB3-003 PASS
+NB3-004 PASS
+NB3-005 PASS
+NB3-006 PASS
+reproduction exit code 0
+
+host 0eb6d2084e1c, revision 738492c, directory /tmp/tmp.cWdSlP5JTJ/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL4-001                PASS     PASS       PASS   PASS       1/1
+RTL4-002                PASS     PASS       PASS   PASS       1/1
+RTL4-003                PASS     PASS       PASS   PASS       2/2
+RTL4-004                PASS     PASS       PASS   PASS       2/2
+RTL4-005 ALU            PASS     PASS       PASS   PASS       8/8
+CH04: clean 20/20 PASS | defects detected and repaired 14/14 | 56 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL5-001                PASS     PASS       PASS   PASS       2/2
+RTL5-002                PASS     PASS       PASS   PASS       1/1
+RTL5-003                PASS     PASS       PASS   PASS       2/2
+RTL5-004                PASS     PASS       PASS   PASS       6/6
+RTL5-005 Slice          PASS     PASS       PASS   PASS       3/3
+CH05: clean 20/20 PASS | defects detected and repaired 14/14 | 20 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL6-001                PASS     PASS       PASS   PASS       2/2
+RTL6-002                PASS     PASS       PASS   PASS       4/4
+RTL6-003                PASS     PASS       PASS   PASS       3/3
+RTL6-004                PASS     PASS       PASS   PASS       2/2
+RTL6-005 Slice          PASS     PASS       PASS   PASS       2/2
+CH06: clean 20/20 PASS | defects detected and repaired 13/13 | 18 s
+OVERALL PASS
+ISA4 PASS
+NB4-001 PASS
+NB4-002 PASS
+NB4-003 PASS
+NB4-004 PASS
+ISA5 PASS
+NB5-001 PASS
+NB5-002 PASS
+NB5-003 PASS
+NB5-004 PASS
+ISA6 PASS
+NB6-001 PASS
+NB6-002 PASS
+NB6-003 PASS
+NB6-004 PASS
+reproduction exit code 0
