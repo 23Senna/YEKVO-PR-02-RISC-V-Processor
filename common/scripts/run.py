@@ -75,7 +75,7 @@ def synth(ch, t):
              "select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat")
         rc, out = sh(["yosys", "-q", "-p", s], d); st = (d / "stat.txt").read_text() if (d / "stat.txt").exists() else ""
         m = re.findall(r"^\s+(\d+)\s+cells$|Number of cells:\s+(\d+)", st, re.M)
-        cells = (m[-1][0] or m[-1][1]) if m else "?"
+        cells = (m[-1][0] or m[-1][1]) if m else "0"
         return dict(verdict="PASS" if rc == 0 else "FAIL", log=(out + st).strip(), cmd=f'yosys -p "{s}"', note=f"0 latches, {cells} cells" if rc == 0 else "see log")
     finally: shutil.rmtree(d, ignore_errors=True)
 

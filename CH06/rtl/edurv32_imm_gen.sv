@@ -1,5 +1,8 @@
 module edurv32_imm_gen (
+  // Bits [6:0] are not used here: the opcode never carries immediate bits.
+  /* verilator lint_off UNUSEDSIGNAL */
   input  logic [31:0] instruction_i,
+  /* verilator lint_on UNUSEDSIGNAL */
   input  logic [2:0]  imm_kind_i,
   output logic [31:0] imm_o,
   output logic        illegal_kind_o
