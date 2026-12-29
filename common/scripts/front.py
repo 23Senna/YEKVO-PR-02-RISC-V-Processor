@@ -5,7 +5,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]; rows = list(csv.DictReader(open(R / "requirements/task_status.csv", encoding="utf-8"))); done = sys.argv[1:]
 T = ["Reproducible baseline", "Bits Become Hardware", "Combinational Logic", "Sequential Logic", "Arithmetic Logic Unit", "Register File", "Instruction Encoding and Decode"]
 o = ["# WBS 4-Day - Day 1 Report", "", "**Logic to Instruction Decode, Chapters 0-6 (book pages 1-222)**", "", "| Item | Detail |", "|---|---|",
-     "| Participant | PR-02 Bramantio |", "| Work packages | PR-D1.00 to PR-D1.06 |", "| Date | 29 December 2026 |", "| Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |", f"| Chapters in this report | {', '.join(done)} |", "",
+     "| Participant | PR-02 Bramantio |", "| Work packages | PR-D1.00 to PR-D1.06 |", "| Date | 29 December 2026 |", "| Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |", "| Chapters in this report | " + ", ".join(done) + " |", "",
      "## Status", "", "| WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |", "|---|---|---|---|---|---|"]
 for i, t in enumerate(T):
     c = f"CH{i:02d}"; g = [r for r in rows if r["chapter"] == c]; ex = [r for r in g if r["type"] == "exercise"]; mp = [r["status"] for r in g if r["type"] == "mini-project"][0]

@@ -1,0 +1,575 @@
+# CH06 regression
+source revision: 46e5009
+command: python3 common/scripts/run.py CH06
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 20, defects: 13, unexpected results: 0
+
+$ python3 CH06/model/gen_vectors.py
+seed 20261229: 672 field words, 767 immediates, 5056 OP and other decodes, 1024 OP-IMM decodes, 753 slice cycles (700 random round trips)
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH06/model
+.........................                                                [100%]
+25 passed in 0.67s
+[exit 0]
+
+$ python3 CH06/toolchain/crosscheck.py
+assembler cross-check: 610 instructions, 0 mismatches
+[exit 0]
+
+=== RTL6-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_fields -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=4032
+./tb_common.svh:15: $finish called at 672000 (1ps)
+
+=== RTL6-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_fields -o simv CH06/rtl/edurv32_instruction_fields.sv CH06/sva/fields_sva.sv CH06/tb/tb_fields.sv && ./obj_dir/simv
+RESULT PASS checks=4032
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_instruction_fields CH06/rtl/edurv32_instruction_fields.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.016 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.016 s (elab=0.000, cvt=0.007, bld=0.000); cpu 0.016 s on 1 threads; allocated 23.566 MB
+
+=== RTL6-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH06/rtl/edurv32_instruction_fields.sv; hierarchy -check -top edurv32_instruction_fields; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_instruction_fields ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== RTL6-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_imm_gen -o simv -c f.cmd && vvp simv +VCD
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=767
+./tb_common.svh:15: $finish called at 767000 (1ps)
+
+=== RTL6-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_imm_gen -o simv CH06/rtl/edurv32_imm_gen.sv CH06/sva/imm_sva.sv CH06/tb/tb_imm_gen.sv && ./obj_dir/simv
+RESULT PASS checks=767
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_imm_gen CH06/rtl/edurv32_imm_gen.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.027 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.012 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.012 s on 1 threads; allocated 23.645 MB
+
+=== RTL6-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH06/rtl/edurv32_imm_gen.sv; hierarchy -check -top edurv32_imm_gen; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_imm_gen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+      117 wire bits
+        4 public wires
+       68 public wire bits
+        4 ports
+       68 port bits
+       82 cells
+        5   $_ANDNOT_
+       11   $_AND_
+        2   $_MUX_
+       57   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        2   $_ORNOT_
+        2   $_OR_
+
+=== RTL6-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_alu_decode_op -o simv -c f.cmd && vvp simv +VCD
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=5056
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+
+=== RTL6-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_alu_decode_op -o simv CH06/rtl/edurv32_alu_decode.sv CH06/sva/decode_sva.sv CH06/tb/tb_alu_decode_op.sv && ./obj_dir/simv
+RESULT PASS checks=5056
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_alu_decode CH06/rtl/edurv32_alu_decode.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.033 MB sources in 3 modules, into 0.037 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.030 s (elab=0.001, cvt=0.012, bld=0.000); cpu 0.030 s on 1 threads; allocated 23.711 MB
+
+=== RTL6-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH06/rtl/edurv32_alu_decode.sv; hierarchy -check -top edurv32_alu_decode; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_alu_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       74 wires
+       91 wire bits
+        7 public wires
+       24 public wire bits
+        7 ports
+       24 port bits
+       74 cells
+        6   $_ANDNOT_
+       23   $_AND_
+       27   $_NAND_
+        7   $_NOR_
+        8   $_ORNOT_
+        3   $_OR_
+
+=== RTL6-004 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_alu_decode_imm -o simv -c f.cmd && vvp simv +VCD
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1024
+./tb_common.svh:15: $finish called at 1024000 (1ps)
+
+=== RTL6-004 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_alu_decode_imm -o simv CH06/rtl/edurv32_alu_decode.sv CH06/sva/decode_sva.sv CH06/tb/tb_alu_decode_imm.sv && ./obj_dir/simv
+RESULT PASS checks=1024
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-004 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_alu_decode CH06/rtl/edurv32_alu_decode.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.033 MB sources in 3 modules, into 0.037 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.028 s (elab=0.001, cvt=0.009, bld=0.000); cpu 0.015 s on 1 threads; allocated 24.090 MB
+
+=== RTL6-004 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH06/rtl/edurv32_alu_decode.sv; hierarchy -check -top edurv32_alu_decode; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_alu_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       74 wires
+       91 wire bits
+        7 public wires
+       24 public wire bits
+        7 ports
+       24 port bits
+       74 cells
+        6   $_ANDNOT_
+       23   $_AND_
+       27   $_NAND_
+        7   $_NOR_
+        8   $_ORNOT_
+        3   $_OR_
+
+=== RTL6-005 Slice | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_decode_slice -o simv -c f.cmd && vvp simv +VCD
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=2645
+./tb_common.svh:15: $finish called at 7531000 (1ps)
+
+=== RTL6-005 Slice | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_decode_slice -o simv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_decode_slice.sv CH06/sva/fields_sva.sv CH06/sva/decode_sva.sv CH05/sva/regfile_sva.sv CH04/sva/alu_sva.sv CH06/tb/tb_decode_slice.sv && ./obj_dir/simv
+RESULT PASS checks=2645
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-005 Slice | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_decode_slice CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_decode_slice.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.127 MB sources in 8 modules, into 0.048 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.087 s (elab=0.002, cvt=0.047, bld=0.000); cpu 0.055 s on 1 threads; allocated 24.543 MB
+
+=== RTL6-005 Slice | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH05/rtl/edurv32_regfile.sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_decode_slice.sv; hierarchy -check -top edurv32_decode_slice; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+12. Printing statistics.
+
+=== edurv32_decode_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4894 wires
+     6520 wire bits
+       89 public wires
+     1715 public wire bits
+       15 ports
+      189 port bits
+     5937 cells
+      327   $_ANDNOT_
+      809   $_AND_
+     1024   $_DFFE_PP_
+     1505   $_MUX_
+     1142   $_NAND_
+      412   $_NOR_
+       45   $_NOT_
+      361   $_ORNOT_
+      216   $_OR_
+       75   $_XNOR_
+       16   $_XOR_
+        5   $scopeinfo
+
+=== RTL6-001 | DEFECT: rs1 taken from [24:20] | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_instruction_fields.sv
+- rs1_o    = instruction_i[19:15]
++ rs1_o    = instruction_i[24:20]
+MISMATCH t=1000 word=00c283b3 rs1 expected=5 actual=c
+MISMATCH t=2000 word=40c283b3 rs1 expected=5 actual=c
+MISMATCH t=3000 word=003100b3 rs1 expected=2 actual=3
+MISMATCH t=4000 word=fff30293 rs1 expected=6 actual=1f
+MISMATCH t=5000 word=00c2a423 rs1 expected=5 actual=c
+RESULT FAIL checks=4032 errors=654
+./tb_common.svh:15: $finish called at 672000 (1ps)
+=== RTL6-001 | REPAIRED | PASS
+RESULT PASS checks=4032
+./tb_common.svh:15: $finish called at 672000 (1ps)
+
+=== RTL6-001 | DEFECT: rd taken from the wrong slice [12:8] | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_instruction_fields.sv
+- instruction_i[11:7]
++ instruction_i[12:8]
+MISMATCH t=1000 word=00c283b3 rd expected=7 actual=3
+MISMATCH t=2000 word=40c283b3 rd expected=7 actual=3
+MISMATCH t=3000 word=003100b3 rd expected=1 actual=0
+MISMATCH t=4000 word=fff30293 rd expected=5 actual=2
+MISMATCH t=5000 word=00c2a423 rd expected=8 actual=4
+RESULT FAIL checks=4032 errors=655
+./tb_common.svh:15: $finish called at 672000 (1ps)
+=== RTL6-001 | REPAIRED | PASS
+RESULT PASS checks=4032
+./tb_common.svh:15: $finish called at 672000 (1ps)
+
+=== RTL6-002 | DEFECT: B immediate drops instruction bit 7 | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_imm_gen.sv
+- instruction_i[7], instruction_i[30:25], instruction_i[11:8], 1'b0
++ 1'b0, instruction_i[30:25], instruction_i[11:8], 1'b0
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=278000 word=7fec0fe3 kind=2 {illegal,immediate} expected=ffe actual=7fe
+MISMATCH t=282000 word=7e0c8ee3 kind=2 {illegal,immediate} expected=ffc actual=7fc
+MISMATCH t=283000 word=fffe0fe3 kind=2 {illegal,immediate} expected=fffffffe actual=fffff7fe
+MISMATCH t=294000 word=014700e3 kind=2 {illegal,immediate} expected=800 actual=0
+MISMATCH t=295000 word=d9b00be3 kind=2 {illegal,immediate} expected=fffffd96 actual=fffff596
+RESULT FAIL checks=767 errors=63
+./tb_common.svh:15: $finish called at 767000 (1ps)
+=== RTL6-002 | REPAIRED | PASS
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=767
+./tb_common.svh:15: $finish called at 767000 (1ps)
+
+=== RTL6-002 | DEFECT: B immediate bits swapped | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_imm_gen.sv
+- instruction_i[7], instruction_i[30:25], instruction_i[11:8], 1'b0
++ instruction_i[30], instruction_i[7], instruction_i[29:25], instruction_i[11:8], 1'b0
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=293000 word=41288063 kind=2 {illegal,immediate} expected=400 actual=800
+MISMATCH t=294000 word=014700e3 kind=2 {illegal,immediate} expected=800 actual=400
+MISMATCH t=296000 word=4d1a0963 kind=2 {illegal,immediate} expected=4d2 actual=8d2
+MISMATCH t=299000 word=f9668663 kind=2 {illegal,immediate} expected=fffff78c actual=fffffb8c
+MISMATCH t=302000 word=45280e63 kind=2 {illegal,immediate} expected=45c actual=85c
+RESULT FAIL checks=767 errors=53
+./tb_common.svh:15: $finish called at 767000 (1ps)
+=== RTL6-002 | REPAIRED | PASS
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=767
+./tb_common.svh:15: $finish called at 767000 (1ps)
+
+=== RTL6-002 | DEFECT: B immediate loses the low zero (assertion run) | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_imm_gen.sv
+- instruction_i[7], instruction_i[30:25], instruction_i[11:8], 1'b0
++ instruction_i[7], instruction_i[30:25], instruction_i[11:8], 1'b1
+[276000] %Error: imm_sva.sv:3: Assertion failed in tb_imm_gen.dut.u_sva.a_aligned: 'assert' failed.
+%Error: CH06/sva/imm_sva.sv:3: Verilog $stop
+Aborting...
+=== RTL6-002 | REPAIRED | PASS
+RESULT PASS checks=767
+- tb_common.svh:15: Verilog $finish
+
+=== RTL6-002 | DEFECT: I immediate not sign-extended | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_imm_gen.sv
+- {{20{instruction_i[31]}}, instruction_i[31:20]}
++ {20'b0, instruction_i[31:20]}
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=1000 word=800d0c93 kind=0 {illegal,immediate} expected=fffff800 actual=800
+MISMATCH t=5000 word=801c0793 kind=0 {illegal,immediate} expected=fffff801 actual=801
+MISMATCH t=7000 word=fff00993 kind=0 {illegal,immediate} expected=ffffffff actual=fff
+MISMATCH t=20000 word=ad7e8d93 kind=0 {illegal,immediate} expected=fffffad7 actual=ad7
+MISMATCH t=21000 word=c2710993 kind=0 {illegal,immediate} expected=fffffc27 actual=c27
+RESULT FAIL checks=767 errors=78
+./tb_common.svh:15: $finish called at 767000 (1ps)
+=== RTL6-002 | REPAIRED | PASS
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=767
+./tb_common.svh:15: $finish called at 767000 (1ps)
+
+=== RTL6-003 | DEFECT: SUB decoded as ADD (funct7 ignored) | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+- alu_operation_o = ALU_SUB
++ alu_operation_o = ALU_ADD
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=257000 opcode=0110011 funct3=000 funct7=0100000 {code,imm,valid,illegal} expected=a actual=2
+RESULT FAIL checks=5056 errors=1
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+=== RTL6-003 | REPAIRED | PASS
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=5056
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+
+=== RTL6-003 | DEFECT: SRA decoded as SRL | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+- {F7_ALT,  3'b101}: alu_operation_o = ALU_SRA
++ {F7_ALT,  3'b101}: alu_operation_o = ALU_SRL
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=262000 opcode=0110011 funct3=101 funct7=0100000 {code,imm,valid,illegal} expected=3a actual=32
+RESULT FAIL checks=5056 errors=1
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+=== RTL6-003 | REPAIRED | PASS
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=5056
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+
+=== RTL6-003 | DEFECT: LOAD marked as arithmetic illegal | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+-       endcase
+    end
+  end
++       endcase
+    end else if (opcode_i == 7'b0000011) illegal_o = 1'b1;
+  end
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=1121000 opcode=0000011 funct3=000 funct7=0000000 {code,imm,valid,illegal} expected=0 actual=1
+MISMATCH t=1122000 opcode=0000011 funct3=000 funct7=0100000 {code,imm,valid,illegal} expected=0 actual=1
+MISMATCH t=1123000 opcode=0000011 funct3=000 funct7=0000001 {code,imm,valid,illegal} expected=0 actual=1
+MISMATCH t=1124000 opcode=0000011 funct3=000 funct7=1111111 {code,imm,valid,illegal} expected=0 actual=1
+MISMATCH t=1125000 opcode=0000011 funct3=001 funct7=0000000 {code,imm,valid,illegal} expected=0 actual=1
+RESULT FAIL checks=5056 errors=32
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+=== RTL6-003 | REPAIRED | PASS
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=5056
+./tb_common.svh:15: $finish called at 5056000 (1ps)
+
+=== RTL6-004 | DEFECT: Malformed SLLI accepted | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+- if (funct7_i == F7_ZERO) alu_operation_o = ALU_SLL
++ if (1'b1) alu_operation_o = ALU_SLL
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=10000 opcode=0010011 funct3=001 funct7=0000001 {code,imm,valid,illegal} expected=5 actual=2e
+MISMATCH t=18000 opcode=0010011 funct3=001 funct7=0000010 {code,imm,valid,illegal} expected=5 actual=2e
+MISMATCH t=26000 opcode=0010011 funct3=001 funct7=0000011 {code,imm,valid,illegal} expected=5 actual=2e
+MISMATCH t=34000 opcode=0010011 funct3=001 funct7=0000100 {code,imm,valid,illegal} expected=5 actual=2e
+MISMATCH t=42000 opcode=0010011 funct3=001 funct7=0000101 {code,imm,valid,illegal} expected=5 actual=2e
+RESULT FAIL checks=1024 errors=127
+./tb_common.svh:15: $finish called at 1024000 (1ps)
+=== RTL6-004 | REPAIRED | PASS
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1024
+./tb_common.svh:15: $finish called at 1024000 (1ps)
+
+=== RTL6-004 | DEFECT: SRAI decoded as SRL | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+- alu_operation_o = ALU_SRA;
+          else
++ alu_operation_o = ALU_SRL;
+          else
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=262000 opcode=0010011 funct3=101 funct7=0100000 {code,imm,valid,illegal} expected=3e actual=36
+RESULT FAIL checks=1024 errors=1
+./tb_common.svh:15: $finish called at 1024000 (1ps)
+=== RTL6-004 | REPAIRED | PASS
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1024
+./tb_common.svh:15: $finish called at 1024000 (1ps)
+
+=== RTL6-005 Slice | DEFECT: SUB decoded as ADD (funct7 ignored) | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_alu_decode.sv
+- alu_operation_o = ALU_SUB
++ alu_operation_o = ALU_ADD
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=376000 word=40c283b3 {code,imm,valid,illegal} expected=a actual=2
+MISMATCH t=376000 word=40c283b3 result expected=fffffffc actual=12
+MISMATCH t=646000 word=402b8133 {code,imm,valid,illegal} expected=a actual=2
+MISMATCH t=646000 word=402b8133 result expected=7d541950 actual=7115dfda
+MISMATCH t=666000 word=401f07b3 {code,imm,valid,illegal} expected=a actual=2
+RESULT FAIL checks=2645 errors=98
+./tb_common.svh:15: $finish called at 7531000 (1ps)
+=== RTL6-005 Slice | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=2645
+./tb_common.svh:15: $finish called at 7531000 (1ps)
+
+=== RTL6-005 Slice | DEFECT: rs1 taken from [24:20] | FAIL (expected FAIL)
+--- CH06/rtl/edurv32_instruction_fields.sv
+- rs1_o    = instruction_i[19:15]
++ rs1_o    = instruction_i[24:20]
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=366000 word=00c283b3 {rd,rs1,rs2} expected=1cac actual=1d8c
+MISMATCH t=366000 word=00c283b3 {rs1 data,rs2 data} expected=70000000b actual=b0000000b
+MISMATCH t=366000 word=00c283b3 result expected=12 actual=16
+MISMATCH t=376000 word=40c283b3 {rd,rs1,rs2} expected=1cac actual=1d8c
+MISMATCH t=376000 word=40c283b3 {rs1 data,rs2 data} expected=70000000b actual=b0000000b
+RESULT FAIL checks=2645 errors=1789
+./tb_common.svh:15: $finish called at 7531000 (1ps)
+=== RTL6-005 Slice | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:38: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=2645
+./tb_common.svh:15: $finish called at 7531000 (1ps)

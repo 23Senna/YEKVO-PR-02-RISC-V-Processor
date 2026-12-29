@@ -1,0 +1,94 @@
+=== ISA6 | PASS
+00000000110000101000001110110011 {'opcode': 51, 'rd': 7, 'funct3': 0, 'rs1': 5, 'rs2': 12, 'funct7': 0}
+changed bits ADD -> SUB: [30]
+addi x5,x0,2047: 7FF00293 bit31=0 immediate=000007FF
+addi x5,x0,2046: 7FE00293 bit31=0 immediate=000007FE
+addi x5,x0,-2047: 80100293 bit31=1 immediate=FFFFF801
+addi x5,x0,-2048: 80000293 bit31=1 immediate=FFFFF800
+srai x10,x11,4 predicted 4045D513
+
+=== NB6-001 | PASS
+R add   0x00C283B3 00000000110000101000001110110011 opcode=51 rd=7 funct3=0 rs1=5 rs2=12 funct7=0
+R sub   0x40C283B3 01000000110000101000001110110011 opcode=51 rd=7 funct3=0 rs1=5 rs2=12 funct7=32
+R add   0x003100B3 00000000001100010000000010110011 opcode=51 rd=1 funct3=0 rs1=2 rs2=3 funct7=0
+I addi  0xFFF30293 11111111111100110000001010010011 opcode=19 rd=5 funct3=0 rs1=6 rs2=31 funct7=127
+I addi  0x7FF00293 01111111111100000000001010010011 opcode=19 rd=5 funct3=0 rs1=0 rs2=31 funct7=63
+I lw    0x00012083 00000000000000010010000010000011 opcode=3 rd=1 funct3=2 rs1=2 rs2=0 funct7=0
+S sw    0x00C2A423 00000000110000101010010000100011 opcode=35 rd=8 funct3=2 rs1=5 rs2=12 funct7=0
+S sw    0x00112223 00000000000100010010001000100011 opcode=35 rd=4 funct3=2 rs1=2 rs2=1 funct7=0
+B beq   0x00C28863 00000000110000101000100001100011 opcode=99 rd=16 funct3=0 rs1=5 rs2=12 funct7=0
+U lui   0x123453B7 00010010001101000101001110110111 opcode=55 rd=7 funct3=5 rs1=8 rs2=3 funct7=9
+J jal   0x001000EF 00000000000100000000000011101111 opcode=111 rd=1 funct3=0 rs1=0 rs2=1 funct7=0
+I nop   0x00000013 00000000000000000000000000010011 opcode=19 rd=0 funct3=0 rs1=0 rs2=0 funct7=0
+changed funct3 -> fields that differ: ['funct3']
+changed funct7 -> fields that differ: ['funct7']
+changed rd -> fields that differ: ['rd']
+changed rs1 -> fields that differ: ['rs1']
+changed rs2 -> fields that differ: ['rs2']
+
+=== NB6-002 | PASS
+format      value  word      immediate
+I             100  06408113  00000064
+I            -100  F9C08113  FFFFFF9C
+I               0  00008113  00000000
+I            2047  7FF08113  000007FF
+I           -2048  80008113  FFFFF800
+S             100  0630A223  00000064
+S            -100  F830AE23  FFFFFF9C
+S               0  0030A023  00000000
+S            2047  7E30AFA3  000007FF
+S           -2048  8030A023  FFFFF800
+B             100  06308263  00000064
+B            -100  F8308EE3  FFFFFF9C
+B               0  00308063  00000000
+B            4094  7E308FE3  00000FFE
+B           -4096  80308063  FFFFF000
+U           74565  12345137  12345000
+U          524288  80000137  80000000
+U               0  00000137  00000000
+U          524287  7FFFF137  7FFFF000
+U         1048575  FFFFF137  FFFFF000
+J             100  064000EF  00000064
+J            -100  F9DFF0EF  FFFFFF9C
+J               0  000000EF  00000000
+J         1048574  7FFFF0EF  000FFFFE
+J        -1048576  800000EF  FFF00000
+PASS: 25 boundary cases
+
+=== NB6-003 | PASS
+OP legal 10 illegal 1014
+OP-IMM legal 771 illegal 253
+funct3 funct7   OP     OP-IMM
+000    0000000  ADD     ADD
+000    0100000  SUB     ADD
+000    0000001  illegal ADD
+001    0000000  SLL     SLL
+001    0100000  illegal illegal
+001    0000001  illegal illegal
+010    0000000  SLT     SLT
+010    0100000  illegal SLT
+010    0000001  illegal SLT
+011    0000000  SLTU    SLTU
+011    0100000  illegal SLTU
+011    0000001  illegal SLTU
+100    0000000  XOR     XOR
+100    0100000  illegal XOR
+100    0000001  illegal XOR
+101    0000000  SRL     SRL
+101    0100000  SRA     SRA
+101    0000001  illegal illegal
+110    0000000  OR      OR
+110    0100000  illegal OR
+110    0000001  illegal OR
+111    0000000  AND     AND
+111    0100000  illegal AND
+111    0000001  illegal AND
+other families: {'LOAD': (0, 0, 0, 0), 'STORE': (0, 0, 0, 0), 'BRANCH': (0, 0, 0, 0), 'JALR': (0, 0, 0, 0), 'JAL': (0, 0, 0, 0), 'LUI': (0, 0, 0, 0), 'AUIPC': (0, 0, 0, 0), 'MISC_MEM': (0, 0, 0, 0), 'SYSTEM': (0, 0, 0, 0)}
+oracle CSV rows: 2048
+
+=== NB6-004 | PASS
+mutation                    smallest word  correct    broken     repaired
+rs1 from [24:20]            00008033       00000001   00000000   PASS
+B bits 7 and 30 swapped     000000E3       00000800   00000400   PASS
+SUB decoded as ADD          40000033       00000001   00000000   PASS
+I sign extension missing    80000013       FFFFF800   00000800   PASS

@@ -1,0 +1,21 @@
+exercise,check,result,detail
+RTL6-001,"simulation, icarus",PASS,checks=4032
+RTL6-001,"simulation, verilator",PASS,checks=4032
+RTL6-001,"lint, verilator -Wall",PASS,0 warnings
+RTL6-001,"synthesis, yosys",PASS,"0 latches, 0 cells"
+RTL6-002,"simulation, icarus",PASS,checks=767
+RTL6-002,"simulation, verilator",PASS,checks=767
+RTL6-002,"lint, verilator -Wall",PASS,0 warnings
+RTL6-002,"synthesis, yosys",PASS,"0 latches, 82 cells"
+RTL6-003,"simulation, icarus",PASS,checks=5056
+RTL6-003,"simulation, verilator",PASS,checks=5056
+RTL6-003,"lint, verilator -Wall",PASS,0 warnings
+RTL6-003,"synthesis, yosys",PASS,"0 latches, 74 cells"
+RTL6-004,"simulation, icarus",PASS,checks=1024
+RTL6-004,"simulation, verilator",PASS,checks=1024
+RTL6-004,"lint, verilator -Wall",PASS,0 warnings
+RTL6-004,"synthesis, yosys",PASS,"0 latches, 74 cells"
+RTL6-005 Slice,"simulation, icarus",PASS,checks=2645
+RTL6-005 Slice,"simulation, verilator",PASS,checks=2645
+RTL6-005 Slice,"lint, verilator -Wall",PASS,0 warnings
+RTL6-005 Slice,"synthesis, yosys",PASS,"0 latches, 5937 cells"

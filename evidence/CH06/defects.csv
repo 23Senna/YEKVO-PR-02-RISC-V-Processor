@@ -1,0 +1,14 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL6-001,rs1 taken from [24:20],PASS,FAIL,PASS,MISMATCH t=1000 word=00c283b3 rs1 expected=5 actual=c,DETECTED
+RTL6-001,rd taken from the wrong slice [12:8],PASS,FAIL,PASS,MISMATCH t=1000 word=00c283b3 rd expected=7 actual=3,DETECTED
+RTL6-002,B immediate drops instruction bit 7,PASS,FAIL,PASS,"MISMATCH t=278000 word=7fec0fe3 kind=2 {illegal,immediate} expected=ffe actual=7fe",DETECTED
+RTL6-002,B immediate bits swapped,PASS,FAIL,PASS,"MISMATCH t=293000 word=41288063 kind=2 {illegal,immediate} expected=400 actual=800",DETECTED
+RTL6-002,B immediate loses the low zero (assertion run),PASS,FAIL,PASS,[276000] %Error: imm_sva.sv:3: Assertion failed in tb_imm_gen.dut.u_sva.a_aligned: 'assert' failed.,DETECTED
+RTL6-002,I immediate not sign-extended,PASS,FAIL,PASS,"MISMATCH t=1000 word=800d0c93 kind=0 {illegal,immediate} expected=fffff800 actual=800",DETECTED
+RTL6-003,SUB decoded as ADD (funct7 ignored),PASS,FAIL,PASS,"MISMATCH t=257000 opcode=0110011 funct3=000 funct7=0100000 {code,imm,valid,illegal} expected=a actual=2",DETECTED
+RTL6-003,SRA decoded as SRL,PASS,FAIL,PASS,"MISMATCH t=262000 opcode=0110011 funct3=101 funct7=0100000 {code,imm,valid,illegal} expected=3a actual=32",DETECTED
+RTL6-003,LOAD marked as arithmetic illegal,PASS,FAIL,PASS,"MISMATCH t=1121000 opcode=0000011 funct3=000 funct7=0000000 {code,imm,valid,illegal} expected=0 actual=1",DETECTED
+RTL6-004,Malformed SLLI accepted,PASS,FAIL,PASS,"MISMATCH t=10000 opcode=0010011 funct3=001 funct7=0000001 {code,imm,valid,illegal} expected=5 actual=2e",DETECTED
+RTL6-004,SRAI decoded as SRL,PASS,FAIL,PASS,"MISMATCH t=262000 opcode=0010011 funct3=101 funct7=0100000 {code,imm,valid,illegal} expected=3e actual=36",DETECTED
+RTL6-005 Slice,SUB decoded as ADD (funct7 ignored),PASS,FAIL,PASS,"MISMATCH t=376000 word=40c283b3 {code,imm,valid,illegal} expected=a actual=2",DETECTED
+RTL6-005 Slice,rs1 taken from [24:20],PASS,FAIL,PASS,"MISMATCH t=366000 word=00c283b3 {rd,rs1,rs2} expected=1cac actual=1d8c",DETECTED

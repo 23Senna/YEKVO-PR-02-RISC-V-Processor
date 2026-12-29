@@ -1,0 +1,13 @@
+coverage_point,result
+rd: register indices seen,32 of 32
+rs1: register indices seen,32 of 32
+rs2: register indices seen,32 of 32
+I immediates: negative / positive / minimum / maximum,78 / 59 / yes / yes
+S immediates: negative / positive / minimum / maximum,63 / 74 / yes / yes
+B immediates: negative / positive / minimum / maximum,62 / 75 / yes / yes
+U immediates: negative / positive / minimum / maximum,0 / 145 / yes / yes
+J immediates: negative / positive / minimum / maximum,54 / 91 / yes / yes
+OP: legal / malformed combinations,10 / 1014
+OP-IMM: legal / malformed combinations,771 / 253
+Frozen ALU codes reached,10 of 10
+"Other opcodes tested, none valid or illegal",126 of 126
