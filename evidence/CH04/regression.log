@@ -1,0 +1,553 @@
+# CH04 regression
+source revision: a282b4d with uncommitted changes
+command: python3 common/scripts/run.py CH04
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+seed: 20261229
+clean checks: 20, defects: 14, unexpected results: 0
+
+$ python3 CH04/model/gen_vectors.py
+seed 20261229: 5360 ALU vectors, 200 random per code; carry/overflow classes for ADD and SUB: {(0, 0, 0): 155, (0, 0, 1): 36, (0, 1, 0): 108, (0, 1, 1): 36, (1, 1, 0): 137, (1, 0, 0): 133, (1, 0, 1): 30, (1, 1, 1): 35}
+[exit 0]
+
+$ python3 -m pytest -q -p no:cacheprovider CH04/model
+.....................                                                    [100%]
+21 passed in 0.33s
+[exit 0]
+
+=== RTL4-001 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_full_adder -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=8
+./tb_common.svh:15: $finish called at 8000 (1ps)
+
+=== RTL4-001 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_full_adder -o simv CH04/rtl/edurv32_full_adder.sv CH04/tb/tb_full_adder.sv && ./obj_dir/simv
+RESULT PASS checks=8
+- tb_common.svh:15: Verilog $finish
+
+=== RTL4-001 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_full_adder CH04/rtl/edurv32_full_adder.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.017 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.036 s (elab=0.000, cvt=0.017, bld=0.000); cpu 0.036 s on 1 threads; allocated 23.074 MB
+
+=== RTL4-001 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH04/rtl/edurv32_full_adder.sv; hierarchy -check -top edurv32_full_adder; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_full_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+        8 wire bits
+        5 public wires
+        5 public wire bits
+        5 ports
+        5 port bits
+        5 cells
+        3   $_NAND_
+        2   $_XOR_
+
+=== RTL4-002 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_ripple_adder -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=131584
+./tb_common.svh:15: $finish called at 131072000 (1ps)
+
+=== RTL4-002 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_ripple_adder -o simv CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv CH04/tb/tb_ripple_adder.sv && ./obj_dir/simv
+RESULT PASS checks=131584
+- tb_common.svh:15: Verilog $finish
+
+=== RTL4-002 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_ripple_adder CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.045 MB sources in 4 modules, into 0.021 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.031 s (elab=0.001, cvt=0.015, bld=0.000); cpu 0.031 s on 1 threads; allocated 23.539 MB
+
+=== RTL4-002 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv; hierarchy -check -top edurv32_ripple_adder; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+8. Printing statistics.
+
+=== edurv32_ripple_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       41 wires
+       54 wire bits
+       26 public wires
+       39 public wire bits
+        5 ports
+       14 port bits
+       24 cells
+       12   $_NAND_
+        8   $_XOR_
+        4   $scopeinfo
+
+=== RTL4-003 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_addsub -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=1182
+./tb_common.svh:15: $finish called at 1182000 (1ps)
+
+=== RTL4-003 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_addsub -o simv CH04/rtl/edurv32_addsub.sv CH04/tb/tb_addsub.sv && ./obj_dir/simv
+RESULT PASS checks=1182
+- tb_common.svh:15: Verilog $finish
+
+=== RTL4-003 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_addsub CH04/rtl/edurv32_addsub.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.022 s (elab=0.001, cvt=0.012, bld=0.000); cpu 0.022 s on 1 threads; allocated 23.199 MB
+
+=== RTL4-003 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH04/rtl/edurv32_addsub.sv; hierarchy -check -top edurv32_addsub; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_addsub ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      177 wires
+      270 wire bits
+        6 public wires
+       99 public wire bits
+        6 ports
+       99 port bits
+      205 cells
+        2   $_ANDNOT_
+       20   $_AND_
+        2   $_MUX_
+       85   $_NAND_
+        2   $_NOR_
+       10   $_OR_
+       10   $_XNOR_
+       74   $_XOR_
+
+=== RTL4-004 | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_shift_compare -o simv -c f.cmd && vvp simv +VCD
+CH04/rtl/edurv32_shift_compare.sv:9: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1675
+./tb_common.svh:15: $finish called at 1675000 (1ps)
+
+=== RTL4-004 | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_shift_compare -o simv CH04/rtl/edurv32_shift_compare.sv CH04/tb/tb_shift_compare.sv && ./obj_dir/simv
+RESULT PASS checks=1675
+- tb_common.svh:15: Verilog $finish
+
+=== RTL4-004 | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_shift_compare CH04/rtl/edurv32_shift_compare.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.019 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.035 s (elab=0.002, cvt=0.020, bld=0.000); cpu 0.017 s on 1 threads; allocated 23.395 MB
+
+=== RTL4-004 | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH04/rtl/edurv32_shift_compare.sv; hierarchy -check -top edurv32_shift_compare; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_shift_compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      698 wires
+      794 wire bits
+        4 public wires
+      100 public wire bits
+        4 ports
+      100 port bits
+      726 cells
+       16   $_ANDNOT_
+      158   $_AND_
+      222   $_MUX_
+      203   $_NAND_
+        4   $_NOR_
+        4   $_NOT_
+       59   $_ORNOT_
+       54   $_OR_
+        6   $_XNOR_
+
+=== RTL4-005 ALU | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s tb_edurv32_alu -o simv -c f.cmd && vvp simv +VCD
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module tb_edurv32_alu -o simv CH04/rtl/edurv32_alu.sv CH04/sva/alu_sva.sv CH04/tb/tb_edurv32_alu.sv && ./obj_dir/simv
+RESULT PASS checks=10736
+- tb_common.svh:15: Verilog $finish
+
+=== RTL4-005 ALU | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_alu CH04/rtl/edurv32_alu.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.033 MB sources in 3 modules, into 0.031 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.019 s (elab=0.002, cvt=0.009, bld=0.000); cpu 0.018 s on 1 threads; allocated 23.480 MB
+
+=== RTL4-005 ALU | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH04/rtl/edurv32_alu.sv; hierarchy -check -top edurv32_alu; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== edurv32_alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1292 wires
+     1388 wire bits
+        9 public wires
+      105 public wire bits
+        9 ports
+      105 port bits
+     1319 cells
+       65   $_ANDNOT_
+      299   $_AND_
+      223   $_MUX_
+      431   $_NAND_
+       11   $_NOR_
+        5   $_NOT_
+       85   $_ORNOT_
+      123   $_OR_
+       63   $_XNOR_
+       14   $_XOR_
+
+=== RTL4-001 | DEFECT: Carry ignores the incoming carry | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_full_adder.sv
+- (a_i & b_i) | (carry_i & (a_i ^ b_i))
++ (a_i & b_i)
+MISMATCH t=4000 a=0 b=1 carry=1 {carry,sum} expected=2 actual=0
+MISMATCH t=6000 a=1 b=0 carry=1 {carry,sum} expected=2 actual=0
+RESULT FAIL checks=8 errors=2
+./tb_common.svh:15: $finish called at 8000 (1ps)
+=== RTL4-001 | REPAIRED | PASS
+RESULT PASS checks=8
+./tb_common.svh:15: $finish called at 8000 (1ps)
+
+=== RTL4-002 | DEFECT: Carry chain cut into bit 2 | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_ripple_adder.sv
+- .carry_i(carry[i])
++ .carry_i(i == 2 ? 1'b0 : carry[i])
+MISMATCH t=260000 4-bit a=1 b=3 carry=0 {carry,sum} expected=4 actual=0
+MISMATCH t=260000 8-bit a=1 b=3 carry=0 {carry,sum} expected=4 actual=0
+MISMATCH t=264000 4-bit a=1 b=7 carry=0 {carry,sum} expected=8 actual=4
+MISMATCH t=264000 8-bit a=1 b=7 carry=0 {carry,sum} expected=8 actual=4
+MISMATCH t=268000 4-bit a=1 b=11 carry=0 {carry,sum} expected=c actual=8
+RESULT FAIL checks=131584 errors=65792
+./tb_common.svh:15: $finish called at 131072000 (1ps)
+=== RTL4-002 | REPAIRED | PASS
+RESULT PASS checks=131584
+./tb_common.svh:15: $finish called at 131072000 (1ps)
+
+=== RTL4-003 | DEFECT: Subtract without +1 | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_addsub.sv
+- (WIDTH+1)'(subtract_i)
++ (WIDTH+1)'(1'b0)
+MISMATCH t=257000 4-bit subtract=1 a=0 b=0 {carry,overflow,result} expected=20 actual=f
+MISMATCH t=258000 4-bit subtract=1 a=0 b=1 {carry,overflow,result} expected=f actual=e
+MISMATCH t=259000 4-bit subtract=1 a=0 b=2 {carry,overflow,result} expected=e actual=d
+MISMATCH t=260000 4-bit subtract=1 a=0 b=3 {carry,overflow,result} expected=d actual=c
+MISMATCH t=261000 4-bit subtract=1 a=0 b=4 {carry,overflow,result} expected=c actual=b
+RESULT FAIL checks=1182 errors=591
+./tb_common.svh:15: $finish called at 1182000 (1ps)
+=== RTL4-003 | REPAIRED | PASS
+RESULT PASS checks=1182
+./tb_common.svh:15: $finish called at 1182000 (1ps)
+
+=== RTL4-003 | DEFECT: Carry used as overflow | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_addsub.sv
+- (a_i[WIDTH-1] == b_eff[WIDTH-1]) && (result_o[WIDTH-1] != a_i[WIDTH-1])
++ carry_o
+MISMATCH t=24000 4-bit subtract=0 a=1 b=7 {carry,overflow,result} expected=18 actual=8
+MISMATCH t=32000 4-bit subtract=0 a=1 b=15 {carry,overflow,result} expected=20 actual=30
+MISMATCH t=39000 4-bit subtract=0 a=2 b=6 {carry,overflow,result} expected=18 actual=8
+MISMATCH t=40000 4-bit subtract=0 a=2 b=7 {carry,overflow,result} expected=19 actual=9
+MISMATCH t=47000 4-bit subtract=0 a=2 b=14 {carry,overflow,result} expected=20 actual=30
+RESULT FAIL checks=1182 errors=567
+./tb_common.svh:15: $finish called at 1182000 (1ps)
+=== RTL4-003 | REPAIRED | PASS
+RESULT PASS checks=1182
+./tb_common.svh:15: $finish called at 1182000 (1ps)
+
+=== RTL4-004 | DEFECT: SRA fills with zero | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_shift_compare.sv
+- $signed(a_i) >>> b_i[4:0]
++ a_i >> b_i[4:0]
+CH04/rtl/edurv32_shift_compare.sv:9: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=708000 op=7 a=80000000 b=00000001 result expected=c0000000 actual=40000000
+MISMATCH t=709000 op=7 a=80000000 b=00000002 result expected=e0000000 actual=20000000
+MISMATCH t=710000 op=7 a=80000000 b=7fffffff result expected=ffffffff actual=1
+MISMATCH t=712000 op=7 a=80000000 b=fffffffe result expected=fffffffe actual=2
+MISMATCH t=713000 op=7 a=80000000 b=ffffffff result expected=ffffffff actual=1
+RESULT FAIL checks=1675 errors=146
+./tb_common.svh:15: $finish called at 1675000 (1ps)
+=== RTL4-004 | REPAIRED | PASS
+CH04/rtl/edurv32_shift_compare.sv:9: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1675
+./tb_common.svh:15: $finish called at 1675000 (1ps)
+
+=== RTL4-004 | DEFECT: SLT compares unsigned | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_shift_compare.sv
+- $signed(a_i) < $signed(b_i)
++ a_i < b_i
+CH04/rtl/edurv32_shift_compare.sv:9: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=1010000 op=8 a=00000000 b=80000000 result expected=0 actual=1
+MISMATCH t=1011000 op=8 a=00000000 b=fffffffe result expected=0 actual=1
+MISMATCH t=1012000 op=8 a=00000000 b=ffffffff result expected=0 actual=1
+MISMATCH t=1013000 op=8 a=00000000 b=aaaaaaaa result expected=0 actual=1
+MISMATCH t=1019000 op=8 a=00000001 b=80000000 result expected=0 actual=1
+RESULT FAIL checks=1675 errors=161
+./tb_common.svh:15: $finish called at 1675000 (1ps)
+=== RTL4-004 | REPAIRED | PASS
+CH04/rtl/edurv32_shift_compare.sv:9: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_shift_compare.sv:8: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=1675
+./tb_common.svh:15: $finish called at 1675000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: Carry dependency broken at bit 16 | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- {1'b0, a_i} + {1'b0, b_effective} + 33'(subtract)
++ {{1'b0, a_i[31:16]} + {1'b0, b_effective[31:16]}, a_i[15:0] + b_effective[15:0] + 16'(subtract)}
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=13000 op=0 a=00000001 b=7fffffff result expected=80000000 actual=7fff0000
+MISMATCH t=13000 op=0 a=00000001 b=7fffffff {zero,negative,carry,overflow,illegal} expected=a actual=0
+MISMATCH t=16000 op=0 a=00000001 b=ffffffff result expected=0 actual=ffff0000
+MISMATCH t=16000 op=0 a=00000001 b=ffffffff {zero,negative,carry,overflow,illegal} expected=14 actual=8
+MISMATCH t=22000 op=0 a=00000002 b=7fffffff result expected=80000001 actual=7fff0001
+RESULT FAIL checks=10736 errors=362
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: Subtract without +1 | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- 33'(subtract)
++ 33'(1'b0)
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=336000 op=1 a=00000000 b=00000000 result expected=0 actual=ffffffff
+MISMATCH t=336000 op=1 a=00000000 b=00000000 {zero,negative,carry,overflow,illegal} expected=14 actual=8
+MISMATCH t=337000 op=1 a=00000000 b=00000001 result expected=ffffffff actual=fffffffe
+MISMATCH t=338000 op=1 a=00000000 b=00000002 result expected=fffffffe actual=fffffffd
+MISMATCH t=339000 op=1 a=00000000 b=7fffffff result expected=80000001 actual=80000000
+RESULT FAIL checks=10736 errors=353
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: Carry used as overflow | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- overflow_o = add_overflow
++ overflow_o = arithmetic[32]
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:34: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=13000 op=0 a=00000001 b=7fffffff {zero,negative,carry,overflow,illegal} expected=a actual=8
+MISMATCH t=16000 op=0 a=00000001 b=ffffffff {zero,negative,carry,overflow,illegal} expected=14 actual=16
+MISMATCH t=22000 op=0 a=00000002 b=7fffffff {zero,negative,carry,overflow,illegal} expected=a actual=8
+MISMATCH t=24000 op=0 a=00000002 b=fffffffe {zero,negative,carry,overflow,illegal} expected=14 actual=16
+MISMATCH t=25000 op=0 a=00000002 b=ffffffff {zero,negative,carry,overflow,illegal} expected=4 actual=6
+RESULT FAIL checks=10736 errors=144
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: SLT compares unsigned | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- $signed(a_i) < $signed(b_i)
++ a_i < b_i
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=2685000 op=8 a=00000000 b=80000000 result expected=0 actual=1
+MISMATCH t=2685000 op=8 a=00000000 b=80000000 {zero,negative,carry,overflow,illegal} expected=10 actual=0
+MISMATCH t=2686000 op=8 a=00000000 b=fffffffe result expected=0 actual=1
+MISMATCH t=2686000 op=8 a=00000000 b=fffffffe {zero,negative,carry,overflow,illegal} expected=10 actual=0
+MISMATCH t=2687000 op=8 a=00000000 b=ffffffff result expected=0 actual=1
+RESULT FAIL checks=10736 errors=322
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: SRA implemented as SRL | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- $signed(a_i) >>> b_i[4:0]
++ a_i >> b_i[4:0]
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=2383000 op=7 a=80000000 b=00000001 result expected=c0000000 actual=40000000
+MISMATCH t=2383000 op=7 a=80000000 b=00000001 {zero,negative,carry,overflow,illegal} expected=8 actual=0
+MISMATCH t=2384000 op=7 a=80000000 b=00000002 result expected=e0000000 actual=20000000
+MISMATCH t=2384000 op=7 a=80000000 b=00000002 {zero,negative,carry,overflow,illegal} expected=8 actual=0
+MISMATCH t=2385000 op=7 a=80000000 b=7fffffff result expected=ffffffff actual=1
+RESULT FAIL checks=10736 errors=292
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: SLL uses six shift bits | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- a_i << b_i[4:0]
++ a_i << b_i[5:0]
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=1688000 op=5 a=00000001 b=7fffffff result expected=80000000 actual=0
+MISMATCH t=1688000 op=5 a=00000001 b=7fffffff {zero,negative,carry,overflow,illegal} expected=8 actual=10
+MISMATCH t=1690000 op=5 a=00000001 b=fffffffe result expected=40000000 actual=0
+MISMATCH t=1690000 op=5 a=00000001 b=fffffffe {zero,negative,carry,overflow,illegal} expected=0 actual=10
+MISMATCH t=1691000 op=5 a=00000001 b=ffffffff result expected=80000000 actual=0
+RESULT FAIL checks=10736 errors=292
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: OR code mapped to AND | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- result_o = a_i | b_i
++ result_o = a_i & b_i
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+MISMATCH t=1007000 op=3 a=00000000 b=00000001 result expected=1 actual=0
+MISMATCH t=1007000 op=3 a=00000000 b=00000001 {zero,negative,carry,overflow,illegal} expected=0 actual=10
+MISMATCH t=1008000 op=3 a=00000000 b=00000002 result expected=2 actual=0
+MISMATCH t=1008000 op=3 a=00000000 b=00000002 {zero,negative,carry,overflow,illegal} expected=0 actual=10
+MISMATCH t=1009000 op=3 a=00000000 b=7fffffff result expected=7fffffff actual=0
+RESULT FAIL checks=10736 errors=513
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+=== RTL4-005 ALU | REPAIRED | PASS
+CH04/rtl/edurv32_alu.sv:32: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:33: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:37: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:38: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:44: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:45: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:30: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+RESULT PASS checks=10736
+./tb_common.svh:15: $finish called at 5360000 (1ps)
+
+=== RTL4-005 ALU | DEFECT: Illegal default removed (assertion run) | FAIL (expected FAIL)
+--- CH04/rtl/edurv32_alu.sv
+- default:  illegal_o = 1'b1
++ default:  result_o = arithmetic[31:0]
+[3350000] %Error: alu_sva.sv:5: Assertion failed in tb_edurv32_alu.dut.u_sva.a_illegal: 'assert' failed.
+%Error: CH04/sva/alu_sva.sv:5: Verilog $stop
+Aborting...
+=== RTL4-005 ALU | REPAIRED | PASS
+RESULT PASS checks=10736
+- tb_common.svh:15: Verilog $finish

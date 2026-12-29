@@ -8,7 +8,7 @@
 | Work packages | PR-D1.00 to PR-D1.06 |
 | Date | 29 December 2026 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Chapters in this report | CH00, CH01, CH02, CH03 |
+| Chapters in this report | CH00, CH01, CH02, CH03, CH04 |
 
 ## Status
 
@@ -18,7 +18,7 @@
 | PR-D1.01 | 1. Bits Become Hardware | 8 of 8 | PASS | 8 of 8 | OPEN |
 | PR-D1.02 | 2. Combinational Logic | 10 of 10 | PASS | 8 of 8 | OPEN |
 | PR-D1.03 | 3. Sequential Logic | 16 of 16 | PASS | 16 of 16 | OPEN |
-| PR-D1.04 | 4. Arithmetic Logic Unit | 0 of 13 | NOT RUN | - | NOT RUN |
+| PR-D1.04 | 4. Arithmetic Logic Unit | 13 of 13 | PASS | 14 of 14 | OPEN |
 | PR-D1.05 | 5. Register File | 0 of 13 | NOT RUN | - | NOT RUN |
 | PR-D1.06 | 6. Instruction Encoding and Decode | 0 of 14 | NOT RUN | - | NOT RUN |
 

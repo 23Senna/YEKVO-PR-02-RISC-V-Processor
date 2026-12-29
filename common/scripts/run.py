@@ -18,6 +18,8 @@ def sh(cmd, cwd, timeout=240):
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
+def pairs(mu): return list(zip(mu["old"], mu["new"])) if isinstance(mu["old"], (list, tuple)) else [(mu["old"], mu["new"])]
+
 def workdir(ch, t, mutant=None):
     d = Path(tempfile.mkdtemp(prefix="ed_"))
     for f in t["src"] + t["tb"] + t.get("sva", []):
@@ -27,9 +29,11 @@ def workdir(ch, t, mutant=None):
     if v.exists(): os.symlink(v, d / "vec")
     if mutant:
         p = d / mutant["file"]; s = p.read_text()
-        n = s.count(mutant["old"])
-        if n != 1: raise SystemExit(f"{t['id']} mutant {mutant['name']}: pattern found {n} times")
-        p.write_text(s.replace(mutant["old"], mutant["new"]))
+        for old, new in pairs(mutant):
+            n = s.count(old)
+            if n != 1: raise SystemExit(f"{t['id']} mutant {mutant['name']}: pattern found {n} times")
+            s = s.replace(old, new)
+        p.write_text(s)
     return d
 
 def simulate(ch, t, tool, mutant=None, keep=None):
@@ -106,13 +110,13 @@ def run_chapter(ch):
             bad, good = f.result(); base = all(r[2] == "PASS" for r in rows if r[0] == t["id"])
             ok = base and bad["verdict"] == "FAIL" and good["verdict"] == "PASS"
             drows.append((t["id"], mu["name"], "PASS" if base else "FAIL", bad["verdict"], good["verdict"], first_div(bad["log"]), "DETECTED" if ok else "NOT DETECTED"))
-            log.append(f"=== {t['id']} | DEFECT: {mu['name']} | {bad['verdict']} (expected FAIL)\n--- {mu['file']}\n- {mu['old']}\n+ {mu['new']}\n{bad['log']}\n"
+            log.append(f"=== {t['id']} | DEFECT: {mu['name']} | {bad['verdict']} (expected FAIL)\n--- {mu['file']}\n" + "".join(f"- {a}\n+ {b}\n" for a, b in pairs(mu)) + f"{bad['log']}\n"
                        f"=== {t['id']} | REPAIRED | {good['verdict']}\n{good['log']}\n")
     files = sorted({f for t in m.TESTS for f in t["src"] + t["tb"] + t.get("sva", [])})
     ver = [sh(["iverilog", "-V"], ROOT)[1].splitlines()[0], sh(["verilator", "--version"], ROOT)[1].strip(), sh(["yosys", "-V"], ROOT)[1].strip()]
     bad = [r for r in rows if r[2] != "PASS"] + [r for r in drows if r[6] != "DETECTED"]
     g = ["git", "-c", "safe.directory=*"]; rev = sh(g + ["rev-parse", "--short", "HEAD"], ROOT)[1].strip()
-    dirty = sh(g + ["status", "--porcelain", ch, "common/scripts/run.py", "common/tb"], ROOT)[1].strip()
+    dirty = sh(g + ["status", "--porcelain", *(f"{ch}/{x}" for x in ("rtl", "tb", "sva", "model", "tests.py")), "common/scripts/run.py", "common/tb"], ROOT)[1].strip()
     head = [f"# {ch} regression", f"source revision: {rev}{' with uncommitted changes' if dirty else ''}", f"command: python3 common/scripts/run.py {ch}", *ver, f"seed: {getattr(m, 'SEED', 'not used')}",
             f"clean checks: {len(rows)}, defects: {len(drows)}, unexpected results: {len(bad)}", ""]
     (ev / "regression.log").write_text("\n".join(head) + "\n" + "\n".join(log))

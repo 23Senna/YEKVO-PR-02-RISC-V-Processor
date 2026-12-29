@@ -1,0 +1,15 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL4-001,Carry ignores the incoming carry,PASS,FAIL,PASS,"MISMATCH t=4000 a=0 b=1 carry=1 {carry,sum} expected=2 actual=0",DETECTED
+RTL4-002,Carry chain cut into bit 2,PASS,FAIL,PASS,"MISMATCH t=260000 4-bit a=1 b=3 carry=0 {carry,sum} expected=4 actual=0",DETECTED
+RTL4-003,Subtract without +1,PASS,FAIL,PASS,"MISMATCH t=257000 4-bit subtract=1 a=0 b=0 {carry,overflow,result} expected=20 actual=f",DETECTED
+RTL4-003,Carry used as overflow,PASS,FAIL,PASS,"MISMATCH t=24000 4-bit subtract=0 a=1 b=7 {carry,overflow,result} expected=18 actual=8",DETECTED
+RTL4-004,SRA fills with zero,PASS,FAIL,PASS,MISMATCH t=708000 op=7 a=80000000 b=00000001 result expected=c0000000 actual=40000000,DETECTED
+RTL4-004,SLT compares unsigned,PASS,FAIL,PASS,MISMATCH t=1010000 op=8 a=00000000 b=80000000 result expected=0 actual=1,DETECTED
+RTL4-005 ALU,Carry dependency broken at bit 16,PASS,FAIL,PASS,MISMATCH t=13000 op=0 a=00000001 b=7fffffff result expected=80000000 actual=7fff0000,DETECTED
+RTL4-005 ALU,Subtract without +1,PASS,FAIL,PASS,MISMATCH t=336000 op=1 a=00000000 b=00000000 result expected=0 actual=ffffffff,DETECTED
+RTL4-005 ALU,Carry used as overflow,PASS,FAIL,PASS,"MISMATCH t=13000 op=0 a=00000001 b=7fffffff {zero,negative,carry,overflow,illegal} expected=a actual=8",DETECTED
+RTL4-005 ALU,SLT compares unsigned,PASS,FAIL,PASS,MISMATCH t=2685000 op=8 a=00000000 b=80000000 result expected=0 actual=1,DETECTED
+RTL4-005 ALU,SRA implemented as SRL,PASS,FAIL,PASS,MISMATCH t=2383000 op=7 a=80000000 b=00000001 result expected=c0000000 actual=40000000,DETECTED
+RTL4-005 ALU,SLL uses six shift bits,PASS,FAIL,PASS,MISMATCH t=1688000 op=5 a=00000001 b=7fffffff result expected=80000000 actual=0,DETECTED
+RTL4-005 ALU,OR code mapped to AND,PASS,FAIL,PASS,MISMATCH t=1007000 op=3 a=00000000 b=00000001 result expected=1 actual=0,DETECTED
+RTL4-005 ALU,Illegal default removed (assertion run),PASS,FAIL,PASS,[3350000] %Error: alu_sva.sv:5: Assertion failed in tb_edurv32_alu.dut.u_sva.a_illegal: 'assert' failed.,DETECTED

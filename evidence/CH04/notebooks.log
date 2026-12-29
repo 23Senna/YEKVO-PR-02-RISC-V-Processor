@@ -1,0 +1,74 @@
+=== ISA4 | PASS
+SLT 1 SLTU 0
+shift amount 1
+A=80000001 {'SLL': '00000002', 'SRL': '40000000', 'SRA': 'C0000000'}
+A=0000000F {'SLL': '0000001E', 'SRL': '00000007', 'SRA': '00000007'}
+ADD  A=00000005 B=00000007 -> 0000000C zero=0 negative=0 carry=0 overflow=0 illegal=0
+SUB  A=0000000C B=00000002 -> 0000000A zero=0 negative=0 carry=1 overflow=0 illegal=0
+XOR  A=0000000A B=FFFFFFFF -> FFFFFFF5 zero=0 negative=1 carry=0 overflow=0 illegal=0
+SLTU A=FFFFFFF5 B=00000010 -> 00000000 zero=1 negative=0 carry=0 overflow=0 illegal=0
+
+=== NB4-001 | PASS
+width  pairs  carry  borrow  add overflow  sub overflow
+    2     16      6       6             4             4
+    3     64     28      28            16            16
+    4    256    120     120            64            64
+    5   1024    496     496           256           256
+    6   4096   2016    2016          1024          1024
+    7  16384   8128    8128          4096          4096
+    8  65536  32640   32640         16384         16384
+15 + 1: integer 16, stored 0, carry 1, overflow 0
+7 + 1: integer 8, stored 8, carry 0, overflow 1
+0 - 1: integer -1, stored 15, carry 0, overflow 0
+8 - 1: integer 7, stored 7, carry 1, overflow 1
+
+=== NB4-002 | PASS
+ADD FFFFFFFF,00000001 -> {'result': '00000000', 'zero': 1, 'negative': 0, 'carry': 1, 'overflow': 0, 'illegal': 0}
+ADD 7FFFFFFF,00000001 -> {'result': '80000000', 'zero': 0, 'negative': 1, 'carry': 0, 'overflow': 1, 'illegal': 0}
+SUB 80000000,00000001 -> {'result': '7FFFFFFF', 'zero': 0, 'negative': 0, 'carry': 1, 'overflow': 1, 'illegal': 0}
+SUB 00000000,00000001 -> {'result': 'FFFFFFFF', 'zero': 0, 'negative': 1, 'carry': 0, 'overflow': 0, 'illegal': 0}
+0 ADD      80000008 illegal=0
+1 SUB      80000002 illegal=0
+2 AND      00000001 illegal=0
+3 OR       80000007 illegal=0
+4 XOR      80000006 illegal=0
+5 SLL      00000028 illegal=0
+6 SRL      10000000 illegal=0
+7 SRA      F0000000 illegal=0
+8 SLT      00000001 illegal=0
+9 SLTU     00000000 illegal=0
+A illegal  00000000 illegal=1
+B illegal  00000000 illegal=1
+C illegal  00000000 illegal=1
+D illegal  00000000 illegal=1
+E illegal  00000000 illegal=1
+F illegal  00000000 illegal=1
+
+=== NB4-003 | PASS
+correct chain: 0 mismatches in 256
+mismatches: 96 | first: a=1 b=3
+by low two bits (a, b): {(1, 3): 16, (2, 2): 16, (2, 3): 16, (3, 1): 16, (3, 2): 16, (3, 3): 16}
+error size (correct - broken): Counter({4: 96})
+
+=== NB4-004 | PASS
+carry=0 overflow=0: 108 pairs, example 4+2=6 (signed 4+2=6)
+carry=0 overflow=1:  28 pairs, example 5+7=12 (signed 5+7=-4)
+carry=1 overflow=0:  84 pairs, example 12+6=2 (signed -4+6=2)
+carry=1 overflow=1:  36 pairs, example 10+11=5 (signed -6+-5=5)
+rows a = 0..15, columns b = 0..15   . none   c carry   v overflow   B both
+ 0  . . . . . . . . . . . . . . . .
+ 1  . . . . . . . v . . . . . . . c
+ 2  . . . . . . v v . . . . . . c c
+ 3  . . . . . v v v . . . . . c c c
+ 4  . . . . v v v v . . . . c c c c
+ 5  . . . v v v v v . . . c c c c c
+ 6  . . v v v v v v . . c c c c c c
+ 7  . v v v v v v v . c c c c c c c
+ 8  . . . . . . . . B B B B B B B B
+ 9  . . . . . . . c B B B B B B B c
+10  . . . . . . c c B B B B B B c c
+11  . . . . . c c c B B B B B c c c
+12  . . . . c c c c B B B B c c c c
+13  . . . c c c c c B B B c c c c c
+14  . . c c c c c c B B c c c c c c
+15  . c c c c c c c B c c c c c c c
