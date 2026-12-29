@@ -42,7 +42,7 @@ Full log: evidence/DAY1/clean_reproduction.log.
 | Accept or change the eight decision records | Participant |
 | Review and reproduction by a second person | Peer |
 | Reset style: Chapter 3 uses synchronous active-high, Chapter 7 uses asynchronous active-low | Decision before Day 2 integration |
-| FPGA board for Day 3 | Participant |
+| FPGA board for Day 4 (Chapter 18) | Participant |
 
 ## What Day 1 does not prove
 

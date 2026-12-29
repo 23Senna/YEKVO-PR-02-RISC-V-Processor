@@ -6,7 +6,7 @@
 |---|---|
 | Participant | PR-02 Bramantio |
 | Work packages | PR-D1.00 to PR-D1.06 |
-| Date | 29 December 2026 |
+| Date | 30 December 2026 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
 | Chapters in this report | CH00, CH01, CH02, CH03, CH04, CH05, CH06 |
 
