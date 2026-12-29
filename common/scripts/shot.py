@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Real screenshots from a virtual display.
   shot.py term OUT.png "command"            run the command in xterm and capture the window
-  shot.py wave OUT.png FILE.vcd sig1,sig2   open the VCD in GTKWave with these signals and capture it"""
+  shot.py wave OUT.png FILE.vcd sig1,sig2   open the VCD in GTKWave with these signals and capture it.
+                                            optional: t0:t1 (VCD units) and marker time"""
 import os, re, subprocess, sys, tempfile, time
 from PIL import Image, ImageGrab, ImageChops
 kind, out = sys.argv[1:3]; disp = f":{100 + os.getpid() % 800}"
-W, H = (1000, 760) if kind == "term" else (1280, 560)
+W, H = (1000, 760) if kind == "term" else (1280, 120 + 21 * (sys.argv[4].count(",") + 1))
 xs = subprocess.Popen(["Xvfb", disp, "-screen", "0", f"{W}x{H}x24"], stderr=subprocess.DEVNULL); time.sleep(1)
 env = dict(os.environ, DISPLAY=disp, GDK_BACKEND="x11"); env.pop("WAYLAND_DISPLAY", None)
 if kind == "term":
@@ -26,8 +27,8 @@ else:
             q = l.split(); rng = q[5] if q[5] != "$end" else ""; names[".".join(scope + [q[4]])] = rng
     end = int(re.findall(r"^#(\d+)", txt, re.M)[-1]); import math
     t0, t1 = (int(x) for x in sys.argv[5].split(":")) if len(sys.argv) > 5 else (0, end)
-    save = tempfile.mktemp(suffix=".gtkw"); zoom = -math.log2(max(1, (t1 - t0)) / 950)
-    L = [f'[dumpfile] "{os.path.abspath(vcd)}"', f"[timestart] {t0}", "[size] 1280 560", "[pos] 0 0", f"*{zoom:.6f} {t0}" + " -1" * 26, "[signals_width] 230", "[sst_expanded] 0"]
+    save = tempfile.mktemp(suffix=".gtkw"); zoom = -math.log2(max(1, (t1 - t0)) / 4.7); mark = sys.argv[6] if len(sys.argv) > 6 else "-1"
+    L = [f'[dumpfile] "{os.path.abspath(vcd)}"', f"[timestart] {t0}", f"[size] {W} {H}", "[pos] 0 0", f"*{zoom:.6f} {mark}" + " -1" * 26, "[signals_width] 230", "[sst_expanded] 0"]
     for s in sigs:
         full = next((n for n in names if n == s or n.endswith("." + s)), None)
         if full: L += ["@22" if ":" in names[full] else "@28", full + names[full]]

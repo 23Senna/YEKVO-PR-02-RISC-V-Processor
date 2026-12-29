@@ -40,7 +40,7 @@ def simulate(ch, t, tool, mutant=None, keep=None):
             cmd = ["iverilog", "-g2012", "-I.", "-s", t["top"], "-o", "simv", "-c", "f.cmd"]
             rc, out = sh(cmd, d); run = ["vvp", "simv", "+VCD"]
         else:
-            cmd = ["verilator", "--binary", "--timing", "--assert", "--trace-vcd", "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint",
+            cmd = ["verilator", "--binary", "--timing", "--assert", "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint",
                    "-Wno-style", "-I.", "--top-module", t["top"], "-o", "simv"] + t["src"] + t.get("sva", []) + t["tb"]
             rc, out = sh(cmd, d); run = ["./obj_dir/simv"]
             if rc == 0: out = ""

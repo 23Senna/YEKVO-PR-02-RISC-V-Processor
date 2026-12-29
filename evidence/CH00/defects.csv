@@ -1,0 +1,2 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+CH00 AND gate,AND replaced by OR,PASS,FAIL,PASS,ERROR: CH00/tb/and_gate_tb.sv:14: FAIL a=0 b=1 y=1 expected=0,DETECTED

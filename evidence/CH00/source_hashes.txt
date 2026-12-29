@@ -1,0 +1,2 @@
+89cfbedbddd33720692b725fb49904d855c8b7ed2e6abc738490e8b27b92f7e2  CH00/rtl/and_gate.sv
+037ec531969aa327fc54bfd9a2a6ab3be7c7c38f2881298096db98f8f9b864bc  CH00/tb/and_gate_tb.sv
