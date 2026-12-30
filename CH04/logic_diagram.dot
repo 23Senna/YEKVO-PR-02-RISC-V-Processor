@@ -1,0 +1,6 @@
+digraph g { rankdir=LR; nodesep=0.22; fontname="Liberation Serif"; node [shape=box fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12]; ranksep=0.55;
+  a [shape=plaintext label="a_i [31:0]"]; b [shape=plaintext label="b_i [31:0]"]; op [shape=plaintext label="operation_i [3:0]"];
+  s [label="Is it SUB?"]; x [label="XOR\n(invert b for SUB)"]; add [label="33-bit adder"]; ov [label="Overflow logic"]; lg [label="AND, OR, XOR"]; sh [label="SLL, SRL, SRA\n(amount b[4:0])"]; cmp [label="SLT, SLTU"];
+  mux [label="Result\nselection" height=3]; z [label="Result = 0?"]; r [shape=plaintext label="result_o [31:0]"]; zo [shape=plaintext label="zero_o"]; n [shape=plaintext label="negative_o"]; f [shape=plaintext label="carry_o\noverflow_o\nillegal_o"];
+  op -> s; s -> x [label="subtract"]; b -> x; x -> add; a -> add; s -> add [label="carry in"]; add -> ov [label="sum bit 31"]; a -> ov; b -> ov; a -> lg; b -> lg; a -> sh; b -> sh; a -> cmp; b -> cmp;
+  add -> mux [label="sum, carry"]; ov -> mux; lg -> mux; sh -> mux; cmp -> mux; op -> mux [label="select" style=dashed]; mux -> r; mux -> z; z -> zo; mux -> n [label="bit 31"]; mux -> f; }

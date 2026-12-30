@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.22; fontname="Liberation Serif"; node [shape=box fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12];
+  a [shape=plaintext label="a_i"]; b [shape=plaintext label="b_i"]; g [label="AND gate\n(RTL)" height=0.8]; m [label="Reference model\n(Python)" height=0.8]; c [label="Compare\nin testbench" height=0.8]; r [shape=plaintext label="PASS or FAIL"];
+  a -> g; b -> g; a -> m [style=dashed]; b -> m [style=dashed]; g -> c [label="y_o"]; m -> c [label="expected" style=dashed]; c -> r; }

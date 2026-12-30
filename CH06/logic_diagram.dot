@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.22; fontname="Liberation Serif"; node [shape=box fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12];
+  w [shape=plaintext label="instruction_i\n[31:0]"]; f [label="Field\nextractor" height=1.4]; d [label="ALU decoder"]; rf [label="Register file\n(Chapter 5)" height=1]; alu [label="ALU\n(Chapter 4)" height=1]; r [shape=plaintext label="result_o"]; rd [shape=plaintext label="rd_o (information only)"]; v [shape=plaintext label="valid_o, illegal_o,\noperand_b_is_imm_o"];
+  k [shape=plaintext label="imm_kind_i"]; im [label="Immediate\ngenerator"]; io [shape=plaintext label="imm_o (tested alone,\nnot connected to the ALU yet)"];
+  w -> f; f -> d [label="opcode, funct3, funct7"]; f -> rf [label="rs1, rs2"]; f -> rd; d -> alu [label="ALU code"]; rf -> alu [label="rs1 data"]; rf -> alu [label="rs2 data"]; alu -> r; d -> v; w -> im [style=dashed]; k -> im; im -> io; }
