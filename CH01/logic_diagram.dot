@@ -1,4 +1,4 @@
-digraph g { rankdir=LR; nodesep=0.22; fontname="Liberation Serif"; node [shape=box fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12];
+digraph g { rankdir=LR; nodesep=0.12; fontname="Liberation Serif"; node [shape=box height=0.32 fontname="Liberation Serif" fontsize=13]; edge [fontname="Liberation Serif" fontsize=12];
   a [shape=plaintext label="a_i"]; b [shape=plaintext label="b_i"];
   AND [width=0.9]; o_AND [shape=plaintext label="and_o"]; a -> AND; b -> AND; AND -> o_AND;
 OR [width=0.9]; o_OR [shape=plaintext label="or_o"]; a -> OR; b -> OR; OR -> o_OR;

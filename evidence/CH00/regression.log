@@ -1,10 +1,15 @@
 # CH00 regression
+source revision: 4980101
 command: python3 common/scripts/run.py CH00
 Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
 Verilator 5.054 2026-11-01 rev v5.054
 Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
 seed: not used
-clean checks: 4, defects: 1, unexpected results: 0
+clean checks: 8, defects: 2, unexpected results: 0
+
+$ python3 CH00/model/and_model.py
+model equals the hand table; 4 vectors, all input pairs
+[exit 0]
 
 === CH00 AND gate | simulation, icarus | PASS
 $ iverilog -g2012 -I. -s and_gate_tb -o simv -c f.cmd && vvp simv +VCD
@@ -12,7 +17,7 @@ PASS
 CH00/tb/and_gate_tb.sv:27: $finish called at 4000 (1ps)
 
 === CH00 AND gate | simulation, verilator | PASS
-$ verilator --binary --timing --assert --trace-vcd --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module and_gate_tb -o simv CH00/rtl/and_gate.sv CH00/tb/and_gate_tb.sv && ./obj_dir/simv
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module and_gate_tb -o simv CH00/rtl/and_gate.sv CH00/tb/and_gate_tb.sv && ./obj_dir/simv
 PASS
 - CH00/tb/and_gate_tb.sv:27: Verilog $finish
 
@@ -20,9 +25,42 @@ PASS
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module and_gate CH00/rtl/and_gate.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.031 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.017 s (elab=0.001, cvt=0.008, bld=0.000); cpu 0.015 s on 1 threads; allocated 23.172 MB
+- Verilator: Walltime 0.012 s (elab=0.000, cvt=0.006, bld=0.000); cpu 0.012 s on 1 threads; allocated 23.082 MB
 
 === CH00 AND gate | synthesis, yosys | PASS
+$ yosys -p "read_verilog -sv CH00/rtl/and_gate.sv; hierarchy -check -top and_gate; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
+7. Printing statistics.
+
+=== and_gate ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+        3 wire bits
+        3 public wires
+        3 public wire bits
+        3 ports
+        3 port bits
+        1 cells
+        1   $_AND_
+
+=== CH00 model check | simulation, icarus | PASS
+$ iverilog -g2012 -I. -s and_gate_model_tb -o simv -c f.cmd && vvp simv +VCD
+RESULT PASS checks=5
+./tb_common.svh:15: $finish called at 4000 (1ps)
+
+=== CH00 model check | simulation, verilator | PASS
+$ verilator --binary --timing --assert --timescale 1ns/1ps -Wno-fatal -Wno-lint -Wno-style -I. --top-module and_gate_model_tb -o simv CH00/rtl/and_gate.sv CH00/tb/and_gate_model_tb.sv && ./obj_dir/simv
+RESULT PASS checks=5
+- tb_common.svh:15: Verilog $finish
+
+=== CH00 model check | lint, verilator -Wall | PASS
+$ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module and_gate CH00/rtl/and_gate.sv
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
+- Verilator: Built from 0.031 MB sources in 3 modules, into 0.013 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.013 s (elab=0.000, cvt=0.004, bld=0.000); cpu 0.013 s on 1 threads; allocated 23.027 MB
+
+=== CH00 model check | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH00/rtl/and_gate.sv; hierarchy -check -top and_gate; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
 7. Printing statistics.
 
@@ -50,3 +88,15 @@ FATAL: CH00/tb/and_gate_tb.sv:15:
 === CH00 AND gate | REPAIRED | PASS
 PASS
 CH00/tb/and_gate_tb.sv:27: $finish called at 4000 (1ps)
+
+=== CH00 model check | DEFECT: AND replaced by OR | FAIL (expected FAIL)
+--- CH00/rtl/and_gate.sv
+- a_i & b_i
++ a_i | b_i
+MISMATCH t=2000 a=0 b=1 y expected=0 actual=1
+MISMATCH t=3000 a=1 b=0 y expected=0 actual=1
+RESULT FAIL checks=5 errors=2
+./tb_common.svh:15: $finish called at 4000 (1ps)
+=== CH00 model check | REPAIRED | PASS
+RESULT PASS checks=5
+./tb_common.svh:15: $finish called at 4000 (1ps)

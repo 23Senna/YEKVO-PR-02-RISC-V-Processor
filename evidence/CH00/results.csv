@@ -3,3 +3,7 @@ CH00 AND gate,"simulation, icarus",PASS,
 CH00 AND gate,"simulation, verilator",PASS,
 CH00 AND gate,"lint, verilator -Wall",PASS,0 warnings
 CH00 AND gate,"synthesis, yosys",PASS,"0 latches, 1 cells"
+CH00 model check,"simulation, icarus",PASS,checks=5
+CH00 model check,"simulation, verilator",PASS,checks=5
+CH00 model check,"lint, verilator -Wall",PASS,0 warnings
+CH00 model check,"synthesis, yosys",PASS,"0 latches, 1 cells"
