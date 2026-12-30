@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.15; node [shape=box height=0.4 fontname="Liberation Serif" fontsize=14]; edge [fontname="Liberation Serif" fontsize=13];
+  w [shape=plaintext label="word_i [31:0]"]; k [shape=plaintext label="mask_i [31:0]"]; n [label="AND, bit by bit"]; q [label="OR of all\n32 bits"]; mo [shape=plaintext label="masked_o [31:0]"]; z [shape=plaintext label="nonzero_o"];
+  w -> n; k -> n; n -> mo; n -> q; q -> z; }

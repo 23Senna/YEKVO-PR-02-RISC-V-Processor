@@ -14,18 +14,19 @@
 
 | WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |
 |---|---|---|---|---|---|
-| PR-D1.00 | 0. Reproducible baseline | No numbered exercises | PASS | 2 of 2 | OPEN |
+| PR-D1.00 | 0. Before We Build a Processor | No numbered exercises | PASS | 2 of 2 | OPEN |
 | PR-D1.01 | 1. Bits Become Hardware | 8 of 8 | PASS | 8 of 8 | OPEN |
-| PR-D1.02 | 2. Combinational Logic | 10 of 10 | PASS | 8 of 8 | OPEN |
-| PR-D1.03 | 3. Sequential Logic | 16 of 16 | PASS | 16 of 16 | OPEN |
-| PR-D1.04 | 4. Arithmetic Logic Unit | 13 of 13 | PASS | 14 of 14 | OPEN |
-| PR-D1.05 | 5. Register File | 13 of 13 | PASS | 14 of 14 | OPEN |
+| PR-D1.02 | 2. Combinational Logic: Building Paths Without Memory | 10 of 10 | PASS | 8 of 8 | OPEN |
+| PR-D1.03 | 3. Sequential Logic: Giving Hardware a Memory | 16 of 16 | PASS | 16 of 16 | OPEN |
+| PR-D1.04 | 4. Arithmetic Logic Unit: Where Instructions Become Computation | 13 of 13 | PASS | 14 of 14 | OPEN |
+| PR-D1.05 | 5. Register File: Giving the Processor Named Places to Remember | 13 of 13 | PASS | 14 of 14 | OPEN |
 | PR-D1.06 | 6. Instruction Encoding and Decode | 14 of 14 | PASS | 13 of 13 | OPEN |
 
 **Day 1 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Derive the components from their specifications and show a machine word activating the correct ALU operation.
 
 ## How to read this report
 
+- Section and exercise names are exactly those of the book, and each exercise is under the section that assigns it. Sections that are only for reading are not listed.
 - PASS means the declared tests passed. It does not mean timing, FPGA or ASIC proof.
 - PASS-FAIL-PASS means the clean design passed, a deliberate defect made the test fail, and the repaired design passed again.
 - Confidence checks are OPEN because only the participant can answer them.

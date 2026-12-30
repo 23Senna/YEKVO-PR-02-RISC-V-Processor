@@ -1,24 +1,27 @@
-# Bab 5 - Register File (PR-D1.05)
+# Bab 5: Register File: Giving the Processor Named Places to Remember (PR-D1.05)
 
-**Tujuan.** Membuat 32 register RV32I dengan register nol yang tetap, lalu menghubungkannya ke ALU Bab 4 tanpa mengubah ALU.
+## 5.1 When Computation Needs Architectural State
 
-## 5.1 Pekerjaan yang diselesaikan
+### 5.1.2 Notice and Predict: Two Operands Need Two Read Paths
 
-| Latihan | Pekerjaan | Hasil |
-|---|---|---|
-| NB5-001 | Model state register, 35 unit test | PASS |
-| NB5-002 | Garis waktu tabrakan baca-tulis | PASS |
-| NB5-003 | Scoreboard acak, 1.000 siklus | PASS |
-| NB5-004 | Urutan terpendek yang menemukan dua cacat | PASS |
-| RTL5-001 | Bank satu tulis, satu baca | PASS |
-| RTL5-002 | Dua port baca, semua 1.024 pasangan alamat | PASS |
-| RTL5-003 | Perlindungan x0 | PASS |
-| RTL5-004 | Register file lengkap, 43 siklus terarah dan 1.000 siklus acak | PASS |
-| RTL5-005 | Register file dengan ALU, 661 siklus | PASS |
-| ISA5-001 sampai 004 | Pemilihan register, x0, jejak, jembatan ke decode | PASS |
-| Mini-project | Register-ALU Slice yang terverifikasi | PASS |
+**Jawaban.**
 
-## 5.2 Kontrak dan diagram logika
+| Pengamatan | Yang diperlukan |
+|---|---|
+| Satu operasi ALU memiliki dua operand sumber | 2 port baca |
+| Satu instruksi menghasilkan paling banyak satu hasil | 1 port tulis |
+| Ada 32 register | 5 bit alamat |
+| x0 selalu nol | Pembacaan menghasilkan 0 dan penulisan diabaikan |
+
+## 5.2 The RV32I Architectural Register Contract
+
+### 5.2.1 Detailed Architecture of the EduRV-32 Register File
+
+![Diagram logika: register file terhubung ke ALU](evidence/CH05/captures/logic_diagram.png)
+
+## 5.4 Same-Address Read/Write Behavior Must Be Explicit
+
+### 5.4.1 Compact Hardware Design Specification for the Register File
 
 | Aturan | Nilai |
 |---|---|
@@ -29,24 +32,192 @@
 | Baca dan tulis pada alamat sama | Nilai lama sebelum tepi clock, nilai baru sesudahnya |
 | Reset | Tidak ada; x1 sampai x31 tidak diketahui sampai ditulis |
 
-![Diagram logika: register file terhubung ke ALU](evidence/CH05/captures/logic_diagram.png)
+Semua 12 kebutuhan beserta pengujian dan assertion: requirements/hds/HDS-CH05.md.
 
-## 5.3 Uji x0 dan tabrakan baca-tulis
+## 5.6 A Self-Checking Register-File Testbench
+
+### 5.6.1 Assertions and Invariants
+
+| Assertion | Aturan |
+|---|---|
+| a_x0_port1, a_x0_port2 | x0 terbaca 0 di kedua port |
+| a_same | Alamat yang sama menghasilkan data yang sama |
+| a_write | Nilai yang ditulis terlihat setelah tepi clock |
+| a_hold | Tanpa penulisan, tidak ada perubahan |
+| a_known | Kontrol dan alamat bernilai jelas |
+
+### 5.6.2 Functional Coverage Describes Verification-Space Visitation
+
+{{csv evidence/CH05/regfile_coverage.csv}}
+
+## 5.7 Defect Injection: Prove the Verification Can Fail
+
+Keenam cacat yang diminta buku disuntikkan ke register file lengkap.
+
+{{csv evidence/CH05/defects.csv|defect,before,with_defect,repaired|exercise=RTL5-004}}
+
+| Catatan akar masalah | x0 sebagai penyimpanan biasa |
+|---|---|
+| Teramati | x0 menghasilkan DEADBEEF |
+| Seharusnya | x0 menghasilkan 0 |
+| Pemicu | Penulisan ke alamat 0 |
+| Kebutuhan yang dilanggar | HDS-RF-003, HDS-RF-004 |
+| Perbaikan | Tahan penulisan ke alamat 0 dan paksa nol saat dibaca |
+| Regresi | Pengujian terarah, acak, assertion, cacat, dan ALU: PASS |
+
+### 5.7.1 The Register File as an Evidence-Backed IP Release Object
+
+CH05/ip_manifest.md mencantumkan kebutuhan, HDS, keputusan, RTL, pengujian, assertion, model, hash, cacat, status sintesis, dan batasan.
+
+### 5.7.2 Integration with the Frozen Chapter 4 ALU
+
+Dengan x5 = 7 dan x12 = 11, ADD menghasilkan rs1 = 7, rs2 = 11, dan hasil 18. File ALU CH04/rtl/edurv32_alu.sv tidak diubah.
+
+## 5.8 A New Combinational Path Appears
+
+Alamat baca, pemilihan register, dan ALU sekarang membentuk satu jalur kombinasional, sehingga delay-nya bertambah. Tidak ada tool timing yang dijalankan.
+
+### 5.8.1 Notebook Exercise Track
+
+#### NB5-001: Architectural Register-State Model
+
+**Hasil: PASS.** Semua 32 indeks diperiksa dan 35 unit test lulus. x0 selalu terbaca 0 dan tidak pernah disimpan. Membaca x5 di kedua port menghasilkan nilai yang sama.
+
+#### NB5-002: Collision Timeline
+
+**Hasil: PASS.**
+
+| Siklus | Alamat | we | Lama | Data tulis | Baca sebelum tepi | Baca setelah tepi |
+|---|---|---|---|---|---|---|
+| 0 | x5 | 1 | 7 | 9 | 7 | 9 |
+| 1 | x5 | 0 | 9 | 33 | 9 | 9 |
+| 2 | x5 | 1 | 9 | 12 | 9 | 12 |
+
+#### NB5-003: Random State Scoreboard
+
+**Hasil: PASS.** Seed 20261229.
+
+| Desain | Hasil |
+|---|---|
+| Benar | Tidak ada perbedaan dalam 1.000 siklus |
+| Write enable diabaikan | Perbedaan pertama pada siklus 9, alamat x9 dan x24: seharusnya CCA39C3D, hasilnya FAB9EE13 |
+
+#### NB5-004: Mutation Explorer
+
+**Hasil: PASS.**
+
+| Cacat | Urutan terpendek | Seharusnya | Yang cacat |
+|---|---|---|---|
+| x0 dapat ditulis | Tulis 1 ke x0, baca x0 dan x0 | 0, 0 | 1, 1 |
+| Port 2 memakai alamat port 1 | Tulis 1 ke x1, baca x0 dan x1 | 0, 1 | 0, 0 |
+
+### 5.8.2 RTL Exercise Track
+
+Perintah: `python3 common/scripts/run.py CH05`. Seed: 20261229.
+
+![Regresi Bab 5](evidence/CH05/captures/regression.png)
+
+#### RTL5-001: One-write, one-read state bank
+
+**Hasil: PASS.** 128 pemeriksaan tepi tulis dan write enable.
+
+Cacat yang disengaja, lalu diperbaiki:
+
+{{csv evidence/CH05/defects.csv|defect,before,with_defect,repaired|exercise=RTL5-001}}
+
+![Write enable diabaikan: penulisan yang dinonaktifkan mengubah register](evidence/CH05/waves/RTL5-001_defect1.png)
+
+#### RTL5-002: Two-read-port register file
+
+**Hasil: PASS.** Semua 1.024 pasangan alamat, termasuk alamat yang sama.
+
+Cacat yang disengaja, lalu diperbaiki:
+
+{{csv evidence/CH05/defects.csv|defect,before,with_defect,repaired|exercise=RTL5-002}}
+
+![Port 2 memakai alamat port 1](evidence/CH05/waves/RTL5-002_defect1.png)
+
+#### RTL5-003: Architectural x0 protection
+
+**Hasil: PASS.** 82 pemeriksaan.
 
 | Pengujian | Prediksi | Pengamatan |
 |---|---|---|
-| Tulis DEADBEEF ke x0, baca kedua port | 0 dan 0 | Sama |
-| x5 = 7, tulis 9 sambil membaca | 7 sebelum, 9 sesudah | Sama |
+| Tulis DEADBEEF ke x0, baca kedua port | 0 dan 0 | 0 dan 0 |
+
+Cacat yang disengaja, lalu diperbaiki:
+
+{{csv evidence/CH05/defects.csv|defect,before,with_defect,repaired|exercise=RTL5-003}}
+
+![x0 dapat ditulis: x0 tidak nol](evidence/CH05/waves/RTL5-003_defect1.png)
+
+#### RTL5-004: Complete Chapter 5 register file
+
+**Hasil: PASS.** 43 siklus terarah dan 1.000 siklus acak dibandingkan dengan model. Keenam cacat tercantum di 5.7. Sebanyak 60 siklus pertama ada di evidence/CH05/regfile_trace.csv.
+
+| Pengujian | Prediksi | Pengamatan |
+|---|---|---|
+| x5 = 7, tulis 9 sambil membaca x5 | 7 sebelum, 9 sesudah | Sama |
 | Penulisan dinonaktifkan | Nilai tetap | Sama |
-| Alamat baca tidak diketahui | Data tidak diketahui, bukan nol | Sama (simulator four-state) |
+| Alamat baca tidak diketahui | Data tidak diketahui, bukan nol | Sama (hanya Icarus, four-state) |
 
-## 5.4 Jejak baca dan tulis
+![Tangkapan GTKWave, jejak baca dan tulis: tulis, tulis dinonaktifkan, tulis ke x0, dan tabrakan alamat sama](evidence/CH05/captures/gtkwave_regfile.png)
 
-![Tangkapan GTKWave: tulis, tulis dinonaktifkan, tulis ke x0, dan tabrakan alamat sama](evidence/CH05/captures/gtkwave_regfile.png)
+![Perilaku tabrakan yang salah: nilai baru muncul sebelum tepi clock](evidence/CH05/waves/RTL5-004_defect1.png)
 
-Sebanyak 60 siklus pertama tercantum di evidence/CH05/regfile_trace.csv.
+#### RTL5-005: Register-file/ALU integration slice
 
-## 5.5 Integrasi dengan ALU
+**Hasil: PASS.** 661 siklus dengan ADD, SUB, logika, geser, perbandingan, x0, dan kode ilegal.
+
+Cacat yang disengaja, lalu diperbaiki:
+
+{{csv evidence/CH05/defects.csv|defect,before,with_defect,repaired|exercise=RTL5-005 Slice}}
+
+![Port 2 memakai alamat port 1 pada slice](evidence/CH05/waves/RTL5-005 Slice_defect1.png)
+
+## 5.9 ISA Exercise Track: From Register Names to Instruction Fields
+
+#### ISA5-001: Source-Register Selection
+
+**Hasil: PASS.**
+
+| rs1 | rs2 | Kode rs1 | Kode rs2 |
+|---|---|---|---|
+| x1 | x2 | 00001 | 00010 |
+| x5 | x12 | 00101 | 01100 |
+| x0 | x31 | 00000 | 11111 |
+| x10 | x10 | 01010 | 01010 |
+
+#### ISA5-002: x0 as Source and Destination
+
+**Hasil: PASS.** Sebagai sumber, register file sudah menghasilkan 0, sehingga ALU menerima operand biasa dan tidak memerlukan kasus khusus. Sebagai tujuan, x0 ditetapkan selalu nol: register file mengabaikan penulisan, sehingga write-back ke rd = x0 nanti tidak mengubah apa pun yang terlihat.
+
+#### ISA5-003: Manual Pre-Decode Trace
+
+**Hasil: PASS.**
+
+| Operasi | rs1 | rs2 | rd | Kode ALU | Hasil |
+|---|---|---|---|---|---|
+| ADD | x5 (7) | x12 (11) | x7 | 0 | 18 |
+| SUB | x7 (18) | x5 (7) | x8 | 1 | 11 |
+| XOR | x8 (11) | x8 (11) | x9 | 4 | 0 |
+| ADD | x5 (7) | x12 (11) | x0 | 0 | 18, x0 tetap 0 |
+| ADD | x0 (0) | x7 (18) | x6 | 0 | 18 |
+
+#### ISA5-004: Bridge Observation
+
+**Hasil: PASS.**
+
+| Diperlukan dari word instruksi | Dipakai untuk |
+|---|---|
+| rs1, 5 bit | Alamat baca 1 |
+| rs2, 5 bit | Alamat baca 2 |
+| rd, 5 bit | Alamat tulis nanti |
+| Maksud operasi | Kode ALU 4-bit |
+
+### 5.9.1 Integrated Mini Project: Verified Register-ALU Slice
+
+**Hasil: PASS.** Nilai awal: x1 = 5, x2 = 3, x3 = FFFFFFFF, x4 = 80000000, x10 = 20 (heksadesimal), x11 = 4. Jejak lengkap ada di evidence/CH05/slice_trace.csv.
 
 | Operasi | rs1 | rs2 | Hasil |
 |---|---|---|---|
@@ -62,29 +233,19 @@ Sebanyak 60 siklus pertama tercantum di evidence/CH05/regfile_trace.csv.
 | ADD x0, x1 | 0 | 5 | 5 |
 | Kode ilegal A | 5 | 3 | 0, illegal = 1 |
 
-x10 berisi 20 heksadesimal (32), sehingga geser sebanyak x10 berarti geser 0, karena hanya lima bit yang dipakai.
+Geser sebanyak x10 (32) berarti geser 0, karena hanya lima bit yang dipakai. Cacat register file juga gagal pada slice, dan salinan bersih menghasilkan PASS akhir yang sama.
 
-## 5.6 Coverage
+## 5.10 Engineering Decisions for the Register-File Baseline
 
-{{csv evidence/CH05/regfile_coverage.csv}}
+- ADR-CH05-001: tidak ada reset untuk x1 sampai x31. Status: usulan.
+- ADR-CH05-002: tidak ada bypass di dalam register file; pipeline nanti harus menangani kasus ini. Status: usulan.
 
-## 5.7 Regresi
+### 5.10.2 EduRV-32 Processor Progress
 
-Perintah: `python3 common/scripts/run.py CH05`. Seed: 20261229.
+| Dari bab sebelumnya | Baru | Belum ada |
+|---|---|---|
+| ALU, tidak berubah | 32 register dengan dua port baca, terhubung ke ALU | Decode instruksi, write-back |
 
-![Regresi Bab 5](evidence/CH05/captures/regression.png)
+## 5.11 Engineering Confidence Check
 
-## 5.8 PASS-FAIL-PASS
-
-{{csv evidence/CH05/defects.csv|exercise,defect,before,with_defect,repaired}}
-
-![Perilaku tabrakan yang salah: nilai baru muncul sebelum tepi clock](evidence/CH05/waves/RTL5-004_defect1.png)
-
-![Port 2 memakai alamat port 1 pada slice](evidence/CH05/waves/RTL5-005 Slice_defect1.png)
-
-## 5.9 Keputusan dan batasan
-
-- ADR-CH05-001: tidak ada reset untuk x1 sampai x31.
-- ADR-CH05-002: tidak ada bypass di dalam register file. Pipeline nanti harus menangani kasus ini.
-- Pemeriksaan nilai tidak diketahui memerlukan simulator four-state, sehingga hanya dijalankan di Icarus.
-- Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.
+TERBUKA. 22 pernyataan untuk peserta: CH05/confidence_check.md. Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.

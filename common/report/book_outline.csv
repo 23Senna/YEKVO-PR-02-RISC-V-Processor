@@ -1,0 +1,288 @@
+kind,id,title,section
+chapter,0,Before We Build a Processor,0
+section,0.1,"Why This Book Is Built, Not Read",0.1
+section,0.1.1,"The End Goal: Engineering a Release, Not Drawing a CPU",0.1.1
+section,0.1.2,Build Intuition Before Concept,0.1.2
+section,0.2,Engineering Learning Performance Standard,0.2
+section,0.2.1,Four Kinds of Truth in Processor Engineering,0.2.1
+section,0.2.2,"AI Is an Assistant, Not the Design Authority",0.2.2
+section,0.3,From AI Assistance to an Engineering Knowledge Base,0.3
+section,0.3.1,The Evidence Ladder,0.3.1
+section,0.3.2,No False Readiness,0.3.2
+section,0.4,The EduRV-32 Growth Model,0.4
+section,0.4.1,"Toolchain: Start Open, Keep the Flow Reproducible",0.4.1
+section,0.4.2,Repository Structure: A Learning Workspace and an Engineering Record,0.4.2
+section,0.5,The Document Hierarchy You Will Learn to Use,0.5
+section,0.5.1,Requirement Traceability: Why Every Block Must Have a Reason,0.5.1
+section,0.5.2,"First Experiment: One Gate, End to End",0.5.2
+section,0.6,PASS-FAIL-PASS: Prove That the Test Can Detect a Defect,0.6
+section,0.6.1,"Waveforms Are for Diagnosis, Not for Declaring Correctness",0.6.1
+section,0.6.2,How Notebook Exercises Work,0.6.2
+section,0.7,Exercises Without a Single Correct Output,0.7
+section,0.7.1,The Chapter Artifact Contract,0.7.1
+section,0.7.2,Interface Freeze and Change Control,0.7.2
+section,0.8,Reusable IP Is More Than RTL,0.8
+section,0.8.1,FPGA Validation and ASIC Evidence Are Different,0.8.1
+section,0.8.2,"A Note on Open Source, Proprietary IP, and Engineering Ethics",0.8.2
+section,0.9,Chapter-by-Chapter Roadmap,0.9
+section,0.9.1,Chapter 0 Mini-Project: Reproducible Engineering Baseline,0.9.1
+section,0.9.2,AI Companion: Questions Worth Asking,0.9.2
+section,0.10,Engineering Decision: What Counts as Done?,0.10
+section,0.10.1,Common Misconceptions and Repairs,0.10.1
+section,0.10.2,Engineering Confidence Check,0.10.2
+section,0.11,Bridge to Chapter 1,0.11
+chapter,1,Bits Become Hardware,1
+section,1.1,A Processor Does Not Begin with an Instruction,1.1
+section,1.1.1,Notice and Predict: When Is a Voltage a Bit?,1.1.1
+section,1.2,From One Bit to a Word,1.2
+section,1.2.1,Unsigned and Signed Are Interpretations,1.2.1
+section,1.3,Boolean Operations Become Hardware,1.3
+section,1.3.1,From a Requirement to a Truth Table,1.3.1
+section,1.4,Propagation Delay: Correct Logic Can Still Arrive Late,1.4
+section,1.4.1,Representing Logic in SystemVerilog,1.4.1
+section,1.5,Verification: Evidence Before Confidence,1.5
+section,1.5.1,Notebook Exercise Track,1.5.1
+section,1.6,RTL Exercise Track,1.6
+section,1.6.1,ISA Exercise Track: Preparing to Read RISC-V,1.6.1
+section,1.7,Integrated Mini Project: Bitfield Inspector,1.7
+section,1.7.1,AI Companion: Bounded Assistance,1.7.1
+section,1.8,Common Misconceptions and Repairs,1.8
+section,1.8.1,EduRV-32 Processor Progress,1.8.1
+section,1.9,Engineering Confidence Check,1.9
+section,1.9.1,Bridge to Chapter 2,1.9.1
+chapter,2,Combinational Logic: Building Paths Without Memory,2
+section,2.1,From Primitive Gates to Processor Paths,2.1
+section,2.1.1,Notice and Predict: Which Input Reaches the Output?,2.1.1
+section,2.1.2,Multiplexers Build Datapaths,2.1.2
+section,2.2,Decoders: One Code Activates One Path,2.2
+section,2.2.1,Encoders and Priority Networks,2.2.1
+section,2.2.2,Comparators Turn Relations into Control,2.2.2
+section,2.3,From Truth Table to Boolean Equation,2.3
+section,2.3.1,Three RTL Styles for Combinational Logic,2.3.1
+section,2.3.2,The Incomplete-Assignment Trap,2.3.2
+section,2.4,Combinational Loops,2.4
+section,2.4.1,"Illegal Controls, Unknowns, and Safe Defaults",2.4.1
+section,2.4.2,"Logic Depth, Glitches, and Critical-Path Candidates",2.4.2
+section,2.5,Combinational Block HDS: What Must Be Explicit,2.5
+section,2.5.1,Verification: Proving the Current-Input Contract,2.5.1
+section,2.5.2,Coverage Thinking Before Coverage Tools,2.5.2
+section,2.6,Notebook Exercise Track,2.6
+section,2.6.1,RTL Exercise Track,2.6.1
+section,2.6.2,ISA Exercise Track: Bits Become Routed Fields,2.6.2
+section,2.7,Integrated Mini Project: Instruction Field Router,2.7
+section,2.7.1,Reusable-IP Package for the Chapter,2.7.1
+section,2.7.2,"AI Companion: Ask for Risks, Not Authority",2.7.2
+section,2.8,Engineering Decision: Safe Default or Error Visibility?,2.8
+section,2.8.1,Common Misconceptions and Repairs,2.8.1
+section,2.8.2,EduRV-32 Processor Progress,2.8.2
+section,2.9,Engineering Confidence Check,2.9
+section,2.9.1,Bridge to Chapter 3,2.9.1
+chapter,3,Sequential Logic: Giving Hardware a Memory,3
+section,3.1,When Present Inputs Are Not Enough,3.1
+section,3.1.1,Notice and Predict: Why Did the Output Stay the Same?,3.1.1
+section,3.1.2,From Feedback to Storage,3.1.2
+section,3.2,Latch and Flip-Flop Are Different Contracts,3.2
+section,3.2.1,A Register Stores a Word,3.2.1
+section,3.2.2,Register Enable: Hold or Replace,3.2.2
+section,3.3,Reset Is an Architectural Decision,3.3
+section,3.3.1,Counters Reveal State Evolution,3.3.1
+section,3.3.2,Finite-State Machines Organize Control,3.3.2
+section,3.4,"Timing Contract: Setup, Hold, and Clock-to-Q",3.4
+section,3.4.1,Clock Skew and Uncertainty,3.4.1
+section,3.4.2,Metastability: When a Digital Decision Takes Too Long,3.4.2
+section,3.5,Clock-Domain Crossing Begins with the Signal Contract,3.5
+section,3.5.1,Reset-Domain Crossing and Reset Sequencing,3.5.1
+section,3.5.2,Sequential RTL Discipline,3.5.2
+section,3.6,A Compact HDS for a Sequential Block,3.6
+section,3.6.1,Verification: State Requires Temporal Evidence,3.6.1
+section,3.6.2,Notebook Exercise Track,3.6.2
+section,3.7,RTL Exercise Track,3.7
+section,3.7.1,ISA Exercise Track: State Behind Instruction Execution,3.7.1
+section,3.7.2,Integrated Mini Project: A Verified Control Sequencer,3.7.2
+section,3.8,"AI Companion: Review Temporal Meaning, Not Just Syntax",3.8
+section,3.8.1,Engineering Decision: Sequential Design Baseline,3.8.1
+section,3.8.2,Misconception Repair,3.8.2
+section,3.9,EduRV-32 Processor Progress,3.9
+section,3.9.1,Engineering Confidence Check,3.9.1
+section,3.9.2,Bridge to Chapter 4,3.9.2
+chapter,4,Arithmetic Logic Unit: Where Instructions Become Computation,4
+section,4.1,When Bits Must Become a Result,4.1
+section,4.1.1,Architecture Inherited from Chapters 1-3,4.1.1
+section,4.1.2,Notice and Predict: The Hidden Bit That Changes Everything,4.1.2
+section,4.2,Half Adder: The Smallest Arithmetic Cell,4.2
+section,4.2.1,Full Adder: Carry Becomes a Chain,4.2.1
+section,4.2.2,From One Bit to a 32-Bit Carry Chain,4.2.2
+section,4.3,Subtraction Reuses Addition Hardware,4.3
+section,4.3.1,"Carry, Borrow, and Signed Overflow Are Different Facts",4.3.1
+section,4.3.2,Zero and Negative Status,4.3.2
+section,4.4,Signed and Unsigned Comparison,4.4
+section,4.4.1,Word-Wide Boolean Operations,4.4.1
+section,4.4.2,Shift Operations Move Meaning Across Positions,4.4.2
+section,4.5,The Controlled ALU Operation Map,4.5
+section,4.5.1,Detailed Architecture of the EduRV-32 ALU,4.5.1
+section,4.5.2,Complete 32-Bit EduRV-32 ALU RTL,4.5.2
+section,4.6,Compact Hardware Design Specification for the ALU,4.6
+section,4.6.1,Independent Python Reference Model,4.6.1
+section,4.6.2,Verification Plan: From Examples to Evidence,4.6.2
+section,4.7,Assertions and Invariants,4.7
+section,4.7.1,Defect Injection: Prove the Verification Can Fail,4.7.1
+section,4.7.2,Critical Path and Architectural Choice,4.7.2
+section,4.8,Notebook Exercise Track,4.8
+section,4.8.1,RTL Exercise Track,4.8.1
+section,4.8.2,ISA Exercise Track: Connecting the ALU to RV32I,4.8.2
+section,4.9,Integrated Mini Project: Verified ALU Release Candidate,4.9
+section,4.9.1,AI Companion: Review Arithmetic Meaning,4.9.1
+section,4.9.2,Engineering Decisions for the ALU Baseline,4.9.2
+section,4.10,Misconception Repair,4.10
+section,4.10.1,EduRV-32 Processor Progress,4.10.1
+section,4.10.2,Engineering Confidence Check,4.10.2
+section,4.11,Bridge to Chapter 5,4.11
+chapter,5,Register File: Giving the Processor Named Places to Remember,5
+section,5.1,When Computation Needs Architectural State,5.1
+section,5.1.1,Architecture Inherited from Chapters 1-4,5.1.1
+section,5.1.2,Notice and Predict: Two Operands Need Two Read Paths,5.1.2
+section,5.2,The RV32I Architectural Register Contract,5.2
+section,5.2.1,Detailed Architecture of the EduRV-32 Register File,5.2.1
+section,5.2.2,Five Address Bits Cover the Complete Register Space,5.2.2
+section,5.3,Two Combinational Read Paths Expose Current State,5.3
+section,5.3.1,Synchronous Write and the Immutable x0 Boundary,5.3.1
+section,5.3.2,"Reset Is a Requirement, Not a Habit",5.3.2
+section,5.4,Same-Address Read/Write Behavior Must Be Explicit,5.4
+section,5.4.1,Compact Hardware Design Specification for the Register File,5.4.1
+section,5.4.2,Requirements Traceability Starts Before the Testbench,5.4.2
+section,5.5,Independent Python Reference Model,5.5
+section,5.5.1,Complete 32-by-32 EduRV-32 Register-File RTL,5.5.1
+section,5.5.2,Verification Plan: From Signatures to Evidence,5.5.2
+section,5.6,A Self-Checking Register-File Testbench,5.6
+section,5.6.1,Assertions and Invariants,5.6.1
+section,5.6.2,Functional Coverage Describes Verification-Space Visitation,5.6.2
+section,5.7,Defect Injection: Prove the Verification Can Fail,5.7
+section,5.7.1,The Register File as an Evidence-Backed IP Release Object,5.7.1
+section,5.7.2,Integration with the Frozen Chapter 4 ALU,5.7.2
+section,5.8,A New Combinational Path Appears,5.8
+section,5.8.1,Notebook Exercise Track,5.8.1
+section,5.8.2,RTL Exercise Track,5.8.2
+section,5.9,ISA Exercise Track: From Register Names to Instruction Fields,5.9
+section,5.9.1,Integrated Mini Project: Verified Register-ALU Slice,5.9.1
+section,5.9.2,"AI Companion: Review State Semantics, Not Just Syntax",5.9.2
+section,5.10,Engineering Decisions for the Register-File Baseline,5.10
+section,5.10.1,Misconception Repair,5.10.1
+section,5.10.2,EduRV-32 Processor Progress,5.10.2
+section,5.11,Engineering Confidence Check,5.11
+section,5.11.1,Bridge to Chapter 6,5.11.1
+chapter,6,Instruction Encoding and Decode,6
+section,6.1,A 32-Bit Word That Suddenly Means Something,6.1
+section,6.1.1,Architecture Inherited from Chapters 1-5,6.1.1
+section,6.1.2,Notice and Predict: Stable Register Positions,6.1.2
+section,6.1.3,The Six Base Instruction Formats,6.1.3
+section,6.2,Observe the R-Type Pattern,6.2
+section,6.2.1,The Major Opcode as a Format Clue,6.2.1
+section,6.2.2,"Immediate Bits Move, but the Sign Bit Does Not",6.2.2
+section,6.2.3,Formal Immediate Reconstruction,6.2.3
+section,6.3,Current Component Architecture,6.3
+section,6.3.1,Compact Hardware Design Specification,6.3.1
+section,6.3.2,Field Extractor RTL,6.3.2
+section,6.3.3,Immediate Generator RTL,6.3.3
+section,6.4,Arithmetic Decode Must Preserve the Frozen ALU Map,6.4
+section,6.4.1,R-Type OP Decode,6.4.1
+section,6.4.2,I-Type OP-IMM Decode,6.4.2
+section,6.4.3,Arithmetic Decoder Interface and RTL,6.4.3
+section,6.5,Independent Python Instruction Model,6.5
+section,6.5.1,Reference Experiment: Decode the Anchor Word,6.5.1
+section,6.5.2,Verification Plan: Field Truth Before Mnemonic Confidence,6.5.2
+section,6.5.3,Directed Tests That Establish Decode Signatures,6.5.3
+section,6.6,Randomized Round-Trip Thinking,6.6
+section,6.6.1,Assertions and Decode Invariants,6.6.1
+section,6.6.2,Functional Coverage Thinking,6.6.2
+section,6.6.3,"Defect Injection: Make Decode Lie, Then Catch It",6.6.3
+section,6.7,A Representative Root-Cause Record,6.7
+section,6.7.1,Integrating One Decoded Instruction with Chapters 5 and 4,6.7.1
+section,6.7.2,Why OP-IMM Does Not Yet Complete the Datapath,6.7.2
+section,6.7.3,A New Critical Path Candidate Appears,6.7.3
+section,6.8,Exercise Execution Standard: From Instruction Bits to Evidence,6.8
+section,6.8.1,Tools and Learning Links,6.8.1
+section,6.8.2,Notebook Exercise Track,6.8.2
+section,6.8.3,RTL Exercise Track,6.8.3
+section,6.9,"ISA Exercise Track: Read the Bits, Not the Mnemonic",6.9
+section,6.9.1,Integrated Mini Project: Machine Word to ALU Evidence,6.9.1
+section,6.9.2,AI Companion: Review Meaning Before Code,6.9.2
+section,6.9.3,Engineering Decisions for the Decode Baseline,6.9.3
+section,6.10,Misconception Repair,6.10
+section,6.10.1,Debugging by Signature,6.10.1
+section,6.10.2,EduRV-32 Processor Progress,6.10.2
+section,6.10.3,Engineering Confidence Check,6.10.3
+section,6.11,Bridge to Chapter 7,6.11
+task,NB01-001,Number Representation Explorer,1.5.1
+task,NB01-002,Truth-Table Generator,1.5.1
+task,RTL01-001,Complete the Logic Unit,1.6
+task,RTL01-002,Build a 32-bit Mask Unit,1.6
+task,RTL01-003,Width and Signedness Review,1.6
+task,ISA01-001,Read a 32-bit Machine Word,1.6.1
+task,ISA01-002,Masks and Fields,1.6.1
+task,ISA01-003,Sign Extension Preview,1.6.1
+task,NB02-001,Multiplexer and Decoder Explorer,2.6
+task,NB02-002,Boolean Simplification Checker,2.6
+task,NB02-003,Critical-Path Estimator,2.6
+task,RTL02-001,Parameterized Multiplexer,2.6.1
+task,RTL02-002,Register-Select Decoder,2.6.1
+task,RTL02-003,Eight-Input Priority Encoder,2.6.1
+task,RTL02-004,Signed and Unsigned Comparator,2.6.1
+task,ISA02-001,Opcode Pattern Preview,2.6.2
+task,ISA02-002,Register-Field Routing,2.6.2
+task,ISA02-003,Immediate Source Selection Preview,2.6.2
+task,NB3-001,Edge-Sampling Model,3.6.2
+task,NB3-002,Register enable model,3.6.2
+task,NB3-003,Counter Boundary Campaign,3.6.2
+task,NB3-004,FSM trace,3.6.2
+task,NB3-005,Timing Budget,3.6.2
+task,NB3-006,Synchronizer Intuition,3.6.2
+task,RTL3-001,One-bit D flip-flop,3.7
+task,RTL3-002,Parameterized register,3.7
+task,RTL3-003,Up-counter with enable,3.7
+task,RTL3-004,Up/Down Counter,3.7
+task,RTL3-005,FSM Recovery,3.7
+task,RTL3-006,Two-flop synchronizer,3.7
+task,ISA3-001,Program-Counter State Trace,3.7.1
+task,ISA3-002,Register Persistence,3.7.1
+task,ISA3-003,Retirement Counter,3.7.1
+task,ISA3-004,State Inventory,3.7.1
+task,NB4-001,Width-Bounded Arithmetic,4.8
+task,NB4-002,Independent ALU Model,4.8
+task,NB4-003,Exhaustive Small-Width Adder,4.8
+task,NB4-004,Carry vs Overflow Visualization,4.8
+task,RTL4-001,One-bit full adder,4.8.1
+task,RTL4-002,Parameterized ripple adder,4.8.1
+task,RTL4-003,Shared add/subtract unit,4.8.1
+task,RTL4-004,Shift/compare unit,4.8.1
+task,RTL4-005,Complete EduRV-32 ALU,4.8.1
+task,ISA4-001,Operation Mapping,4.8.2
+task,ISA4-002,SLT vs SLTU,4.8.2
+task,ISA4-003,Shift Amount,4.8.2
+task,ISA4-004,Short ALU Trace,4.8.2
+task,NB5-001,Architectural Register-State Model,5.8.1
+task,NB5-002,Collision Timeline,5.8.1
+task,NB5-003,Random State Scoreboard,5.8.1
+task,NB5-004,Mutation Explorer,5.8.1
+task,RTL5-001,"One-write, one-read state bank",5.8.2
+task,RTL5-002,Two-read-port register file,5.8.2
+task,RTL5-003,Architectural x0 protection,5.8.2
+task,RTL5-004,Complete Chapter 5 register file,5.8.2
+task,RTL5-005,Register-file/ALU integration slice,5.8.2
+task,ISA5-001,Source-Register Selection,5.9
+task,ISA5-002,x0 as Source and Destination,5.9
+task,ISA5-003,Manual Pre-Decode Trace,5.9
+task,ISA5-004,Bridge Observation,5.9
+task,NB6-001,Field Explorer,6.8.2
+task,NB6-002,Immediate Reconstruction,6.8.2
+task,NB6-003,Arithmetic Oracle,6.8.2
+task,NB6-004,Mutation Signatures,6.8.2
+task,RTL6-001,Field Extractor,6.8.3
+task,RTL6-002,Immediate Generator,6.8.3
+task,RTL6-003,OP Arithmetic Decoder,6.8.3
+task,RTL6-004,OP-IMM Arithmetic Decoder,6.8.3
+task,RTL6-005,Decode + Register File + ALU Slice,6.8.3
+task,ISA6-001,Decode 0x00C283B3,6.9
+task,ISA6-002,Make ADD Become SUB,6.9
+task,ISA6-003,Immediate Sign Boundary,6.9
+task,ISA6-004,"R, I, S, B, U, J Field Sketch",6.9
+task,ISA6-005,"The Assembler Is a Cross-Check, Not the Oracle",6.9
