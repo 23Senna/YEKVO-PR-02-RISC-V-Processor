@@ -178,4 +178,4 @@ Keduanya dipakai: output aman ditambah tanda kesalahan yang jelas. Nol saja tida
 
 ## 2.9 Engineering Confidence Check
 
-OPEN. 22 pernyataan untuk peserta: CH02/confidence_check.md. Angka delay adalah nilai untuk belajar, tidak ada tool timing yang dijalankan, dan router tidak mengeksekusi instruksi.
+OPEN. Dijawab oleh peserta: 3 of 22 Yes, 19 Not yet (CH02/confidence_check.md). Angka delay adalah nilai untuk belajar, tidak ada tool timing yang dijalankan, dan router tidak mengeksekusi instruksi.

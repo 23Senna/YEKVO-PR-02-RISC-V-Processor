@@ -248,4 +248,4 @@ Shifting by x10 (32) gives a shift of 0, because only five bits are used. Regist
 
 ## 5.11 Engineering Confidence Check
 
-OPEN. 22 statements for the participant: CH05/confidence_check.md. No timing, FPGA or memory-macro result is claimed.
+OPEN. Answered by the participant: 4 of 22 Yes, 18 Not yet (CH05/confidence_check.md). No timing, FPGA or memory-macro result is claimed.

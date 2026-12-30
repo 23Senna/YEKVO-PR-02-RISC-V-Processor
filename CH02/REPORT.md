@@ -178,4 +178,4 @@ Both are used: safe output plus an explicit error flag. Zero alone is not enough
 
 ## 2.9 Engineering Confidence Check
 
-OPEN. 22 statements for the participant: CH02/confidence_check.md. The delay numbers are teaching values, no timing tool was run, and the router does not execute instructions.
+OPEN. Answered by the participant: 3 of 22 Yes, 19 Not yet (CH02/confidence_check.md). The delay numbers are teaching values, no timing tool was run, and the router does not execute instructions.

@@ -340,4 +340,4 @@ ADR-CH06-001: valid means a legal OP or OP-IMM instruction, and illegal means a 
 
 ### 6.10.3 Engineering Confidence Check
 
-OPEN. 22 statements for the participant: CH06/confidence_check.md. Immediate instructions are decoded, but they do not reach the ALU yet.
+OPEN. Answered by the participant: 4 of 22 Yes, 18 Not yet (CH06/confidence_check.md). Immediate instructions are decoded, but they do not reach the ALU yet.

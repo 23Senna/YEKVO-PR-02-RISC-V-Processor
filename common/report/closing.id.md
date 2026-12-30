@@ -26,7 +26,7 @@
 | PR-D1.06 | RTL decoder dan tabel decode | 6.4.1, 6.4.2, 6.8.3 | PASS |
 | PR-D1.06 | Jejak machine word ke ALU | 6.9.1 | PASS |
 | Semua | Exercise track, 74 dari 74, dan mini-project, 7 dari 7 | Bab 0 sampai 6 | PASS |
-| Semua | Confidence check, 146 pernyataan | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
+| Semua | Confidence check: 27 of 146 Yes, 119 Not yet | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
 
 WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan nama tersebut.
 
@@ -44,7 +44,7 @@ WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan
 
 | Hal | Diperlukan dari |
 |---|---|
-| Confidence check Bab 0 sampai 6 | Peserta |
+| 119 pernyataan confidence masih Not yet, Bab 0 sampai 6 | Peserta |
 | Menerima atau mengubah delapan catatan keputusan | Peserta |
 | Catatan ai_review (0.9.1) | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |

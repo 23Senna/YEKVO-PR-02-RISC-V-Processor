@@ -185,4 +185,4 @@ Deliberate defects, then repair:
 
 ## 1.9 Engineering Confidence Check
 
-OPEN. 17 statements for the participant: CH01/confidence_check.md. Chapter 1 proves the listed functions in simulation, not timing or instruction execution.
+OPEN. Answered by the participant: 4 of 17 Yes, 13 Not yet (CH01/confidence_check.md). Chapter 1 proves the listed functions in simulation, not timing or instruction execution.

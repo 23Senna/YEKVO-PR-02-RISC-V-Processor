@@ -272,4 +272,4 @@ ADR-CH03-002: Chapter 3 blocks use a synchronous active-high reset, the book's b
 
 ### 3.9.1 Engineering Confidence Check
 
-OPEN. 24 statements for the participant: CH03/confidence_check.md.
+OPEN. Answered by the participant: 4 of 24 Yes, 20 Not yet (CH03/confidence_check.md).

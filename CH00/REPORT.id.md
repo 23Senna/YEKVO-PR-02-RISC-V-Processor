@@ -147,4 +147,4 @@ Sebuah blok selesai jika interface sudah ditulis, model tersedia, RTL dapat diko
 
 ### 0.10.2 Engineering Confidence Check
 
-OPEN. 16 pernyataan untuk peserta: CH00/confidence_check.md.
+OPEN. Dijawab oleh peserta: 4 of 16 Yes, 12 Not yet (CH00/confidence_check.md).

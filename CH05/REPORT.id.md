@@ -248,4 +248,4 @@ Geser sebanyak x10 (32) berarti geser 0, karena hanya lima bit yang dipakai. Cac
 
 ## 5.11 Engineering Confidence Check
 
-OPEN. 22 pernyataan untuk peserta: CH05/confidence_check.md. Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.
+OPEN. Dijawab oleh peserta: 4 of 22 Yes, 18 Not yet (CH05/confidence_check.md). Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.

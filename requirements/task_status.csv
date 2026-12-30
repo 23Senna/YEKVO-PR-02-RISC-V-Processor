@@ -1,6 +1,6 @@
 day,chapter,item,type,status,evidence
 1,CH00,Reproducible Engineering Baseline,mini-project,PASS,CH00/ and evidence/CH00/
-1,CH00,Confidence check,confidence,OPEN,CH00/confidence_check.md
+1,CH00,Confidence check,confidence,"OPEN, 4 of 16 Yes",CH00/confidence_check.md
 1,CH01,NB01-001,exercise,PASS,CH01/ and evidence/CH01/
 1,CH01,NB01-002,exercise,PASS,CH01/ and evidence/CH01/
 1,CH01,RTL01-001,exercise,PASS,CH01/ and evidence/CH01/
@@ -10,7 +10,7 @@ day,chapter,item,type,status,evidence
 1,CH01,ISA01-002,exercise,PASS,CH01/ and evidence/CH01/
 1,CH01,ISA01-003,exercise,PASS,CH01/ and evidence/CH01/
 1,CH01,Bitfield Inspector,mini-project,PASS,CH01/ and evidence/CH01/
-1,CH01,Confidence check,confidence,OPEN,CH01/confidence_check.md
+1,CH01,Confidence check,confidence,"OPEN, 4 of 17 Yes",CH01/confidence_check.md
 1,CH02,NB02-001,exercise,PASS,CH02/ and evidence/CH02/
 1,CH02,NB02-002,exercise,PASS,CH02/ and evidence/CH02/
 1,CH02,NB02-003,exercise,PASS,CH02/ and evidence/CH02/
@@ -22,7 +22,7 @@ day,chapter,item,type,status,evidence
 1,CH02,ISA02-002,exercise,PASS,CH02/ and evidence/CH02/
 1,CH02,ISA02-003,exercise,PASS,CH02/ and evidence/CH02/
 1,CH02,Instruction Field Router,mini-project,PASS,CH02/ and evidence/CH02/
-1,CH02,Confidence check,confidence,OPEN,CH02/confidence_check.md
+1,CH02,Confidence check,confidence,"OPEN, 3 of 22 Yes",CH02/confidence_check.md
 1,CH03,NB3-001,exercise,PASS,CH03/ and evidence/CH03/
 1,CH03,NB3-002,exercise,PASS,CH03/ and evidence/CH03/
 1,CH03,NB3-003,exercise,PASS,CH03/ and evidence/CH03/
@@ -40,7 +40,7 @@ day,chapter,item,type,status,evidence
 1,CH03,ISA3-003,exercise,PASS,CH03/ and evidence/CH03/
 1,CH03,ISA3-004,exercise,PASS,CH03/ and evidence/CH03/
 1,CH03,Verified Control Sequencer,mini-project,PASS,CH03/ and evidence/CH03/
-1,CH03,Confidence check,confidence,OPEN,CH03/confidence_check.md
+1,CH03,Confidence check,confidence,"OPEN, 4 of 24 Yes",CH03/confidence_check.md
 1,CH04,NB4-001,exercise,PASS,CH04/ and evidence/CH04/
 1,CH04,NB4-002,exercise,PASS,CH04/ and evidence/CH04/
 1,CH04,NB4-003,exercise,PASS,CH04/ and evidence/CH04/
@@ -55,7 +55,7 @@ day,chapter,item,type,status,evidence
 1,CH04,ISA4-003,exercise,PASS,CH04/ and evidence/CH04/
 1,CH04,ISA4-004,exercise,PASS,CH04/ and evidence/CH04/
 1,CH04,Verified ALU Release Candidate,mini-project,PASS,CH04/ and evidence/CH04/
-1,CH04,Confidence check,confidence,OPEN,CH04/confidence_check.md
+1,CH04,Confidence check,confidence,"OPEN, 4 of 23 Yes",CH04/confidence_check.md
 1,CH05,NB5-001,exercise,PASS,CH05/ and evidence/CH05/
 1,CH05,NB5-002,exercise,PASS,CH05/ and evidence/CH05/
 1,CH05,NB5-003,exercise,PASS,CH05/ and evidence/CH05/
@@ -70,7 +70,7 @@ day,chapter,item,type,status,evidence
 1,CH05,ISA5-003,exercise,PASS,CH05/ and evidence/CH05/
 1,CH05,ISA5-004,exercise,PASS,CH05/ and evidence/CH05/
 1,CH05,Verified Register-ALU Slice,mini-project,PASS,CH05/ and evidence/CH05/
-1,CH05,Confidence check,confidence,OPEN,CH05/confidence_check.md
+1,CH05,Confidence check,confidence,"OPEN, 4 of 22 Yes",CH05/confidence_check.md
 1,CH06,NB6-001,exercise,PASS,CH06/ and evidence/CH06/
 1,CH06,NB6-002,exercise,PASS,CH06/ and evidence/CH06/
 1,CH06,NB6-003,exercise,PASS,CH06/ and evidence/CH06/
@@ -86,7 +86,7 @@ day,chapter,item,type,status,evidence
 1,CH06,ISA6-004,exercise,PASS,CH06/ and evidence/CH06/
 1,CH06,ISA6-005,exercise,PASS,CH06/ and evidence/CH06/
 1,CH06,Machine Word to ALU Evidence,mini-project,PASS,CH06/ and evidence/CH06/
-1,CH06,Confidence check,confidence,OPEN,CH06/confidence_check.md
+1,CH06,Confidence check,confidence,"OPEN, 4 of 22 Yes",CH06/confidence_check.md
 2,CH07,NB7-001,exercise,NOT RUN,
 2,CH07,NB7-002,exercise,NOT RUN,
 2,CH07,NB7-003,exercise,NOT RUN,

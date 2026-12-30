@@ -258,4 +258,4 @@ ADR-CH04-001: ADD and SUB share one inferred 33-bit adder. The physical adder is
 
 ### 4.10.2 Engineering Confidence Check
 
-OPEN. 23 statements for the participant: CH04/confidence_check.md. 32-bit inputs cannot be tested exhaustively, and no timing, FPGA or ASIC result is claimed.
+OPEN. Answered by the participant: 4 of 23 Yes, 19 Not yet (CH04/confidence_check.md). 32-bit inputs cannot be tested exhaustively, and no timing, FPGA or ASIC result is claimed.

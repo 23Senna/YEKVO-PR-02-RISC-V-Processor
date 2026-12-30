@@ -340,4 +340,4 @@ ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berar
 
 ### 6.10.3 Engineering Confidence Check
 
-OPEN. 22 pernyataan untuk peserta: CH06/confidence_check.md. Instruksi immediate sudah didecode, tetapi belum sampai ke ALU.
+OPEN. Dijawab oleh peserta: 4 of 22 Yes, 18 Not yet (CH06/confidence_check.md). Instruksi immediate sudah didecode, tetapi belum sampai ke ALU.

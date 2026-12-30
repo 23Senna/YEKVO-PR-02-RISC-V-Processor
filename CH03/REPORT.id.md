@@ -272,4 +272,4 @@ ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. 
 
 ### 3.9.1 Engineering Confidence Check
 
-OPEN. 24 pernyataan untuk peserta: CH03/confidence_check.md.
+OPEN. Dijawab oleh peserta: 4 of 24 Yes, 20 Not yet (CH03/confidence_check.md).

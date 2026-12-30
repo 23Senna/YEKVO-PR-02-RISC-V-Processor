@@ -185,4 +185,4 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ## 1.9 Engineering Confidence Check
 
-OPEN. 17 pernyataan untuk peserta: CH01/confidence_check.md. Bab 1 membuktikan fungsi yang tercantum dalam simulasi, bukan timing atau eksekusi instruksi.
+OPEN. Dijawab oleh peserta: 4 of 17 Yes, 13 Not yet (CH01/confidence_check.md). Bab 1 membuktikan fungsi yang tercantum dalam simulasi, bukan timing atau eksekusi instruksi.

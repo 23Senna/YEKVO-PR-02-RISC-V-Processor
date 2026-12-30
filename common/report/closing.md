@@ -26,7 +26,7 @@
 | PR-D1.06 | Decoder RTL and decode table | 6.4.1, 6.4.2, 6.8.3 | PASS |
 | PR-D1.06 | Machine-word-to-ALU trace | 6.9.1 | PASS |
 | All | Exercise tracks, 74 of 74, and mini-projects, 7 of 7 | Chapters 0 to 6 | PASS |
-| All | Confidence checks, 146 statements | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
+| All | Confidence checks: 27 of 146 Yes, 119 Not yet | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
 
 The WBS also names a challenge. Chapters 0 to 6 of the book have no item with that name.
 
@@ -44,7 +44,7 @@ The WBS also names a challenge. Chapters 0 to 6 of the book have no item with th
 
 | Item | Needed from |
 |---|---|
-| Confidence checks for Chapters 0 to 6 | Participant |
+| 119 confidence statements still Not yet, Chapters 0 to 6 | Participant |
 | Accept or change the eight decision records | Participant |
 | ai_review record (0.9.1) | Participant |
 | Review and reproduction by a second person | Peer |

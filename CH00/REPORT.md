@@ -147,4 +147,4 @@ A block is done when the interface is written, the model exists, RTL compiles an
 
 ### 0.10.2 Engineering Confidence Check
 
-OPEN. 16 statements for the participant: CH00/confidence_check.md.
+OPEN. Answered by the participant: 4 of 16 Yes, 12 Not yet (CH00/confidence_check.md).

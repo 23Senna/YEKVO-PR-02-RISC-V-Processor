@@ -26,7 +26,7 @@
 | PR-D1.06 | <<Decoder RTL and decode table~RTL decoder dan tabel decode>> | 6.4.1, 6.4.2, 6.8.3 | PASS |
 | PR-D1.06 | <<Machine-word-to-ALU trace~Jejak machine word ke ALU>> | 6.9.1 | PASS |
 | <<All~Semua>> | <<Exercise tracks, 74 of 74, and mini-projects, 7 of 7~Exercise track, 74 dari 74, dan mini-project, 7 dari 7>> | <<Chapters 0 to 6~Bab 0 sampai 6>> | PASS |
-| <<All~Semua>> | <<Confidence checks, 146 statements~Confidence check, 146 pernyataan>> | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
+| <<All~Semua>> | <<Confidence checks: 27 of 146 Yes, 119 Not yet~Confidence check: 27 of 146 Yes, 119 Not yet>> | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
 
 <<The WBS also names a challenge. Chapters 0 to 6 of the book have no item with that name.~WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan nama tersebut.>>
 
@@ -44,7 +44,7 @@
 
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
-| <<Confidence checks for Chapters 0 to 6~Confidence check Bab 0 sampai 6>> | <<Participant~Peserta>> |
+| <<119 confidence statements still Not yet, Chapters 0 to 6~119 pernyataan confidence masih Not yet, Bab 0 sampai 6>> | <<Participant~Peserta>> |
 | <<Accept or change the eight decision records~Menerima atau mengubah delapan catatan keputusan>> | <<Participant~Peserta>> |
 | <<ai_review record (0.9.1)~Catatan ai_review (0.9.1)>> | <<Participant~Peserta>> |
 | <<Review and reproduction by a second person~Peninjauan dan pengulangan oleh orang kedua>> | <<Peer~Rekan>> |

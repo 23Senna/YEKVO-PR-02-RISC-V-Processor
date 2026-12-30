@@ -258,4 +258,4 @@ ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisi
 
 ### 4.10.2 Engineering Confidence Check
 
-OPEN. 23 pernyataan untuk peserta: CH04/confidence_check.md. Input 32-bit tidak dapat diuji seluruhnya, dan tidak ada hasil timing, FPGA, atau ASIC yang diklaim.
+OPEN. Dijawab oleh peserta: 4 of 23 Yes, 19 Not yet (CH04/confidence_check.md). Input 32-bit tidak dapat diuji seluruhnya, dan tidak ada hasil timing, FPGA, atau ASIC yang diklaim.
