@@ -77,6 +77,8 @@ Perintah: `python3 common/scripts/run.py CH01`. Seed: 20261229.
 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 
+![Unit logika yang benar: keempat pasangan input sesuai dengan tabel kebenaran](evidence/CH01/waves/RTL01-001_clean.png)
+
 Cacat yang disengaja, lalu diperbaiki:
 
 {{csv evidence/CH01/defects.csv|defect,before,with_defect,repaired|exercise=RTL01-001}}

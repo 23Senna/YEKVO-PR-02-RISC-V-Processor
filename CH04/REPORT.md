@@ -177,6 +177,8 @@ Deliberate defects, then repair:
 
 **Result: PASS.** 5,360 model vectors: all boundary values, 200 seeded random pairs per operation code, and all illegal codes. Synthesis: 1,319 generic cells, 0 latches. The eight defects are listed in 4.7.1.
 
+![Correct ALU: 1 + 7FFFFFFF gives 80000000 with overflow; er is the expected result](evidence/CH04/waves/RTL4-005 ALU_clean.png)
+
 ![ALU with a broken carry at bit 16: 1 + 7FFFFFFF gives 7FFF0000](evidence/CH04/waves/RTL4-005 ALU_defect1.png)
 
 ### 4.8.2 ISA Exercise Track: Connecting the ALU to RV32I

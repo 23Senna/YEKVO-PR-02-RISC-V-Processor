@@ -141,6 +141,8 @@ Cacat yang disengaja, lalu diperbaiki:
 
 **Result: PASS.** 3.360 pemeriksaan dengan lebar 2 sampai 8: reset, menahan saat nonaktif, dan kembali ke nol.
 
+![Diagram logika up-counter: reset lebih prioritas daripada enable](evidence/CH03/captures/logic_diagram.png)
+
 Cacat yang disengaja, lalu diperbaiki:
 
 {{csv evidence/CH03/defects.csv|defect,before,with_defect,repaired|exercise=RTL3-003}}

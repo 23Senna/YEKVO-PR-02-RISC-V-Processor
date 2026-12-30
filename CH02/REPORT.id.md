@@ -152,6 +152,8 @@ Ke-12 bit yang tersimpan sama untuk keduanya. Jenis instruksi menentukan mana ya
 
 ![Diagram logika field router](evidence/CH02/captures/field_router.png)
 
+![Field router yang benar: selektor 0, 1, dan 2 menghasilkan rs1, rs2, dan rd; selektor 3 ilegal](evidence/CH02/waves/Field Router_clean.png)
+
 Cacat yang disengaja, lalu diperbaiki:
 
 {{csv evidence/CH02/defects.csv|defect,before,with_defect,repaired|exercise=Field Router}}

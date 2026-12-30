@@ -177,6 +177,8 @@ Cacat yang disengaja, lalu diperbaiki:
 
 **Result: PASS.** 5.360 vektor model: semua nilai batas, 200 pasangan acak dengan seed per kode operasi, dan semua kode ilegal. Sintesis: 1.319 sel generik, 0 latch. Kedelapan cacat tercantum di 4.7.1.
 
+![ALU yang benar: 1 + 7FFFFFFF menghasilkan 80000000 dengan overflow; er adalah hasil yang diharapkan](evidence/CH04/waves/RTL4-005 ALU_clean.png)
+
 ![ALU dengan carry terputus di bit 16: 1 + 7FFFFFFF menghasilkan 7FFF0000](evidence/CH04/waves/RTL4-005 ALU_defect1.png)
 
 ### 4.8.2 ISA Exercise Track: Connecting the ALU to RV32I

@@ -141,6 +141,8 @@ Deliberate defects, then repair:
 
 **Result: PASS.** 3,360 checks with widths 2 to 8: reset, disabled hold and wraparound.
 
+![Logic diagram of the up-counter: reset has priority over enable](evidence/CH03/captures/logic_diagram.png)
+
 Deliberate defects, then repair:
 
 {{csv evidence/CH03/defects.csv|defect,before,with_defect,repaired|exercise=RTL3-003}}

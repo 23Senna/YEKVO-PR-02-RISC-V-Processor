@@ -35,6 +35,8 @@ The BIBC cycle applied to the first gate:
 | V7 | Synthesis and timing review | Synthesis PASS; timing NOT RUN |
 | V8 | FPGA validation | NOT RUN |
 
+The reference models and the RTL come from the same workflow. The book treats such agreement as weaker evidence than a review by a second person, so that review is still open.
+
 ## 0.4 The EduRV-32 Growth Model
 
 ### 0.4.1 Toolchain: Start Open, Keep the Flow Reproducible
@@ -128,9 +130,16 @@ Changes to tests, models and designs on Day 1 are listed in requirements/change_
 | Documentation | Open environment limitations | PASS | CH00/open_limitations.md |
 | Independent reproduction | Repeat from a clean checkout with the README only | PASS | evidence/DAY1/clean_reproduction.log |
 
-{{csv evidence/CH00/results.csv}}
+Chapter 0 checks (two simulators, lint and synthesis): 8 of 8 PASS, listed in evidence/CH00/results.csv.
 
-The clean run used a new container on the same PC, not a second person: 8 of 8 clean checks passed, and both testbenches detected the defect.
+All of Day 1 was also repeated from a clean copy (revision 3faaa27) in two new containers on the same PC, not by a second person. Later commits changed only the report, its pictures and supporting documents.
+
+| Clean copy, Chapters 0 to 6 | Result |
+|---|---|
+| Clean checks (two simulators, lint, synthesis) | 132 of 132 PASS |
+| Injected defects detected, then repaired | 75 of 75 |
+| Notebooks executed | 29 of 29 PASS |
+| Assembler cross-check | 610 of 610 equal |
 
 ## 0.10 Engineering Decision: What Counts as Done?
 

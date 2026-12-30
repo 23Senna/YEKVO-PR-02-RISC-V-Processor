@@ -77,6 +77,8 @@ Command: `python3 common/scripts/run.py CH01`. Seed: 20261229.
 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 
+![Correct logic unit: all four input pairs match the truth table](evidence/CH01/waves/RTL01-001_clean.png)
+
 Deliberate defects, then repair:
 
 {{csv evidence/CH01/defects.csv|defect,before,with_defect,repaired|exercise=RTL01-001}}

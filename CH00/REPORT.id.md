@@ -35,6 +35,8 @@ Siklus BIBC yang diterapkan pada gerbang pertama:
 | V7 | Peninjauan sintesis dan timing | Synthesis PASS; timing NOT RUN |
 | V8 | Validasi FPGA | NOT RUN |
 
+Model acuan dan RTL berasal dari alur kerja yang sama. Buku menganggap kecocokan seperti ini lebih lemah daripada peninjauan oleh orang kedua, sehingga peninjauan itu masih terbuka.
+
 ## 0.4 The EduRV-32 Growth Model
 
 ### 0.4.1 Toolchain: Start Open, Keep the Flow Reproducible
@@ -128,9 +130,16 @@ Perubahan pada pengujian, model, dan desain pada Hari 1 tercantum di requirement
 | Documentation | Daftar keterbatasan lingkungan | PASS | CH00/open_limitations.md |
 | Independent reproduction | Mengulang dari salinan bersih hanya dengan README | PASS | evidence/DAY1/clean_reproduction.log |
 
-{{csv evidence/CH00/results.csv}}
+Pemeriksaan Bab 0 (dua simulator, lint, dan sintesis): 8 of 8 PASS, tercantum di evidence/CH00/results.csv.
 
-Pengulangan memakai container baru pada PC yang sama, bukan orang kedua: 8 dari 8 pemeriksaan lulus, dan kedua testbench menemukan cacatnya.
+Seluruh pekerjaan Hari 1 juga diulang dari salinan bersih (revisi 3faaa27) di dua container baru pada PC yang sama, bukan oleh orang kedua. Commit setelahnya hanya mengubah laporan, gambar, dan dokumen pendukungnya.
+
+| Salinan bersih, Bab 0 sampai 6 | Hasil |
+|---|---|
+| Pemeriksaan bersih (dua simulator, lint, sintesis) | 132 of 132 PASS |
+| Cacat yang ditemukan, lalu diperbaiki | 75 of 75 |
+| Notebook yang dijalankan | 29 of 29 PASS |
+| Pemeriksaan silang assembler | 610 of 610 equal |
 
 ## 0.10 Engineering Decision: What Counts as Done?
 

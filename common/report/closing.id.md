@@ -30,47 +30,15 @@
 
 WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan nama tersebut.
 
-## WBS deliverable folders
-
-| Folder | Yang diminta | Status |
-|---|---|---|
-| CHxx | Jawaban, prediksi, notebook, model, RTL, testbench yang memeriksa sendiri | PASS |
-| CHxx | Confidence check | OPEN |
-| requirements | Interface, HDS, catatan keputusan, change control, progress baseline | PASS |
-| evidence | Perintah, versi, hash, gelombang, log, assertion, coverage, PASS, FAIL, dan PASS setelah perbaikan | PASS |
-| final | Catatan P0 dan P1 | Due on Day 4 |
-
 ## Acceptance of BRAMANTIO-D01 (30-day WBS)
 
 | Yang diminta | Bagian atau bukti | Status |
 |---|---|---|
-| Diagram logika | 0.5.2, 1.6, 1.7, 2.7, 3.7.2, 4.5.1, 5.2.1, 6.3 | PASS |
+| Diagram logika | 0.5.2, 1.6, 1.7, 2.7, 3.7, 3.7.2, 4.5.1, 5.2.1, 6.3 | PASS |
 | RTL dan testbench | Folder rtl dan tb di setiap bab | PASS |
 | Model independen | Folder model di setiap bab | PASS |
 | Gelombang (waveform) | Di setiap latihan RTL dan di evidence/CHxx/waves | PASS |
 | manifest.json, pull request, dan pengulangan oleh reviewer | Dilakukan saat pekerjaan dikirim ke repository tim | OPEN |
-
-## Day 1 gate
-
-| Syarat | Bukti | Status |
-|---|---|---|
-| Komponen diturunkan dari spesifikasinya | HDS dan tabel interface di-commit sebelum pengujian pertama Bab 2 sampai 6 | PASS |
-| Machine word mengaktifkan operasi ALU yang benar | 0x00C283B3 memilih ADD dan menghasilkan 18 | PASS |
-| Setiap blok memiliki oracle dan pengujian yang dapat menemukan cacat | 75 dari 75 cacat yang disuntikkan ditemukan | PASS |
-| Peserta dapat menjelaskan dan mengulang pekerjaan | Confidence check | OPEN |
-
-## Final clean reproduction
-
-Dua container baru hanya mengambil file yang sudah di-commit (revisi 3faaa27) dan menjalankan semua bab. Commit setelahnya hanya mengubah laporan, diagram, dan dokumen pendukungnya. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
-
-| Hal | Hasil |
-|---|---|
-| Pemeriksaan bersih (dua simulator, lint, sintesis) | 132 of 132 PASS |
-| Cacat yang ditemukan, lalu diperbaiki | 75 of 75 |
-| Notebook yang dijalankan | 29 of 29 PASS |
-| Pemeriksaan silang assembler | 610 of 610 equal |
-
-Log lengkap: evidence/DAY1/clean_reproduction.log.
 
 ## Open items
 
@@ -82,9 +50,3 @@ Log lengkap: evidence/DAY1/clean_reproduction.log.
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
 | Gaya reset: Bab 3 memakai sinkron aktif-tinggi, Bab 7 memakai asinkron aktif-rendah | Keputusan sebelum integrasi Hari 2 |
 | Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5 | Peserta |
-
-## What Day 1 does not prove
-
-- Tidak ada hasil timing, FPGA, ASIC, atau silikon.
-- Belum ada eksekusi instruksi lengkap: belum ada program counter, akses memori, atau write-back.
-- Pengujian acak dan nilai batas tidak dapat mencakup setiap input 32-bit.

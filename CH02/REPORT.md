@@ -152,6 +152,8 @@ The 12 stored bits are the same for both. The kind of instruction decides which 
 
 ![Logic diagram of the field router](evidence/CH02/captures/field_router.png)
 
+![Correct field router: selectors 0, 1 and 2 give rs1, rs2 and rd; selector 3 is illegal](evidence/CH02/waves/Field Router_clean.png)
+
 Deliberate defects, then repair:
 
 {{csv evidence/CH02/defects.csv|defect,before,with_defect,repaired|exercise=Field Router}}

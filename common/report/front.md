@@ -22,12 +22,4 @@
 | PR-D1.05 | 5. Register File: Giving the Processor Named Places to Remember | 13 of 13 | PASS | 14 of 14 | OPEN |
 | PR-D1.06 | 6. Instruction Encoding and Decode | 14 of 14 | PASS | 13 of 13 | OPEN |
 
-**Day 1 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Derive the components from their specifications and show a machine word activating the correct ALU operation.
-
-## How to read this report
-
-- Section and exercise names are exactly those of the book, and each exercise is under the section that assigns it. Sections that are only for reading are not listed.
-- PASS means the declared tests passed. It does not mean timing, FPGA or ASIC proof.
-- PASS-FAIL-PASS means the clean design passed, a deliberate defect made the test fail, and the repaired design passed again.
-- Confidence checks are OPEN because only the participant can answer them.
-- The reference models and the RTL come from the same workflow. The book treats such agreement as weaker evidence than a review by a second person, so an independent review is still open.
+**Day 1 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Interfaces and HDS were committed before the first run of Chapters 2 to 6. The machine word 0x00C283B3 selects ADD and gives 18.
