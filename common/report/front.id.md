@@ -1,6 +1,6 @@
-# WBS 4 Hari - Laporan Hari 1
+# WBS 4-Day - Day 1 Report
 
-**Dari Logika ke Decode Instruksi, Bab 0-6 (halaman buku 1-222)**
+**Logic to Instruction Decode, Chapters 0-6 (book pages 1-222)**
 
 | Hal | Rincian |
 |---|---|

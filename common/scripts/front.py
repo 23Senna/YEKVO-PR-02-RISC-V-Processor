@@ -17,8 +17,8 @@ for i, t in enumerate(T):
 gate = [r["status"] for r in rows if r["item"] == "Day 1 gate"][0]
 o += ["", f"**Day 1 gate: {gate}.** Interfaces and HDS were committed before the first run of Chapters 2 to 6. The machine word 0x00C283B3 selects ADD and gives 18.", ""]
 (R / "common/report").mkdir(exist_ok=True); (R / "common/report/front.md").write_text("\n".join(o), encoding="utf-8", newline="\n")
-# Indonesian page: same rows, translated text. A line that keeps English words is an error.
-S = [("WBS 4-Day - Day 1 Report", "WBS 4 Hari - Laporan Hari 1"), ("Logic to Instruction Decode, Chapters 0-6 (book pages 1-222)", "Dari Logika ke Decode Instruksi, Bab 0-6 (halaman buku 1-222)"), ("| Item | Detail |", "| Hal | Rincian |"),
+# Indonesian page: same rows, translated text. The two title lines stay in English. A line that keeps English words is an error.
+S = [("| Item | Detail |", "| Hal | Rincian |"),
      ("| Participant |", "| Peserta |"), ("| Work packages | PR-D1.00 to", "| Paket kerja | PR-D1.00 sampai"), ("| Date | 30 December 2026", "| Tanggal | 30 Desember 2026"), ("30-day WBS", "WBS 30 hari"), ("| Tools |", "| Tool |"), ("| Chapters in this report |", "| Bab dalam laporan ini |"),
      ("| WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |", "| WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |"),
      ]
