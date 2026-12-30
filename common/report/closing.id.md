@@ -1,6 +1,6 @@
-# Penutup Hari 1
+# Day 1 Closing
 
-## Daftar periksa WBS: pekerjaan inti dan bukti minimum
+## WBS checklist: core work and minimum evidence
 
 | WBS | Yang diminta | Bagian dalam laporan ini | Status |
 |---|---|---|---|
@@ -26,21 +26,21 @@
 | PR-D1.06 | RTL decoder dan tabel decode | 6.4.1, 6.4.2, 6.8.3 | PASS |
 | PR-D1.06 | Jejak machine word ke ALU | 6.9.1 | PASS |
 | Semua | Exercise track, 74 dari 74, dan mini-project, 7 dari 7 | Bab 0 sampai 6 | PASS |
-| Semua | Confidence check, 146 pernyataan | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | TERBUKA |
+| Semua | Confidence check, 146 pernyataan | 0.10.2, 1.9, 2.9, 3.9.1, 4.10.2, 5.11, 6.10.3 | OPEN |
 
 WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan nama tersebut.
 
-## Folder yang harus diserahkan menurut WBS
+## WBS deliverable folders
 
 | Folder | Yang diminta | Status |
 |---|---|---|
 | CHxx | Jawaban, prediksi, notebook, model, RTL, testbench yang memeriksa sendiri | PASS |
-| CHxx | Confidence check | TERBUKA |
+| CHxx | Confidence check | OPEN |
 | requirements | Interface, HDS, catatan keputusan, change control, progress baseline | PASS |
 | evidence | Perintah, versi, hash, gelombang, log, assertion, coverage, PASS, FAIL, dan PASS setelah perbaikan | PASS |
-| final | Catatan P0 dan P1 | Diserahkan pada Hari 4 |
+| final | Catatan P0 dan P1 | Due on Day 4 |
 
-## Penerimaan BRAMANTIO-D01 (WBS 30 hari)
+## Acceptance of BRAMANTIO-D01 (30-day WBS)
 
 | Yang diminta | Bagian atau bukti | Status |
 |---|---|---|
@@ -48,31 +48,31 @@ WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan
 | RTL dan testbench | Folder rtl dan tb di setiap bab | PASS |
 | Model independen | Folder model di setiap bab | PASS |
 | Gelombang (waveform) | Di setiap latihan RTL dan di evidence/CHxx/waves | PASS |
-| manifest.json, pull request, dan pengulangan oleh reviewer | Dilakukan saat pekerjaan dikirim ke repository tim | TERBUKA |
+| manifest.json, pull request, dan pengulangan oleh reviewer | Dilakukan saat pekerjaan dikirim ke repository tim | OPEN |
 
-## Gate Hari 1
+## Day 1 gate
 
 | Syarat | Bukti | Status |
 |---|---|---|
 | Komponen diturunkan dari spesifikasinya | HDS dan tabel interface di-commit sebelum pengujian pertama Bab 2 sampai 6 | PASS |
 | Machine word mengaktifkan operasi ALU yang benar | 0x00C283B3 memilih ADD dan menghasilkan 18 | PASS |
 | Setiap blok memiliki oracle dan pengujian yang dapat menemukan cacat | 75 dari 75 cacat yang disuntikkan ditemukan | PASS |
-| Peserta dapat menjelaskan dan mengulang pekerjaan | Confidence check | TERBUKA |
+| Peserta dapat menjelaskan dan mengulang pekerjaan | Confidence check | OPEN |
 
-## Pengulangan akhir dari salinan bersih
+## Final clean reproduction
 
 Dua container baru hanya mengambil file yang sudah di-commit (revisi 3faaa27) dan menjalankan semua bab. Commit setelahnya hanya mengubah laporan, diagram, dan dokumen pendukungnya. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
 
 | Hal | Hasil |
 |---|---|
-| Pemeriksaan bersih (dua simulator, lint, sintesis) | 132 dari 132 PASS |
-| Cacat yang ditemukan, lalu diperbaiki | 75 dari 75 |
-| Notebook yang dijalankan | 29 dari 29 PASS |
-| Pemeriksaan silang assembler | 610 dari 610 sama |
+| Pemeriksaan bersih (dua simulator, lint, sintesis) | 132 of 132 PASS |
+| Cacat yang ditemukan, lalu diperbaiki | 75 of 75 |
+| Notebook yang dijalankan | 29 of 29 PASS |
+| Pemeriksaan silang assembler | 610 of 610 equal |
 
 Log lengkap: evidence/DAY1/clean_reproduction.log.
 
-## Hal yang masih terbuka
+## Open items
 
 | Hal | Diperlukan dari |
 |---|---|
@@ -83,7 +83,7 @@ Log lengkap: evidence/DAY1/clean_reproduction.log.
 | Gaya reset: Bab 3 memakai sinkron aktif-tinggi, Bab 7 memakai asinkron aktif-rendah | Keputusan sebelum integrasi Hari 2 |
 | Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5 | Peserta |
 
-## Yang tidak dibuktikan oleh Hari 1
+## What Day 1 does not prove
 
 - Tidak ada hasil timing, FPGA, ASIC, atau silikon.
 - Belum ada eksekusi instruksi lengkap: belum ada program counter, akses memori, atau write-back.

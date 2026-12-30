@@ -1,4 +1,4 @@
-# Bab 6: Instruction Encoding and Decode (PR-D1.06)
+# Chapter 6: Instruction Encoding and Decode (PR-D1.06)
 
 ## 6.1 A 32-Bit Word That Suddenly Means Something
 
@@ -130,7 +130,7 @@ Dengan x5 = 7 dan x12 = 11, word 0x00C283B3 membaca 7 dan 11, lalu ALU menghasil
 
 #### NB6-001: Field Explorer
 
-**Hasil: PASS.** 12 word dipecah menjadi field. Mengubah satu field hanya mengubah field tersebut (evidence/CH06/nb6_001_fields.csv).
+**Result: PASS.** 12 word dipecah menjadi field. Mengubah satu field hanya mengubah field tersebut (evidence/CH06/nb6_001_fields.csv).
 
 | Word | Format | opcode | rd | funct3 | rs1 | rs2 | funct7 |
 |---|---|---|---|---|---|---|---|
@@ -146,7 +146,7 @@ Untuk format yang tidak memiliki suatu field, angkanya hanya bagian dari immedia
 
 #### NB6-002: Immediate Reconstruction
 
-**Hasil: PASS.** 25 kasus batas, lima untuk setiap format. Nilai terendah dan tertinggi:
+**Result: PASS.** 25 kasus batas, lima untuk setiap format. Nilai terendah dan tertinggi:
 
 | Format | Terendah | Tertinggi |
 |---|---|---|
@@ -158,7 +158,7 @@ Untuk format yang tidak memiliki suatu field, angkanya hanya bagian dari immedia
 
 #### NB6-003: Arithmetic Oracle
 
-**Hasil: PASS.** Oracle menulis satu baris untuk setiap pasangan funct7 dan funct3 (1.024 pasangan) dari OP dan OP-IMM.
+**Result: PASS.** Oracle menulis satu baris untuk setiap pasangan funct7 dan funct3 (1.024 pasangan) dari OP dan OP-IMM.
 
 | Keluarga | Sah | Ilegal |
 |---|---|---|
@@ -168,7 +168,7 @@ Untuk format yang tidak memiliki suatu field, angkanya hanya bagian dari immedia
 
 #### NB6-004: Mutation Signatures
 
-**Hasil: PASS.** Word terkecil yang menunjukkan setiap cacat:
+**Result: PASS.** Word terkecil yang menunjukkan setiap cacat:
 
 | Cacat | Word | Benar | Yang cacat | Diperbaiki |
 |---|---|---|---|---|
@@ -185,7 +185,7 @@ Perintah: `python3 common/scripts/run.py CH06`. Seed: 20261229.
 
 #### RTL6-001: Field Extractor
 
-**Hasil: PASS.** 4.032 pemeriksaan pada 672 word.
+**Result: PASS.** 4.032 pemeriksaan pada 672 word.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -195,7 +195,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL6-002: Immediate Generator
 
-**Hasil: PASS.** 767 immediate dari kelima format, dibandingkan dengan oracle notebook (evidence/CH06/imm_crosscheck.csv).
+**Result: PASS.** 767 immediate dari kelima format, dibandingkan dengan oracle notebook (evidence/CH06/imm_crosscheck.csv).
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -205,7 +205,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL6-003: OP Arithmetic Decoder
 
-**Hasil: PASS.** 5.056 pemeriksaan: semua 1.024 kombinasi OP dan semua 126 opcode lain.
+**Result: PASS.** 5.056 pemeriksaan: semua 1.024 kombinasi OP dan semua 126 opcode lain.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -215,7 +215,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL6-004: OP-IMM Arithmetic Decoder
 
-**Hasil: PASS.** Semua 1.024 kombinasi OP-IMM.
+**Result: PASS.** Semua 1.024 kombinasi OP-IMM.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -225,7 +225,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL6-005: Decode + Register File + ALU Slice
 
-**Hasil: PASS.** 753 siklus, termasuk 700 instruksi acak.
+**Result: PASS.** 753 siklus, termasuk 700 instruksi acak.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -237,7 +237,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA6-001: Decode 0x00C283B3
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Field | Bit | Biner | Nilai |
 |---|---|---|---|
@@ -252,7 +252,7 @@ Arti: add x7, x5, x12.
 
 #### ISA6-002: Make ADD Become SUB
 
-**Hasil: PASS.** Hanya bit 30 yang berubah. rd, rs1, dan rs2 tetap sama.
+**Result: PASS.** Hanya bit 30 yang berubah. rd, rs1, dan rs2 tetap sama.
 
 | Word | funct7 | Arti |
 |---|---|---|
@@ -261,7 +261,7 @@ Arti: add x7, x5, x12.
 
 #### ISA6-003: Immediate Sign Boundary
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Instruksi | Word | Bit 31 | Immediate |
 |---|---|---|---|
@@ -272,7 +272,7 @@ Arti: add x7, x5, x12.
 
 #### ISA6-004: R, I, S, B, U, J Field Sketch
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Format | Contoh | Word | Field dari bit 31 ke bit 0 |
 |---|---|---|---|
@@ -285,13 +285,13 @@ Arti: add x7, x5, x12.
 
 #### ISA6-005: The Assembler Is a Cross-Check, Not the Oracle
 
-**Hasil: PASS.** srai x10, x11, 4 diprediksi dengan tangan sebagai 0x4045D513, dan assembler memberikan word yang sama. Sebanyak 610 dari 610 instruksi hasil assembler juga cocok dengan oracle notebook.
+**Result: PASS.** srai x10, x11, 4 diprediksi dengan tangan sebagai 0x4045D513, dan assembler memberikan word yang sama. Sebanyak 610 dari 610 instruksi hasil assembler juga cocok dengan oracle notebook.
 
 ![Pemeriksaan silang dengan assembler](evidence/CH06/captures/assembler.png)
 
 ### 6.9.1 Integrated Mini Project: Machine Word to ALU Evidence
 
-**Hasil: PASS.** Jejak machine word ke ALU:
+**Result: PASS.** Jejak machine word ke ALU:
 
 | Word | rs1, rs2 | Data rs1 | Data rs2 | Operasi ALU | Hasil | valid, illegal |
 |---|---|---|---|---|---|---|
@@ -319,16 +319,16 @@ Semua 40 baris: evidence/CH06/word_to_alu_trace.csv. Hasil hanya dipakai jika va
 | Field extractor RTL | PASS | CH06/rtl/edurv32_instruction_fields.sv |
 | Immediate generator RTL | PASS | CH06/rtl/edurv32_imm_gen.sv |
 | Arithmetic decoder RTL | PASS | CH06/rtl/edurv32_alu_decode.sv |
-| Register-file setup | PASS, ditulis sebelum dipakai, tanpa menganggap ada reset | CH06/tb |
+| Register-file setup | PASS, written before use, no reset assumed | CH06/tb |
 | R-type integration | PASS | CH06/rtl/edurv32_decode_slice.sv |
 | Directed suite | PASS | evidence/CH06/word_to_alu_trace.csv |
-| Mutation campaign | PASS, 13 dari 13 ditemukan | evidence/CH06/defects.csv |
+| Mutation campaign | PASS, 13 of 13 detected | evidence/CH06/defects.csv |
 | Evidence manifest | PASS | CH06/ip_manifest.md |
-| Peer reproduction | PASS dari salinan bersih; orang kedua TERBUKA | evidence/DAY1/clean_reproduction.log |
+| Peer reproduction | PASS from a clean copy; second person OPEN | evidence/DAY1/clean_reproduction.log |
 
 ### 6.9.3 Engineering Decisions for the Decode Baseline
 
-ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berarti yang salah bentuk. Opcode lain menghasilkan 0 dan 0, karena mungkin sah untuk unit lain. Status: usulan.
+ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berarti yang salah bentuk. Opcode lain menghasilkan 0 dan 0, karena mungkin sah untuk unit lain. Status: proposed.
 
 ## 6.10 Misconception Repair
 
@@ -340,4 +340,4 @@ ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berar
 
 ### 6.10.3 Engineering Confidence Check
 
-TERBUKA. 22 pernyataan untuk peserta: CH06/confidence_check.md. Instruksi immediate sudah didecode, tetapi belum sampai ke ALU.
+OPEN. 22 pernyataan untuk peserta: CH06/confidence_check.md. Instruksi immediate sudah didecode, tetapi belum sampai ke ALU.

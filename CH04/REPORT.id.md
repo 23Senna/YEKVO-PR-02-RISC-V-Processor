@@ -1,4 +1,4 @@
-# Bab 4: Arithmetic Logic Unit: Where Instructions Become Computation (PR-D1.04)
+# Chapter 4: Arithmetic Logic Unit: Where Instructions Become Computation (PR-D1.04)
 
 ## 4.1 When Bits Must Become a Result
 
@@ -80,7 +80,7 @@ Kedelapan cacat yang diminta buku disuntikkan ke ALU lengkap.
 
 #### NB4-001: Width-Bounded Arithmetic
 
-**Hasil: PASS.** Semua pasangan input untuk penjumlahan dan pengurangan, lebar 2 sampai 8.
+**Result: PASS.** Semua pasangan input untuk penjumlahan dan pengurangan, lebar 2 sampai 8.
 
 | Lebar | Pasangan | Carry | Borrow | Overflow, tambah | Overflow, kurang |
 |---|---|---|---|---|---|
@@ -101,11 +101,11 @@ Kedelapan cacat yang diminta buku disuntikkan ke ALU lengkap.
 
 #### NB4-002: Independent ALU Model
 
-**Hasil: PASS.** Model CH04/model/alu_model.py mencakup sepuluh operasi dan enam kode ilegal. Semua 21 unit test lulus.
+**Result: PASS.** Model CH04/model/alu_model.py mencakup sepuluh operasi dan enam kode ilegal. Semua 21 unit test lulus.
 
 #### NB4-003: Exhaustive Small-Width Adder
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Hal | Rantai yang benar | Carry ke bit 2 diputus |
 |---|---|---|
@@ -116,7 +116,7 @@ Kedelapan cacat yang diminta buku disuntikkan ke ALU lengkap.
 
 #### NB4-004: Carry vs Overflow Visualization
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Carry | Overflow | Pasangan dari 256 | Contoh |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Perintah: `python3 common/scripts/run.py CH04`. Seed: 20261229.
 
 #### RTL4-001: One-bit full adder
 
-**Hasil: PASS.** Semua 8 input diperiksa.
+**Result: PASS.** Semua 8 input diperiksa.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -145,7 +145,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL4-002: Parameterized ripple adder
 
-**Hasil: PASS.** 131.584 pemeriksaan: setiap pasangan 4-bit dan 8-bit dengan carry masuk 0 dan 1.
+**Result: PASS.** 131.584 pemeriksaan: setiap pasangan 4-bit dan 8-bit dengan carry masuk 0 dan 1.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -155,7 +155,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL4-003: Shared add/subtract unit
 
-**Hasil: PASS.** 1.182 pemeriksaan nilai batas ADD dan SUB, carry, borrow, dan overflow.
+**Result: PASS.** 1.182 pemeriksaan nilai batas ADD dan SUB, carry, borrow, dan overflow.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -165,7 +165,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL4-004: Shift/compare unit
 
-**Hasil: PASS.** 1.675 pemeriksaan pengisian geser dan batas tanda.
+**Result: PASS.** 1.675 pemeriksaan pengisian geser dan batas tanda.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -175,7 +175,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL4-005: Complete EduRV-32 ALU
 
-**Hasil: PASS.** 5.360 vektor model: semua nilai batas, 200 pasangan acak dengan seed per kode operasi, dan semua kode ilegal. Sintesis: 1.319 sel generik, 0 latch. Kedelapan cacat tercantum di 4.7.1.
+**Result: PASS.** 5.360 vektor model: semua nilai batas, 200 pasangan acak dengan seed per kode operasi, dan semua kode ilegal. Sintesis: 1.319 sel generik, 0 latch. Kedelapan cacat tercantum di 4.7.1.
 
 ![ALU dengan carry terputus di bit 16: 1 + 7FFFFFFF menghasilkan 7FFF0000](evidence/CH04/waves/RTL4-005 ALU_defect1.png)
 
@@ -183,7 +183,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA4-001: Operation Mapping
 
-**Hasil: PASS.** RV32I tidak memiliki SUBI; ADDI dengan immediate negatif melakukan pekerjaan yang sama.
+**Result: PASS.** RV32I tidak memiliki SUBI; ADDI dengan immediate negatif melakukan pekerjaan yang sama.
 
 | Instruksi | ALU | Operand B | Tanda berpengaruh | Status yang berguna |
 |---|---|---|---|---|
@@ -200,7 +200,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA4-002: SLT vs SLTU
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | a | b | SLT | SLTU |
 |---|---|---|---|
@@ -210,7 +210,7 @@ SLT membaca a sebagai -1. SLTU membaca a sebagai 4294967295. Bitnya sama; hanya 
 
 #### ISA4-003: Shift Amount
 
-**Hasil: PASS.** b = 12345621 berakhir dengan 00001 (bit [4:0]), sehingga jumlah geser adalah 1. Sebanyak 27 bit atas diabaikan.
+**Result: PASS.** b = 12345621 berakhir dengan 00001 (bit [4:0]), sehingga jumlah geser adalah 1. Sebanyak 27 bit atas diabaikan.
 
 | a | SLL | SRL | SRA |
 |---|---|---|---|
@@ -219,7 +219,7 @@ SLT membaca a sebagai -1. SLTU membaca a sebagai 4294967295. Bitnya sama; hanya 
 
 #### ISA4-004: Short ALU Trace
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Langkah | A | B | Hasil | Zero | Negative | Carry | Overflow |
 |---|---|---|---|---|---|---|---|
@@ -237,14 +237,14 @@ SLT membaca a sebagai -1. SLTU membaca a sebagai 4294967295. Bitnya sama; hanya 
 | RTL | PASS | CH04/rtl/edurv32_alu.sv |
 | Directed suite, random suite, illegal suite | PASS | evidence/CH04/results.csv |
 | Assertions | PASS | CH04/sva/alu_sva.sv |
-| Defect campaign | PASS, 8 dari 8 ditemukan | evidence/CH04/defects.csv |
-| Synthesis | PASS, tanpa latch | evidence/CH04/results.csv |
+| Defect campaign | PASS, 8 of 8 detected | evidence/CH04/defects.csv |
+| Synthesis | PASS, no latch | evidence/CH04/results.csv |
 | Evidence manifest | PASS | CH04/ip_manifest.md |
-| Peer reproduction | PASS dari salinan bersih; orang kedua TERBUKA | evidence/DAY1/clean_reproduction.log |
+| Peer reproduction | PASS from a clean copy; second person OPEN | evidence/DAY1/clean_reproduction.log |
 
 ### 4.9.2 Engineering Decisions for the ALU Baseline
 
-ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisik adder dipilih oleh tool sintesis, sehingga jalur kritis tidak dikendalikan di RTL. Status: usulan.
+ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisik adder dipilih oleh tool sintesis, sehingga jalur kritis tidak dikendalikan di RTL. Status: proposed.
 
 ## 4.10 Misconception Repair
 
@@ -256,4 +256,4 @@ ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisi
 
 ### 4.10.2 Engineering Confidence Check
 
-TERBUKA. 23 pernyataan untuk peserta: CH04/confidence_check.md. Input 32-bit tidak dapat diuji seluruhnya, dan tidak ada hasil timing, FPGA, atau ASIC yang diklaim.
+OPEN. 23 pernyataan untuk peserta: CH04/confidence_check.md. Input 32-bit tidak dapat diuji seluruhnya, dan tidak ada hasil timing, FPGA, atau ASIC yang diklaim.

@@ -1,4 +1,4 @@
-# Bab 0: Before We Build a Processor (PR-D1.00)
+# Chapter 0: Before We Build a Processor (PR-D1.00)
 
 ## 0.1 Why This Book Is Built, Not Read
 
@@ -25,15 +25,15 @@ Siklus BIBC yang diterapkan pada gerbang pertama:
 
 | Tingkat | Bukti | Status Hari 1 |
 |---|---|---|
-| V0 | Peninjauan kebutuhan dan interface | Sudah ditulis; peninjauan orang kedua TERBUKA |
+| V0 | Peninjauan kebutuhan dan interface | Written; review by a second person OPEN |
 | V1 | Model acuan independen | PASS |
 | V2 | Kompilasi dan lint bersih | PASS |
 | V3 | Pengujian terarah yang memeriksa sendiri | PASS |
 | V4 | Perbandingan acak dan model | PASS |
-| V5 | Assertion dan pemeriksaan formal | Assertion PASS; formal BELUM DIJALANKAN |
-| V6 | Peninjauan coverage | Dilaporkan di 5.6.2 dan 6.6.2 |
-| V7 | Peninjauan sintesis dan timing | Sintesis PASS; timing BELUM DIJALANKAN |
-| V8 | Validasi FPGA | BELUM DIJALANKAN |
+| V5 | Assertion dan pemeriksaan formal | Assertions PASS; formal NOT RUN |
+| V6 | Peninjauan coverage | Reported in 5.6.2 and 6.6.2 |
+| V7 | Peninjauan sintesis dan timing | Synthesis PASS; timing NOT RUN |
+| V8 | Validasi FPGA | NOT RUN |
 
 ## 0.4 The EduRV-32 Growth Model
 
@@ -101,7 +101,7 @@ Rantai: kebutuhan, tabel, RTL, testbench, model, simulasi, hasil. Model (CH00/mo
 | Keputusan engineering | requirements/adr |
 | Catatan kemajuan | requirements/progress_baseline.md |
 | Manifest bukti | ip_manifest.md di setiap bab |
-| Confidence check | confidence_check.md di setiap bab (TERBUKA) |
+| Confidence check | confidence_check.md di setiap bab (OPEN) |
 
 ### 0.7.2 Interface Freeze and Change Control
 
@@ -124,7 +124,7 @@ Perubahan pada pengujian, model, dan desain pada Hari 1 tercantum di requirement
 | Documentation | README berisi cara pemasangan dan perintah | PASS | README.md |
 | Documentation | Log | PASS | evidence/CH00/regression.log |
 | Documentation | Catatan engineering satu halaman | PASS | CH00/engineering_notebook.md |
-| Documentation | Catatan ai_review, jika dipakai | TERBUKA | Peserta |
+| Documentation | Catatan ai_review, jika dipakai | OPEN | Peserta |
 | Documentation | Daftar keterbatasan lingkungan | PASS | CH00/open_limitations.md |
 | Independent reproduction | Mengulang dari salinan bersih hanya dengan README | PASS | evidence/DAY1/clean_reproduction.log |
 
@@ -138,4 +138,4 @@ Sebuah blok selesai jika interface sudah ditulis, model tersedia, RTL dapat diko
 
 ### 0.10.2 Engineering Confidence Check
 
-TERBUKA. 16 pernyataan untuk peserta: CH00/confidence_check.md.
+OPEN. 16 pernyataan untuk peserta: CH00/confidence_check.md.

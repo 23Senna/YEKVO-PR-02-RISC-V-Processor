@@ -1,4 +1,4 @@
-# Bab 1: Bits Become Hardware (PR-D1.01)
+# Chapter 1: Bits Become Hardware (PR-D1.01)
 
 ## 1.1 A Processor Does Not Begin with an Instruction
 
@@ -21,7 +21,7 @@ Diprediksi dan di-commit sebelum pengujian. VIL = 0.8 V, VIH = 2.0 V.
 
 #### NB01-001: Number Representation Explorer
 
-**Hasil: PASS.** Semua prediksi sesuai.
+**Result: PASS.** Semua prediksi sesuai.
 
 | Kasus | Prediksi dan pengamatan |
 |---|---|
@@ -45,7 +45,7 @@ Bit yang tersimpan sama untuk kedua pembacaan. Hanya aturan yang dipilih yang me
 
 #### NB01-002: Truth-Table Generator
 
-**Hasil: PASS.** AND, OR, XOR, dan execute_allowed berhasil dibuat. Jumlah input yang salah (3 dinyatakan, 2 dipakai) ditolak.
+**Result: PASS.** AND, OR, XOR, dan execute_allowed berhasil dibuat. Jumlah input yang salah (3 dinyatakan, 2 dipakai) ditolak.
 
 | enable | reset | illegal | execute_allowed |
 |---|---|---|---|
@@ -66,7 +66,7 @@ Perintah: `python3 common/scripts/run.py CH01`. Seed: 20261229.
 
 #### RTL01-001: Complete the Logic Unit
 
-**Hasil: PASS.** Semua 4 pasangan input diperiksa. Port tercantum di requirements/interfaces/CH01_interfaces.md.
+**Result: PASS.** Semua 4 pasangan input diperiksa. Port tercantum di requirements/interfaces/CH01_interfaces.md.
 
 ![Diagram logika unit logika](evidence/CH01/captures/logic_diagram.png)
 
@@ -85,7 +85,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL01-002: Build a 32-bit Mask Unit
 
-**Hasil: PASS.** 1.120 pemeriksaan: operand semua nol, semua satu, berselang-seling, one-hot, dan acak dengan seed untuk keempat operasi.
+**Result: PASS.** 1.120 pemeriksaan: operand semua nol, semua satu, berselang-seling, one-hot, dan acak dengan seed untuk keempat operasi.
 
 | op_i | result_o |
 |---|---|
@@ -102,7 +102,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL01-003: Width and Signedness Review
 
-**Hasil: PASS.** Semua 65.536 pasangan input 8-bit diperiksa untuk kelima kasus yang sudah diperbaiki.
+**Result: PASS.** Semua 65.536 pasangan input 8-bit diperiksa untuk kelima kasus yang sudah diperbaiki.
 
 | Kasus | Maksud | Kontrak sebenarnya | Risiko | Perbaikan | Uji batas |
 |---|---|---|---|---|---|
@@ -122,7 +122,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA01-001: Read a 32-bit Machine Word
 
-**Hasil: PASS.** Setiap bit dengan label posisinya ada di evidence/CH01/isa01_001_bits.csv.
+**Result: PASS.** Setiap bit dengan label posisinya ada di evidence/CH01/isa01_001_bits.csv.
 
 | Word | [31:24] | [23:16] | [15:8] | [7:0] |
 |---|---|---|---|---|
@@ -132,7 +132,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA01-002: Masks and Fields
 
-**Hasil: PASS.** Kelima field tidak mencakup bit [14:12], sehingga word dapat disusun ulang dengan tepat hanya jika [14:12] ditambahkan.
+**Result: PASS.** Kelima field tidak mencakup bit [14:12], sehingga word dapat disusun ulang dengan tepat hanya jika [14:12] ditambahkan.
 
 | Word | [6:0] | [11:7] | [19:15] | [24:20] | [31:25] |
 |---|---|---|---|---|---|
@@ -142,7 +142,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA01-003: Sign Extension Preview
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Pembacaan 1111 1111 1101 | Nilai |
 |---|---|
@@ -154,7 +154,7 @@ Nilainya tetap karena bit tanda yang disalin berjumlah sama dengan bobot bit tan
 
 ## 1.7 Integrated Mini Project: Bitfield Inspector
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Komponen | Hasil |
 |---|---|
@@ -171,7 +171,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![Cacat lebar mask: kegagalan pertama dengan word dan mask FFFFFFFF](evidence/CH01/waves/Bitfield Inspector_defect1.png)
 
-**Keputusan engineering ADR-CH01-001:** word disimpan sebagai pola 32-bit tanpa tanda, dan pembacaan bertanda hanya dipakai saat diperlukan. Status: usulan.
+**Keputusan engineering ADR-CH01-001:** word disimpan sebagai pola 32-bit tanpa tanda, dan pembacaan bertanda hanya dipakai saat diperlukan. Status: proposed.
 
 ## 1.8 Common Misconceptions and Repairs
 
@@ -183,4 +183,4 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ## 1.9 Engineering Confidence Check
 
-TERBUKA. 17 pernyataan untuk peserta: CH01/confidence_check.md. Bab 1 membuktikan fungsi yang tercantum dalam simulasi, bukan timing atau eksekusi instruksi.
+OPEN. 17 pernyataan untuk peserta: CH01/confidence_check.md. Bab 1 membuktikan fungsi yang tercantum dalam simulasi, bukan timing atau eksekusi instruksi.

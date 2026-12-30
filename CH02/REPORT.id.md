@@ -1,4 +1,4 @@
-# Bab 2: Combinational Logic: Building Paths Without Memory (PR-D1.02)
+# Chapter 2: Combinational Logic: Building Paths Without Memory (PR-D1.02)
 
 ## 2.1 From Primitive Gates to Processor Paths
 
@@ -28,7 +28,7 @@ HDS lengkap ada di requirements/hds/HDS-CH02.md. Perilaku untuk input ilegal ata
 
 #### NB02-001: Multiplexer and Decoder Explorer
 
-**Hasil: PASS.** Selektor 0, 1, 2, 3 mengembalikan sumber 0, 1, 2, 3 sesuai prediksi.
+**Result: PASS.** Selektor 0, 1, 2, 3 mengembalikan sumber 0, 1, 2, 3 sesuai prediksi.
 
 | Pemeriksaan | Hasil |
 |---|---|
@@ -39,7 +39,7 @@ HDS lengkap ada di requirements/hds/HDS-CH02.md. Perilaku untuk input ilegal ata
 
 #### NB02-002: Boolean Simplification Checker
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Perbandingan dengan bentuk kanonik | Hasil |
 |---|---|
@@ -48,7 +48,7 @@ HDS lengkap ada di requirements/hds/HDS-CH02.md. Perilaku untuk input ilegal ata
 
 #### NB02-003: Critical-Path Estimator
 
-**Hasil: PASS.** Delay adalah nilai satuan untuk belajar, bukan data gerbang nyata.
+**Result: PASS.** Delay adalah nilai satuan untuk belajar, bukan data gerbang nyata.
 
 | Rangkaian | Total delay | Jalur kritis |
 |---|---|---|
@@ -64,7 +64,7 @@ Perintah: `python3 common/scripts/run.py CH02`. Seed: 20261229.
 
 #### RTL02-001: Parameterized Multiplexer
 
-**Hasil: PASS.** 2.460 pemeriksaan dengan 2, 3, dan 4 sumber. Pengaturan yang tidak didukung (1 atau 17 sumber, lebar 0) berhenti saat elaborasi.
+**Result: PASS.** 2.460 pemeriksaan dengan 2, 3, dan 4 sumber. Pengaturan yang tidak didukung (1 atau 17 sumber, lebar 0) berhenti saat elaborasi.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -74,7 +74,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL02-002: Register-Select Decoder
 
-**Hasil: PASS.** 2.368 pemeriksaan: semua 32 indeks, aktif dan nonaktif. Dua assertion memeriksa nol saat nonaktif dan one-hot saat aktif.
+**Result: PASS.** 2.368 pemeriksaan: semua 32 indeks, aktif dan nonaktif. Dua assertion memeriksa nol saat nonaktif dan one-hot saat aktif.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -84,7 +84,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL02-003: Eight-Input Priority Encoder
 
-**Hasil: PASS.** Semua 256 pola request diperiksa. Bit 7 memiliki prioritas tertinggi.
+**Result: PASS.** Semua 256 pola request diperiksa. Bit 7 memiliki prioritas tertinggi.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -94,7 +94,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL02-004: Signed and Unsigned Comparator
 
-**Hasil: PASS.** 345 pasangan: semua kombinasi 00000000, 00000001, 7FFFFFFF, 80000000, dan FFFFFFFF, serta pasangan acak dengan seed.
+**Result: PASS.** 345 pasangan: semua kombinasi 00000000, 00000001, 7FFFFFFF, 80000000, dan FFFFFFFF, serta pasangan acak dengan seed.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -106,7 +106,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA02-001: Opcode Pattern Preview
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Word | Bits [6:0] | Kategori one-hot |
 |---|---|---|
@@ -119,7 +119,7 @@ Keempat pola berbeda, tidak ada yang sama. Decoder membandingkan tujuh bit itu d
 
 #### ISA02-002: Register-Field Routing
 
-**Hasil: PASS.** Selektor menyalin satu field ke output. Word tetap sama untuk setiap pemilihan.
+**Result: PASS.** Selektor menyalin satu field ke output. Word tetap sama untuk setiap pemilihan.
 
 | Word | [19:15] | [24:20] | [11:7] | Word tidak berubah |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ Keempat pola berbeda, tidak ada yang sama. Decoder membandingkan tujuh bit itu d
 
 #### ISA02-003: Immediate Source Selection Preview
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Pemilihan | Pembacaan FFD (12 bit) | Nilai 32-bit |
 |---|---|---|
@@ -141,7 +141,7 @@ Ke-12 bit yang tersimpan sama untuk keduanya. Jenis instruksi menentukan mana ya
 
 ## 2.7 Integrated Mini Project: Instruction Field Router
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Komponen | Hasil |
 |---|---|
@@ -158,7 +158,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![rs1 dan rs2 tertukar pada field router](evidence/CH02/waves/Field Router_defect1.png)
 
-**Keputusan engineering ADR-CH02-001:** selektor ilegal memaksa output nol dan menyalakan tanda kesalahan. Status: usulan.
+**Keputusan engineering ADR-CH02-001:** selektor ilegal memaksa output nol dan menyalakan tanda kesalahan. Status: proposed.
 
 ### 2.7.1 Reusable-IP Package for the Chapter
 
@@ -176,4 +176,4 @@ Keduanya dipakai: output aman ditambah tanda kesalahan yang jelas. Nol saja tida
 
 ## 2.9 Engineering Confidence Check
 
-TERBUKA. 22 pernyataan untuk peserta: CH02/confidence_check.md. Angka delay adalah nilai untuk belajar, tidak ada tool timing yang dijalankan, dan router tidak mengeksekusi instruksi.
+OPEN. 22 pernyataan untuk peserta: CH02/confidence_check.md. Angka delay adalah nilai untuk belajar, tidak ada tool timing yang dijalankan, dan router tidak mengeksekusi instruksi.

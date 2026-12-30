@@ -1,4 +1,4 @@
-# Bab 3: Sequential Logic: Giving Hardware a Memory (PR-D1.03)
+# Chapter 3: Sequential Logic: Giving Hardware a Memory (PR-D1.03)
 
 ## 3.1 When Present Inputs Are Not Enough
 
@@ -44,7 +44,7 @@ Masalah yang ditemukan dan diperbaiki: pada pengujian pertama, Verilator melapor
 
 #### NB3-001: Edge-Sampling Model
 
-**Hasil: PASS.** Tepi clock pada 5, 15, 25, dan 35 menangkap 1, 1, 0, dan 0, sesuai prediksi. Pulsa tambahan di antara dua tepi tidak mengubah apa pun.
+**Result: PASS.** Tepi clock pada 5, 15, 25, dan 35 menangkap 1, 1, 0, dan 0, sesuai prediksi. Pulsa tambahan di antara dua tepi tidak mengubah apa pun.
 
 ![Model sampling pada tepi clock: clock, input data, dan output hasil sampling](evidence/CH03/captures/nb3_001.png)
 
@@ -54,7 +54,7 @@ Masalah yang ditemukan dan diperbaiki: pada pengujian pertama, Verilator melapor
 
 #### NB3-002: Register enable model
 
-**Hasil: PASS.** Menangkap dan menahan sesuai prediksi. Jika enable diabaikan, perbedaan pertama ada pada siklus 2.
+**Result: PASS.** Menangkap dan menahan sesuai prediksi. Jika enable diabaikan, perbedaan pertama ada pada siklus 2.
 
 | Siklus | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Masalah yang ditemukan dan diperbaiki: pada pengujian pertama, Verilator melapor
 
 #### NB3-003: Counter Boundary Campaign
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Lebar | Periode | Maksimum ke berikutnya | Menahan di maksimum | Menahan di 0 | Reset dekat maksimum |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Masalah yang ditemukan dan diperbaiki: pada pengujian pertama, Verilator melapor
 
 #### NB3-004: FSM trace
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Kasus | Urutan state |
 |---|---|
@@ -89,7 +89,7 @@ Masalah yang ditemukan dan diperbaiki: pada pengujian pertama, Verilator melapor
 
 #### NB3-005: Timing Budget
 
-**Hasil: PASS.** Perhitungan waktu untuk belajar, bukan kemampuan silikon sebenarnya.
+**Result: PASS.** Perhitungan waktu untuk belajar, bukan kemampuan silikon sebenarnya.
 
 | Delay kombinasional | Periode minimum | Frekuensi |
 |---|---|---|
@@ -101,7 +101,7 @@ Nilai dari buku: 120 + 1800 + 90 + 150 = 2160 ps. Sisa 360 ps adalah biaya tetap
 
 #### NB3-006: Synchronizer Intuition
 
-**Hasil: PASS.** Konstanta dinormalisasi. MTBF sebenarnya bergantung pada teknologi yang sudah dikarakterisasi dan asumsi analisis yang disetujui.
+**Result: PASS.** Konstanta dinormalisasi. MTBF sebenarnya bergantung pada teknologi yang sudah dikarakterisasi dan asumsi analisis yang disetujui.
 
 | Perubahan | Laju kegagalan relatif | MTBF relatif |
 |---|---|---|
@@ -119,7 +119,7 @@ Perintah: `python3 common/scripts/run.py CH03`. Seed: 20261229.
 
 #### RTL3-001: One-bit D flip-flop
 
-**Hasil: PASS.** 160 pemeriksaan. Input juga berubah di antara tepi clock dan setelah tepi turun.
+**Result: PASS.** 160 pemeriksaan. Input juga berubah di antara tepi clock dan setelah tepi turun.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -129,7 +129,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL3-002: Parameterized register
 
-**Hasil: PASS.** 618 pemeriksaan dengan lebar 1, 8, dan 32: reset, menangkap, dan menahan.
+**Result: PASS.** 618 pemeriksaan dengan lebar 1, 8, dan 32: reset, menangkap, dan menahan.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -139,7 +139,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL3-003: Up-counter with enable
 
-**Hasil: PASS.** 3.360 pemeriksaan dengan lebar 2 sampai 8: reset, menahan saat nonaktif, dan kembali ke nol.
+**Result: PASS.** 3.360 pemeriksaan dengan lebar 2 sampai 8: reset, menahan saat nonaktif, dan kembali ke nol.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -149,7 +149,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL3-004: Up/Down Counter
 
-**Hasil: PASS.** 347 pemeriksaan. Prioritas: reset, lalu enable, lalu arah. Yang diuji: turun dari nol, naik dari maksimum, perubahan arah pada siklus berurutan, siklus nonaktif saat arah berubah, dan reset saat enable aktif.
+**Result: PASS.** 347 pemeriksaan. Prioritas: reset, lalu enable, lalu arah. Yang diuji: turun dari nol, naik dari maksimum, perubahan arah pada siklus berurutan, siklus nonaktif saat arah berubah, dan reset saat enable aktif.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -159,7 +159,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL3-005: FSM Recovery
 
-**Hasil: PASS.** 336 pemeriksaan. Setiap transisi yang sah diuji. State ilegal yang dipaksakan menghasilkan output nonaktif dan kembali ke IDLE setelah satu tepi clock.
+**Result: PASS.** 336 pemeriksaan. Setiap transisi yang sah diuji. State ilegal yang dipaksakan menghasilkan output nonaktif dan kembali ke IDLE setelah satu tepi clock.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -169,7 +169,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL3-006: Two-flop synchronizer
 
-**Hasil: PASS.** 122 pemeriksaan latensi dua tepi clock. Simulasi tidak dapat membuktikan perilaku metastabilitas, MTBF, setup, atau hold.
+**Result: PASS.** 122 pemeriksaan latensi dua tepi clock. Simulasi tidak dapat membuktikan perilaku metastabilitas, MTBF, setup, atau hold.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -181,7 +181,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA3-001: Program-Counter State Trace
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Siklus | PC sebelum tepi clock | Kejadian | PC setelah tepi clock |
 |---|---|---|---|
@@ -192,7 +192,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA3-002: Register Persistence
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Siklus | Kejadian | x5 yang tersimpan | "Register" kombinasional |
 |---|---|---|---|
@@ -205,7 +205,7 @@ Blok kombinasional hanya mengikuti input saat ini. Ketika data tulis hilang, nil
 
 #### ISA3-003: Retirement Counter
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Pertanyaan | Jawaban |
 |---|---|
@@ -216,7 +216,7 @@ Blok kombinasional hanya mengikuti input saat ini. Ketika data tulis hilang, nil
 
 #### ISA3-004: State Inventory
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Struktur | Kelompok |
 |---|---|
@@ -230,7 +230,7 @@ Blok kombinasional hanya mengikuti input saat ini. Ketika data tulis hilang, nil
 
 ### 3.7.2 Integrated Mini Project: A Verified Control Sequencer
 
-**Hasil: PASS.** 358 pemeriksaan terhadap tabel transisi independen (evidence/CH03/sequencer_trace.csv).
+**Result: PASS.** 358 pemeriksaan terhadap tabel transisi independen (evidence/CH03/sequencer_trace.csv).
 
 ![Diagram state Control Sequencer](evidence/CH03/captures/state_diagram.png)
 
@@ -252,7 +252,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![Transisi LOAD ke EXECUTE dihapus: state tetap di 1](evidence/CH03/waves/Control Sequencer_defect1.png)
 
-**Keputusan output ADR-CH03-001:** output Moore, sehingga hanya bergantung pada state yang tersimpan dan stabil selama satu siklus penuh. Status: usulan.
+**Keputusan output ADR-CH03-001:** output Moore, sehingga hanya bergantung pada state yang tersimpan dan stabil selama satu siklus penuh. Status: proposed.
 
 **Refleksi.** Prosesor multi-cycle memakai pola yang sama: fetch, decode, execute, dan write-back menggantikan LOAD dan EXECUTE, dan setiap state menunggu sinyal selesainya sendiri. Bus controller melakukan hal yang sama dengan request dan acknowledge.
 
@@ -260,7 +260,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ### 3.8.1 Engineering Decision: Sequential Design Baseline
 
-ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. Bab 7 memakai reset asinkron aktif-rendah, sehingga gaya reset harus diputuskan sebelum integrasi Hari 2. Status: TERBUKA.
+ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. Bab 7 memakai reset asinkron aktif-rendah, sehingga gaya reset harus diputuskan sebelum integrasi Hari 2. Status: OPEN.
 
 ## 3.9 EduRV-32 Processor Progress
 
@@ -270,4 +270,4 @@ ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. 
 
 ### 3.9.1 Engineering Confidence Check
 
-TERBUKA. 24 pernyataan untuk peserta: CH03/confidence_check.md.
+OPEN. 24 pernyataan untuk peserta: CH03/confidence_check.md.

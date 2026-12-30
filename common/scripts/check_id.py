@@ -12,5 +12,6 @@ for e in [R / c / "REPORT.md" for c in sys.argv[1:]] + [R / "common/report/closi
     if len(a) != len(b): bad += 1; print(e, "line count", len(a), len(b))
     for i, (x, y) in enumerate(zip(a, b), 1):
         n += 1
+        if x.startswith("#") and x != y or re.search(r"\b(TERBUKA|BELUM DIJALANKAN|LULUS|usulan)\b", y): bad += 1; print(f"heading or status not in English: {e.parent.name}/{e.name}:{i} {y}")
         if tokens(x) != tokens(y) or x.count("|") != y.count("|"): bad += 1; print(f"{e.parent.name}/{e.name}:{i}\n  EN {x}\n  ID {y}")
 print(f"Indonesian check: {n} lines compared, {bad} differences"); sys.exit(bad > 0)

@@ -1,4 +1,4 @@
-# Bab 5: Register File: Giving the Processor Named Places to Remember (PR-D1.05)
+# Chapter 5: Register File: Giving the Processor Named Places to Remember (PR-D1.05)
 
 ## 5.1 When Computation Needs Architectural State
 
@@ -81,11 +81,11 @@ Alamat baca, pemilihan register, dan ALU sekarang membentuk satu jalur kombinasi
 
 #### NB5-001: Architectural Register-State Model
 
-**Hasil: PASS.** Semua 32 indeks diperiksa dan 35 unit test lulus. x0 selalu terbaca 0 dan tidak pernah disimpan. Membaca x5 di kedua port menghasilkan nilai yang sama.
+**Result: PASS.** Semua 32 indeks diperiksa dan 35 unit test lulus. x0 selalu terbaca 0 dan tidak pernah disimpan. Membaca x5 di kedua port menghasilkan nilai yang sama.
 
 #### NB5-002: Collision Timeline
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Siklus | Alamat | we | Lama | Data tulis | Baca sebelum tepi | Baca setelah tepi |
 |---|---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Alamat baca, pemilihan register, dan ALU sekarang membentuk satu jalur kombinasi
 
 #### NB5-003: Random State Scoreboard
 
-**Hasil: PASS.** Seed 20261229.
+**Result: PASS.** Seed 20261229.
 
 | Desain | Hasil |
 |---|---|
@@ -104,7 +104,7 @@ Alamat baca, pemilihan register, dan ALU sekarang membentuk satu jalur kombinasi
 
 #### NB5-004: Mutation Explorer
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Cacat | Urutan terpendek | Seharusnya | Yang cacat |
 |---|---|---|---|
@@ -119,7 +119,7 @@ Perintah: `python3 common/scripts/run.py CH05`. Seed: 20261229.
 
 #### RTL5-001: One-write, one-read state bank
 
-**Hasil: PASS.** 128 pemeriksaan tepi tulis dan write enable.
+**Result: PASS.** 128 pemeriksaan tepi tulis dan write enable.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -129,7 +129,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL5-002: Two-read-port register file
 
-**Hasil: PASS.** Semua 1.024 pasangan alamat, termasuk alamat yang sama.
+**Result: PASS.** Semua 1.024 pasangan alamat, termasuk alamat yang sama.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -139,7 +139,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL5-003: Architectural x0 protection
 
-**Hasil: PASS.** 82 pemeriksaan.
+**Result: PASS.** 82 pemeriksaan.
 
 | Pengujian | Prediksi | Pengamatan |
 |---|---|---|
@@ -153,7 +153,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL5-004: Complete Chapter 5 register file
 
-**Hasil: PASS.** 43 siklus terarah dan 1.000 siklus acak dibandingkan dengan model. Keenam cacat tercantum di 5.7. Sebanyak 60 siklus pertama ada di evidence/CH05/regfile_trace.csv.
+**Result: PASS.** 43 siklus terarah dan 1.000 siklus acak dibandingkan dengan model. Keenam cacat tercantum di 5.7. Sebanyak 60 siklus pertama ada di evidence/CH05/regfile_trace.csv.
 
 | Pengujian | Prediksi | Pengamatan |
 |---|---|---|
@@ -167,7 +167,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL5-005: Register-file/ALU integration slice
 
-**Hasil: PASS.** 661 siklus dengan ADD, SUB, logika, geser, perbandingan, x0, dan kode ilegal.
+**Result: PASS.** 661 siklus dengan ADD, SUB, logika, geser, perbandingan, x0, dan kode ilegal.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -179,7 +179,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA5-001: Source-Register Selection
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | rs1 | rs2 | Kode rs1 | Kode rs2 |
 |---|---|---|---|
@@ -190,11 +190,11 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA5-002: x0 as Source and Destination
 
-**Hasil: PASS.** Sebagai sumber, register file sudah menghasilkan 0, sehingga ALU menerima operand biasa dan tidak memerlukan kasus khusus. Sebagai tujuan, x0 ditetapkan selalu nol: register file mengabaikan penulisan, sehingga write-back ke rd = x0 nanti tidak mengubah apa pun yang terlihat.
+**Result: PASS.** Sebagai sumber, register file sudah menghasilkan 0, sehingga ALU menerima operand biasa dan tidak memerlukan kasus khusus. Sebagai tujuan, x0 ditetapkan selalu nol: register file mengabaikan penulisan, sehingga write-back ke rd = x0 nanti tidak mengubah apa pun yang terlihat.
 
 #### ISA5-003: Manual Pre-Decode Trace
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Operasi | rs1 | rs2 | rd | Kode ALU | Hasil |
 |---|---|---|---|---|---|
@@ -206,7 +206,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### ISA5-004: Bridge Observation
 
-**Hasil: PASS.**
+**Result: PASS.**
 
 | Diperlukan dari word instruksi | Dipakai untuk |
 |---|---|
@@ -217,7 +217,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ### 5.9.1 Integrated Mini Project: Verified Register-ALU Slice
 
-**Hasil: PASS.** Nilai awal: x1 = 5, x2 = 3, x3 = FFFFFFFF, x4 = 80000000, x10 = 20 (heksadesimal), x11 = 4. Jejak lengkap ada di evidence/CH05/slice_trace.csv.
+**Result: PASS.** Nilai awal: x1 = 5, x2 = 3, x3 = FFFFFFFF, x4 = 80000000, x10 = 20 (heksadesimal), x11 = 4. Jejak lengkap ada di evidence/CH05/slice_trace.csv.
 
 | Operasi | rs1 | rs2 | Hasil |
 |---|---|---|---|
@@ -237,8 +237,8 @@ Geser sebanyak x10 (32) berarti geser 0, karena hanya lima bit yang dipakai. Cac
 
 ## 5.10 Engineering Decisions for the Register-File Baseline
 
-- ADR-CH05-001: tidak ada reset untuk x1 sampai x31. Status: usulan.
-- ADR-CH05-002: tidak ada bypass di dalam register file; pipeline nanti harus menangani kasus ini. Status: usulan.
+- ADR-CH05-001: tidak ada reset untuk x1 sampai x31. Status: proposed.
+- ADR-CH05-002: tidak ada bypass di dalam register file; pipeline nanti harus menangani kasus ini. Status: proposed.
 
 ### 5.10.2 EduRV-32 Processor Progress
 
@@ -248,4 +248,4 @@ Geser sebanyak x10 (32) berarti geser 0, karena hanya lima bit yang dipakai. Cac
 
 ## 5.11 Engineering Confidence Check
 
-TERBUKA. 22 pernyataan untuk peserta: CH05/confidence_check.md. Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.
+OPEN. 22 pernyataan untuk peserta: CH05/confidence_check.md. Tidak ada hasil timing, FPGA, atau memory macro yang diklaim.
