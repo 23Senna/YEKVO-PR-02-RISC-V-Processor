@@ -51,7 +51,7 @@ Vivado 2025.2.1 juga terpasang di Windows dan lulus pemeriksaan simulasi dan sin
 |---|---|
 | CHxx | Jawaban, prediksi, notebook, model, RTL, pengujian, confidence check |
 | requirements | Interface, HDS, catatan keputusan, change control, progress baseline |
-| evidence | Perintah, versi, hash, log, gelombang, tangkapan layar |
+| evidence | Perintah, versi, hash, log, gelombang, screenshot |
 | final | Catatan P0 dan P1, dipakai pada Hari 4 |
 | common | Skrip bersama |
 
@@ -82,9 +82,9 @@ Rantai: kebutuhan, tabel, RTL, testbench, model, simulasi, hasil. Model (CH00/mo
 
 ### 0.6.1 Waveforms Are for Diagnosis, Not for Declaring Correctness
 
-![Tangkapan GTKWave gerbang yang benar: y bernilai 1 hanya saat a dan b bernilai 1](evidence/CH00/captures/gtkwave_clean.png)
+![Screenshot GTKWave gerbang yang benar: y bernilai 1 hanya saat a dan b bernilai 1](evidence/CH00/captures/gtkwave_clean.png)
 
-![Tangkapan GTKWave gerbang yang cacat](evidence/CH00/captures/gtkwave_defect.png)
+![Screenshot GTKWave gerbang yang cacat](evidence/CH00/captures/gtkwave_defect.png)
 
 ![Gelombang gerbang yang cacat dengan keterangan](evidence/CH00/waves/CH00 AND gate_defect1.png)
 

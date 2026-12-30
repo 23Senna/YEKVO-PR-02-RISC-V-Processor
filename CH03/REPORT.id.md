@@ -244,7 +244,7 @@ Blok kombinasional hanya mengikuti input saat ini. Ketika data tulis hilang, nil
 | DONE | 0 | 0 | 1 |
 | Ilegal (4 sampai 7) | 0 | 0 | 0 |
 
-![Tangkapan GTKWave Control Sequencer yang benar: jejak clock dan reset](evidence/CH03/captures/gtkwave_sequencer.png)
+![Screenshot GTKWave Control Sequencer yang benar: jejak clock dan reset](evidence/CH03/captures/gtkwave_sequencer.png)
 
 Kesepuluh urutan yang diminta sudah tercakup: reset ke IDLE, start ke LOAD, load tertunda, pindah ke EXECUTE, execute tertunda, DONE, kembali ke IDLE, start berulang, pemulihan dari state ilegal, dan reset dari setiap state aktif.
 

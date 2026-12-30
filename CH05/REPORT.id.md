@@ -161,7 +161,7 @@ Cacat yang disengaja, lalu diperbaiki:
 | Penulisan dinonaktifkan | Nilai tetap | Sama |
 | Alamat baca tidak diketahui | Data tidak diketahui, bukan nol | Sama (hanya Icarus, four-state) |
 
-![Tangkapan GTKWave, jejak baca dan tulis: tulis, tulis dinonaktifkan, tulis ke x0, dan tabrakan alamat sama](evidence/CH05/captures/gtkwave_regfile.png)
+![Screenshot GTKWave, jejak baca dan tulis: tulis, tulis dinonaktifkan, tulis ke x0, dan tabrakan alamat sama](evidence/CH05/captures/gtkwave_regfile.png)
 
 ![Perilaku tabrakan yang salah: nilai baru muncul sebelum tepi clock](evidence/CH05/waves/RTL5-004_defect1.png)
 
