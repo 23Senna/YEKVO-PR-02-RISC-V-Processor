@@ -173,7 +173,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![Cacat lebar mask: kegagalan pertama dengan word dan mask FFFFFFFF](evidence/CH01/waves/Bitfield Inspector_defect1.png)
 
-**Keputusan engineering ADR-CH01-001:** word disimpan sebagai pola 32-bit tanpa tanda, dan pembacaan bertanda hanya dipakai saat diperlukan. Status: proposed.
+**Keputusan engineering ADR-CH01-001:** word disimpan sebagai pola 32-bit tanpa tanda, dan pembacaan bertanda hanya dipakai saat diperlukan. Status: accepted.
 
 ## 1.8 Common Misconceptions and Repairs
 

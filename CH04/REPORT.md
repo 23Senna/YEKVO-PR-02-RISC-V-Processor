@@ -246,7 +246,7 @@ SLT reads a as -1. SLTU reads a as 4294967295. The bits are the same; only the c
 
 ### 4.9.2 Engineering Decisions for the ALU Baseline
 
-ADR-CH04-001: ADD and SUB share one inferred 33-bit adder. The physical adder is chosen by the synthesis tool, so the critical path is not controlled in RTL. Status: proposed.
+ADR-CH04-001: ADD and SUB share one inferred 33-bit adder. The physical adder is chosen by the synthesis tool, so the critical path is not controlled in RTL. Status: accepted.
 
 ## 4.10 Misconception Repair
 

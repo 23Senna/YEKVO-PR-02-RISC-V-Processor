@@ -254,7 +254,7 @@ Deliberate defects, then repair:
 
 ![Transition LOAD to EXECUTE removed: the state stays at 1](evidence/CH03/waves/Control Sequencer_defect1.png)
 
-**Output decision ADR-CH03-001:** Moore outputs, so they depend only on the stored state and stay stable for the whole cycle. Status: proposed.
+**Output decision ADR-CH03-001:** Moore outputs, so they depend only on the stored state and stay stable for the whole cycle. Status: accepted.
 
 **Reflection.** A multi-cycle processor uses the same pattern: fetch, decode, execute and write-back replace LOAD and EXECUTE, and each state waits for its own completion signal. A bus controller does the same with request and acknowledge.
 
@@ -262,7 +262,7 @@ Deliberate defects, then repair:
 
 ### 3.8.1 Engineering Decision: Sequential Design Baseline
 
-ADR-CH03-002: Chapter 3 blocks use a synchronous active-high reset, the book's baseline. Chapter 7 uses an asynchronous active-low reset, so the style must be settled before Day 2 integration. Status: OPEN.
+ADR-CH03-002: Chapter 3 blocks use a synchronous active-high reset, the book's baseline. Chapter 7 uses an asynchronous active-low reset, so new blocks from Day 2 on use that style. The ALU, register file and decoder have no reset. Status: accepted.
 
 ## 3.9 EduRV-32 Processor Progress
 

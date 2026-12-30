@@ -45,8 +45,6 @@
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
 | <<119 confidence statements still Not yet, Chapters 0 to 6~119 pernyataan confidence masih Not yet, Bab 0 sampai 6>> | <<Participant~Peserta>> |
-| <<Accept or change the eight decision records~Menerima atau mengubah delapan catatan keputusan>> | <<Participant~Peserta>> |
 | <<ai_review record (0.9.1)~Catatan ai_review (0.9.1)>> | <<Participant~Peserta>> |
 | <<Review and reproduction by a second person~Peninjauan dan pengulangan oleh orang kedua>> | <<Peer~Rekan>> |
-| <<Reset style: Chapter 3 uses synchronous active-high, Chapter 7 uses asynchronous active-low~Gaya reset: Bab 3 memakai sinkron aktif-tinggi, Bab 7 memakai asinkron aktif-rendah>> | <<Decision before Day 2 integration~Keputusan sebelum integrasi Hari 2>> |
 | <<FPGA board (main choice Arty A7-100T) for Chapter 18, ready by Day 5~Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5>> | <<Participant~Peserta>> |

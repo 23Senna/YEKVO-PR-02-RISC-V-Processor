@@ -246,7 +246,7 @@ SLT membaca a sebagai -1. SLTU membaca a sebagai 4294967295. Bitnya sama; hanya 
 
 ### 4.9.2 Engineering Decisions for the ALU Baseline
 
-ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisik adder dipilih oleh tool sintesis, sehingga jalur kritis tidak dikendalikan di RTL. Status: proposed.
+ADR-CH04-001: ADD dan SUB memakai satu adder 33-bit hasil inferensi. Bentuk fisik adder dipilih oleh tool sintesis, sehingga jalur kritis tidak dikendalikan di RTL. Status: accepted.
 
 ## 4.10 Misconception Repair
 

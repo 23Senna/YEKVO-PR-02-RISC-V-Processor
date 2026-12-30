@@ -173,7 +173,7 @@ Deliberate defects, then repair:
 
 ![Mask-width defect: first failure with word and mask FFFFFFFF](evidence/CH01/waves/Bitfield Inspector_defect1.png)
 
-**Engineering decision ADR-CH01-001:** words are stored as unsigned 32-bit patterns, and signed reading is applied only where needed. Status: proposed.
+**Engineering decision ADR-CH01-001:** words are stored as unsigned 32-bit patterns, and signed reading is applied only where needed. Status: accepted.
 
 ## 1.8 Common Misconceptions and Repairs
 

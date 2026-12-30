@@ -237,8 +237,8 @@ Geser sebanyak x10 (32) berarti geser 0, karena hanya lima bit yang dipakai. Cac
 
 ## 5.10 Engineering Decisions for the Register-File Baseline
 
-- ADR-CH05-001: tidak ada reset untuk x1 sampai x31. Status: proposed.
-- ADR-CH05-002: tidak ada bypass di dalam register file; pipeline nanti harus menangani kasus ini. Status: proposed.
+- ADR-CH05-001: tidak ada reset untuk x1 sampai x31. Status: accepted.
+- ADR-CH05-002: tidak ada bypass di dalam register file; pipeline nanti harus menangani kasus ini. Status: accepted.
 
 ### 5.10.2 EduRV-32 Processor Progress
 

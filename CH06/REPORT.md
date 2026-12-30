@@ -328,7 +328,7 @@ All 40 rows: evidence/CH06/word_to_alu_trace.csv. The result is used only when v
 
 ### 6.9.3 Engineering Decisions for the Decode Baseline
 
-ADR-CH06-001: valid means a legal OP or OP-IMM instruction, and illegal means a malformed one. Any other opcode gives 0 and 0, because it may be legal for another unit. Status: proposed.
+ADR-CH06-001: valid means a legal OP or OP-IMM instruction, and illegal means a malformed one. Any other opcode gives 0 and 0, because it may be legal for another unit. Status: accepted.
 
 ## 6.10 Misconception Repair
 

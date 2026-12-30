@@ -254,7 +254,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![Transisi LOAD ke EXECUTE dihapus: state tetap di 1](evidence/CH03/waves/Control Sequencer_defect1.png)
 
-**Keputusan output ADR-CH03-001:** output Moore, sehingga hanya bergantung pada state yang tersimpan dan stabil selama satu siklus penuh. Status: proposed.
+**Keputusan output ADR-CH03-001:** output Moore, sehingga hanya bergantung pada state yang tersimpan dan stabil selama satu siklus penuh. Status: accepted.
 
 **Refleksi.** Prosesor multi-cycle memakai pola yang sama: fetch, decode, execute, dan write-back menggantikan LOAD dan EXECUTE, dan setiap state menunggu sinyal selesainya sendiri. Bus controller melakukan hal yang sama dengan request dan acknowledge.
 
@@ -262,7 +262,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ### 3.8.1 Engineering Decision: Sequential Design Baseline
 
-ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. Bab 7 memakai reset asinkron aktif-rendah, sehingga gaya reset harus diputuskan sebelum integrasi Hari 2. Status: OPEN.
+ADR-CH03-002: blok Bab 3 memakai reset sinkron aktif-tinggi, sesuai acuan buku. Bab 7 memakai reset asinkron aktif-rendah, sehingga blok baru mulai Hari 2 memakai gaya itu. ALU, register file, dan decoder tidak memiliki reset. Status: accepted.
 
 ## 3.9 EduRV-32 Processor Progress
 

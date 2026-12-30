@@ -237,8 +237,8 @@ Shifting by x10 (32) gives a shift of 0, because only five bits are used. Regist
 
 ## 5.10 Engineering Decisions for the Register-File Baseline
 
-- ADR-CH05-001: no reset for x1 to x31. Status: proposed.
-- ADR-CH05-002: no bypass inside the register file; a later pipeline must handle this case. Status: proposed.
+- ADR-CH05-001: no reset for x1 to x31. Status: accepted.
+- ADR-CH05-002: no bypass inside the register file; a later pipeline must handle this case. Status: accepted.
 
 ### 5.10.2 EduRV-32 Processor Progress
 

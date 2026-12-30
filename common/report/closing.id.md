@@ -45,8 +45,6 @@ WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan
 | Hal | Diperlukan dari |
 |---|---|
 | 119 pernyataan confidence masih Not yet, Bab 0 sampai 6 | Peserta |
-| Menerima atau mengubah delapan catatan keputusan | Peserta |
 | Catatan ai_review (0.9.1) | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
-| Gaya reset: Bab 3 memakai sinkron aktif-tinggi, Bab 7 memakai asinkron aktif-rendah | Keputusan sebelum integrasi Hari 2 |
 | Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5 | Peserta |

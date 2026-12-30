@@ -160,7 +160,7 @@ Deliberate defects, then repair:
 
 ![Swapped rs1 and rs2 in the field router](evidence/CH02/waves/Field Router_defect1.png)
 
-**Engineering decision ADR-CH02-001:** an illegal selector forces zero and raises an error flag. Status: proposed.
+**Engineering decision ADR-CH02-001:** an illegal selector forces zero and raises an error flag. Status: accepted.
 
 ### 2.7.1 Reusable-IP Package for the Chapter
 

@@ -160,7 +160,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ![rs1 dan rs2 tertukar pada field router](evidence/CH02/waves/Field Router_defect1.png)
 
-**Keputusan engineering ADR-CH02-001:** selektor ilegal memaksa output nol dan menyalakan tanda kesalahan. Status: proposed.
+**Keputusan engineering ADR-CH02-001:** selektor ilegal memaksa output nol dan menyalakan tanda kesalahan. Status: accepted.
 
 ### 2.7.1 Reusable-IP Package for the Chapter
 

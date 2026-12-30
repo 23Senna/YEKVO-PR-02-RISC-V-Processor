@@ -328,7 +328,7 @@ Semua 40 baris: evidence/CH06/word_to_alu_trace.csv. Hasil hanya dipakai jika va
 
 ### 6.9.3 Engineering Decisions for the Decode Baseline
 
-ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berarti yang salah bentuk. Opcode lain menghasilkan 0 dan 0, karena mungkin sah untuk unit lain. Status: proposed.
+ADR-CH06-001: valid berarti instruksi OP atau OP-IMM yang sah, dan illegal berarti yang salah bentuk. Opcode lain menghasilkan 0 dan 0, karena mungkin sah untuk unit lain. Status: accepted.
 
 ## 6.10 Misconception Repair
 
