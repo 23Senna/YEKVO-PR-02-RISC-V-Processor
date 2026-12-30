@@ -5,7 +5,7 @@
 | Item | Detail |
 |---|---|
 | Participant | PR-02 Bramantio |
-| Work packages | PR-D1.00 to PR-D1.06 |
+| Work packages | PR-D1.00 to PR-D1.06 (30-day WBS: BRAMANTIO-D01) |
 | Date | 30 December 2026 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
 | Chapters in this report | CH00, CH01, CH02, CH03, CH04, CH05, CH06 |
@@ -14,7 +14,7 @@
 
 | WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |
 |---|---|---|---|---|---|
-| PR-D1.00 | 0. Reproducible baseline | No numbered exercises | PASS | 1 of 1 | OPEN |
+| PR-D1.00 | 0. Reproducible baseline | No numbered exercises | PASS | 2 of 2 | OPEN |
 | PR-D1.01 | 1. Bits Become Hardware | 8 of 8 | PASS | 8 of 8 | OPEN |
 | PR-D1.02 | 2. Combinational Logic | 10 of 10 | PASS | 8 of 8 | OPEN |
 | PR-D1.03 | 3. Sequential Logic | 16 of 16 | PASS | 16 of 16 | OPEN |

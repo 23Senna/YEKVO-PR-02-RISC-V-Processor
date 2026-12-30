@@ -25,7 +25,7 @@
 | XOR replaced by OR fails only at a=1, b=1 | Same |
 | Mask defect fails only when upper bits are selected | First failure was word and mask FFFFFFFF |
 
-## 1.3 Truth table
+## 1.3 Truth table and logic diagram
 
 | a | b | AND | OR | XOR | NOT a | NAND | NOR | XNOR |
 |---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,8 @@
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 
 `execute_allowed` is 1 only when enable = 1, reset = 0 and illegal = 0.
+
+![Logic diagram: Bitfield Inspector (top) and logic unit (bottom)](evidence/CH01/captures/logic_diagram.png)
 
 **Delay reasoning.** Each logic-unit output is about one gate delay. The mask unit is one gate plus the operation selector. All 32 bits work in parallel, so width adds no logic depth. No timing tool was run.
 

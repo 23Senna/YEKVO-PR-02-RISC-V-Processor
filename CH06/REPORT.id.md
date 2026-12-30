@@ -31,7 +31,7 @@
 
 Arti: add x7, x5, x12. Mengubah hanya bit 30 menghasilkan 0x40C283B3, sub x7, x5, x12.
 
-## 6.3 Tabel decode
+## 6.3 Tabel decode dan diagram logika
 
 | funct3 | funct7 | OP (0110011) | OP-IMM (0010011) | Kode ALU |
 |---|---|---|---|---|
@@ -47,6 +47,8 @@ Arti: add x7, x5, x12. Mengubah hanya bit 30 menghasilkan 0x40C283B3, sub x7, x5
 | 011 | 0000000 | SLTU | SLTIU (funct7 bebas) | 9 |
 
 Semua fungsi lain dari kedua opcode ini ilegal. Opcode lain di sini tidak dinyatakan valid maupun ilegal.
+
+![Diagram logika: machine word ke register file, decoder, dan ALU](evidence/CH06/captures/logic_diagram.png)
 
 ## 6.4 Satu word untuk setiap format
 
@@ -81,7 +83,7 @@ Word diprediksi dan di-commit lebih dulu, lalu dirakit dengan `-march=rv32i`. GN
 | 00B253B3 | srl x7, x4, x11 | 80000000 | 4 | 6 | 08000000 |
 | 40B253B3 | sra x7, x4, x11 | 80000000 | 4 | 7 | F8000000 |
 
-![Tangkapan GTKWave: machine word memilih operasi ALU](evidence/CH06/captures/gtkwave_word_to_alu.png)
+![GTKWave: machine word memilih operasi ALU](evidence/CH06/captures/gtkwave_word_to_alu.png)
 
 rd hanya informasi. Tidak ada yang ditulis kembali ke register pada bab ini.
 

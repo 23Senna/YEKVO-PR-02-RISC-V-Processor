@@ -5,7 +5,7 @@
 | Hal | Rincian |
 |---|---|
 | Peserta | PR-02 Bramantio |
-| Paket kerja | PR-D1.00 sampai PR-D1.06 |
+| Paket kerja | PR-D1.00 sampai PR-D1.06 (WBS 30 hari: BRAMANTIO-D01) |
 | Tanggal | 30 Desember 2026 |
 | Tool | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
 | Bab dalam laporan ini | CH00, CH01, CH02, CH03, CH04, CH05, CH06 |
@@ -14,7 +14,7 @@
 
 | WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |
 |---|---|---|---|---|---|
-| PR-D1.00 | 0. Dasar kerja yang dapat diulang | Tidak ada latihan bernomor | PASS | 1 dari 1 | TERBUKA |
+| PR-D1.00 | 0. Dasar kerja yang dapat diulang | Tidak ada latihan bernomor | PASS | 2 dari 2 | TERBUKA |
 | PR-D1.01 | 1. Dari Bit Menjadi Hardware | 8 dari 8 | PASS | 8 dari 8 | TERBUKA |
 | PR-D1.02 | 2. Logika Kombinasional | 10 dari 10 | PASS | 8 dari 8 | TERBUKA |
 | PR-D1.03 | 3. Logika Sekuensial | 16 dari 16 | PASS | 16 dari 16 | TERBUKA |

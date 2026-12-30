@@ -12,23 +12,34 @@
 | PR-D1.05 | RTL register file, uji x0, jejak baca dan tulis, integrasi | CH05, bagian 5.2 sampai 5.8 |
 | PR-D1.06 | RTL decoder, tabel decode, jejak machine word ke ALU | CH06, bagian 6.3 sampai 6.9 |
 
+## Penerimaan BRAMANTIO-D01 (WBS 30 hari)
+
+| Yang diminta | Bukti | Status |
+|---|---|---|
+| Semua latihan Bab 0 sampai 6 | 74 dari 74 | PASS |
+| Diagram logika | Bagian 0.3, 1.3, 2.3, 3.3, 4.2, 5.2, dan 6.3 | PASS |
+| RTL dan testbench | Folder rtl dan tb di setiap bab | PASS |
+| Model independen | Folder model di setiap bab | PASS |
+| Gelombang (waveform) | evidence/CHxx/waves dan tangkapan GTKWave | PASS |
+| Manifest, pull request, dan pengulangan oleh reviewer | Dilakukan saat pekerjaan dikirim ke repository tim | TERBUKA |
+
 ## Gate Hari 1
 
 | Syarat | Bukti | Status |
 |---|---|---|
 | Komponen diturunkan dari spesifikasinya | HDS dan tabel interface di-commit sebelum pengujian pertama Bab 2 sampai 6 | PASS |
 | Machine word mengaktifkan operasi ALU yang benar | 0x00C283B3 memilih ADD dan menghasilkan 18 | PASS |
-| Setiap blok memiliki oracle dan pengujian yang dapat menemukan cacat | 74 dari 74 cacat yang disuntikkan ditemukan | PASS |
+| Setiap blok memiliki oracle dan pengujian yang dapat menemukan cacat | 75 dari 75 cacat yang disuntikkan ditemukan | PASS |
 | Peserta dapat menjelaskan dan mengulang pekerjaan | Confidence check, 146 pernyataan | TERBUKA |
 
 ## Pengulangan akhir dari salinan bersih
 
-Dua container baru hanya mengambil file yang sudah di-commit (revisi 738492c) dan menjalankan semua bab. Commit setelahnya hanya mengubah laporan, diagram, dan gambar gelombang. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
+Dua container baru hanya mengambil file yang sudah di-commit (revisi 3faaa27) dan menjalankan semua bab. Commit setelahnya hanya mengubah laporan dan diagramnya. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
 
 | Hal | Hasil |
 |---|---|
-| Pemeriksaan bersih (dua simulator, lint, sintesis) | 128 dari 128 PASS |
-| Cacat yang ditemukan, lalu diperbaiki | 74 dari 74 |
+| Pemeriksaan bersih (dua simulator, lint, sintesis) | 132 dari 132 PASS |
+| Cacat yang ditemukan, lalu diperbaiki | 75 dari 75 |
 | Notebook yang dijalankan | 29 dari 29 PASS |
 | Pemeriksaan silang assembler | 610 dari 610 sama |
 
@@ -42,7 +53,7 @@ Log lengkap: evidence/DAY1/clean_reproduction.log.
 | Menerima atau mengubah delapan catatan keputusan | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
 | Gaya reset: Bab 3 memakai sinkron aktif-tinggi, Bab 7 memakai asinkron aktif-rendah | Keputusan sebelum integrasi Hari 2 |
-| Board FPGA untuk Hari 4 (Bab 18) | Peserta |
+| Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5 | Peserta |
 
 ## Yang tidak dibuktikan oleh Hari 1
 

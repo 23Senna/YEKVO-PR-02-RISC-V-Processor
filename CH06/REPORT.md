@@ -31,7 +31,7 @@
 
 Meaning: add x7, x5, x12. Changing only bit 30 gives 0x40C283B3, sub x7, x5, x12.
 
-## 6.3 Decode table
+## 6.3 Decode table and logic diagram
 
 | funct3 | funct7 | OP (0110011) | OP-IMM (0010011) | ALU code |
 |---|---|---|---|---|
@@ -47,6 +47,8 @@ Meaning: add x7, x5, x12. Changing only bit 30 gives 0x40C283B3, sub x7, x5, x12
 | 011 | 0000000 | SLTU | SLTIU (any funct7) | 9 |
 
 Every other function of these two opcodes is illegal. Any other opcode is neither valid nor illegal here.
+
+![Logic diagram: machine word to register file, decoder and ALU](evidence/CH06/captures/logic_diagram.png)
 
 ## 6.4 One word per format
 

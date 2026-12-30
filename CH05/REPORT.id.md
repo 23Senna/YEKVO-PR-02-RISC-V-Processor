@@ -18,7 +18,7 @@
 | ISA5-001 sampai 004 | Pemilihan register, x0, jejak, jembatan ke decode | PASS |
 | Mini-project | Register-ALU Slice yang terverifikasi | PASS |
 
-## 5.2 Kontrak
+## 5.2 Kontrak dan diagram logika
 
 | Aturan | Nilai |
 |---|---|
@@ -28,6 +28,8 @@
 | Baca | Kombinasional |
 | Baca dan tulis pada alamat sama | Nilai lama sebelum tepi clock, nilai baru sesudahnya |
 | Reset | Tidak ada; x1 sampai x31 tidak diketahui sampai ditulis |
+
+![Diagram logika: register file terhubung ke ALU](evidence/CH05/captures/logic_diagram.png)
 
 ## 5.3 Uji x0 dan tabrakan baca-tulis
 

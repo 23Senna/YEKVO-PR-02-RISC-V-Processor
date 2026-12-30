@@ -18,7 +18,7 @@
 | ISA5-001 to 004 | Register selection, x0, trace, bridge | PASS |
 | Mini-project | Verified Register-ALU Slice | PASS |
 
-## 5.2 Contract
+## 5.2 Contract and logic diagram
 
 | Rule | Value |
 |---|---|
@@ -28,6 +28,8 @@
 | Read | Combinational |
 | Same address read and write | Old value before the edge, new value after |
 | Reset | None; x1 to x31 are unknown until written |
+
+![Logic diagram: register file connected to the ALU](evidence/CH05/captures/logic_diagram.png)
 
 ## 5.3 x0 test and collision
 

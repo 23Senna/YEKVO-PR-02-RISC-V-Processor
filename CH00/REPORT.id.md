@@ -9,10 +9,11 @@
 | Memasang tool dan mencatat versinya | PASS | evidence/CH00/tool_versions.txt |
 | Membuat repository dan commit awal yang bersih | PASS | Commit Git "Clean environment baseline" |
 | Gerbang AND, PASS-FAIL-PASS | PASS | evidence/CH00/pass_fail_pass.log |
+| Model independen gerbang, dibandingkan dengan RTL | PASS | CH00/model/and_model.py |
 | README berisi cara pemasangan dan perintah | PASS | README.md |
 | Catatan engineering satu halaman | PASS | CH00/engineering_notebook.md |
 | Daftar keterbatasan | PASS | CH00/open_limitations.md |
-| Mengulang dari salinan bersih | PASS | evidence/CH00/clean_reproduction.log |
+| Mengulang dari salinan bersih | PASS | evidence/DAY1/clean_reproduction.log |
 
 ## 0.2 Versi tool
 
@@ -21,6 +22,8 @@
 Vivado 2025.2.1 juga terpasang di Windows dan lulus pemeriksaan simulasi dan sintesis kecil (evidence/ENVIRONMENT.md).
 
 ## 0.3 Percobaan gerbang AND
+
+![Diagram logika: gerbang dan model acuan menerima input yang sama](evidence/CH00/captures/logic_diagram.png)
 
 Prediksi: dengan cacat OR, kegagalan pertama terjadi pada a=0, b=1. Pengamatan: sama.
 
@@ -44,7 +47,7 @@ Prediksi: dengan cacat OR, kegagalan pertama terjadi pada a=0, b=1. Pengamatan: 
 
 ## 0.5 Pengulangan dari salinan bersih
 
-Sebuah container baru hanya mengambil file yang sudah di-commit, menjalankan perintah README, dan mendapat hasil yang sama: 4 dari 4 pemeriksaan lulus, dan cacat berhasil ditemukan lalu diperbaiki. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
+Sebuah container baru hanya mengambil file yang sudah di-commit, menjalankan perintah README, dan mendapat hasil yang sama: 8 dari 8 pemeriksaan lulus, dan cacat ditemukan oleh kedua testbench lalu diperbaiki. Ini adalah lingkungan kedua pada PC yang sama, bukan orang kedua.
 
 ## 0.6 Batasan
 

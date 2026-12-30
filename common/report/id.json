@@ -103,5 +103,6 @@
  "S immediates: negative / positive / minimum / maximum": "Immediate S: negatif / positif / minimum / maksimum",
  "B immediates: negative / positive / minimum / maximum": "Immediate B: negatif / positif / minimum / maksimum",
  "U immediates: negative / positive / minimum / maximum": "Immediate U: negatif / positif / minimum / maksimum",
- "J immediates: negative / positive / minimum / maximum": "Immediate J: negatif / positif / minimum / maksimum"
+ "J immediates: negative / positive / minimum / maximum": "Immediate J: negatif / positif / minimum / maksimum",
+ "checks=5": "5 pemeriksaan"
 }

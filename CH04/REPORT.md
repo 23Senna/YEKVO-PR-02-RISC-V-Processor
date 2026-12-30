@@ -18,7 +18,7 @@
 | ISA4-001 to 004 | Mapping, SLT/SLTU, shift amount, trace | PASS |
 | Mini-project | Verified ALU release candidate | PASS |
 
-## 4.2 ALU specification
+## 4.2 ALU specification and logic diagram
 
 | Code | Operation | Result |
 |---|---|---|
@@ -35,6 +35,8 @@
 | A to F | Illegal | Result 0, illegal = 1 |
 
 Carry is the adder carry out; for SUB, 1 means no borrow. Carry and overflow are 0 for all other operations.
+
+![Logic diagram of the ALU: ADD and SUB share one adder](evidence/CH04/captures/logic_diagram.png)
 
 ## 4.3 Predictions and observations
 

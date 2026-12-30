@@ -9,10 +9,11 @@
 | Install tools and record versions | PASS | evidence/CH00/tool_versions.txt |
 | Create the repository and commit a clean baseline | PASS | Git commit "Clean environment baseline" |
 | AND gate, PASS-FAIL-PASS | PASS | evidence/CH00/pass_fail_pass.log |
+| Independent model of the gate, compared with the RTL | PASS | CH00/model/and_model.py |
 | README with setup and run commands | PASS | README.md |
 | One-page notebook entry | PASS | CH00/engineering_notebook.md |
 | Open limitations | PASS | CH00/open_limitations.md |
-| Reproduce from a clean checkout | PASS | evidence/CH00/clean_reproduction.log |
+| Reproduce from a clean checkout | PASS | evidence/DAY1/clean_reproduction.log |
 
 ## 0.2 Tool versions
 
@@ -21,6 +22,8 @@
 Vivado 2025.2.1 is also installed on Windows and passed a small simulation and synthesis check (evidence/ENVIRONMENT.md).
 
 ## 0.3 AND-gate experiment
+
+![Logic diagram: the gate and the reference model receive the same inputs](evidence/CH00/captures/logic_diagram.png)
 
 Prediction: with the OR defect, the first failure is at a=0, b=1. Observed: the same.
 
@@ -44,7 +47,7 @@ Prediction: with the OR defect, the first failure is at a=0, b=1. Observed: the 
 
 ## 0.5 Clean reproduction
 
-A new container cloned only the committed files, ran the README command and got the same result: 4 of 4 clean checks passed and the defect was detected and repaired. This was a second environment on the same PC, not a second person.
+A new container cloned only the committed files, ran the README command and got the same result: 8 of 8 clean checks passed, and the defect was detected by both testbenches and repaired. This was a second environment on the same PC, not a second person.
 
 ## 0.6 Limits
 

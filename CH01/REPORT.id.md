@@ -25,7 +25,7 @@
 | XOR yang diganti OR hanya gagal pada a=1, b=1 | Sama |
 | Cacat mask hanya gagal saat bit atas dipilih | Kegagalan pertama pada word dan mask FFFFFFFF |
 
-## 1.3 Tabel kebenaran
+## 1.3 Tabel kebenaran dan diagram logika
 
 | a | b | AND | OR | XOR | NOT a | NAND | NOR | XNOR |
 |---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,8 @@
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 |
 
 `execute_allowed` bernilai 1 hanya saat enable = 1, reset = 0, dan illegal = 0.
+
+![Diagram logika: Bitfield Inspector (atas) dan unit logika (bawah)](evidence/CH01/captures/logic_diagram.png)
 
 **Penalaran delay.** Setiap output unit logika kira-kira satu delay gerbang. Unit mask adalah satu gerbang ditambah pemilih operasi. Semua 32 bit bekerja paralel, sehingga lebar data tidak menambah kedalaman logika. Tidak ada tool timing yang dijalankan.
 

@@ -18,7 +18,7 @@
 | ISA4-001 sampai 004 | Pemetaan, SLT/SLTU, jumlah geser, jejak | PASS |
 | Mini-project | Kandidat rilis ALU yang terverifikasi | PASS |
 
-## 4.2 Spesifikasi ALU
+## 4.2 Spesifikasi dan diagram logika ALU
 
 | Kode | Operasi | Hasil |
 |---|---|---|
@@ -35,6 +35,8 @@
 | A sampai F | Ilegal | Hasil 0, illegal = 1 |
 
 Carry adalah carry keluar dari adder; untuk SUB, 1 berarti tidak ada borrow. Carry dan overflow bernilai 0 untuk semua operasi lain.
+
+![Diagram logika ALU: ADD dan SUB memakai satu adder bersama](evidence/CH04/captures/logic_diagram.png)
 
 ## 4.3 Prediksi dan pengamatan
 
