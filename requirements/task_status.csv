@@ -119,22 +119,22 @@ day,chapter,item,type,status,evidence
 2,CH08,ISA8-005,exercise,PASS,CH08/ and evidence/CH08/
 2,CH08,Controlled One-Cycle Execution Slice,mini-project,PASS,CH08/ and evidence/CH08/
 2,CH08,Confidence check,confidence,OPEN,CH08/confidence_check.md
-2,CH09,NB9-001,exercise,NOT RUN,
-2,CH09,NB9-002,exercise,NOT RUN,
-2,CH09,NB9-003,exercise,NOT RUN,
-2,CH09,NB9-004,exercise,NOT RUN,
-2,CH09,RTL9-001,exercise,NOT RUN,
-2,CH09,RTL9-002,exercise,NOT RUN,
-2,CH09,RTL9-003,exercise,NOT RUN,
-2,CH09,RTL9-004,exercise,NOT RUN,
-2,CH09,RTL9-005,exercise,NOT RUN,
-2,CH09,ISA9-001,exercise,NOT RUN,
-2,CH09,ISA9-002,exercise,NOT RUN,
-2,CH09,ISA9-003,exercise,NOT RUN,
-2,CH09,ISA9-004,exercise,NOT RUN,
-2,CH09,ISA9-005,exercise,NOT RUN,
-2,CH09,Instruction-Driven Non-Memory Core Slice,mini-project,NOT RUN,
-2,CH09,Confidence check,confidence,NOT RUN,
+2,CH09,NB9-001,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,NB9-002,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,NB9-003,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,NB9-004,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,RTL9-001,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,RTL9-002,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,RTL9-003,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,RTL9-004,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,RTL9-005,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,ISA9-001,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,ISA9-002,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,ISA9-003,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,ISA9-004,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,ISA9-005,exercise,PASS,CH09/ and evidence/CH09/
+2,CH09,Instruction-Driven Non-Memory Core Slice,mini-project,PASS,CH09/ and evidence/CH09/
+2,CH09,Confidence check,confidence,OPEN,CH09/confidence_check.md
 2,CH10,NB10-001,exercise,NOT RUN,
 2,CH10,NB10-002,exercise,NOT RUN,
 2,CH10,NB10-003,exercise,NOT RUN,
