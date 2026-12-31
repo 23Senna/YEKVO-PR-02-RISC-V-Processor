@@ -1,0 +1,8 @@
+defect,smallest_case,correct,broken,repaired
+LB zero-extends,"LB, word 00000080, offset 0",FFFFFF80,00000080,PASS
+LBU sign-extends,"LBU, word 00000080, offset 0",00000080,FFFFFF80,PASS
+LH uses the wrong address bit,"LH, word 00000080, offset 2",00000000,00000080,PASS
+SB strobe never shifts,"SB, offset 1","0000D400, 0010","0000D400, 0001",PASS
+SH writes only the low lanes,"SH, offset 2","C3D40000, 1100","0000C3D4, 0011",PASS
+SW strobes 0011,"SW, offset 0","A1B2C3D4, 1111","A1B2C3D4, 0011",PASS
+Offset zero-extended,"base 100, immediate -1",000000FF,000010FF,PASS

@@ -4,7 +4,7 @@ R, B, V = "CH10/rtl/edurv32_", "CH10/tb/", "CH10/sva/"; MEM = R + "teaching_memo
 DEC, LD, ST, PATH, COMP, C = (R + x + ".sv" for x in ("mem_decode", "load_unit", "store_unit", "mem_path", "mem_compose", "mem_core"))
 SRC = ["CH04/rtl/edurv32_alu.sv", "CH05/rtl/edurv32_regfile.sv", *("CH06/rtl/edurv32_" + x + ".sv" for x in ("instruction_fields", "imm_gen", "alu_decode")), *("CH07/rtl/edurv32_" + x + ".sv" for x in ("pc", "branch_compare", "control_flow")),
        *("CH08/rtl/edurv32_" + x + ".sv" for x in ("alu_a_select", "alu_b_select", "wb_select", "datapath_select")), "CH09/rtl/edurv32_control_unit.sv", DEC, LD, ST, PATH, COMP, C]
-SVA = [V + "units_sva.sv", V + "core_sva.sv", "CH09/sva/control_sva.sv", "CH08/sva/select_sva.sv", "CH07/sva/control_flow_sva.sv", "CH07/sva/pc_sva.sv", "CH06/sva/fields_sva.sv", "CH06/sva/imm_sva.sv", "CH05/sva/regfile_sva.sv"]
+SVA = [*(V + x + "_sva.sv" for x in ("mem_decode", "load_unit", "store_unit", "mem_path", "core")), "CH09/sva/control_sva.sv", "CH08/sva/select_sva.sv", "CH07/sva/control_flow_sva.sv", "CH07/sva/pc_sva.sv", "CH06/sva/fields_sva.sv", "CH06/sva/imm_sva.sv", "CH05/sva/regfile_sva.sv"]
 def m(n, a, b, f, **k): return dict(file=f, name=n, old=a, new=b, **k)
 lb = m("LB zero-extends", "= !unsigned_i && selected_byte[7]", "= 1'b0", LD); lbu = m("LBU sign-extends", "= !unsigned_i && selected_byte[7]", "= selected_byte[7]", LD); lh = m("LH uses the wrong address bit", "byte_offset_i[1] ?", "byte_offset_i[0] ?", LD)
 sb = m("SB strobe never shifts", "4'b0001 << byte_offset_i", "4'b0001", ST); sh = m("SH writes only the low lanes", ["{16'b0, rs2_data_i[15:0]} << shift", "4'b0011 << byte_offset_i"], ["{16'b0, rs2_data_i[15:0]}", "4'b0011"], ST); sw = m("SW strobes 0011", "4'b1111", "4'b0011", ST)
