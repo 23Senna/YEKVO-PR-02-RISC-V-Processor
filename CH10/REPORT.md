@@ -280,7 +280,7 @@ Defects in the other three runs:
 
 ### 10.9.1 Integrated Mini Project: HDS-Driven Memory Execution
 
-**Result: PASS.** Load and store trace. x5 = 100, x6 = FFFFFF80, x9 = 34, x3 = A1B2C3D4. Memory word 100 starts as 11223344. Every value was predicted by hand and matched.
+**Result: PASS.** Load and store trace. x5 = 100, x6 = FFFFFF80, x9 = 34, x3 = A1B2C3D4. Memory word 100 starts as 11223344. Every value was predicted before the run and matched.
 
 | PC | Instruction | Address | Port address, request | Write data, strobe | Final state | HDS-MEM |
 |---|---|---|---|---|---|---|

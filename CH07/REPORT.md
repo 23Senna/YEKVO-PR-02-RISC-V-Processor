@@ -82,7 +82,7 @@ All nine defects required by the book were injected and detected.
 
 ## 7.8 Walk a Small Program-Order Trace
 
-Every address below was predicted by hand before the run, and every one matched. Registers: x5 = 3, x6 = 3, x7 = 4, x10 = FFFFFFFF, x11 = 1, x12 = 0x44.
+Every address below was predicted before the run, and every one matched. Registers: x5 = 3, x6 = 3, x7 = 4, x10 = FFFFFFFF, x11 = 1, x12 = 0x44.
 
 | PC | Instruction | Next PC | Reason |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Deliberate defects, then repair:
 
 #### RTL7-005: PC Trace Regression and Mutations
 
-**Result: PASS.** The program of 7.8 runs on the RTL. Each defect appears first at the address that was predicted by hand.
+**Result: PASS.** The program of 7.8 runs on the RTL. Each defect appears first at the address that was predicted.
 
 Deliberate defects, then repair:
 
@@ -194,7 +194,7 @@ Deliberate defects, then repair:
 
 ## 7.10 ISA Exercise Track: Follow the Address
 
-The six machine words were predicted by hand, and the assembler gives the same words.
+The six machine words were predicted before the assembler was used, and the assembler gives the same words.
 
 ![Assembler and Spike cross-check](evidence/CH07/captures/assembler_spike.png)
 

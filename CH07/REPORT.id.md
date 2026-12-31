@@ -82,7 +82,7 @@ Kesembilan cacat yang diminta buku disuntikkan dan ditemukan.
 
 ## 7.8 Walk a Small Program-Order Trace
 
-Setiap alamat di bawah ini diprediksi dengan tangan sebelum pengujian, dan semuanya cocok. Register: x5 = 3, x6 = 3, x7 = 4, x10 = FFFFFFFF, x11 = 1, x12 = 0x44.
+Setiap alamat di bawah ini diprediksi sebelum pengujian, dan semuanya cocok. Register: x5 = 3, x6 = 3, x7 = 4, x10 = FFFFFFFF, x11 = 1, x12 = 0x44.
 
 | PC | Instruksi | Next PC | Alasan |
 |---|---|---|---|
@@ -184,7 +184,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 #### RTL7-005: PC Trace Regression and Mutations
 
-**Result: PASS.** Program pada 7.8 berjalan di RTL. Setiap cacat pertama kali terlihat di alamat yang diprediksi dengan tangan.
+**Result: PASS.** Program pada 7.8 berjalan di RTL. Setiap cacat pertama kali terlihat di alamat yang diprediksi.
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -194,7 +194,7 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ## 7.10 ISA Exercise Track: Follow the Address
 
-Keenam machine word diprediksi dengan tangan, dan assembler memberikan word yang sama.
+Keenam machine word diprediksi sebelum assembler dipakai, dan assembler memberikan word yang sama.
 
 ![Pemeriksaan silang dengan assembler dan Spike](evidence/CH07/captures/assembler_spike.png)
 
@@ -214,7 +214,7 @@ Keenam machine word diprediksi dengan tangan, dan assembler memberikan word yang
 | Instruksi | Word | x10 dibaca sebagai | Next PC |
 |---|---|---|---|
 | blt x10, x11, +16 | 00B54863 | -1 | 0x110, taken |
-| bltu x10, x11, +16 | 00B56863 | 4,294,967,295 | 0x104, not taken |
+| bltu x10, x11, +16 | 00B56863 | 4.294.967.295 | 0x104, not taken |
 
 #### ISA7-003: JAL Link
 

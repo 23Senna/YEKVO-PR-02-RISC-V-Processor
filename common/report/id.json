@@ -541,5 +541,17 @@
  "Illegal store accepted as deferred": "Store ilegal diterima sebagai deferred",
  "Illegal store accepted as deferred (assertion run)": "Store ilegal diterima sebagai deferred (pengujian assertion)",
  "Memory routes replace the Chapter 9 routes": "Rute memori menggantikan rute Bab 9",
- "Memory routes replace the Chapter 9 routes (assertion run)": "Rute memori menggantikan rute Bab 9 (pengujian assertion)"
+ "Memory routes replace the Chapter 9 routes (assertion run)": "Rute memori menggantikan rute Bab 9 (pengujian assertion)",
+ "Next PC": "Next PC",
+ "WB sel": "WB sel",
+ "rs1 data": "Data rs1",
+ "rs2 data": "Data rs2",
+ "ALU result": "Hasil ALU",
+ "rd after edge": "rd setelah tepi clock",
+ "rs1 before": "rs1 sebelum",
+ "rs2 before": "rs2 sebelum",
+ "rd before": "rd sebelum",
+ "rd after": "rd sesudah",
+ "no": "tidak",
+ "10 of 10 / 9 of 9": "10 dari 10 / 9 dari 9"
 }

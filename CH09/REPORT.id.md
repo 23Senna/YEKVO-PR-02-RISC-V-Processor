@@ -83,7 +83,7 @@ CH09/model/control_oracle.py menyimpan satu baris tabel per kelas. Semua 20 unit
 
 ### 9.6.2 Mandatory Defect Injection: Prove the Control Unit Can Be Wrong
 
-Kesembilan cacat yang diminta buku disuntikkan dan ditemukan, pertama di RTL9-001 dan sekali lagi di pengujian terintegrasi.
+Kesembilan cacat yang diminta buku disuntikkan dan ditemukan, semuanya di RTL9-001 dan delapan di antaranya sekali lagi di pengujian terintegrasi.
 
 ### 9.6.3 Root Cause Should Name the Decision That Was Wrong
 
@@ -99,7 +99,7 @@ Kesembilan cacat yang diminta buku disuntikkan dan ditemukan, pertama di RTL9-00
 
 ## 9.7 Integrated Mini Project: Instruction-Driven Non-Memory Core Slice
 
-**Result: PASS.** Program diambil berdasarkan PC dari desain. Setiap nilai diprediksi dengan tangan dan cocok. Jejak lengkap memuat semua field: evidence/CH09/instruction_to_state_trace.csv.
+**Result: PASS.** Program diambil berdasarkan PC dari desain. Setiap nilai diprediksi sebelum pengujian dan cocok. Jejak lengkap memuat semua field: evidence/CH09/instruction_to_state_trace.csv.
 
 {{csv evidence/CH09/nb9_004_trace.csv|pc,instruction,class,immediate,alu_a,alu_b,register_write,next_pc}}
 
@@ -127,9 +127,9 @@ Instruksi terakhir, lw x10, 12(x5), menghasilkan deferred = 1. x10 tidak ditulis
 
 | Status | Kombinasi |
 |---|---|
-| Supported | 4,749 |
-| Deferred | 4,096 |
-| Illegal | 122,227 |
+| Supported | 4.749 |
+| Deferred | 4.096 |
+| Illegal | 122.227 |
 
 Catatan yang salah (LOAD ilegal) menghasilkan FAIL. Catatan yang diperbaiki (LOAD deferred) menghasilkan PASS.
 

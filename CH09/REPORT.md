@@ -83,7 +83,7 @@ CH09/model/control_oracle.py keeps one table row per class. Its 20 unit tests pa
 
 ### 9.6.2 Mandatory Defect Injection: Prove the Control Unit Can Be Wrong
 
-All nine defects required by the book were injected and detected, first in RTL9-001 and again in the integrated tests.
+All nine defects required by the book were injected and detected, all in RTL9-001 and eight of them again in the integrated tests.
 
 ### 9.6.3 Root Cause Should Name the Decision That Was Wrong
 
@@ -99,7 +99,7 @@ All nine defects required by the book were injected and detected, first in RTL9-
 
 ## 9.7 Integrated Mini Project: Instruction-Driven Non-Memory Core Slice
 
-**Result: PASS.** The program is fetched by the PC of the design. Every value was predicted by hand and matched. The full trace has all fields: evidence/CH09/instruction_to_state_trace.csv.
+**Result: PASS.** The program is fetched by the PC of the design. Every value was predicted before the run and matched. The full trace has all fields: evidence/CH09/instruction_to_state_trace.csv.
 
 {{csv evidence/CH09/nb9_004_trace.csv|pc,instruction,class,immediate,alu_a,alu_b,register_write,next_pc}}
 

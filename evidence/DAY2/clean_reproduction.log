@@ -1,0 +1,149 @@
+Clean reproduction of Day 2: four new containers, each cloned the committed files into a new directory
+
+host 218ec09f9fa0, revision 9c6e2cc, directory /tmp/tmp.hlARBgdHlY/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL7-001                PASS     PASS       PASS   PASS       3/3
+RTL7-002                PASS     PASS       PASS   PASS       2/2
+RTL7-003                PASS     PASS       PASS   PASS       7/7
+RTL7-004                PASS     PASS       PASS   PASS       4/4
+RTL7-005                PASS     PASS       PASS   PASS       8/8
+CH07: clean 20/20 PASS | defects detected and repaired 24/24 | 127 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL8-001                PASS     PASS       PASS   PASS       2/2
+RTL8-002                PASS     PASS       PASS   PASS       2/2
+RTL8-003                PASS     PASS       PASS   PASS       2/2
+RTL8-004                PASS     PASS       PASS   PASS       5/5
+RTL8-005                PASS     PASS       PASS   PASS       11/11
+CH08: clean 20/20 PASS | defects detected and repaired 22/22 | 78 s
+OVERALL PASS
+ISA7 PASS
+NB7-001 PASS
+NB7-002 PASS
+NB7-003 PASS
+NB7-004 PASS
+ISA8 PASS
+NB8-001 PASS
+NB8-002 PASS
+NB8-003 PASS
+NB8-004 PASS
+reproduction exit code 0
+
+host 9686b36ad5e9, revision 9c6e2cc, directory /tmp/tmp.IkwmXYoqfW/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL9-001                PASS     PASS       PASS   PASS       9/9
+RTL9-002                PASS     PASS       PASS   PASS       3/3
+RTL9-003                PASS     PASS       PASS   PASS       4/4
+RTL9-004                PASS     PASS       PASS   PASS       4/4
+RTL9-005                PASS     PASS       PASS   PASS       6/6
+RTL9-005 Program        PASS     PASS       PASS   PASS       4/4
+CH09: clean 24/24 PASS | defects detected and repaired 30/30 | 217 s
+OVERALL PASS
+ISA9 PASS
+NB9-001 PASS
+NB9-002 PASS
+NB9-003 PASS
+NB9-004 PASS
+reproduction exit code 0
+
+host 8db6bffe7053, revision 9c6e2cc, directory /tmp/tmp.fBz9BGO2ft/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL10-001               PASS     PASS       PASS   PASS       3/3
+RTL10-002               PASS     PASS       PASS   PASS       4/4
+RTL10-003               PASS     PASS       PASS   PASS       5/5
+RTL10-004               PASS     PASS       PASS   PASS       5/5
+RTL10-005               PASS     PASS       PASS   PASS       7/7
+RTL10-005 Matrix        PASS     PASS       PASS   PASS       3/3
+RTL10-005 Chapter 9     PASS     PASS       PASS   PASS       1/1
+RTL10-005 Program       PASS     PASS       PASS   PASS       3/3
+CH10: clean 32/32 PASS | defects detected and repaired 31/31 | 194 s
+OVERALL PASS
+ISA10 PASS
+NB10-001 PASS
+NB10-002 PASS
+NB10-003 PASS
+NB10-004 PASS
+reproduction exit code 0
+
+host aee2e9ae26fc, revision 9c6e2cc, directory /tmp/tmp.SW2cdrvVTi/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+CH00 AND gate           PASS     PASS       PASS   PASS       1/1
+CH00 model check        PASS     PASS       PASS   PASS       1/1
+CH00: clean 8/8 PASS | defects detected and repaired 2/2 | 53 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL01-001               PASS     PASS       PASS   PASS       1/1
+RTL01-002               PASS     PASS       PASS   PASS       1/1
+RTL01-003               PASS     PASS       PASS   PASS       5/5
+Bitfield Inspector      PASS     PASS       PASS   PASS       1/1
+CH01: clean 16/16 PASS | defects detected and repaired 8/8 | 58 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL02-001               PASS     PASS       PASS   PASS       2/2
+RTL02-002               PASS     PASS       PASS   PASS       2/2
+RTL02-003               PASS     PASS       PASS   PASS       1/1
+RTL02-004               PASS     PASS       PASS   PASS       1/1
+Field Router            PASS     PASS       PASS   PASS       2/2
+CH02: clean 20/20 PASS | defects detected and repaired 8/8 | 29 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL3-001                PASS     PASS       PASS   PASS       2/2
+RTL3-002                PASS     PASS       PASS   PASS       2/2
+RTL3-003                PASS     PASS       PASS   PASS       2/2
+RTL3-004                PASS     PASS       PASS   PASS       2/2
+RTL3-005                PASS     PASS       PASS   PASS       2/2
+RTL3-006                PASS     PASS       PASS   PASS       2/2
+Control Sequencer       PASS     PASS       PASS   PASS       4/4
+CH03: clean 28/28 PASS | defects detected and repaired 16/16 | 45 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL4-001                PASS     PASS       PASS   PASS       1/1
+RTL4-002                PASS     PASS       PASS   PASS       1/1
+RTL4-003                PASS     PASS       PASS   PASS       2/2
+RTL4-004                PASS     PASS       PASS   PASS       2/2
+RTL4-005 ALU            PASS     PASS       PASS   PASS       8/8
+CH04: clean 20/20 PASS | defects detected and repaired 14/14 | 36 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL5-001                PASS     PASS       PASS   PASS       2/2
+RTL5-002                PASS     PASS       PASS   PASS       1/1
+RTL5-003                PASS     PASS       PASS   PASS       2/2
+RTL5-004                PASS     PASS       PASS   PASS       6/6
+RTL5-005 Slice          PASS     PASS       PASS   PASS       3/3
+CH05: clean 20/20 PASS | defects detected and repaired 14/14 | 20 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL6-001                PASS     PASS       PASS   PASS       2/2
+RTL6-002                PASS     PASS       PASS   PASS       4/4
+RTL6-003                PASS     PASS       PASS   PASS       3/3
+RTL6-004                PASS     PASS       PASS   PASS       2/2
+RTL6-005 Slice          PASS     PASS       PASS   PASS       2/2
+CH06: clean 20/20 PASS | defects detected and repaired 13/13 | 10 s
+OVERALL PASS
+ISA01 PASS
+NB01-001 PASS
+NB01-002 PASS
+ISA02 PASS
+NB02-001 PASS
+NB02-002 PASS
+NB02-003 PASS
+ISA3 PASS
+NB3-001 PASS
+NB3-002 PASS
+NB3-003 PASS
+NB3-004 PASS
+NB3-005 PASS
+NB3-006 PASS
+ISA4 PASS
+NB4-001 PASS
+NB4-002 PASS
+NB4-003 PASS
+NB4-004 PASS
+ISA5 PASS
+NB5-001 PASS
+NB5-002 PASS
+NB5-003 PASS
+NB5-004 PASS
+ISA6 PASS
+NB6-001 PASS
+NB6-002 PASS
+NB6-003 PASS
+NB6-004 PASS
+reproduction exit code 0

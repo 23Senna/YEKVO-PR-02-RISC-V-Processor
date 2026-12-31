@@ -211,10 +211,10 @@ Cacat yang disengaja, lalu diperbaiki:
 
 | Pengujian | Instruksi | Pemeriksaan | Hasil |
 |---|---|---|---|
-| Load, store, dan instruksi lain secara acak | 5,862 | 82,736 | PASS |
-| Setiap load dan store pada setiap offset | 48 | 2,392 | PASS |
-| Program acak Bab 9, sekali lagi | 3,062 | 37,245 | PASS |
-| Program pada 10.9.1 | 15 | 1,261 | PASS |
+| Load, store, dan instruksi lain secara acak | 5.862 | 82.736 | PASS |
+| Setiap load dan store pada setiap offset | 48 | 2.392 | PASS |
+| Program acak Bab 9, sekali lagi | 3.062 | 37.245 | PASS |
+| Program pada 10.9.1 | 15 | 1.261 | PASS |
 
 Cacat yang disengaja, lalu diperbaiki:
 
@@ -249,8 +249,8 @@ Cacat pada tiga pengujian lainnya:
 
 | Instruksi | Word | funct3 | Hasil | Sebagai angka |
 |---|---|---|---|---|
-| lh x10, 2(x5) | 00229503 | 001 | FFFF8000 | -32,768 |
-| lhu x11, 2(x5) | 0022D583 | 101 | 00008000 | 32,768 |
+| lh x10, 2(x5) | 00229503 | 001 | FFFF8000 | -32.768 |
+| lhu x11, 2(x5) | 0022D583 | 101 | 00008000 | 32.768 |
 
 #### ISA10-003: SB Byte-Lane Sweep
 
@@ -280,7 +280,7 @@ Cacat pada tiga pengujian lainnya:
 
 ### 10.9.1 Integrated Mini Project: HDS-Driven Memory Execution
 
-**Result: PASS.** Jejak load dan store. x5 = 100, x6 = FFFFFF80, x9 = 34, x3 = A1B2C3D4. Word memori 100 awalnya 11223344. Setiap nilai diprediksi dengan tangan dan cocok.
+**Result: PASS.** Jejak load dan store. x5 = 100, x6 = FFFFFF80, x9 = 34, x3 = A1B2C3D4. Word memori 100 awalnya 11223344. Setiap nilai diprediksi sebelum pengujian dan cocok.
 
 | PC | Instruksi | Alamat | Alamat port, permintaan | Data tulis, strobe | State akhir | HDS-MEM |
 |---|---|---|---|---|---|---|
