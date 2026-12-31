@@ -265,7 +265,7 @@ day,chapter,item,type,status,evidence
 4,CH18,FPGA18-001,exercise,NOT RUN,
 4,CH18,Confidence check,confidence,NOT RUN,
 1,,Day 1 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY1/ and DAY1_Laporan.docx
-2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",
+2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY2/ and DAY2_Laporan.docx
 3,,Day 3 gate,gate,OPEN,
 4,,P0 - Processor Integration,gate,OPEN,
 4,,P1 - FPGA SoC Integration,gate,OPEN,
