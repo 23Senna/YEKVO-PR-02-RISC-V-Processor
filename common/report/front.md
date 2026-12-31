@@ -14,9 +14,9 @@
 
 | WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |
 |---|---|---|---|---|---|
-| PR-D2.07 | 7. Program Counter and Control Flow | 14 of 14 | PASS | 24 of 24 | OPEN |
-| PR-D2.08 | 8. Single-Cycle Datapath | 14 of 14 | PASS | 22 of 22 | OPEN |
-| PR-D2.09 | 9. Control Unit and RV32I Execution | 14 of 14 | PASS | 30 of 30 | OPEN |
-| PR-D2.10 | 10. Loads, Stores, and Memory Interface | 14 of 14 | PASS | 31 of 31 | OPEN |
+| PR-D2.07 | 7. Program Counter and Control Flow | 14 of 14 | PASS | 24 of 24 | OPEN, 7 of 20 Yes |
+| PR-D2.08 | 8. Single-Cycle Datapath | 14 of 14 | PASS | 22 of 22 | OPEN, 9 of 22 Yes |
+| PR-D2.09 | 9. Control Unit and RV32I Execution | 14 of 14 | PASS | 30 of 30 | OPEN, 5 of 18 Yes |
+| PR-D2.10 | 10. Loads, Stores, and Memory Interface | 14 of 14 | PASS | 31 of 31 | OPEN, 9 of 19 Yes |
 
 **Day 2 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Contracts, predictions and RTL were committed before the first run of each chapter. Legal instructions give the expected registers and memory, deferred and illegal ones change nothing, and byte, halfword and word accesses are tested.

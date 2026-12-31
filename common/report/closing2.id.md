@@ -17,7 +17,7 @@
 | PR-D2.10 | Byte yang diharapkan secara independen | 10.5.1, 10.8.3 | PASS |
 | PR-D2.10 | Jejak load dan store | 10.9.1 | PASS |
 | Semua | Exercise track, 56 dari 56, dan mini-project, 4 dari 4 | Bab 7 sampai 10 | PASS |
-| Semua | Confidence check, 79 pernyataan | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
+| Semua | Confidence check: 30 of 79 Yes, 49 Not yet | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
 
 ## Gate Day 2
 
@@ -31,6 +31,6 @@
 
 | Hal | Diperlukan dari |
 |---|---|
-| 79 pernyataan confidence, Bab 7 sampai 10 | Peserta |
+| 49 pernyataan confidence masih Not yet, Bab 7 sampai 10 | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
 | manifest.json dan pull request ke repository tim | Peserta |

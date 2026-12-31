@@ -102,7 +102,7 @@ day,chapter,item,type,status,evidence
 2,CH07,ISA7-004,exercise,PASS,CH07/ and evidence/CH07/
 2,CH07,ISA7-005,exercise,PASS,CH07/ and evidence/CH07/
 2,CH07,Verified Control-Flow Explorer,mini-project,PASS,CH07/ and evidence/CH07/
-2,CH07,Confidence check,confidence,OPEN,CH07/confidence_check.md
+2,CH07,Confidence check,confidence,"OPEN, 7 of 20 Yes",CH07/confidence_check.md
 2,CH08,NB8-001,exercise,PASS,CH08/ and evidence/CH08/
 2,CH08,NB8-002,exercise,PASS,CH08/ and evidence/CH08/
 2,CH08,NB8-003,exercise,PASS,CH08/ and evidence/CH08/
@@ -118,7 +118,7 @@ day,chapter,item,type,status,evidence
 2,CH08,ISA8-004,exercise,PASS,CH08/ and evidence/CH08/
 2,CH08,ISA8-005,exercise,PASS,CH08/ and evidence/CH08/
 2,CH08,Controlled One-Cycle Execution Slice,mini-project,PASS,CH08/ and evidence/CH08/
-2,CH08,Confidence check,confidence,OPEN,CH08/confidence_check.md
+2,CH08,Confidence check,confidence,"OPEN, 9 of 22 Yes",CH08/confidence_check.md
 2,CH09,NB9-001,exercise,PASS,CH09/ and evidence/CH09/
 2,CH09,NB9-002,exercise,PASS,CH09/ and evidence/CH09/
 2,CH09,NB9-003,exercise,PASS,CH09/ and evidence/CH09/
@@ -134,7 +134,7 @@ day,chapter,item,type,status,evidence
 2,CH09,ISA9-004,exercise,PASS,CH09/ and evidence/CH09/
 2,CH09,ISA9-005,exercise,PASS,CH09/ and evidence/CH09/
 2,CH09,Instruction-Driven Non-Memory Core Slice,mini-project,PASS,CH09/ and evidence/CH09/
-2,CH09,Confidence check,confidence,OPEN,CH09/confidence_check.md
+2,CH09,Confidence check,confidence,"OPEN, 5 of 18 Yes",CH09/confidence_check.md
 2,CH10,NB10-001,exercise,PASS,CH10/ and evidence/CH10/
 2,CH10,NB10-002,exercise,PASS,CH10/ and evidence/CH10/
 2,CH10,NB10-003,exercise,PASS,CH10/ and evidence/CH10/
@@ -150,7 +150,7 @@ day,chapter,item,type,status,evidence
 2,CH10,ISA10-004,exercise,PASS,CH10/ and evidence/CH10/
 2,CH10,ISA10-005,exercise,PASS,CH10/ and evidence/CH10/
 2,CH10,HDS-Driven Memory Execution,mini-project,PASS,CH10/ and evidence/CH10/
-2,CH10,Confidence check,confidence,OPEN,CH10/confidence_check.md
+2,CH10,Confidence check,confidence,"OPEN, 9 of 19 Yes",CH10/confidence_check.md
 3,CH11,NB11-001,exercise,NOT RUN,
 3,CH11,NB11-002,exercise,NOT RUN,
 3,CH11,NB11-003,exercise,NOT RUN,

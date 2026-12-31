@@ -17,7 +17,7 @@
 | PR-D2.10 | Independent expected bytes | 10.5.1, 10.8.3 | PASS |
 | PR-D2.10 | Load and store trace | 10.9.1 | PASS |
 | All | Exercise tracks, 56 of 56, and mini-projects, 4 of 4 | Chapters 7 to 10 | PASS |
-| All | Confidence checks, 79 statements | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
+| All | Confidence checks: 30 of 79 Yes, 49 Not yet | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
 
 ## Gate Day 2
 
@@ -31,6 +31,6 @@
 
 | Item | Needed from |
 |---|---|
-| 79 confidence statements, Chapters 7 to 10 | Participant |
+| 49 confidence statements still Not yet, Chapters 7 to 10 | Participant |
 | Review and reproduction by a second person | Peer |
 | manifest.json and pull request to the team repository | Participant |

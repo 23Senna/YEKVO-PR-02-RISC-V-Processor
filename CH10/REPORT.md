@@ -316,4 +316,4 @@ funct3, register numbers, immediates and read data for every step: evidence/CH10
 
 ### 10.10.2 Engineering Confidence Check
 
-OPEN. To be answered by the participant.
+OPEN. Answered by the participant: 9 of 19 Yes, 10 Not yet (CH10/confidence_check.md).

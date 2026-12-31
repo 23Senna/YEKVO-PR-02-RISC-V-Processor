@@ -17,7 +17,7 @@
 | PR-D2.10 | <<Independent expected bytes~Byte yang diharapkan secara independen>> | 10.5.1, 10.8.3 | PASS |
 | PR-D2.10 | <<Load and store trace~Jejak load dan store>> | 10.9.1 | PASS |
 | <<All~Semua>> | <<Exercise tracks, 56 of 56, and mini-projects, 4 of 4~Exercise track, 56 dari 56, dan mini-project, 4 dari 4>> | <<Chapters 7 to 10~Bab 7 sampai 10>> | PASS |
-| <<All~Semua>> | <<Confidence checks, 79 statements~Confidence check, 79 pernyataan>> | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
+| <<All~Semua>> | <<Confidence checks: 30 of 79 Yes, 49 Not yet~Confidence check: 30 of 79 Yes, 49 Not yet>> | 7.11.3, 8.10.2, 9.10.2, 10.10.2 | OPEN |
 
 ## Gate Day 2
 
@@ -31,6 +31,6 @@
 
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
-| <<79 confidence statements, Chapters 7 to 10~79 pernyataan confidence, Bab 7 sampai 10>> | <<Participant~Peserta>> |
+| <<49 confidence statements still Not yet, Chapters 7 to 10~49 pernyataan confidence masih Not yet, Bab 7 sampai 10>> | <<Participant~Peserta>> |
 | <<Review and reproduction by a second person~Peninjauan dan pengulangan oleh orang kedua>> | <<Peer~Rekan>> |
 | <<manifest.json and pull request to the team repository~manifest.json dan pull request ke repository tim>> | <<Participant~Peserta>> |

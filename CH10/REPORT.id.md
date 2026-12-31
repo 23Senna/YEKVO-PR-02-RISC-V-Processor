@@ -316,4 +316,4 @@ funct3, nomor register, immediate, dan data baca untuk setiap langkah: evidence/
 
 ### 10.10.2 Engineering Confidence Check
 
-OPEN. Akan dijawab oleh peserta.
+OPEN. Dijawab oleh peserta: 9 of 19 Yes, 10 Not yet (CH10/confidence_check.md).

@@ -270,4 +270,4 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ### 8.10.2 Engineering Confidence Check
 
-OPEN. Akan dijawab oleh peserta.
+OPEN. Dijawab oleh peserta: 9 of 22 Yes, 13 Not yet (CH08/confidence_check.md).

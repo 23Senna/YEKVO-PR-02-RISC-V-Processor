@@ -260,4 +260,4 @@ The six machine words were predicted before the assembler was used, and the asse
 
 ### 7.11.3 Engineering Confidence Check
 
-OPEN. To be answered by the participant.
+OPEN. Answered by the participant: 7 of 20 Yes, 13 Not yet (CH07/confidence_check.md).

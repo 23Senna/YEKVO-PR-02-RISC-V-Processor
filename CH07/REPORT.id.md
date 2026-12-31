@@ -260,4 +260,4 @@ Keenam machine word diprediksi sebelum assembler dipakai, dan assembler memberik
 
 ### 7.11.3 Engineering Confidence Check
 
-OPEN. Akan dijawab oleh peserta.
+OPEN. Dijawab oleh peserta: 7 of 20 Yes, 13 Not yet (CH07/confidence_check.md).

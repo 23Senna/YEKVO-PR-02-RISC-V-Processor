@@ -270,4 +270,4 @@ Deliberate defects, then repair:
 
 ### 8.10.2 Engineering Confidence Check
 
-OPEN. To be answered by the participant.
+OPEN. Answered by the participant: 9 of 22 Yes, 13 Not yet (CH08/confidence_check.md).

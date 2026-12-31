@@ -248,4 +248,4 @@ The program of 9.7 is run in the same way:
 
 ### 9.10.2 Engineering Confidence Check
 
-OPEN. To be answered by the participant.
+OPEN. Answered by the participant: 5 of 18 Yes, 13 Not yet (CH09/confidence_check.md).
