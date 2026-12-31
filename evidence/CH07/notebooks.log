@@ -1,0 +1,72 @@
+=== ISA7 | PASS
+bne x5,x6,-8 (taken)       word FE629CE3  immediate FFFFFFF8  pc 00000108  next 00000100  link 0000010C  taken 1  misaligned 0
+bne x5,x6,-8 (not taken)   word FE629CE3  immediate FFFFFFF8  pc 00000108  next 0000010C  link 0000010C  taken 0  misaligned 0
+blt x10,x11,+16            word 00B54863  immediate 00000010  pc 00000100  next 00000110  link 00000104  taken 1  misaligned 0
+bltu x10,x11,+16           word 00B56863  immediate 00000010  pc 00000100  next 00000104  link 00000104  taken 0  misaligned 0
+jal x1,+32                 word 020000EF  immediate 00000020  pc 00000200  next 00000220  link 00000204  taken 0  misaligned 0
+jalr x0,4(x1)              word 00408067  immediate 00000004  pc 00000300  next 00001004  link 00000304  taken 0  misaligned 0
+   raw sum 0x1005 -> bit 0 cleared 0x1004
+jal x0,+6                  word 0060006F  immediate 00000006  pc 0000004C  next 00000052  link 00000050  taken 0  misaligned 1
+   evidence only: no mepc, mcause or trap state exists in this chapter
+
+=== NB7-001 | PASS
+sequential  00000000  00000004  False
+sequential  00000004  00000008  False
+sequential  00000008  0000000C  False
+sequential  FFFFFFF8  FFFFFFFC  False
+sequential  FFFFFFFC  00000000  False
+redirect  00000100  000000F8  True
+redirect  00000100  00000200  True
+redirect  FFFFFFFC  00000010  True
+redirect  00000000  FFFFFFF0  True
+illegal request: next 00000104 redirect False
+PASS
+
+=== NB7-002 | PASS
+rs1       rs2       signed values              BEQ BNE BLT BGE BLTU BGEU
+00000000  00000000            0           0    1   0   0   1   0    1   
+00000000  00000001            0           1    0   1   1   0   1    0   
+00000000  7FFFFFFF            0  2147483647    0   1   1   0   1    0   
+00000000  80000000            0 -2147483648    0   1   0   1   1    0   <- signedness matters
+00000000  FFFFFFFF            0          -1    0   1   0   1   1    0   <- signedness matters
+00000001  00000000            1           0    0   1   0   1   0    1   
+00000001  00000001            1           1    1   0   0   1   0    1   
+00000001  7FFFFFFF            1  2147483647    0   1   1   0   1    0   
+00000001  80000000            1 -2147483648    0   1   0   1   1    0   <- signedness matters
+00000001  FFFFFFFF            1          -1    0   1   0   1   1    0   <- signedness matters
+7FFFFFFF  00000000   2147483647           0    0   1   0   1   0    1   
+7FFFFFFF  00000001   2147483647           1    0   1   0   1   0    1   
+7FFFFFFF  7FFFFFFF   2147483647  2147483647    1   0   0   1   0    1   
+7FFFFFFF  80000000   2147483647 -2147483648    0   1   0   1   1    0   <- signedness matters
+7FFFFFFF  FFFFFFFF   2147483647          -1    0   1   0   1   1    0   <- signedness matters
+80000000  00000000  -2147483648           0    0   1   1   0   0    1   <- signedness matters
+80000000  00000001  -2147483648           1    0   1   1   0   0    1   <- signedness matters
+80000000  7FFFFFFF  -2147483648  2147483647    0   1   1   0   0    1   <- signedness matters
+80000000  80000000  -2147483648 -2147483648    1   0   0   1   0    1   
+80000000  FFFFFFFF  -2147483648          -1    0   1   1   0   1    0   
+FFFFFFFF  00000000           -1           0    0   1   1   0   0    1   <- signedness matters
+FFFFFFFF  00000001           -1           1    0   1   1   0   0    1   <- signedness matters
+FFFFFFFF  7FFFFFFF           -1  2147483647    0   1   1   0   0    1   <- signedness matters
+FFFFFFFF  80000000           -1 -2147483648    0   1   0   1   0    1   
+FFFFFFFF  FFFFFFFF           -1          -1    1   0   0   1   0    1   
+25 pairs, 12 where signed and unsigned order disagree. PASS
+
+=== NB7-003 | PASS
+case                 next      link      taken redirect misaligned illegal
+BEQ taken, -8        000000F8  00000104  1     1        0          0
+BEQ not taken, -8    00000104  00000104  0     0        0          0
+BNE taken, +16       00000110  00000104  1     1        0          0
+JAL +32              00000220  00000204  0     1        0          0
+JALR 0x1001 + 4      00001004  00000304  0     1        0          0
+JAL +6               00000052  00000050  0     1        1          0
+Branch funct3 010    00000104  00000104  0     0        0          1
+JALR funct3 001      00000104  00000104  0     0        0          1
+JAL and branch       00000104  00000104  0     0        0          1
+[32m[32m[1m16 passed[0m[32m in 0.71s[0m[0m
+
+=== NB7-004 | PASS
+defect                  vector (class f3 rs1 rs2 offset)       first divergence            repaired
+BLT unsigned            branch 100 FFFFFFFF 00000000 +8      next: 00000008 -> 00000004   PASS
+Target base PC + 4      branch 000 00000000 00000000 +8      next: 00000008 -> 0000000C   PASS
+Link equals the target  branch 000 00000000 00000000 +8      link: 00000004 -> 00000008   PASS
+JALR bit 0 kept         jalr   000 00000000 00000000 +1      next: 00000000 -> 00000001   PASS

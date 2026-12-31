@@ -1,0 +1,10 @@
+kind,pc,next_pc,redirect
+sequential,00000000,00000004,False
+sequential,00000004,00000008,False
+sequential,00000008,0000000C,False
+sequential,FFFFFFF8,FFFFFFFC,False
+sequential,FFFFFFFC,00000000,False
+redirect,00000100,000000F8,True
+redirect,00000100,00000200,True
+redirect,FFFFFFFC,00000010,True
+redirect,00000000,FFFFFFF0,True

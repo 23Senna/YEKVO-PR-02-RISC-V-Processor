@@ -57,6 +57,6 @@ for _ in range(1500):
 # program-order trace
 P = program_trace(); mem = [PROGRAM.get(4 * i, ("", enc_i(0, 0, 0, 0)))[1] for i in range(32)]
 (out / "program.hex").write_text("".join("%08x\n" % w for w in mem)); (out / "program_regs.txt").write_text("".join("%d %08x\n" % x for x in REGS.items()))
-(out / "program_trace.txt").write_text("".join("%08x %08x %08x %08x %d%d%d%d %08x %s\n" % (p, w, t["next"], t["link"], t["taken"], t["redirect"], t["misaligned"], t["illegal"], t["after"], n.replace(",", ";").replace("_", " ").replace(" ", "_")) for p, w, n, t in P))
+(out / "program_trace.txt").write_text("".join("%08x %08x %08x %08x %d%d%d%d %08x %s\n" % (p, w, t["next"], t["link"], t["taken"], t["redirect"], t["misaligned"], t["illegal"], t["after"], n.replace(",", ";")) for p, w, n, t in P))
 with open(root / "evidence/CH07/control_flow_coverage.csv", "w", newline="") as f: c = csv.writer(f, lineterminator="\n"); c.writerow(["coverage_point", "result"]); c.writerows(cov)
 print(f"seed {SEED}: 300 PC cycles, {len(B)} comparisons, {len(F)} next-address decisions, {len(L)} slice cycles (1500 random instructions), {len(P)} trace steps")

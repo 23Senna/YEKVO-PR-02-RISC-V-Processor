@@ -1,0 +1,25 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL7-001,Reset made synchronous,PASS,FAIL,PASS,"MISMATCH t=3000 reset asserted before any clock edge, pc expected=0 actual=xxxxxxxx",DETECTED
+RTL7-001,Update on the falling edge,PASS,FAIL,PASS,"MISMATCH t=16000 first update after reset, pc expected=100 actual=0",DETECTED
+RTL7-001,Wrong reset value,PASS,FAIL,PASS,"MISMATCH t=3000 reset asserted before any clock edge, pc expected=0 actual=4",DETECTED
+RTL7-002,BLT compared as unsigned,PASS,FAIL,PASS,"MISMATCH t=262000 rs1=00000000 rs2=80000000 funct3=100 {taken,illegal} expected=0 actual=2",DETECTED
+RTL7-002,funct3 010 and 011 accepted,PASS,FAIL,PASS,"MISMATCH t=129000 rs1=00000000 rs2=00000000 funct3=010 {taken,illegal} expected=1 actual=2",DETECTED
+RTL7-003,JALR bit 0 not cleared,PASS,FAIL,PASS,MISMATCH t=8000 pc=00000300 rs1=00001001 imm=00000004 f3=000 class=001 next expected=1004 actual=1005,DETECTED
+RTL7-003,More than one class accepted,PASS,FAIL,PASS,MISMATCH t=147000 pc=00000080 rs1=00000009 imm=00000020 f3=000 class=110 next expected=84 actual=a0,DETECTED
+RTL7-003,More than one class accepted (assertion run),PASS,FAIL,PASS,[146000] %Error: control_flow_sva.sv:8: Assertion failed in tb_control_flow.dut.u_sva.a_overlap: 'assert' failed.,DETECTED
+RTL7-003,Misalignment not reported,PASS,FAIL,PASS,"MISMATCH t=9000 pc=00000300 f3=000 class=001 {taken,redirect,misaligned,illegal} expected=6 actual=4",DETECTED
+RTL7-003,Link equals the target,PASS,FAIL,PASS,MISMATCH t=5000 pc=00000100 link expected=104 actual=f8,DETECTED
+RTL7-003,Branch and JAL base is PC + 4,PASS,FAIL,PASS,MISMATCH t=5000 pc=00000100 rs1=00000007 imm=fffffff8 f3=000 class=100 next expected=f8 actual=fc,DETECTED
+RTL7-003,JALR funct3 not checked,PASS,FAIL,PASS,MISMATCH t=44000 pc=00000040 rs1=00001000 imm=00000008 f3=001 class=001 next expected=44 actual=1008,DETECTED
+RTL7-004,Branch uses the I immediate,PASS,FAIL,PASS,MISMATCH t=1301000 word=86556ae3 immediate expected=fffff874 actual=fffff865,DETECTED
+RTL7-004,rs2 data taken from rs1,PASS,FAIL,PASS,MISMATCH t=1301000 pc=0000018c word=86556ae3 next expected=fffffa00 actual=190,DETECTED
+RTL7-004,Misaligned target committed,PASS,FAIL,PASS,MISMATCH t=1346000 word=511f0267 pc after the edge expected=fffffa0c actual=eeeff52,DETECTED
+RTL7-004,JALR opcode not decoded,PASS,FAIL,PASS,MISMATCH t=1341000 word=511f0267 class expected=1 actual=0,DETECTED
+RTL7-005,Branch and JAL base is PC + 4,PASS,FAIL,PASS,MISMATCH t=91000 step=3 pc=0000000c next expected=14 actual=18,DETECTED
+RTL7-005,PC advances by 8,PASS,FAIL,PASS,MISMATCH t=61000 step=0 pc=00000000 next expected=4 actual=8,DETECTED
+RTL7-005,B immediate shifted again,PASS,FAIL,PASS,MISMATCH t=91000 step=3 pc=0000000c next expected=14 actual=1c,DETECTED
+RTL7-005,Branch decision inverted,PASS,FAIL,PASS,MISMATCH t=91000 step=3 pc=0000000c next expected=14 actual=10,DETECTED
+RTL7-005,Link equals the target,PASS,FAIL,PASS,MISMATCH t=91000 step=3 pc=0000000c link expected=10 actual=14,DETECTED
+RTL7-005,JALR bit 0 not cleared,PASS,FAIL,PASS,MISMATCH t=161000 step=10 pc=00000028 next expected=44 actual=45,DETECTED
+RTL7-005,BLT compared as unsigned,PASS,FAIL,PASS,MISMATCH t=121000 step=6 pc=00000030 next expected=38 actual=34,DETECTED
+RTL7-005,Misalignment not reported,PASS,FAIL,PASS,"MISMATCH t=181000 step=12 pc=0000004c {taken,redirect,misaligned,illegal} expected=6 actual=4",DETECTED

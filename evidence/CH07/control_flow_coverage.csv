@@ -1,0 +1,19 @@
+coverage_point,result
+BEQ: taken / not taken,75 / 233
+BNE: taken / not taken,271 / 64
+BLT: taken / not taken,156 / 145
+BGE: taken / not taken,147 / 129
+BLTU: taken / not taken,165 / 173
+BGEU: taken / not taken,170 / 162
+Vectors where BLT and BLTU disagree,124
+Sequential transition,1024
+PC wrap from 0xFFFFFFFC to 0,1
+Branch: positive / negative offset,576 / 563
+JAL: positive / negative offset,467 / 498
+JALR: raw target with bit 0 = 1,521
+JALR with offset 0,2
+Redirect target aligned / misaligned,1255 / 1292
+Branch with illegal funct3,32
+JALR with illegal funct3,7
+More than one class,32
+JAL with rd = x0 (integration),7

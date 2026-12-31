@@ -13,7 +13,9 @@ module tb_cf_trace;
     while ($fscanf(fd, "%h %h %h %h %b %h %s", epc, ew, en, el, es, ea, note) == 7) begin
       #1 chk(64'(pc), 64'(epc), $sformatf("step=%0d pc", step)); chk(64'(word), 64'(ew), $sformatf("step=%0d pc=%h word", step, pc)); chk(64'(nxt), 64'(en), $sformatf("step=%0d pc=%h next", step, pc));
       chk(64'(link), 64'(el), $sformatf("step=%0d pc=%h link", step, pc)); chk(64'({taken, redir, mis, ill}), 64'(es), $sformatf("step=%0d pc=%h {taken,redirect,misaligned,illegal}", step, pc));
-      @(posedge clk); #1 chk(64'(pc), 64'(ea), $sformatf("step=%0d pc after the edge", step)); $fwrite(fo, "%0d,%h,%h,%s,%h,%h,%b,%b,%b,%h\n", step, epc, word, note, nxt, link, redir, mis, ill, pc); step++; @(negedge clk);
+      // every value of this instruction is written before the edge, only the new PC after it
+      $fwrite(fo, "%0d,%h,%h,%s,%h,%h,%b,%b,%b,", step, pc, word, note, nxt, link, redir, mis, ill);
+      @(posedge clk); #1 chk(64'(pc), 64'(ea), $sformatf("step=%0d pc after the edge", step)); $fwrite(fo, "%h\n", pc); step++; @(negedge clk);
     end
     $fclose(fo); finish_test();
   end
