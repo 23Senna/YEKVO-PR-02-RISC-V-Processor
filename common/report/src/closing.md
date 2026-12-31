@@ -45,6 +45,5 @@
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
 | <<119 confidence statements still Not yet, Chapters 0 to 6~119 pernyataan confidence masih Not yet, Bab 0 sampai 6>> | <<Participant~Peserta>> |
-| <<ai_review record (0.9.1)~Catatan ai_review (0.9.1)>> | <<Participant~Peserta>> |
 | <<Review and reproduction by a second person~Peninjauan dan pengulangan oleh orang kedua>> | <<Peer~Rekan>> |
 | <<FPGA board (main choice Arty A7-100T) for Chapter 18, ready by Day 5~Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5>> | <<Participant~Peserta>> |

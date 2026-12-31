@@ -126,7 +126,7 @@ Changes to tests, models and designs on Day 1 are listed in requirements/change_
 | Documentation | README with setup and run commands | PASS | README.md |
 | Documentation | Logs | PASS | evidence/CH00/regression.log |
 | Documentation | One-page notebook entry | PASS | CH00/engineering_notebook.md |
-| Documentation | ai_review record, if used | OPEN | Participant |
+| Documentation | ai_review record, if used | PASS | ai_review/day1.md |
 | Documentation | Open environment limitations | PASS | CH00/open_limitations.md |
 | Independent reproduction | Repeat from a clean checkout with the README only | PASS | evidence/DAY1/clean_reproduction.log |
 

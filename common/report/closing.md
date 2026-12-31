@@ -45,6 +45,5 @@ The WBS also names a challenge. Chapters 0 to 6 of the book have no item with th
 | Item | Needed from |
 |---|---|
 | 119 confidence statements still Not yet, Chapters 0 to 6 | Participant |
-| ai_review record (0.9.1) | Participant |
 | Review and reproduction by a second person | Peer |
 | FPGA board (main choice Arty A7-100T) for Chapter 18, ready by Day 5 | Participant |

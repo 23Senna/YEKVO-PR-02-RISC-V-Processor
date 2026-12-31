@@ -126,7 +126,7 @@ Perubahan pada pengujian, model, dan desain pada Hari 1 tercantum di requirement
 | Documentation | README berisi cara pemasangan dan perintah | PASS | README.md |
 | Documentation | Log | PASS | evidence/CH00/regression.log |
 | Documentation | Catatan engineering satu halaman | PASS | CH00/engineering_notebook.md |
-| Documentation | Catatan ai_review, jika dipakai | OPEN | Peserta |
+| Documentation | Catatan ai_review, jika dipakai | PASS | ai_review/day1.md |
 | Documentation | Daftar keterbatasan lingkungan | PASS | CH00/open_limitations.md |
 | Independent reproduction | Mengulang dari salinan bersih hanya dengan README | PASS | evidence/DAY1/clean_reproduction.log |
 

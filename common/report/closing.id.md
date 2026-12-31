@@ -45,6 +45,5 @@ WBS juga menyebut challenge. Bab 0 sampai 6 di buku tidak memiliki bagian dengan
 | Hal | Diperlukan dari |
 |---|---|
 | 119 pernyataan confidence masih Not yet, Bab 0 sampai 6 | Peserta |
-| Catatan ai_review (0.9.1) | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
 | Board FPGA (pilihan utama Arty A7-100T) untuk Bab 18, siap paling lambat Hari 5 | Peserta |
