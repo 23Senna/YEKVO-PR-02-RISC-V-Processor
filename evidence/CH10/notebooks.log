@@ -13,7 +13,18 @@ ISA10-004 alignment
 ISA10-005 lw x0,0(x5): read request 1, memory data A1B2C3D4, x0 = 0
 
 === NB10-001 | PASS
-memory word 807F80FF, rs2 A1B2C3D4
+Effective byte address                                  edurv32_alu (Chapter 4)    HDS-MEM 001 002                          MemCore     RTL10-005
+Load or store, size, signedness                         edurv32_mem_decode         HDS-MEM 004 005 006                      mem_decode  RTL10-001
+Select and extend load data                             edurv32_load_unit          HDS-MEM 003 008 009 010 011 012 013      extend      RTL10-002
+Place store data and enable bytes                       edurv32_store_unit         HDS-MEM 003 008 014 015 016              lanes       RTL10-003
+Alignment and memory request                            edurv32_mem_path           HDS-MEM 007 017 018 019 020 021          MemCore     RTL10-004
+Final status and load commit                            edurv32_mem_compose        HDS-MEM 024 026 027                      MemCore     RTL10-005
+Second write-back selection, x0 load, store without rd  edurv32_mem_core           HDS-MEM 022 023 025                      MemCore     RTL10-005
+Store bytes, same-cycle read                            edurv32_teaching_memory    HDS-MEM 002 003 029                      ByteMemory  RTL10-003
+requirements without an owner: [28, 30] (028 applies to every block, 030 is the scope)
+RTL files without a responsibility: none
+
+=== NB10-002 | PASS
 instr offset status      read write rd        wdata     strobes memory after
 LB    0      accepted    1    0     FFFFFFFF  -         -       807F80FF
 LB    1      accepted    1    0     FFFFFF80  -         -       807F80FF
@@ -48,13 +59,11 @@ SW    1      misaligned  0    0     -         -         -       807F80FF
 SW    2      misaligned  0    0     -         -         -       807F80FF
 SW    3      misaligned  0    0     -         -         -       807F80FF
 20 accepted, 12 misaligned
-
-=== NB10-002 | PASS
-bytes at 0x100..0x103 after SW 11223344: ['44', '33', '22', '11']
-expected byte at 0x100 = 11 (big-endian): FAIL (oracle says 44)
-repaired expected byte = 44 (little-endian): PASS
+bytes of 11223344 at offsets 0 to 3, expected ['44', '33', '22', '11']
+  big-endian mapping   ['11', '22', '33', '44'] FAIL
+  repaired mapping     ['44', '33', '22', '11'] PASS
 20000 random store-then-load pairs return the stored bytes
-18 passed in 0.36s
+18 passed in 0.68s
 
 === NB10-003 | PASS
 offset   3  2  1  0
@@ -64,14 +73,21 @@ LB  offset 1: .. .. C3 .. -> FFFFFFC3
 LB  offset 2: .. B2 .. .. -> FFFFFFB2
 LB  offset 3: A1 .. .. .. -> FFFFFFA1
 LH  offset 0: .. .. C3 D4 -> FFFFC3D4
+LH  offset 1: rejected, misaligned
 LH  offset 2: A1 B2 .. .. -> FFFFA1B2
+LH  offset 3: rejected, misaligned
 LW  offset 0: A1 B2 C3 D4 -> A1B2C3D4
+LW  offset 1: rejected, misaligned
+LW  offset 2: rejected, misaligned
+LW  offset 3: rejected, misaligned
 LBU offset 0: .. .. .. D4 -> 000000D4
 LBU offset 1: .. .. C3 .. -> 000000C3
 LBU offset 2: .. B2 .. .. -> 000000B2
 LBU offset 3: A1 .. .. .. -> 000000A1
 LHU offset 0: .. .. C3 D4 -> 0000C3D4
+LHU offset 1: rejected, misaligned
 LHU offset 2: A1 B2 .. .. -> 0000A1B2
+LHU offset 3: rejected, misaligned
 SB offset 0: data 00000044 strobes 0001: A1B2C3D4 -> A1B2C344
 SB offset 1: data 00004400 strobes 0010: A1B2C3D4 -> A1B244D4
 SB offset 2: data 00440000 strobes 0100: A1B2C3D4 -> A144C3D4
@@ -79,12 +95,17 @@ SB offset 3: data 44000000 strobes 1000: A1B2C3D4 -> 44B2C3D4
 SH offset 0: data 00003344 strobes 0011: A1B2C3D4 -> A1B23344
 SH offset 2: data 33440000 strobes 1100: A1B2C3D4 -> 3344C3D4
 SW offset 0: data 11223344 strobes 1111: A1B2C3D4 -> 11223344
+SH offsets 1 and 3, SW offsets 1, 2 and 3: rejected, misaligned
 
 === NB10-004 | PASS
-LB zero-extends                LB, word 00000080, offset 0      correct FFFFFF80         broken 00000080         found at case 5
-LBU sign-extends               LBU, word 00000080, offset 0     correct 00000080         broken FFFFFF80         found at case 5
-LH uses the wrong address bit  LH, word 00000080, offset 2      correct 00000000         broken 00000080         found at case 4
-SB strobe never shifts         SB, offset 1                     correct 0000D400, 0010   broken 0000D400, 0001   found at case 2
-SH writes only the low lanes   SH, offset 2                     correct C3D40000, 1100   broken 0000C3D4, 0011   found at case 2
-SW strobes 0011                SW, offset 0                     correct A1B2C3D4, 1111   broken A1B2C3D4, 0011   found at case 1
-Offset zero-extended           base 100, immediate -1           correct 000000FF         broken 000010FF         found at case 4
+LB zero-extends                  LB, word 00000080, offset 0      correct FFFFFF80             broken 00000080             found at case 5
+LBU sign-extends                 LBU, word 00000080, offset 0     correct 00000080             broken FFFFFF80             found at case 5
+LH uses the wrong address bit    LH, word 00000080, offset 2      correct 00000000             broken 00000080             found at case 4
+SB strobe never shifts           SB, offset 1                     correct 0000D400, 0010       broken 0000D400, 0001       found at case 2
+SH writes only the low lanes     SH, offset 2                     correct C3D40000, 1100       broken 0000C3D4, 0011       found at case 2
+SW strobes 0011                  SW, offset 0                     correct A1B2C3D4, 1111       broken A1B2C3D4, 0011       found at case 1
+Offset zero-extended             base 100, immediate -1           correct 000000FF             broken 000010FF             found at case 4
+Misaligned LW still reads        LW x1,1(x5)                      correct read 0, no register  broken read 1, no register  found at case 9
+Load to x0 cancels the read      LB x0,0(x5)                      correct read 1, writes x0    broken read 0, writes x0    found at case 2
+Memory reuses write-back code 3  LB x1,0(x5)                      correct read 1, writes x1    broken read 1, no register  found at case 1
+Store writes a register          SB x6,1(x5)                      correct read 0, no register  broken read 0, writes x1    found at case 13

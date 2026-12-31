@@ -1,0 +1,32 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL10-001,Store with funct3 100 accepted,PASS,FAIL,PASS,"MISMATCH t=285000 opcode=0100011 f3=100 {size,unsigned} expected=0 actual=1",DETECTED
+RTL10-001,Load funct3 110 accepted,PASS,FAIL,PASS,"MISMATCH t=31000 opcode=0000011 f3=110 {size,unsigned} expected=0 actual=5",DETECTED
+RTL10-001,LBU treated as signed,PASS,FAIL,PASS,"MISMATCH t=29000 opcode=0000011 f3=100 {size,unsigned} expected=1 actual=0",DETECTED
+RTL10-002,LB zero-extends,PASS,FAIL,PASS,MISMATCH t=1000 word=807f80ff offset=0 size=0 unsigned=0 expected=ffffffff actual=ff,DETECTED
+RTL10-002,LBU sign-extends,PASS,FAIL,PASS,MISMATCH t=2000 word=807f80ff offset=0 size=0 unsigned=1 expected=ff actual=ffffffff,DETECTED
+RTL10-002,LH uses the wrong address bit,PASS,FAIL,PASS,MISMATCH t=11000 word=807f80ff offset=2 size=1 unsigned=0 expected=ffff807f actual=ffff80ff,DETECTED
+RTL10-002,LBU sign-extends (assertion run),PASS,FAIL,PASS,[1000] %Error: load_unit_sva.sv:4: Assertion failed in tb_load_unit.dut.u_sva.a_unsigned: 'assert' failed.,DETECTED
+RTL10-003,SB strobe never shifts,PASS,FAIL,PASS,MISMATCH t=7000 rs2=a1b2c3d4 offset=1 size=0 strobes expected=2 actual=1,DETECTED
+RTL10-003,SH writes only the low lanes,PASS,FAIL,PASS,MISMATCH t=31000 rs2=a1b2c3d4 offset=2 size=1 write data expected=c3d40000 actual=c3d4,DETECTED
+RTL10-003,SW strobes 0011,PASS,FAIL,PASS,MISMATCH t=37000 rs2=a1b2c3d4 offset=0 size=2 strobes expected=f actual=3,DETECTED
+RTL10-003,SB strobe never shifts (assertion run),PASS,FAIL,PASS,[6000] %Error: store_unit_sva.sv:3: Assertion failed in tb_store_unit.dut.u_sva.a_byte: 'assert' failed.,DETECTED
+RTL10-003,Memory ignores one strobe,PASS,FAIL,PASS,MISMATCH t=48000 rs2=a1b2c3d4 offset=0 size=0 memory word expected=ffffffd4 actual=ff00ffd4,DETECTED
+RTL10-004,Misaligned LW still reads,PASS,FAIL,PASS,"MISMATCH t=682000 {load,store}=10 size=1 address=00000001 {read,write} expected=0 actual=2",DETECTED
+RTL10-004,Halfword alignment not checked,PASS,FAIL,PASS,"MISMATCH t=682000 {load,store}=10 size=1 address=00000001 {read,write} expected=0 actual=2",DETECTED
+RTL10-004,Port address not aligned,PASS,FAIL,PASS,MISMATCH t=2000 address=00000001 port address expected=0 actual=1,DETECTED
+RTL10-004,Misaligned LW still reads (assertion run),PASS,FAIL,PASS,[681000] %Error: mem_path_sva.sv:4: Assertion failed in tb_mem_path.dut.u_sva.a_half_aligned: 'assert' failed.,DETECTED
+RTL10-004,LW allowed at offset 2 (assertion run),PASS,FAIL,PASS,[750000] %Error: mem_path_sva.sv:5: Assertion failed in tb_mem_path.dut.u_sva.a_word_aligned: 'assert' failed.,DETECTED
+RTL10-005,LBU sign-extends,PASS,FAIL,PASS,MISMATCH t=931000 n=93 word=fecf4a83 address=0efbfce8 load data expected=84 actual=ffffff84,DETECTED
+RTL10-005,SH writes only the low lanes,PASS,FAIL,PASS,MISMATCH t=741000 n=74 word=01bf9123 strobes expected=c actual=3,DETECTED
+RTL10-005,Offset zero-extended,PASS,FAIL,PASS,MISMATCH t=711000 n=71 word=fe8eaa83 effective address expected=8b89e190 actual=8b89f190,DETECTED
+RTL10-005,Load to x0 cancels the read,PASS,FAIL,PASS,"MISMATCH t=2341000 n=234 word=014f0003 {read,write} expected=2 actual=0",DETECTED
+RTL10-005,Memory reuses write-back code 3,PASS,FAIL,PASS,MISMATCH t=711000 n=71 word=fe8eaa83 register commit expected=1 actual=0,DETECTED
+RTL10-005,Store writes a register,PASS,FAIL,PASS,MISMATCH t=701000 n=70 word=005f0923 register commit expected=0 actual=1,DETECTED
+RTL10-005,Misaligned LW still reads,PASS,FAIL,PASS,"MISMATCH t=1361000 n=136 word=002edb03 {read,write} expected=0 actual=2",DETECTED
+RTL10-005 Matrix,LB zero-extends,PASS,FAIL,PASS,MISMATCH t=621000 n=62 word=000e0503 address=00000100 load data expected=ffffffff actual=ff,DETECTED
+RTL10-005 Matrix,SW strobes 0011,PASS,FAIL,PASS,MISMATCH t=901000 n=90 word=006e2823 strobes expected=f actual=3,DETECTED
+RTL10-005 Matrix,Illegal store accepted as deferred,PASS,FAIL,PASS,"MISMATCH t=1001000 n=100 word=000e3503 {supported,deferred,illegal,misaligned} expected=2 actual=0",DETECTED
+RTL10-005 Chapter 9,Memory routes replace the Chapter 9 routes,PASS,FAIL,PASS,MISMATCH t=11000 n=1 word=95a08093 value for rd expected=cca5795a actual=xxxxxxxx,DETECTED
+RTL10-005 Program,LBU sign-extends,PASS,FAIL,PASS,MISMATCH t=51000 n=5 word=0012c383 address=00000101 load data expected=80 actual=ffffff80,DETECTED
+RTL10-005 Program,SB strobe never shifts,PASS,FAIL,PASS,MISMATCH t=41000 n=4 word=006280a3 strobes expected=2 actual=1,DETECTED
+RTL10-005 Program,Misaligned LW still reads,PASS,FAIL,PASS,"MISMATCH t=141000 n=14 word=0022a703 {read,write} expected=0 actual=2",DETECTED

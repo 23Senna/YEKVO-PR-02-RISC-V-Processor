@@ -135,22 +135,22 @@ day,chapter,item,type,status,evidence
 2,CH09,ISA9-005,exercise,PASS,CH09/ and evidence/CH09/
 2,CH09,Instruction-Driven Non-Memory Core Slice,mini-project,PASS,CH09/ and evidence/CH09/
 2,CH09,Confidence check,confidence,OPEN,CH09/confidence_check.md
-2,CH10,NB10-001,exercise,NOT RUN,
-2,CH10,NB10-002,exercise,NOT RUN,
-2,CH10,NB10-003,exercise,NOT RUN,
-2,CH10,NB10-004,exercise,NOT RUN,
-2,CH10,RTL10-001,exercise,NOT RUN,
-2,CH10,RTL10-002,exercise,NOT RUN,
-2,CH10,RTL10-003,exercise,NOT RUN,
-2,CH10,RTL10-004,exercise,NOT RUN,
-2,CH10,RTL10-005,exercise,NOT RUN,
-2,CH10,ISA10-001,exercise,NOT RUN,
-2,CH10,ISA10-002,exercise,NOT RUN,
-2,CH10,ISA10-003,exercise,NOT RUN,
-2,CH10,ISA10-004,exercise,NOT RUN,
-2,CH10,ISA10-005,exercise,NOT RUN,
-2,CH10,HDS-Driven Memory Execution,mini-project,NOT RUN,
-2,CH10,Confidence check,confidence,NOT RUN,
+2,CH10,NB10-001,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,NB10-002,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,NB10-003,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,NB10-004,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,RTL10-001,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,RTL10-002,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,RTL10-003,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,RTL10-004,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,RTL10-005,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,ISA10-001,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,ISA10-002,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,ISA10-003,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,ISA10-004,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,ISA10-005,exercise,PASS,CH10/ and evidence/CH10/
+2,CH10,HDS-Driven Memory Execution,mini-project,PASS,CH10/ and evidence/CH10/
+2,CH10,Confidence check,confidence,OPEN,CH10/confidence_check.md
 3,CH11,NB11-001,exercise,NOT RUN,
 3,CH11,NB11-002,exercise,NOT RUN,
 3,CH11,NB11-003,exercise,NOT RUN,
@@ -265,7 +265,7 @@ day,chapter,item,type,status,evidence
 4,CH18,FPGA18-001,exercise,NOT RUN,
 4,CH18,Confidence check,confidence,NOT RUN,
 1,,Day 1 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY1/ and DAY1_Laporan.docx
-2,,Day 2 gate,gate,OPEN,
+2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",
 3,,Day 3 gate,gate,OPEN,
 4,,P0 - Processor Integration,gate,OPEN,
 4,,P1 - FPGA SoC Integration,gate,OPEN,

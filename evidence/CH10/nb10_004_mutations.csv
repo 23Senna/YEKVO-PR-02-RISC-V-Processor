@@ -6,3 +6,7 @@ SB strobe never shifts,"SB, offset 1","0000D400, 0010","0000D400, 0001",PASS
 SH writes only the low lanes,"SH, offset 2","C3D40000, 1100","0000C3D4, 0011",PASS
 SW strobes 0011,"SW, offset 0","A1B2C3D4, 1111","A1B2C3D4, 0011",PASS
 Offset zero-extended,"base 100, immediate -1",000000FF,000010FF,PASS
+Misaligned LW still reads,"LW x1,1(x5)","read 0, no register","read 1, no register",PASS
+Load to x0 cancels the read,"LB x0,0(x5)","read 1, writes x0","read 0, writes x0",PASS
+Memory reuses write-back code 3,"LB x1,0(x5)","read 1, writes x1","read 1, no register",PASS
+Store writes a register,"SB x6,1(x5)","read 0, no register","read 0, writes x1",PASS

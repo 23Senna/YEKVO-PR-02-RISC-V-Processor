@@ -22,7 +22,7 @@ def setreg(i, v): hi = ((v + 0x800) >> 12) & 0xFFFFF; return [enc_u(hi, i), enc_
 # directed matrix: every load and store at every offset, positive and negative immediate, x0, upper address bits, bad funct3
 words = [i32() for _ in range(1024)]; words[64:66] = [0x807F80FF, 0xA1B2C3D4]; m = MemCore(words); L_ = []; base = {28: 0x100, 29: 0x203, 30: 0xFFFFFFF8, 31: 0x0001_0104}
 for i in range(1, 32): [L_.append(line(w, m.step(w))) for w in setreg(i, base.get(i, i32()))]
-D = [(f"{n} {o}(x28)", lx(n, 10, o, 28)) for n in ("LB", "LBU", "LH", "LHU", "LW") for o in range(4)] + [(f"{n} {o}(x28)", sx(n, 6, o + 16, 28)) for n in ("SB", "SH", "SW") for o in range(4)] + [("LW -4 from 0x203+1", lx("LB", 11, -3, 29)), ("SB negative immediate", sx("SB", 7, -4, 29)), ("LW wraps past 0", lx("LW", 12, 8, 30)), ("LW to x0", lx("LW", 0, 0, 28)), ("LW rd = rs1", lx("LW", 29, -3, 29)), ("LW upper address bits", lx("LW", 13, 0, 31))]
+D = [(f"{n} {o}(x28)", lx(n, 10, o, 28)) for n in ("LB", "LBU", "LH", "LHU", "LW") for o in range(4)] + [(f"{n} {o}(x28)", sx(n, 6, o + 16, 28)) for n in ("SB", "SH", "SW") for o in range(4)] + [("LB negative immediate", lx("LB", 11, -3, 29)), ("SB negative immediate", sx("SB", 7, -4, 29)), ("LW wraps past 0", lx("LW", 12, 8, 30)), ("LW to x0", lx("LW", 0, 0, 28)), ("LW rd = rs1", lx("LW", 29, -3, 29)), ("LW upper address bits", lx("LW", 13, 0, 31))]
 D += [(f"LOAD funct3 {f}", enc_i(0, 28, f, 10, L)) for f in (3, 6, 7)] + [(f"STORE funct3 {f}", enc_s(0, 6, 28, f)) for f in range(3, 8)] + [("FENCE", 0x0FF0000F), ("ECALL", 0x73)]
 [L_.append(line(w, m.step(w), 1, t)) for t, w in D]; finish("matrix", m, L_, words); nd = len(D)
 # seeded random stream: 70% memory, 25% other supported instructions, 5% deferred or illegal

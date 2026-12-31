@@ -1,0 +1,33 @@
+exercise,check,result,detail
+RTL10-001,"simulation, icarus",PASS,checks=3072
+RTL10-001,"simulation, verilator",PASS,checks=3072
+RTL10-001,"lint, verilator -Wall",PASS,0 warnings
+RTL10-001,"synthesis, yosys",PASS,"0 latches, 16 cells"
+RTL10-002,"simulation, icarus",PASS,checks=5336
+RTL10-002,"simulation, verilator",PASS,checks=5336
+RTL10-002,"lint, verilator -Wall",PASS,0 warnings
+RTL10-002,"synthesis, yosys",PASS,"0 latches, 166 cells"
+RTL10-003,"simulation, icarus",PASS,checks=11285
+RTL10-003,"simulation, verilator",PASS,checks=11285
+RTL10-003,"lint, verilator -Wall",PASS,0 warnings
+RTL10-003,"synthesis, yosys",PASS,"0 latches, 139 cells"
+RTL10-004,"simulation, icarus",PASS,checks=3673
+RTL10-004,"simulation, verilator",PASS,checks=3673
+RTL10-004,"lint, verilator -Wall",PASS,0 warnings
+RTL10-004,"synthesis, yosys",PASS,"0 latches, 11 cells"
+RTL10-005,"simulation, icarus",PASS,checks=82736
+RTL10-005,"simulation, verilator",PASS,checks=82736
+RTL10-005,"lint, verilator -Wall",PASS,0 warnings
+RTL10-005,"synthesis, yosys",PASS,"0 latches, 6365 cells"
+RTL10-005 Matrix,"simulation, icarus",PASS,checks=2392
+RTL10-005 Matrix,"simulation, verilator",PASS,checks=2392
+RTL10-005 Matrix,"lint, verilator -Wall",PASS,0 warnings
+RTL10-005 Matrix,"synthesis, yosys",PASS,"0 latches, 6365 cells"
+RTL10-005 Chapter 9,"simulation, icarus",PASS,checks=37245
+RTL10-005 Chapter 9,"simulation, verilator",PASS,checks=37245
+RTL10-005 Chapter 9,"lint, verilator -Wall",PASS,0 warnings
+RTL10-005 Chapter 9,"synthesis, yosys",PASS,"0 latches, 6365 cells"
+RTL10-005 Program,"simulation, icarus",PASS,checks=1261
+RTL10-005 Program,"simulation, verilator",PASS,checks=1261
+RTL10-005 Program,"lint, verilator -Wall",PASS,0 warnings
+RTL10-005 Program,"synthesis, yosys",PASS,"0 latches, 6365 cells"

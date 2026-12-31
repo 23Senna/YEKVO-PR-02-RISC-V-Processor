@@ -1,0 +1,9 @@
+responsibility,component,interface,hds,model,test
+Effective byte address,edurv32_alu (Chapter 4),"rs1, immediate -> address",001 002,MemCore,RTL10-005
+"Load or store, size, signedness",edurv32_mem_decode,"opcode, funct3 -> class, size, unsigned, status",004 005 006,mem_decode,RTL10-001
+Select and extend load data,edurv32_load_unit,"word, offset, size, unsigned -> load value",003 008 009 010 011 012 013,extend,RTL10-002
+Place store data and enable bytes,edurv32_store_unit,"rs2, offset, size -> write data, strobes",003 008 014 015 016,lanes,RTL10-003
+Alignment and memory request,edurv32_mem_path,"class, size, address -> port address, read, write, misaligned",007 017 018 019 020 021,MemCore,RTL10-004
+Final status and load commit,edurv32_mem_compose,"Chapter 9 status, memory status -> final status, load commit",024 026 027,MemCore,RTL10-005
+"Second write-back selection, x0 load, store without rd",edurv32_mem_core,"load commit, two values -> value for rd",022 023 025,MemCore,RTL10-005
+"Store bytes, same-cycle read",edurv32_teaching_memory,port signals -> read word,002 003 029,ByteMemory,RTL10-003
