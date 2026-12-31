@@ -19,7 +19,6 @@ if sys.argv[1:] == ["show"]:
     C, _, _ = spike("\n".join(t.replace("+", ".+") if t[0] in "bj" and "(" not in t else t for _, t, _ in PROGRAM) + "\nend: j end", 25); C = [c for c in C if c.pc <= BASE + 0x3C]; m = Core(); m.pc = BASE
     print("\nMini-project on Spike, addresses relative to 0x80000000"); bad = replay(C, m, {p: t for p, t, _ in PROGRAM}); q = m.step(C[-1].word); print(f"003C  lw x10,12(x5)    Spike executes the load; Chapter 9: deferred={q['control']['deferred']}, register write={int(q['commit'])}, PC stays {m.pc - BASE:04X}"); sys.exit(bool(bad))
 got = assemble([a for a, _ in HAND]); bad = [(a, f"{w:08X}", f"{g:08X}") for (a, w), g in zip(HAND, got) if w != g]; print(f"predicted words against the assembler: {len(HAND)}, {len(bad)} mismatches", *bad)
-mem, _, S = random_program(3000, seed=SEED + 1); init = [enc_u(v, i) for i, v in zip(range(1, 32), (random.Random(SEED + i).getrandbits(20) for i in range(31)))]; top = max(mem) // 4 + 1
-# the same program at another base address with other register values: stop at the first transfer that leaves it
-C, trap, _ = spike("\n".join(f".word {w:#x}" for w in init + [mem.get(4 * i, 0x6F) for i in range(top)]), 3100); m = Core(); m.pc = BASE; n = replay([c for c in C if c.word != 0x6F], m) if C else 1
-print(f"random program on Spike: {len([c for c in C if c.word != 0x6F])} instructions, {n} mismatches in PC, rd or value"); sys.exit(bool(bad or n))
+mem, _, S = random_program(3000, seed=SEED + 1, base=BASE); top = (max(mem) - BASE) // 4 + 1
+C, trap, _ = spike("\n".join(f".word {mem.get(BASE + 4 * i, 0x6F):#x}" for i in range(top)), len(S) + 5); C = C[:len(S)]; m = Core(); m.pc = BASE; n = replay(C, m)
+print(f"random program on Spike: {len(C)} instructions, {sum(q['next'] < q['pc'] for _, q in S)} backward jumps, {n} mismatches in PC, rd or value"); sys.exit(bool(bad or n or len(C) < 3000))

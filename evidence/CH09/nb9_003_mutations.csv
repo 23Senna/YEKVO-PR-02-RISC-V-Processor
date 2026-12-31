@@ -1,0 +1,10 @@
+defect,instruction,first_wrong_field,state_effect,with_defect,repaired
+OP-IMM selects rs2,"addi x1,x0,1",b_sel: 1 -> 0,x1: 1 -> 0,FAIL,PASS
+LUI selects the ALU result,"lui x1,1",wb_sel: 2 -> 0,x1: 1000 -> 0,FAIL,PASS
+AUIPC selects rs1,"auipc x1,0",a_sel: 1 -> 0,x1: 100 -> 0,FAIL,PASS
+JAL writes the target,"jal x1,+8",a_sel: 0 -> 1,x1: 104 -> 108,FAIL,PASS
+BRANCH writes a register,"beq x0,x0,+8 (bits 11:7 = 8)",rf_we: 0 -> 1,status only,FAIL,PASS
+JALR accepts any funct3,jalr funct3 001,wb_sel: 0 -> 1,status only,FAIL,PASS
+LOAD classified as illegal,"lw x1,0(x0)",deferred: 1 -> 0,status only,FAIL,PASS
+Unknown opcode classified as deferred,opcode 0001011,deferred: 0 -> 1,status only,FAIL,PASS
+ALU ADD code renumbered,"addi x1,x0,1",alu_op: 0 -> 1,x1: 1 -> FFFFFFFF,FAIL,PASS

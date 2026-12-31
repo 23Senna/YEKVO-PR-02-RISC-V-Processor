@@ -1,13 +1,13 @@
 // STREAM: words come from the file. PROGRAM: words come from a memory addressed by the PC of the design.
-module core_test #(parameter string NAME = "routes", parameter bit PROGRAM = 0, parameter int PRELOAD = 62, parameter string TRACE = "") ();
+module core_test #(parameter string NAME = "routes", parameter bit PROGRAM = 0, parameter string TRACE = "") ();
   `include "tb_common.svh"
-  logic clk = 0, rst_n = 1, run = 0, b, we, taken, mis, wrote, eb, ewe, ec, go; logic [1:0] a, w, ea, ew, ef; logic [2:0] k, cls, st, ek, ecl, es; logic [3:0] y, ey; int fd, fo, n = 0; string note;
+  logic clk = 0, rst_n = 1, run = 0, b, we, taken, mis, wrote, eb, ewe, ec, go; logic [1:0] a, w, ea, ew, ef; logic [2:0] k, cls, st, ek, ecl, es; logic [3:0] y, ey; int fd, fo, n = 0; string note, file;
   logic [31:0] word = 0, fw, pc, imm, d1, d2, opa, opb, res, wb, nxt, link, epc, ei, e1, e2, eoa, eob, er, ewb, en, el, pa, after; logic [31:0] mem [0:4095]; logic [31:0] shadow [0:31]; logic [31:0] known = 1;
   always #5 clk = ~clk;
   edurv32_nonmem_core dut (.clk_i(clk), .rst_ni(rst_n), .run_i(run), .instruction_i(PROGRAM ? mem[pc[13:2]] : word), .imm_kind_o(k), .alu_operation_o(y), .alu_a_sel_o(a), .alu_b_sel_o(b), .wb_sel_o(w), .rf_we_o(we), .is_branch_o(cls[2]), .is_jal_o(cls[1]), .is_jalr_o(cls[0]),
     .supported_o(st[2]), .deferred_o(st[1]), .illegal_o(st[0]), .pc_o(pc), .imm_o(imm), .rs1_data_o(d1), .rs2_data_o(d2), .alu_a_o(opa), .alu_b_o(opb), .alu_result_o(res), .wb_data_o(wb), .next_pc_o(nxt), .link_o(link), .branch_taken_o(taken), .target_misaligned_o(mis), .rf_commit_o(wrote));
   initial begin
-    shadow[0] = 0; if (PROGRAM) $readmemh({"vec/", NAME, ".hex"}, mem); #1 rst_n = 0; #1 rst_n = 1; fd = $fopen({"vec/", NAME, PROGRAM ? "_trace.txt" : ".txt"}, "r");
+    shadow[0] = 0; if (PROGRAM) $readmemh({"vec/", NAME, ".hex"}, mem); #1 rst_n = 0; #1 rst_n = 1; file = {"vec/", NAME, ".txt"}; if (PROGRAM) file = {"vec/", NAME, "_trace.txt"}; fd = $fopen(file, "r");
     if (TRACE != "") begin fo = $fopen(TRACE, "w"); $fwrite(fo, "step,pc,word,instruction,status,rs1,rs2,rd,imm_kind,immediate,alu_code,a_sel,b_sel,wb_sel,rf_we,rs1_data,rs2_data,alu_result,write_back,next_pc,rd_written,pc_after_edge,rd_after_edge\n"); end
     while ($fscanf(fd, "%d %h %h %h %h %h %h %h %b %b %h %h %h %h %h %h %h %h %h %h %b %d %h %h %s", go, fw, ek, ey, ea, eb, ew, ewe, ecl, es, epc, ei, e1, e2, eoa, eob, er, ewb, en, el, ef, ec, pa, after, note) == 25) begin
       word = fw; run = go; #1; chk(64'(pc), 64'(epc), $sformatf("n=%0d pc", n)); chk(64'(PROGRAM ? mem[pc[13:2]] : word), 64'(fw), $sformatf("n=%0d pc=%h fetched word", n, pc));

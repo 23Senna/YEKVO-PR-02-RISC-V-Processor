@@ -1,0 +1,25 @@
+exercise,check,result,detail
+RTL9-001,"simulation, icarus",PASS,checks=524288
+RTL9-001,"simulation, verilator",PASS,checks=524288
+RTL9-001,"lint, verilator -Wall",PASS,0 warnings
+RTL9-001,"synthesis, yosys",PASS,"0 latches, 49 cells"
+RTL9-002,"simulation, icarus",PASS,checks=131072
+RTL9-002,"simulation, verilator",PASS,checks=131072
+RTL9-002,"lint, verilator -Wall",PASS,0 warnings
+RTL9-002,"synthesis, yosys",PASS,"0 latches, 49 cells"
+RTL9-003,"simulation, icarus",PASS,checks=52559
+RTL9-003,"simulation, verilator",PASS,checks=52559
+RTL9-003,"lint, verilator -Wall",PASS,0 warnings
+RTL9-003,"synthesis, yosys",PASS,"0 latches, 5927 cells"
+RTL9-004,"simulation, icarus",PASS,checks=51810
+RTL9-004,"simulation, verilator",PASS,checks=51810
+RTL9-004,"lint, verilator -Wall",PASS,0 warnings
+RTL9-004,"synthesis, yosys",PASS,"0 latches, 5927 cells"
+RTL9-005,"simulation, icarus",PASS,checks=54521
+RTL9-005,"simulation, verilator",PASS,checks=54521
+RTL9-005,"lint, verilator -Wall",PASS,0 warnings
+RTL9-005,"synthesis, yosys",PASS,"0 latches, 5927 cells"
+RTL9-005 Program,"simulation, icarus",PASS,checks=230
+RTL9-005 Program,"simulation, verilator",PASS,checks=230
+RTL9-005 Program,"lint, verilator -Wall",PASS,0 warnings
+RTL9-005 Program,"synthesis, yosys",PASS,"0 latches, 5927 cells"

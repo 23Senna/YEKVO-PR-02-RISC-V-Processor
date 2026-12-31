@@ -29,10 +29,11 @@ def run_program(extra=1):
     m = Core(); mem = {p: (t, w) for p, t, w in PROGRAM}; out = []
     while extra >= 0: t, w = mem[m.pc]; r = m.step(w); out.append((t, w, r)); extra -= r["control"]["deferred"]
     return m, out
-def random_program(n, size=4096, seed=SEED):
-    """n supported instructions, each at its own address. Jumps and taken branches go forward and backward to unused addresses."""
-    r = random.Random(seed); m = Core(); mem = {}; out = []; queue = []; x = lambda: r.randrange(32); free = lambda p: p % 4 == 0 and 0 <= p < 4 * size - 64 and p not in mem and p + 4 not in mem
+def random_program(n, size=4096, seed=SEED, base=0):
+    """All registers are written first, then n supported instructions, each at its own address. Jumps and taken branches go forward and backward to unused addresses."""
+    r = random.Random(seed); m = Core(); m.pc = base; mem = {}; out = []; n += 62; x = lambda: r.randrange(32); free = lambda p: p % 4 == 0 and 0 <= p - base < 4 * size - 64 and p not in mem and p + 4 not in mem
     def goal(lo, hi): return next((p for p in (m.pc + 4 * r.randrange(lo // 4, hi // 4) for _ in range(400)) if free(p) and p != m.pc and p != m.pc + 4), None)
+    queue = [w for i in range(1, 32) for v in [r.getrandbits(32)] for w in (enc_u(((v + 0x800) >> 12) & 0xFFFFF, i), enc_i(v & 0xFFF, i, 0, i))]
     while len(out) < n:
         pc = m.pc; tight = not free(pc + 4) or (pc + 8) in mem; k = r.random(); w = queue.pop(0) if queue else None; a, b, d = x(), x(), x(); d = r.choice([d, d, d, a, b])
         if w is None and tight: w = enc_j(goal(-16384, 16384) - pc, d)
@@ -43,7 +44,7 @@ def random_program(n, size=4096, seed=SEED):
         elif w is None and k < .82: t = goal(-8192, 8192); w = enc_j(t - pc, d) if t is not None else None
         elif w is None and k < .87 and free(pc + 8):
             t = goal(-8192, 8192); q = r.randrange(1, 32)
-            if t is not None and t != pc + 8: hi = (t + 0x800) >> 12; w = enc_u(hi, q); queue = [enc_i(t - (hi << 12), q, 0, d, FAMILY["JALR"])]
+            if t is not None and t != pc + 8: hi = (t + 0x800) >> 12; w = enc_u(hi & 0xFFFFF, q); queue = [enc_i((t - (hi << 12)) & 0xFFF, q, 0, d, FAMILY["JALR"])]
         elif w is None: t = goal(-4000, 4000); b = r.choice([b, b, a]); w = enc_b(t - pc, b, a, r.choice(list(RELATION))) if t is not None else None
         if w is None: continue
         mem[pc] = w; out.append((w, m.step(w))); assert out[-1][1]["control"]["supported"] and not out[-1][1]["misaligned"]

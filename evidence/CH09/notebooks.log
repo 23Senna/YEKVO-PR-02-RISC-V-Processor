@@ -1,0 +1,86 @@
+=== ISA9 | PASS
+add x7,x5,x12  00C283B3
+   fields  opcode 51, rd 7, funct3 0, rs1 5, rs2 12, funct7 0
+   control imm_kind 0, alu_op 0, a_sel 0, b_sel 0, wb_sel 0, rf_we 1, branch 0, jal 0, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 0000000C  value 00000012  next 00000104  register write 1
+addi x7,x5,12  00C28393
+   fields  opcode 19, rd 7, funct3 0, rs1 5, rs2 12, funct7 0
+   control imm_kind 0, alu_op 0, a_sel 0, b_sel 1, wb_sel 0, rf_we 1, branch 0, jal 0, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 0000000C  value 00000013  next 00000104  register write 1
+lui x10,0x12345  12345537
+   fields  opcode 55, rd 10, funct3 5, rs1 8, rs2 3, funct7 9
+   control imm_kind 3, alu_op 0, a_sel 0, b_sel 0, wb_sel 2, rf_we 1, branch 0, jal 0, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 12345000  value 12345000  next 00000104  register write 1
+auipc x10,0x12345  12345517
+   fields  opcode 23, rd 10, funct3 5, rs1 8, rs2 3, funct7 9
+   control imm_kind 3, alu_op 0, a_sel 1, b_sel 1, wb_sel 0, rf_we 1, branch 0, jal 0, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 12345000  value 12345100  next 00000104  register write 1
+jal x1,+32  020000EF
+   fields  opcode 111, rd 1, funct3 0, rs1 0, rs2 0, funct7 1
+   control imm_kind 4, alu_op 0, a_sel 0, b_sel 0, wb_sel 1, rf_we 1, branch 0, jal 1, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 00000020  value 00000104  next 00000120  register write 1
+jalr x1,8(x5)  008280E7
+   fields  opcode 103, rd 1, funct3 0, rs1 5, rs2 8, funct7 0
+   control imm_kind 0, alu_op 0, a_sel 0, b_sel 0, wb_sel 1, rf_we 1, branch 0, jal 0, jalr 1, supported 1, deferred 0, illegal 0
+   immediate 00000008  value 00000104  next 00001008  register write 1
+beq x5,x12,+16  00C28863
+   fields  opcode 99, rd 16, funct3 0, rs1 5, rs2 12, funct7 0
+   control imm_kind 2, alu_op 0, a_sel 0, b_sel 0, wb_sel 0, rf_we 0, branch 1, jal 0, jalr 0, supported 1, deferred 0, illegal 0
+   immediate 00000010  value 0000000E  next 00000110  register write 0
+lw x10,12(x5)  00C2A503
+   fields  opcode 3, rd 10, funct3 2, rs1 5, rs2 12, funct7 0
+   control imm_kind 0, alu_op 0, a_sel 0, b_sel 0, wb_sel 0, rf_we 0, branch 0, jal 0, jalr 0, supported 0, deferred 1, illegal 0
+   immediate 0000000C  value 00001000  next 00000104  register write 0
+Chapter 10 must add: memory request, access size, read data and extension, alignment rule, write-back path.
+
+=== NB9-001 | PASS
+class                word      imm_kind alu_op a_sel b_sel wb_sel rf_we branch jal jalr status
+OP                   00C283B3     0     0     0     0     0     1     0     0     0 supported
+OP-IMM               00C28393     0     0     0     1     0     1     0     0     0 supported
+LUI                  12345537     3     0     0     0     2     1     0     0     0 supported
+AUIPC                12345517     3     0     1     1     0     1     0     0     0 supported
+JAL                  020000EF     4     0     0     0     1     1     0     1     0 supported
+JALR                 008280E7     0     0     0     0     1     1     0     0     1 supported
+BRANCH               00C28863     2     0     0     0     0     0     1     0     0 supported
+LOAD                 00C2A503     0     0     0     0     0     0     0     0     0 deferred
+STORE                00C2A823     1     0     0     0     0     0     0     0     0 deferred
+MISC-MEM             0FF0000F     0     0     0     0     0     0     0     0     0 deferred
+SYSTEM               00000073     0     0     0     0     0     0     0     0     0 deferred
+OP, funct7 0000001   02C283B3     0     0     0     0     0     0     0     0     0 illegal
+JALR, funct3 001     008290E7     0     0     0     0     0     0     0     0     0 illegal
+BRANCH, funct3 010   00C2A863     2     0     0     0     0     0     0     0     0 illegal
+opcode 0001011       0000000B     0     0     0     0     0     0     0     0     0 illegal
+status exclusive, field ranges legal, no write for deferred or illegal. PASS
+
+=== NB9-002 | PASS
+131072 opcode, funct3, funct7 combinations: {'supported': 4749, 'deferred': 4096, 'illegal': 122227}
+expected record 'LOAD is illegal': FAIL (oracle says deferred)
+repaired record 'LOAD is deferred': PASS
+20 passed in 0.79s
+
+=== NB9-003 | PASS
+OP-IMM selects rs2 | addi x1,x0,1 | b_sel: 1 -> 0 | x1: 1 -> 0 | FAIL | PASS
+LUI selects the ALU result | lui x1,1 | wb_sel: 2 -> 0 | x1: 1000 -> 0 | FAIL | PASS
+AUIPC selects rs1 | auipc x1,0 | a_sel: 1 -> 0 | x1: 100 -> 0 | FAIL | PASS
+JAL writes the target | jal x1,+8 | a_sel: 0 -> 1 | x1: 104 -> 108 | FAIL | PASS
+BRANCH writes a register | beq x0,x0,+8 (bits 11:7 = 8) | rf_we: 0 -> 1 | status only | FAIL | PASS
+JALR accepts any funct3 | jalr funct3 001 | wb_sel: 0 -> 1 | status only | FAIL | PASS
+LOAD classified as illegal | lw x1,0(x0) | deferred: 1 -> 0 | status only | FAIL | PASS
+Unknown opcode classified as deferred | opcode 0001011 | deferred: 0 -> 1 | status only | FAIL | PASS
+ALU ADD code renumbered | addi x1,x0,1 | alu_op: 0 -> 1 | x1: 1 -> FFFFFFFF | FAIL | PASS
+
+=== NB9-004 | PASS
+       00  lui x1,0x10             LUI          0          0      10000          0          0  x1 = 10000         04
+       04  addi x1,x1,5         OP_IMM      10000          0          5      10000          5  x1 = 10005         08
+       08  addi x2,x0,3         OP_IMM          0          0          3          0          3     x2 = 3         0C
+       0C  add x3,x1,x2             OP      10005          3          2      10005          3  x3 = 10008         10
+       10  sltu x4,x2,x3            OP          3      10008          3          3      10008     x4 = 1         14
+       14  auipc x5,0            AUIPC          0          0          0         14          0    x5 = 14         18
+       18  beq x4,x0,+8         BRANCH          1          0          8          1          0       none         1C
+       1C  addi x6,x0,9         OP_IMM          0          0          9          0          9     x6 = 9         20
+       20  jal x7,+8               JAL          0          0          8          0          0    x7 = 24         28
+       28  addi x8,x7,0         OP_IMM         24          0          0         24          0    x8 = 24         2C
+       2C  beq x0,x0,+8         BRANCH          0          0          8          0          0       none         34
+       34  jalr x9,40(x5)         JALR         14         24         28         14         24    x9 = 38         3C
+       3C  lw x10,12(x5)          LOAD         14          0          C         14          0       none         3C
+final: {'x1': '10005', 'x2': '3', 'x3': '10008', 'x4': '1', 'x5': '14', 'x6': '9', 'x7': '24', 'x8': '24', 'x9': '38'} PC 3C x0 0

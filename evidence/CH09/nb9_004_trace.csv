@@ -1,0 +1,14 @@
+pc,instruction,class,rs1_data,rs2_data,immediate,alu_a,alu_b,register_write,next_pc
+00,"lui x1,0x10",LUI,0,0,10000,0,0,x1 = 10000,04
+04,"addi x1,x1,5",OP_IMM,10000,0,5,10000,5,x1 = 10005,08
+08,"addi x2,x0,3",OP_IMM,0,0,3,0,3,x2 = 3,0C
+0C,"add x3,x1,x2",OP,10005,3,2,10005,3,x3 = 10008,10
+10,"sltu x4,x2,x3",OP,3,10008,3,3,10008,x4 = 1,14
+14,"auipc x5,0",AUIPC,0,0,0,14,0,x5 = 14,18
+18,"beq x4,x0,+8",BRANCH,1,0,8,1,0,none,1C
+1C,"addi x6,x0,9",OP_IMM,0,0,9,0,9,x6 = 9,20
+20,"jal x7,+8",JAL,0,0,8,0,0,x7 = 24,28
+28,"addi x8,x7,0",OP_IMM,24,0,0,24,0,x8 = 24,2C
+2C,"beq x0,x0,+8",BRANCH,0,0,8,0,0,none,34
+34,"jalr x9,40(x5)",JALR,14,24,28,14,24,x9 = 38,3C
+3C,"lw x10,12(x5)",LOAD,14,0,C,14,0,none,3C

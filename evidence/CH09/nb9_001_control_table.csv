@@ -1,0 +1,16 @@
+class,word,imm_kind,alu_op,a_sel,b_sel,wb_sel,rf_we,branch,jal,jalr,status,source
+OP,00C283B3,0,0,0,0,0,1,0,0,0,supported,RV32I register-register
+OP-IMM,00C28393,0,0,0,1,0,1,0,0,0,supported,RV32I register-immediate
+LUI,12345537,3,0,0,0,2,1,0,0,0,supported,RV32I U-type
+AUIPC,12345517,3,0,1,1,0,1,0,0,0,supported,RV32I U-type
+JAL,020000EF,4,0,0,0,1,1,0,1,0,supported,RV32I unconditional jump
+JALR,008280E7,0,0,0,0,1,1,0,0,1,supported,RV32I unconditional jump
+BRANCH,00C28863,2,0,0,0,0,0,1,0,0,supported,RV32I conditional branch
+LOAD,00C2A503,0,0,0,0,0,0,0,0,0,deferred,RV32I load
+STORE,00C2A823,1,0,0,0,0,0,0,0,0,deferred,RV32I store
+MISC-MEM,0FF0000F,0,0,0,0,0,0,0,0,0,deferred,RV32I memory ordering
+SYSTEM,00000073,0,0,0,0,0,0,0,0,0,deferred,RV32I environment call
+"OP, funct7 0000001",02C283B3,0,0,0,0,0,0,0,0,0,illegal,Not in RV32I
+"JALR, funct3 001",008290E7,0,0,0,0,0,0,0,0,0,illegal,Not in RV32I
+"BRANCH, funct3 010",00C2A863,2,0,0,0,0,0,0,0,0,illegal,Not in RV32I
+opcode 0001011,0000000B,0,0,0,0,0,0,0,0,0,illegal,Not in RV32I base

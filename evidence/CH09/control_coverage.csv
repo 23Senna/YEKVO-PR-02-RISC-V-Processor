@@ -1,0 +1,24 @@
+coverage_point,result
+"AUIPC, supported",527
+"BRANCH, illegal",59
+"BRANCH, supported",2169
+"JAL, supported",932
+"JALR, illegal",66
+"JALR, supported",465
+"LOAD, deferred",64
+"LUI, supported",691
+"MISC_MEM, deferred",57
+"OP, illegal",59
+"OP, supported",2039
+"OP_IMM, supported",1889
+"STORE, deferred",48
+"SYSTEM, deferred",127
+"unknown, illegal",55
+BEQ taken / not taken,161 / 200
+BNE taken / not taken,174 / 179
+BLT taken / not taken,95 / 296
+BGE taken / not taken,245 / 111
+BLTU taken / not taken,73 / 273
+BGEU taken / not taken,275 / 85
+OP functions / OP-IMM functions used,10 of 10 / 9 of 9
+rd = x0 / rd = rs1 / rd = rs2 with a write,690 / 893 / 525
