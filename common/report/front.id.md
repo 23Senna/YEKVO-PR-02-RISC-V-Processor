@@ -8,14 +8,14 @@
 | Paket kerja | PR-D2.07 sampai PR-D2.10 (WBS 30 hari: BRAMANTIO-D02) |
 | Tanggal | 31 Desember 2026 |
 | Tool | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Bab dalam laporan ini | CH07 |
+| Bab dalam laporan ini | CH07, CH08 |
 
 ## Status
 
 | WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |
 |---|---|---|---|---|---|
 | PR-D2.07 | 7. Program Counter and Control Flow | 14 of 14 | PASS | 24 of 24 | OPEN |
-| PR-D2.08 | 8. Single-Cycle Datapath | 0 of 14 | NOT RUN | - | NOT RUN |
+| PR-D2.08 | 8. Single-Cycle Datapath | 14 of 14 | PASS | 22 of 22 | OPEN |
 | PR-D2.09 | 9. Control Unit and RV32I Execution | 0 of 14 | NOT RUN | - | NOT RUN |
 | PR-D2.10 | 10. Loads, Stores, and Memory Interface | 0 of 14 | NOT RUN | - | NOT RUN |
 

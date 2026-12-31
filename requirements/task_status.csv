@@ -103,22 +103,22 @@ day,chapter,item,type,status,evidence
 2,CH07,ISA7-005,exercise,PASS,CH07/ and evidence/CH07/
 2,CH07,Verified Control-Flow Explorer,mini-project,PASS,CH07/ and evidence/CH07/
 2,CH07,Confidence check,confidence,OPEN,CH07/confidence_check.md
-2,CH08,NB8-001,exercise,NOT RUN,
-2,CH08,NB8-002,exercise,NOT RUN,
-2,CH08,NB8-003,exercise,NOT RUN,
-2,CH08,NB8-004,exercise,NOT RUN,
-2,CH08,RTL8-001,exercise,NOT RUN,
-2,CH08,RTL8-002,exercise,NOT RUN,
-2,CH08,RTL8-003,exercise,NOT RUN,
-2,CH08,RTL8-004,exercise,NOT RUN,
-2,CH08,RTL8-005,exercise,NOT RUN,
-2,CH08,ISA8-001,exercise,NOT RUN,
-2,CH08,ISA8-002,exercise,NOT RUN,
-2,CH08,ISA8-003,exercise,NOT RUN,
-2,CH08,ISA8-004,exercise,NOT RUN,
-2,CH08,ISA8-005,exercise,NOT RUN,
-2,CH08,Controlled One-Cycle Execution Slice,mini-project,NOT RUN,
-2,CH08,Confidence check,confidence,NOT RUN,
+2,CH08,NB8-001,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,NB8-002,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,NB8-003,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,NB8-004,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,RTL8-001,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,RTL8-002,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,RTL8-003,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,RTL8-004,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,RTL8-005,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,ISA8-001,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,ISA8-002,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,ISA8-003,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,ISA8-004,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,ISA8-005,exercise,PASS,CH08/ and evidence/CH08/
+2,CH08,Controlled One-Cycle Execution Slice,mini-project,PASS,CH08/ and evidence/CH08/
+2,CH08,Confidence check,confidence,OPEN,CH08/confidence_check.md
 2,CH09,NB9-001,exercise,NOT RUN,
 2,CH09,NB9-002,exercise,NOT RUN,
 2,CH09,NB9-003,exercise,NOT RUN,
