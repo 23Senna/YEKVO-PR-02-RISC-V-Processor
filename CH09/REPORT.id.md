@@ -236,7 +236,7 @@ Program pada 9.7 dijalankan dengan cara yang sama:
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH09-001 | Hanya instruksi supported yang di-commit. Instruksi deferred atau ilegal mempertahankan register dan PC. | Proposed |
+| ADR-CH09-001 | Hanya instruksi supported yang di-commit. Instruksi deferred atau ilegal mempertahankan register dan PC. | Accepted |
 
 ## 9.10 Functional Evidence Package
 

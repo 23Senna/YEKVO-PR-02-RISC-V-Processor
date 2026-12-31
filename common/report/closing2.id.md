@@ -32,6 +32,5 @@
 | Hal | Diperlukan dari |
 |---|---|
 | 79 pernyataan confidence, Bab 7 sampai 10 | Peserta |
-| Persetujuan tujuh catatan keputusan | Peserta |
 | Peninjauan dan pengulangan oleh orang kedua | Rekan |
 | manifest.json dan pull request ke repository tim | Peserta |

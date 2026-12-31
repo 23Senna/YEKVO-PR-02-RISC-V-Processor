@@ -257,8 +257,8 @@ Cacat yang disengaja, lalu diperbaiki:
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH08-001 | Kontrol ilegal tidak pernah menulis register | Proposed |
-| ADR-CH08-002 | Satu instruksi mengubah PC dan rd bersama, atau tidak mengubah apa pun | Proposed |
+| ADR-CH08-001 | Kontrol ilegal tidak pernah menulis register | Accepted |
+| ADR-CH08-002 | Satu instruksi mengubah PC dan rd bersama, atau tidak mengubah apa pun | Accepted |
 
 ## 8.10 Functional Evidence Package
 

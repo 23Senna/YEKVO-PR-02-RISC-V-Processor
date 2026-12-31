@@ -303,8 +303,8 @@ funct3, nomor register, immediate, dan data baca untuk setiap langkah: evidence/
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH10-001 | Selektor kedua membawa nilai load ke rd. Kode write-back 3 tetap dicadangkan, dan file Bab 8 dan 9 tidak berubah. | Proposed |
-| ADR-CH10-002 | Akses misaligned tidak membuat permintaan, tidak menulis apa pun, dan mempertahankan PC | Proposed |
+| ADR-CH10-001 | Selektor kedua membawa nilai load ke rd. Kode write-back 3 tetap dicadangkan, dan file Bab 8 dan 9 tidak berubah. | Accepted |
+| ADR-CH10-002 | Akses misaligned tidak membuat permintaan, tidak menulis apa pun, dan mempertahankan PC | Accepted |
 
 ## 10.10 Functional Evidence Package
 

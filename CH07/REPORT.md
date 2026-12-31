@@ -247,8 +247,8 @@ The six machine words were predicted before the assembler was used, and the asse
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH07-001 | An illegal or misaligned transition keeps the PC | Proposed |
-| ADR-CH07-002 | One target adder for branch, JAL and JALR | Proposed |
+| ADR-CH07-001 | An illegal or misaligned transition keeps the PC | Accepted |
+| ADR-CH07-002 | One target adder for branch, JAL and JALR | Accepted |
 
 ## 7.11 Misconception Repair
 

@@ -236,7 +236,7 @@ The program of 9.7 is run in the same way:
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH09-001 | Only a supported instruction commits. A deferred or illegal one keeps the registers and the PC. | Proposed |
+| ADR-CH09-001 | Only a supported instruction commits. A deferred or illegal one keeps the registers and the PC. | Accepted |
 
 ## 9.10 Functional Evidence Package
 

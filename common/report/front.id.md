@@ -1,6 +1,6 @@
 # WBS 4-Day - Day 2 Report
 
-**Program Counter to Memory Access, Chapters 7-10 (book pages 223-411)**
+**Instruction execution & memory, Chapters 7-10 (book pages 223-411)**
 
 | Hal | Rincian |
 |---|---|

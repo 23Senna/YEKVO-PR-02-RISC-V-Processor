@@ -247,8 +247,8 @@ Keenam machine word diprediksi sebelum assembler dipakai, dan assembler memberik
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH07-001 | Transisi ilegal atau misaligned mempertahankan PC | Proposed |
-| ADR-CH07-002 | Satu penjumlah target untuk branch, JAL, dan JALR | Proposed |
+| ADR-CH07-001 | Transisi ilegal atau misaligned mempertahankan PC | Accepted |
+| ADR-CH07-002 | Satu penjumlah target untuk branch, JAL, dan JALR | Accepted |
 
 ## 7.11 Misconception Repair
 

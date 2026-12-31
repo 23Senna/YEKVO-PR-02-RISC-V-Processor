@@ -32,6 +32,5 @@
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
 | <<79 confidence statements, Chapters 7 to 10~79 pernyataan confidence, Bab 7 sampai 10>> | <<Participant~Peserta>> |
-| <<Acceptance of seven decision records~Persetujuan tujuh catatan keputusan>> | <<Participant~Peserta>> |
 | <<Review and reproduction by a second person~Peninjauan dan pengulangan oleh orang kedua>> | <<Peer~Rekan>> |
 | <<manifest.json and pull request to the team repository~manifest.json dan pull request ke repository tim>> | <<Participant~Peserta>> |

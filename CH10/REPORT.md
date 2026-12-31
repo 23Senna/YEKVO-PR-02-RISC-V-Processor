@@ -303,8 +303,8 @@ funct3, register numbers, immediates and read data for every step: evidence/CH10
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH10-001 | A second selector brings the load value to rd. Write-back code 3 stays reserved, and the Chapter 8 and 9 files do not change. | Proposed |
-| ADR-CH10-002 | A misaligned access makes no request, writes nothing and keeps the PC | Proposed |
+| ADR-CH10-001 | A second selector brings the load value to rd. Write-back code 3 stays reserved, and the Chapter 8 and 9 files do not change. | Accepted |
+| ADR-CH10-002 | A misaligned access makes no request, writes nothing and keeps the PC | Accepted |
 
 ## 10.10 Functional Evidence Package
 

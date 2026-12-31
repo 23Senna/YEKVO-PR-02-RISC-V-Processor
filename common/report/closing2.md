@@ -32,6 +32,5 @@
 | Item | Needed from |
 |---|---|
 | 79 confidence statements, Chapters 7 to 10 | Participant |
-| Acceptance of seven decision records | Participant |
 | Review and reproduction by a second person | Peer |
 | manifest.json and pull request to the team repository | Participant |

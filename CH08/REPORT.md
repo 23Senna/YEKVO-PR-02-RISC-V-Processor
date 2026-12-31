@@ -257,8 +257,8 @@ Deliberate defects, then repair:
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH08-001 | Illegal control never writes a register | Proposed |
-| ADR-CH08-002 | One instruction changes the PC and rd together, or changes nothing | Proposed |
+| ADR-CH08-001 | Illegal control never writes a register | Accepted |
+| ADR-CH08-002 | One instruction changes the PC and rd together, or changes nothing | Accepted |
 
 ## 8.10 Functional Evidence Package
 
