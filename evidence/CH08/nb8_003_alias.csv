@@ -1,0 +1,5 @@
+case,rs1_before,rs2_before,alu,write_back,commit,rd_before,rd_after
+rd = rs1,7,11,18,18,yes,7,18
+rd = rs2,7,11,18,18,yes,11,18
+rd = x0,7,11,18,18,yes,0,0
+"rd = rs1, wb_sel = 3",7,11,18,0,no,7,7

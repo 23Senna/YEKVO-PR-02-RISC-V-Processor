@@ -1,0 +1,7 @@
+part,delay_ns,period_minus_25_percent,period_plus_25_percent
+RF,0.8,2.8,3.2
+MUX,0.2,2.95,3.05
+ALU,1.5,2.625,3.375
+WB,0.2,2.95,3.05
+SETUP,0.3,2.925,3.075
+PC4,0.5,3.0,3.0

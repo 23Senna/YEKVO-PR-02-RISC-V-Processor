@@ -62,7 +62,7 @@ JAL +6               00000052  00000050  0     1        1          0
 Branch funct3 010    00000104  00000104  0     0        0          1
 JALR funct3 001      00000104  00000104  0     0        0          1
 JAL and branch       00000104  00000104  0     0        0          1
-[32m[32m[1m16 passed[0m[32m in 0.71s[0m[0m
+[32m[32m[1m16 passed[0m[32m in 0.60s[0m[0m
 
 === NB7-004 | PASS
 defect                  vector (class f3 rs1 rs2 offset)       first divergence            repaired

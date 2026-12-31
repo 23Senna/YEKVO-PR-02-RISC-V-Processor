@@ -20,5 +20,5 @@ TESTS = [
  dict(id="RTL8-004", src=PATH, tb=[B + "tb_datapath.sv"], sva=SP, top="tb_datapath", synth="edurv32_single_cycle_datapath", waves=["clk", "a1", "rd", "imm", "d1", "d2", "opa", "opb", "eb", "y", "wb", "we", "ill"], keep=["route_trace.csv"],
       mutants=[m(D, "ALU-B wired to rs2 while the immediate is selected", ".imm_i(imm_i), .sel_i(alu_b_sel_i)", ".imm_i(rs2_data_i), .sel_i(alu_b_sel_i)"), commit, early, x0, dict(commit, name="Illegal control still writes rd (assertion run)", tool="verilator")]),
  dict(id="RTL8-005", src=PATH + FLOW + [S], tb=[B + "tb_slice.sv"], sva=SP + SF, top="tb_slice", synth="edurv32_controlled_slice", waves=["clk", "word", "pc", "opa", "ea", "opb", "y", "wb", "nxt", "ill", "wrote"], keep=["controlled_slice_trace.csv"],
-      mutants=[swap, rs2, imm, hard, pcl, wrs2, quiet, dict(commit, old=["rf_we_i && !illegal_o"], new=["rf_we_i"]), early, x0, m(S, "Misaligned jump still writes the link", "rf_we_i && accept", "rf_we_i && commit_i && !illegal_o")]),
+      mutants=[swap, rs2, imm, hard, pcl, wrs2, quiet, m(S, "Illegal control accepted by the slice", "commit_i && !illegal_o && !target_misaligned_o", "commit_i && !target_misaligned_o"), early, x0, m(S, "Misaligned jump still writes the link", "rf_we_i && accept", "rf_we_i && commit_i && !illegal_o")]),
 ]

@@ -5,6 +5,7 @@ R = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(R / p) for p in ("C
 from alu_model import alu
 from regfile_model import RegFile
 from control_flow_model import *
+from rv32i import I_OPS, OP, OP_IMM, R_OPS, arithmetic, enc_s, enc_u
 SEED = 20261231
 A_SOURCE = {0: "rs1", 1: "pc"}; B_SOURCE = {0: "rs2", 1: "imm"}; WB_SOURCE = {0: "alu", 1: "link", 2: "imm"}  # project truth, HDS-CH08
 KIND = {0: "I", 1: "S", 2: "B", 3: "U", 4: "J"}

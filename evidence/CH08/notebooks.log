@@ -1,0 +1,56 @@
+=== ISA8 | PASS
+add x7,x5,x12        00C283B3  A=rs1 B=rs2 WB=alu  imm 0000000C  A 00000007  B 0000000B  rd value 00000012  next 00000104  registers changed: [7]
+addi x7,x5,12        00C28393  A=rs1 B=imm WB=alu  imm 0000000C  A 00000007  B 0000000C  rd value 00000013  next 00000104  registers changed: [7]
+lui x10,0x12345      12345537  A=rs1 B=rs2 WB=imm  imm 12345000  A 00000000  B 00000000  rd value 12345000  next 00000104  registers changed: [10]
+auipc x10,0x12345    12345517  A=pc  B=imm WB=alu  imm 12345000  A 00000100  B 12345000  rd value 12345100  next 00000104  registers changed: [10]
+jal x1,+32           020000EF  A=rs1 B=rs2 WB=link imm 00000020  A 00000000  B 00000000  rd value 00000204  next 00000220  registers changed: [1]
+beq taken            00C28863  A=rs1 B=rs2 WB=none imm 00000010  A 00000007  B 00000007  rd value 00000000  next 00000110  registers changed: none
+beq not taken        00C28863  A=rs1 B=rs2 WB=none imm 00000010  A 00000007  B 0000000B  rd value 00000000  next 00000104  registers changed: none
+   bits [11:7] of the branch = 16 but no register is written
+lw x10,12(x5)   00C2A503  fields {'opcode': 3, 'rd': 10, 'funct3': 2, 'rs1': 5, 'rs2': 12, 'funct7': 0}  immediate 12  address x5 + imm = 0000100C
+sw x12,16(x5)   00C2A823  fields {'opcode': 35, 'rd': 16, 'funct3': 2, 'rs1': 5, 'rs2': 12, 'funct7': 0}  immediate 16  address x5 + imm = 00001010
+Missing for LW: memory read data, byte and halfword selection, extension, write-back source.
+Missing for SW: write data path from rs2, byte enables, write request.
+Missing for both: alignment rule, request timing. These are inputs for the Chapter 10 HDS, not Chapter 8 behaviour.
+
+=== NB8-001 | PASS
+0 | 0 | 0 | rs1 | rs2 | alu | 11111111 | 22222222 | 33333333 | legal | OP
+0 | 0 | 1 | rs1 | rs2 | link | 11111111 | 22222222 | 00000104 | legal | JAL, JALR
+0 | 0 | 2 | rs1 | rs2 | imm | 11111111 | 22222222 | 0000000C | legal | LUI
+0 | 0 | 3 | rs1 | rs2 | invalid | 11111111 | 22222222 | 00000000 | illegal | 
+0 | 1 | 0 | rs1 | imm | alu | 11111111 | 0000000C | 33333333 | legal | OP_IMM
+1 | 0 | 3 | pc | rs2 | invalid | 00000100 | 22222222 | 00000000 | illegal | 
+1 | 1 | 0 | pc | imm | alu | 00000100 | 0000000C | 33333333 | legal | AUIPC
+2 | 0 | 0 | invalid | rs2 | alu | 00000000 | 22222222 | 33333333 | illegal | 
+2 | 0 | 1 | invalid | rs2 | link | 00000000 | 22222222 | 00000104 | illegal | 
+2 | 0 | 2 | invalid | rs2 | imm | 00000000 | 22222222 | 0000000C | illegal | 
+2 | 0 | 3 | invalid | rs2 | invalid | 00000000 | 22222222 | 00000000 | illegal | 
+3 | 0 | 0 | invalid | rs2 | alu | 00000000 | 22222222 | 33333333 | illegal | 
+3 | 0 | 1 | invalid | rs2 | link | 00000000 | 22222222 | 00000104 | illegal | 
+3 | 0 | 2 | invalid | rs2 | imm | 00000000 | 22222222 | 0000000C | illegal | 
+3 | 0 | 3 | invalid | rs2 | invalid | 00000000 | 22222222 | 00000000 | illegal | 
+32 combinations, 12 legal. ALU-B has one selector bit, so it has no invalid code. PASS
+
+=== NB8-002 | PASS
+seed 20261231: 10000 transactions, 6328 illegal, 1789 register writes, 0 mismatches
+link at PC 0x200, wrong expectation 0x200: FAIL
+link at PC 0x200, repaired expectation 0x204: PASS
+11 passed in 0.75s
+
+=== NB8-003 | PASS
+case                   rs1 rs2 ALU  WB commit  rd before  rd after
+rd = rs1                 7  11  18  18 yes            7        18
+rd = rs2                 7  11  18  18 yes           11        18
+rd = x0                  7  11  18  18 yes            0         0
+rd = rs1, wb_sel = 3     7  11  18   0 no             7         7
+RTL comparison: the same cases are in evidence/CH08/route_trace.csv. PASS
+
+=== NB8-004 | PASS
+{'OP': 3.0, 'OP-IMM': 3.0, 'AUIPC': 2.2, 'Link': 1.0, 'LUI': 0.5} minimum period 3.0 ns (hypothetical)
+part   delay  period at -25%  period at +25%
+RF      0.8     2.800           3.200
+MUX     0.2     2.950           3.050
+ALU     1.5     2.625           3.375
+WB      0.2     2.950           3.050
+SETUP   0.3     2.925           3.075
+PC4     0.5     3.000           3.000

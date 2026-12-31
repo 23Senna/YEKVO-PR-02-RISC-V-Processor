@@ -10,7 +10,8 @@ module tb_slice;
     while ($fscanf(fd, "%h %d %h %d %d %d %d %b %d %h %h %h %h %h %h %h %h %h %h %b %d %h %h %s", word, kind, op, a, b, w, we, cls, commit, epc, ei, e1, e2, ea, eb, ey, ew, en, el, es, ec, pa, after, note) == 24) begin
       #1; chk(64'(pc), 64'(epc), $sformatf("n=%0d word=%h pc", k, word)); chk(64'(imm), 64'(ei), $sformatf("n=%0d kind=%0d immediate", k, kind));
       if (k > 73) begin chk(64'(d1), 64'(e1), $sformatf("n=%0d rs1 data", k)); chk(64'(d2), 64'(e2), $sformatf("n=%0d rs2 data", k)); end
-      if (k > 73 || note != "-") begin chk(64'(opa), 64'(ea), $sformatf("n=%0d a_sel=%0d operand A", k, a)); if (note != "3_AUIPC" || b) chk(64'(opb), 64'(eb), $sformatf("n=%0d b_sel=%0d operand B", k, b)); end
+      // before all registers are written, operands are checked only when the ALU result is used
+      if (k > 73 || w == 0) begin chk(64'(opa), 64'(ea), $sformatf("n=%0d a_sel=%0d operand A", k, a)); chk(64'(opb), 64'(eb), $sformatf("n=%0d b_sel=%0d operand B", k, b)); end
       if (k > 73 || w == 0) chk(64'(y), 64'(ey), $sformatf("n=%0d op=%h ALU result", k, op)); chk(64'(wb), 64'(ew), $sformatf("n=%0d wb_sel=%0d write-back", k, w));
       chk(64'(nxt), 64'(en), $sformatf("n=%0d class=%b next PC", k, cls)); chk(64'(link), 64'(el), $sformatf("n=%0d link", k)); chk(64'({taken, redir, mis, ill}), 64'(es), $sformatf("n=%0d {taken,redirect,misaligned,illegal}", k)); chk(64'(wrote), 64'(ec), $sformatf("n=%0d register commit", k));
       if (note != "-") $fwrite(fo, "%s,%h,%h,%h,%h,%h,%h,%h,%b,%b,", note, pc, word, opa, opb, y, wb, nxt, ill, wrote);

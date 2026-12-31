@@ -1,0 +1,12 @@
+coverage_point,result
+ALU-A source: rs1 / PC,4753 / 4806
+ALU-B source: rs2 / immediate,5030 / 5025
+Write-back source: ALU / PC + 4 / immediate,3231 / 3210 / 3138
+Invalid ALU-A code / invalid write-back code,496 / 476
+rd = rs1 / rd = rs2 / rd = x0,1423 / 1468 / 1548
+"Write enabled / disabled, legal control",7349 / 1282
+PC route with positive / negative immediate,1115 / 1107
+ALU-A source x ALU-B source,4 of 4 combinations
+Write-back source x write enable,6 of 6 combinations
+rd alias class x write-back source,12 of 12 combinations
+ALU operation x operand pair,40 of 40 combinations

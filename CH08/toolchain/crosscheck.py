@@ -13,7 +13,7 @@ def replay(C, show=False):
     """Drive the class controls into the oracle and compare rd and the next PC with Spike."""
     m = Machine(); m.pc = C[0].pc; bad = []
     for c, after in zip(C, C[1:]):
-        k = OPNAME[c.word % 128]; q = dict(ROUTE[k]); q["op"] = arithmetic(*(fields(c.word)[x] for x in ("opcode", "funct3", "funct7")))["op"] if k in ("OP", "OP_IMM") else 0; r = m.step(c.word, q)
+        k = OPNAME[c.word % 128]; q = dict(ROUTE[k]); q["op"] = arithmetic(*(fields(c.word)[x] for x in ("opcode", "funct3", "funct7")))[0] if k in ("OP", "OP_IMM") else 0; r = m.step(c.word, q)
         same = r["pc_after"] == after.pc and (not c.rd or r["wb"] == c.value) and (c.rd is not None) == bool(q["we"] and r["rd"])
         if show: print(f"{c.pc:08X}  {c.word:08X}  {k:7} A={A_SOURCE[q['a']]:3} B={B_SOURCE[q['b']]:3} WB={WB_SOURCE[q['wb']] if q['we'] else 'none':4}  " + (f"x{c.rd} Spike {c.value:08X} oracle {r['wb']:08X}" if c.rd else "no register write" + " " * 18) + f"  next {after.pc:08X}  {'PASS' if same else 'MISMATCH'}")
         if not same: bad.append((f"{c.pc:08X}", f"{c.word:08X}", c, r))
@@ -32,4 +32,4 @@ for _ in range(1500):
     elif k < .85: L.append(f"auipc x{x()},{r.randrange(2**20)}")
     elif k < .93: L.append(f"jal x{x()},.+8\nnop")
     else: L.append(f"{r.choice('beq bne blt bge bltu bgeu'.split())} x{x()},x{x()},.+8\nnop")
-C, trap, _ = spike("\n".join(L) + "\nend: nop\nnop", 1650); b2 = replay(C); print(f"random program on Spike: {len(C)} instructions, {len(b2)} mismatches in rd or next PC", *b2[:3]); sys.exit(bool(bad or b2 or trap) or len(C) < 1500)
+C, trap, _ = spike("\n".join(L) + "\nend: j end", 1650); b2 = replay(C); print(f"random program on Spike: {len(C)} instructions, {len(b2)} mismatches in rd or next PC", *b2[:3]); sys.exit(bool(bad or b2 or trap) or len(C) < 1500)

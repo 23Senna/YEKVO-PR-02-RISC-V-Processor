@@ -1,0 +1,23 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL8-001,rs1 and PC swapped on ALU-A,PASS,FAIL,PASS,MISMATCH t=1000 sel=0 rs1=11223344 pc=00000100 operand A expected=11223344 actual=100,DETECTED
+RTL8-001,Codes 2 and 3 accepted silently,PASS,FAIL,PASS,MISMATCH t=3000 sel=2 illegal expected=1 actual=0,DETECTED
+RTL8-002,ALU-B always uses rs2,PASS,FAIL,PASS,MISMATCH t=2000 sel=1 rs2=0000000b imm=fffffffc operand B expected=fffffffc actual=b,DETECTED
+RTL8-002,ALU-B always uses the immediate,PASS,FAIL,PASS,MISMATCH t=1000 sel=0 rs2=0000000b imm=fffffffc operand B expected=b actual=fffffffc,DETECTED
+RTL8-003,Link route returns the ALU result,PASS,FAIL,PASS,MISMATCH t=2000 sel=1 alu=11111111 link=22222222 imm=33333333 write-back expected=22222222 actual=11111111,DETECTED
+RTL8-003,wb_sel 3 accepted silently,PASS,FAIL,PASS,MISMATCH t=4000 sel=3 illegal expected=1 actual=0,DETECTED
+RTL8-004,ALU-B wired to rs2 while the immediate is selected,PASS,FAIL,PASS,MISMATCH t=321000 n=32 b_sel=1 operand B expected=c actual=b,DETECTED
+RTL8-004,Illegal control still writes rd,PASS,FAIL,PASS,MISMATCH t=407000 n=40 we and illegal=1: x7 after the edge expected=13 actual=1,DETECTED
+RTL8-004,New rd value reaches rs1 before the edge,PASS,FAIL,PASS,MISMATCH t=361000 n=36 a_sel=0 operand A expected=7 actual=a,DETECTED
+RTL8-004,Result for x0 bypassed to a source,PASS,FAIL,PASS,MISMATCH t=391000 n=39 a_sel=0 operand A expected=0 actual=55,DETECTED
+RTL8-004,Illegal control still writes rd (assertion run),PASS,FAIL,PASS,[405000] %Error: datapath_sva.sv:2: Assertion failed in tb_datapath.dut.u_sva.a_no_commit: 'assert' failed.,DETECTED
+RTL8-005,rs1 and PC swapped on ALU-A,PASS,FAIL,PASS,MISMATCH t=11000 n=1 a_sel=0 operand A expected=0 actual=4,DETECTED
+RTL8-005,ALU-B always uses rs2,PASS,FAIL,PASS,MISMATCH t=3000 n=0 b_sel=1 operand B expected=7 actual=xxxxxxxx,DETECTED
+RTL8-005,ALU-B always uses the immediate,PASS,FAIL,PASS,MISMATCH t=31000 n=3 b_sel=0 operand B expected=b actual=c,DETECTED
+RTL8-005,Write-back always the ALU result,PASS,FAIL,PASS,MISMATCH t=61000 n=6 wb_sel=2 write-back expected=12345000 actual=xxxxxxxx,DETECTED
+RTL8-005,Link is PC instead of PC + 4,PASS,FAIL,PASS,MISMATCH t=71000 n=7 wb_sel=1 write-back expected=20 actual=1c,DETECTED
+RTL8-005,Immediate write-back uses rs2 data,PASS,FAIL,PASS,MISMATCH t=61000 n=6 wb_sel=2 write-back expected=12345000 actual=xxxxxxxx,DETECTED
+RTL8-005,wb_sel 3 accepted silently,PASS,FAIL,PASS,"MISMATCH t=101000 n=10 {taken,redirect,misaligned,illegal} expected=1 actual=0",DETECTED
+RTL8-005,Illegal control accepted by the slice,PASS,FAIL,PASS,MISMATCH t=101000 n=10 register commit expected=0 actual=1,DETECTED
+RTL8-005,New rd value reaches rs1 before the edge,PASS,FAIL,PASS,MISMATCH t=81000 n=8 a_sel=0 operand A expected=7 actual=a,DETECTED
+RTL8-005,Result for x0 bypassed to a source,PASS,FAIL,PASS,MISMATCH t=741000 n=74 a_sel=0 operand A expected=0 actual=5,DETECTED
+RTL8-005,Misaligned jump still writes the link,PASS,FAIL,PASS,MISMATCH t=731000 n=73 register commit expected=0 actual=1,DETECTED

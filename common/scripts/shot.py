@@ -33,7 +33,7 @@ else:
         full = next((n for n in names if n == s or n.endswith("." + s)), None)
         if full: L += ["@22" if ":" in names[full] else "@28", full + names[full]]
     open(save, "w").write("\n".join(L) + "\n")
-    p = subprocess.Popen(["gtkwave", os.path.abspath(vcd), save], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(6)
+    p = subprocess.Popen(["gtkwave", *(["-s", str(t0), "-e", str(t1)] if t0 else []), os.path.abspath(vcd), save], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(6)
 im = ImageGrab.grab(xdisplay=disp).convert("RGB")
 if kind == "term":
     im = im.crop((3, 3, W - 20, H - 3)); bg = Image.new("RGB", im.size, "white"); b = ImageChops.difference(im, bg).getbbox()
