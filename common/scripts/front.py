@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
-"""Write the Day 1 summary page from task_status.csv. Usage: front.py CH00 CH01 ..."""
+"""Write the summary page of one day from task_status.csv. Usage: front.py CH00 CH01 ..."""
 import csv, sys
+from days import DAYS, day_of
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; rows = list(csv.DictReader(open(R / "requirements/task_status.csv", encoding="utf-8"))); done = sys.argv[1:]
+day = day_of(done[0]); N = DAYS[day]
+I = {1: dict(title="Logic to Instruction Decode, Chapters 0-6 (book pages 1-222)", old="BRAMANTIO-D01", en="30 December 2026", id="30 Desember 2026", gate="Interfaces and HDS were committed before the first run of Chapters 2 to 6. The machine word 0x00C283B3 selects ADD and gives 18.", gid="Interface dan HDS di-commit sebelum pengujian pertama Bab 2 sampai 6. Machine word 0x00C283B3 memilih ADD dan menghasilkan 18."),
+     2: dict(title="Program Counter to Memory Access, Chapters 7-10 (book pages 223-411)", old="BRAMANTIO-D02", en="31 December 2026", id="31 Desember 2026", gate="Contracts, predictions and RTL were committed before the first run of each chapter. Legal instructions give the expected registers and memory, deferred and illegal ones change nothing, and byte, halfword and word accesses are tested.", gid="Kontrak, prediksi, dan RTL di-commit sebelum pengujian pertama setiap bab. Instruksi yang sah menghasilkan register dan memori yang diharapkan, instruksi deferred dan ilegal tidak mengubah apa pun, dan akses byte, halfword, serta word sudah diuji.")}[day]
 T = [r["title"] for r in csv.DictReader(open(R / "common/report/book_outline.csv", encoding="utf-8")) if r["kind"] == "chapter"]
-o = ["# WBS 4-Day - Day 1 Report", "", "**Logic to Instruction Decode, Chapters 0-6 (book pages 1-222)**", "", "| Item | Detail |", "|---|---|",
-     "| Participant | PR-02 Bramantio |", "| Work packages | PR-D1.00 to PR-D1.06 (30-day WBS: BRAMANTIO-D01) |", "| Date | 30 December 2026 |", "| Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |", "| Chapters in this report | " + ", ".join(done) + " |", "",
+o = [f"# WBS 4-Day - Day {day} Report", "", f"**{I['title']}**", "", "| Item | Detail |", "|---|---|",
+     "| Participant | PR-02 Bramantio |", f"| Work packages | PR-D{day}.{N[0]:02d} to PR-D{day}.{N[-1]:02d} (30-day WBS: {I['old']}) |", f"| Date | {I['en']} |", "| Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |", "| Chapters in this report | " + ", ".join(done) + " |", "",
      "## Status", "", "| WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |", "|---|---|---|---|---|---|"]
-for i, t in enumerate(T):
+for i in N:
+    t = T[i]
     c = f"CH{i:02d}"; g = [r for r in rows if r["chapter"] == c]; ex = [r for r in g if r["type"] == "exercise"]; mp = [r["status"] for r in g if r["type"] == "mini-project"][0]
     f = R / f"evidence/{c}/defects.csv"; d = list(csv.DictReader(open(f))) if c in done and f.exists() else []
     n = sum(r["status"] == "PASS" for r in ex); k = sum(r["verdict"] == "DETECTED" for r in d)
     e = f"{n} of {len(ex)}" if ex else "No numbered exercises"; q = f"{k} of {len(d)}" if d else "-"
     conf = [r["status"] for r in g if r["type"] == "confidence"][0]
-    o.append(f"| PR-D1.{i:02d} | {i}. {t} | {e} | {mp} | {q} | {conf} |")
-gate = [r["status"] for r in rows if r["item"] == "Day 1 gate"][0]
-o += ["", f"**Day 1 gate: {gate}.** Interfaces and HDS were committed before the first run of Chapters 2 to 6. The machine word 0x00C283B3 selects ADD and gives 18.", ""]
+    o.append(f"| PR-D{day}.{i:02d} | {i}. {t} | {e} | {mp} | {q} | {conf} |")
+gate = [r["status"] for r in rows if r["item"] == f"Day {day} gate"][0]
+o += ["", f"**Day {day} gate: {gate}.** {I['gate']}", ""]
 (R / "common/report").mkdir(exist_ok=True); (R / "common/report/front.md").write_text("\n".join(o), encoding="utf-8", newline="\n")
 # Indonesian page: same rows, translated text. The two title lines stay in English. A line that keeps English words is an error.
 S = [("| Item | Detail |", "| Hal | Rincian |"),
-     ("| Participant |", "| Peserta |"), ("| Work packages | PR-D1.00 to", "| Paket kerja | PR-D1.00 sampai"), ("| Date | 30 December 2026", "| Tanggal | 30 Desember 2026"), ("30-day WBS", "WBS 30 hari"), ("| Tools |", "| Tool |"), ("| Chapters in this report |", "| Bab dalam laporan ini |"),
+     ("| Participant |", "| Peserta |"), (f"| Work packages | PR-D{day}.{N[0]:02d} to", f"| Paket kerja | PR-D{day}.{N[0]:02d} sampai"), (f"| Date | {I['en']}", f"| Tanggal | {I['id']}"), ("30-day WBS", "WBS 30 hari"), ("| Tools |", "| Tool |"), ("| Chapters in this report |", "| Bab dalam laporan ini |"),
      ("| WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |", "| WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |"),
      ]
-P = {"**Day 1 gate": "Interface dan HDS di-commit sebelum pengujian pertama Bab 2 sampai 6. Machine word 0x00C283B3 memilih ADD dan menghasilkan 18."}
+P = {f"**Day {day} gate": I["gid"]}
 q = []
 for l in o:
     k = next((k for k in P if l.startswith(k)), None)

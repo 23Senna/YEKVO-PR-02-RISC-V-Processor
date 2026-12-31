@@ -13,4 +13,4 @@ for n in sys.argv[1:]:
     assert t.count("<<") == t.count(">>"), n
     for i, f in ((1, ".md"), (2, ".id.md")):
         s = re.sub(r"<<([^~]*?)~([^~]*?)>>", lambda m: m[i], t); assert "<<" not in s and "~" not in s, (n, re.findall(r".{30}[~<]{1,2}.{30}", s)[:3])
-        (R / (f"common/report/{n}{f}" if n == "closing" else f"{n}/REPORT{f}")).write_text(s, encoding="utf-8", newline="\n")
+        (R / (f"common/report/{n}{f}" if n.startswith("closing") else f"{n}/REPORT{f}")).write_text(s, encoding="utf-8", newline="\n")

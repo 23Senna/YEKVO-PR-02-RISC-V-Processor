@@ -286,3 +286,237 @@ task,ISA6-002,Make ADD Become SUB,6.9
 task,ISA6-003,Immediate Sign Boundary,6.9
 task,ISA6-004,"R, I, S, B, U, J Field Sketch",6.9
 task,ISA6-005,"The Assembler Is a Cross-Check, Not the Oracle",6.9
+chapter,7,Program Counter and Control Flow,7
+section,7.1,A Decoder That Still Cannot Run a Program,7.1
+section,7.1.1,Architecture Inherited from Chapters 1-6,7.1.1
+section,7.1.2,"Notice and Predict: The PC Is State, Not a Label",7.1.2
+section,7.1.3,Sequential Flow: Establish the Default Before Adding Exceptions,7.1.3
+section,7.2,Conditional Branches Ask a Question Before Redirecting,7.2
+section,7.2.1,Signedness Changes the Branch Decision,7.2.1
+section,7.2.2,Branch Targets Are Relative to the Current PC,7.2.2
+section,7.2.3,JAL: Redirect and Preserve a Return Point,7.2.3
+section,7.3,JALR: The Target Comes from a Register,7.3
+section,7.3.1,Target Alignment Evidence Without Premature Trap Logic,7.3.1
+section,7.3.2,Next-PC Selection Needs an Explicit Priority Contract,7.3.2
+section,7.3.3,Current Component Architecture,7.3.3
+section,7.4,Controlled Chapter 7 Interfaces,7.4
+section,7.4.1,Compact Hardware Design Specification,7.4.1
+section,7.4.2,Independent Python Control-Flow Model,7.4.2
+section,7.4.3,Program Counter RTL,7.4.3
+section,7.5,Branch Comparator RTL,7.5
+section,7.5.1,Control-Flow RTL,7.5.1
+section,7.5.2,Control-Flow Decode Without Rewriting Chapter 6,7.5.2
+section,7.5.3,Reference Experiments Before Full Integration,7.5.3
+section,7.6,"Verification Plan: Prove the Transition, Not Just the Arithmetic",7.6
+section,7.6.1,Directed Tests That Establish Control-Flow Signatures,7.6.1
+section,7.6.2,Randomized Model Comparison,7.6.2
+section,7.6.3,Assertions and Invariants,7.6.3
+section,7.7,Functional Coverage Thinking,7.7
+section,7.7.1,Defect Injection: Make the Processor Go to the Wrong Place,7.7.1
+section,7.7.2,A Representative Root-Cause Record,7.7.2
+section,7.7.3,"Integrating Chapters 6, 5, and 7",7.7.3
+section,7.8,Walk a Small Program-Order Trace,7.8
+section,7.8.1,JAL and JALR Create a Future Writeback Requirement,7.8.1
+section,7.8.2,PC Is Also Data: The AUIPC Preview,7.8.2
+section,7.8.3,A New Timing Path Candidate Appears,7.8.3
+section,7.9,Exercise Execution Standard: From PC Meaning to Evidence,7.9
+section,7.9.1,Tools and Learning Links,7.9.1
+section,7.9.2,Notebook Exercise Track,7.9.2
+section,7.9.3,RTL Exercise Track,7.9.3
+section,7.10,ISA Exercise Track: Follow the Address,7.10
+section,7.10.1,Integrated Mini Project: Verified Control-Flow Explorer,7.10.1
+section,7.10.2,AI Companion: Review the Reason for Every PC Change,7.10.2
+section,7.10.3,Engineering Decisions for the Control-Flow Baseline,7.10.3
+section,7.11,Misconception Repair,7.11
+section,7.11.1,Debugging by Signature,7.11.1
+section,7.11.2,EduRV-32 Processor Progress,7.11.2
+section,7.11.3,Engineering Confidence Check,7.11.3
+section,7.12,Bridge to Chapter 8,7.12
+task,NB7-001,PC Transition Explorer,7.9.2
+task,NB7-002,Branch Signedness Matrix,7.9.2
+task,NB7-003,Control-Flow Oracle,7.9.2
+task,NB7-004,Mutation Signature Search,7.9.2
+task,RTL7-001,Program Counter State,7.9.3
+task,RTL7-002,Branch Comparator,7.9.3
+task,RTL7-003,Target and Next-PC Control,7.9.3
+task,RTL7-004,Chapter 6 + Register File + Control-Flow Integration,7.9.3
+task,RTL7-005,PC Trace Regression and Mutations,7.9.3
+task,ISA7-001,Backward Loop Branch,7.10
+task,ISA7-002,BLT versus BLTU,7.10
+task,ISA7-003,JAL Link,7.10
+task,ISA7-004,JALR Return-Like Case,7.10
+task,ISA7-005,Misaligned Redirect Evidence Is Not Trap Commit,7.10
+chapter,8,Single-Cycle Datapath,8
+section,8.1,"The Components Exist, but the Processor Still Has No Road Network",8.1
+section,8.1.1,Architecture Inherited from Chapters 1-7,8.1.1
+section,8.1.2,"Notice and Predict: One ALU, Several Possible Sources",8.1.2
+section,8.1.3,Single-Cycle Means One Architectural State Transition per Instruction,8.1.3
+section,8.2,Current Component Architecture,8.2
+section,8.2.1,"Datapath Control Is Project Truth, Not ISA Encoding",8.2.1
+section,8.2.2,The Datapath Route Table Comes Before the Control Unit,8.2.2
+section,8.2.3,Why Writeback Needs Its Own Selector,8.2.3
+section,8.3,The Same-Cycle rd=rs1 Case Reveals Why Chapter 5 Was Specified Carefully,8.3
+section,8.3.1,A Compact Hardware Design Specification for the Datapath,8.3.1
+section,8.3.2,Requirements Traceability Starts at the Muxes,8.3.2
+section,8.3.3,Independent Executable Datapath Oracle,8.3.3
+section,8.4,Datapath Selector RTL,8.4
+section,8.4.1,Integrated Register-File/ALU Datapath RTL,8.4.1
+section,8.4.2,Engineering Decision: Should Illegal Datapath Control Be Allowed to Write?,8.4.2
+section,8.4.3,Directed Route Experiments,8.4.3
+section,8.5,Alias Experiments: rd Equals a Source,8.5
+section,8.5.1,Self-Checking Verification Structure,8.5.1
+section,8.5.2,Assertions: Make the Routes Executable,8.5.2
+section,8.5.3,Functional Coverage: Did We Visit the Routes?,8.5.3
+section,8.6,Mandatory Defect Injection: Prove the Datapath Can Fail,8.6
+section,8.6.1,Root Cause Should Name the Broken Route,8.6.1
+section,8.6.2,Integrated Mini Project: Controlled One-Cycle Execution Slice,8.6.2
+section,8.6.3,Integration with Chapter 6 and Chapter 7 Without Building Chapter 9,8.6.3
+section,8.7,"A New Kind of Failure: Correct Blocks, Wrong Composition",8.7
+section,8.7.1,Single-Cycle Timing: The Architecture Now Exposes a Clock-Period Constraint,8.7.1
+section,8.7.2,Why the Slowest Instruction Matters in a Single-Cycle Core,8.7.2
+section,8.7.3,Exercise Execution Standard: From Concept to Evidence,8.7.3
+section,8.8,Tools and Learning Links,8.8
+section,8.8.1,Notebook Exercise Track,8.8.1
+section,8.8.2,RTL Exercise Track,8.8.2
+section,8.8.3,ISA Exercise Track: Translate Meaning into Routes,8.8.3
+section,8.9,"AI Companion: Ask for Routes, Not a Surprise Processor",8.9
+section,8.9.1,Engineering Decisions for the Chapter 8 Baseline,8.9.1
+section,8.9.2,Misconception Repair,8.9.2
+section,8.9.3,Debugging by Value Path,8.9.3
+section,8.10,Functional Evidence Package,8.10
+section,8.10.1,EduRV-32 Processor Progress,8.10.1
+section,8.10.2,Engineering Confidence Check,8.10.2
+section,8.10.3,Bridge to Chapter 9,8.10.3
+task,NB8-001,Route Table Explorer,8.8.1
+task,NB8-002,Independent Datapath Oracle,8.8.1
+task,NB8-003,Alias-State Experiment,8.8.1
+task,NB8-004,Single-Cycle Delay Budget,8.8.1
+task,RTL8-001,ALU-A Selector,8.8.2
+task,RTL8-002,ALU-B Selector,8.8.2
+task,RTL8-003,Writeback Selector,8.8.2
+task,RTL8-004,RF/ALU Datapath Integration,8.8.2
+task,RTL8-005,Controlled One-Cycle Slice,8.8.2
+task,ISA8-001,ADD vs ADDI,8.8.3
+task,ISA8-002,LUI vs AUIPC,8.8.3
+task,ISA8-003,JAL Link vs Target,8.8.3
+task,ISA8-004,Branch Has No rd Writeback,8.8.3
+task,ISA8-005,Load/Store Boundary,8.8.3
+chapter,9,Control Unit and RV32I Execution,9
+section,9.1,The Datapath Is Built; the Instruction Still Does Not Drive It,9.1
+section,9.1.1,Architecture Inherited from Chapters 1-8,9.1.1
+section,9.1.2,"Notice and Predict: Same Hardware, Different Routes",9.1.2
+section,9.1.3,ISA Meaning and Microarchitectural Control Are Different Layers,9.1.3
+section,9.2,"A Crucial Distinction: Supported, Deferred, and Illegal",9.2
+section,9.2.1,The Control Word: One Instruction Becomes Several Decisions,9.2.1
+section,9.2.2,Immediate Kind Must Follow the Instruction Class,9.2.2
+section,9.2.3,The Instruction-to-Route Contract,9.2.3
+section,9.3,Arithmetic Decode Remains a Separate Verified Responsibility,9.3
+section,9.3.1,Current Component Architecture,9.3.1
+section,9.3.2,Compact Hardware Design Specification for the Control Unit,9.3.2
+section,9.3.3,Requirements Traceability Now Crosses the Whole Core Slice,9.3.3
+section,9.4,Independent Executable Control Oracle,9.4
+section,9.4.1,Control Unit RTL,9.4.1
+section,9.4.2,Why Register Write Enable Is a Commit Decision,9.4.2
+section,9.4.3,"Global Legality Is Composed, Not Invented in One Module",9.4.3
+section,9.5,Instruction-Driven Integration Architecture,9.5
+section,9.5.1,Directed Control Experiments,9.5.1
+section,9.5.2,From Control Word to Architectural State,9.5.2
+section,9.5.3,Self-Checking Verification Structure,9.5.3
+section,9.6,Assertions: Make Control Safety Executable,9.6
+section,9.6.1,Functional Coverage: Did We Exercise the Control Space?,9.6.1
+section,9.6.2,Mandatory Defect Injection: Prove the Control Unit Can Be Wrong,9.6.2
+section,9.6.3,Root Cause Should Name the Decision That Was Wrong,9.6.3
+section,9.7,Integrated Mini Project: Instruction-Driven Non-Memory Core Slice,9.7
+section,9.7.1,A Deferred Instruction Must Stop Before Architectural Commit,9.7.1
+section,9.7.2,Single-Cycle Timing Now Includes Control Decode,9.7.2
+section,9.7.3,Exercise Execution Standard: From Concept to Evidence,9.7.3
+section,9.8,Tools and Learning Links,9.8
+section,9.8.1,Notebook Exercise Track,9.8.1
+section,9.8.2,RTL Exercise Track,9.8.2
+section,9.8.3,ISA Exercise Track: Decode Meaning into Decisions,9.8.3
+section,9.9,"AI Companion: Ask for Control Decisions, Not a Monolithic CPU",9.9
+section,9.9.1,Engineering Decisions for the Chapter 9 Baseline,9.9.1
+section,9.9.2,Misconception Repair,9.9.2
+section,9.9.3,Debugging by Control Signature,9.9.3
+section,9.10,Functional Evidence Package,9.10
+section,9.10.1,EduRV-32 Processor Progress,9.10.1
+section,9.10.2,Engineering Confidence Check,9.10.2
+section,9.10.3,Bridge to Chapter 10,9.10.3
+task,NB9-001,Instruction-to-Control Table,9.8.1
+task,NB9-002,Independent Control Oracle,9.8.1
+task,NB9-003,Mutation Explorer,9.8.1
+task,NB9-004,Instruction-to-State Trace,9.8.1
+task,RTL9-001,Instruction-Class Control Unit,9.8.2
+task,RTL9-002,Control Legality and Status Assertions,9.8.2
+task,RTL9-003,Control + Chapter 8 Datapath Integration,9.8.2
+task,RTL9-004,Control + Chapter 7 Control-Flow Integration,9.8.2
+task,RTL9-005,Non-Memory Execution Slice,9.8.2
+task,ISA9-001,ADD vs ADDI,9.8.3
+task,ISA9-002,LUI vs AUIPC,9.8.3
+task,ISA9-003,JAL vs JALR,9.8.3
+task,ISA9-004,Branch Has Bits in rd Position but No rd,9.8.3
+task,ISA9-005,LOAD Is Valid but Deferred,9.8.3
+chapter,10,"Loads, Stores, and Memory Interface",10
+section,10.1,Before Architecture: Learn to Read the ISA Sentence,10.1
+section,10.1.1,"LB, LBU, LH, LHU, and LW: Width and Extension Are Part of Meaning",10.1.1
+section,10.1.2,From One ISA Sentence to Hardware Responsibilities,10.1.2
+section,10.1.3,"Why Chapter 10 Starts from Architecture, Not from RTL",10.1.3
+section,10.1.4,What HDS Means in This Book,10.1.4
+section,10.2,Architecture Inherited from Chapters 1-9,10.2
+section,10.2.1,Normative RV32I Memory Meaning,10.2.1
+section,10.2.2,Architecture View: Discover the Components Before Coding,10.2.2
+section,10.2.3,Architecture-to-HDS Derivation,10.2.3
+section,10.2.4,"Project Memory-Port Decision: Simple Enough to Learn, Precise Enough to Test",10.2.4
+section,10.3,Little-Endian Is a Controlled EduRV-32 Baseline,10.3
+section,10.3.1,Alignment Policy: Separate ISA Freedom from Project Choice,10.3.1
+section,10.3.2,Zero-Wait-State Teaching Memory: An Explicit Timing Assumption,10.3.2
+section,10.3.3,Memory Instruction Decode,10.3.3
+section,10.3.4,Load Data Extraction and Extension,10.3.4
+section,10.4,Store Alignment and Byte Enables,10.4
+section,10.4.1,Loads to x0 Still Perform the Memory Access,10.4.1
+section,10.4.2,Preserving Frozen Chapters 8 and 9,10.4.2
+section,10.4.3,Current Chapter 10 Integration Architecture,10.4.3
+section,10.4.4,Compact Hardware Design Specification,10.4.4
+section,10.5,Architecture-to-HDS Traceability,10.5
+section,10.5.1,Independent Executable Memory Oracle,10.5.1
+section,10.5.2,Memory Decoder RTL,10.5.2
+section,10.5.3,Load Unit RTL,10.5.3
+section,10.5.4,Store Unit RTL,10.5.4
+section,10.6,Alignment and Memory-Port Composer RTL,10.6
+section,10.6.1,Status and Commit Composition,10.6.1
+section,10.6.2,"Verification Plan: Address, Lane, Transformation, Commit",10.6.2
+section,10.6.3,Directed Load Tests,10.6.3
+section,10.6.4,Directed Store Tests,10.6.4
+section,10.7,Boundary and Random Tests,10.7
+section,10.7.1,Assertions: Make Memory Safety Executable,10.7.1
+section,10.7.2,Functional Coverage,10.7.2
+section,10.7.3,Mandatory Defect Injection,10.7.3
+section,10.7.4,Root Cause Must Name the Broken Responsibility,10.7.4
+section,10.8,Single-Cycle Timing Becomes Much More Difficult,10.8
+section,10.8.1,Exercise Execution Standard,10.8.1
+section,10.8.2,Tools and Learning Links,10.8.2
+section,10.8.3,Notebook Exercise Track,10.8.3
+section,10.8.4,RTL Exercise Track,10.8.4
+section,10.9,ISA Exercise Track,10.9
+section,10.9.1,Integrated Mini Project: HDS-Driven Memory Execution,10.9.1
+section,10.9.2,"AI Companion: Ask AI to Derive, Not Invent",10.9.2
+section,10.9.3,Engineering Decisions for the Chapter 10 Baseline,10.9.3
+section,10.9.4,Misconception Repair,10.9.4
+section,10.10,Functional Evidence Package,10.10
+section,10.10.1,EduRV-32 Processor Progress,10.10.1
+section,10.10.2,Engineering Confidence Check,10.10.2
+section,10.10.3,Bridge to Chapter 11,10.10.3
+task,NB10-001,Architecture-to-HDS Matrix,10.8.3
+task,NB10-002,Load/Store Oracle,10.8.3
+task,NB10-003,Byte-Lane Explorer,10.8.3
+task,NB10-004,Mutation Signature Search,10.8.3
+task,RTL10-001,Memory Instruction Decoder,10.8.4
+task,RTL10-002,Load Extraction and Extension Unit,10.8.4
+task,RTL10-003,Store Alignment and Strobe Unit,10.8.4
+task,RTL10-004,Alignment and Local Memory-Port Composer,10.8.4
+task,RTL10-005,Integrated Zero-Wait-State Memory Slice,10.8.4
+task,ISA10-001,LB vs LBU,10.9
+task,ISA10-002,LH vs LHU,10.9
+task,ISA10-003,SB Byte-Lane Sweep,10.9
+task,ISA10-004,Alignment Boundary,10.9
+task,ISA10-005,Load to x0 Still Reads Memory,10.9
