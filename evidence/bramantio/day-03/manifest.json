@@ -515,7 +515,7 @@
  ],
  "day_artifacts_sha256": {
   "evidence/DAY3/clean_reproduction.log": "f3a085dad00e553c3d0a9408a9ae4097f148b511a202f8b516659486627b10d1",
-  "DAY3_Laporan.docx": "3b4bda8b6c0e57068af6d2e2ce2fc0e441fc40755f190f4b9360aa34a9249233",
+  "DAY3_Laporan.docx": "5f88c8753cadc73bb929060b228a11a1ecd918cc7f47649079d24ba08e8bb253",
   "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
  },
  "limits": [
