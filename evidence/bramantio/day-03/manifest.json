@@ -472,6 +472,7 @@
     "evidence/CH14/core_coverage.csv": "ad3dfa13a8f8c64be4b8b9cf6fb598cdfee02d5ab7bff33b751a6822314a671a",
     "evidence/CH14/defects.csv": "887ef994d41b3be29557f42f16c73e576c594ad34ceae37fa97c4da260256ab7",
     "evidence/CH14/hds_pl_026.csv": "40b3219376d4f4ab1a550282e38b4c2e6f32721c812b4da4742987cd0ca95dff",
+    "evidence/CH14/isa14_disassembly.txt": "0db7eda71cbb0aa4e9a0781bfad6c53853fe8e6ccc73ffc6f9594dc302e7035a",
     "evidence/CH14/nb14_001_cycles.csv": "edad54f9552f48e6ad2dbbb108c556495a2678a8da905abb831aea0157debf98",
     "evidence/CH14/nb14_002_traces.csv": "e1c087d9f1d31823c55d54b03af6d72f9db91016a6ead6b8da79d08639da101c",
     "evidence/CH14/notebooks.log": "1b4f748b25ccc883c8f3a2eae363eb3d3c440ed6cd25d26d889c1f401e38565b",
@@ -514,7 +515,7 @@
  ],
  "day_artifacts_sha256": {
   "evidence/DAY3/clean_reproduction.log": "f3a085dad00e553c3d0a9408a9ae4097f148b511a202f8b516659486627b10d1",
-  "DAY3_Laporan.docx": "8a4d61b39a74670d9b984ca6fb60c8373b09414cf1ceac0bfb3e13b64fd5b6f3",
+  "DAY3_Laporan.docx": "3b4bda8b6c0e57068af6d2e2ce2fc0e441fc40755f190f4b9360aa34a9249233",
   "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
  },
  "limits": [
