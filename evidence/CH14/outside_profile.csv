@@ -1,0 +1,6 @@
+program,correct,pipeline,solved_in
+ISA14-004,x4 = 0000001E,x4 = 00000066,Chapter 15
+load_use,x4 = 80FF7F02,x4 = 00000034,Chapter 15
+store_load,x4 = A1B2C3D4,x4 = 80FF7F01,Chapter 15
+ISA14-005,only x8 = 00000006,"also x3, x4, x5, x6",Chapter 16
+after_ecall,stop at 0,also x3 = 00000001,Chapter 16

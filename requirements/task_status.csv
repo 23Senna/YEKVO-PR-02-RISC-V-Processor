@@ -198,22 +198,22 @@ day,chapter,item,type,status,evidence
 3,CH13,ISA13-004,exercise,PASS,CH13/ and evidence/CH13/
 3,CH13,ISA13-005,exercise,PASS,CH13/ and evidence/CH13/
 3,CH13,Confidence check,confidence,OPEN,CH13/confidence_check.md
-3,CH14,NB14-001,exercise,NOT RUN,
-3,CH14,NB14-002,exercise,NOT RUN,
-3,CH14,NB14-003,exercise,NOT RUN,
-3,CH14,NB14-004,exercise,NOT RUN,
-3,CH14,HDS14-001,exercise,NOT RUN,
-3,CH14,RTL14-001,exercise,NOT RUN,
-3,CH14,RTL14-002,exercise,NOT RUN,
-3,CH14,RTL14-003,exercise,NOT RUN,
-3,CH14,RTL14-004,exercise,NOT RUN,
-3,CH14,RTL14-005,exercise,NOT RUN,
-3,CH14,ISA14-001,exercise,NOT RUN,
-3,CH14,ISA14-002,exercise,NOT RUN,
-3,CH14,ISA14-003,exercise,NOT RUN,
-3,CH14,ISA14-004,exercise,NOT RUN,
-3,CH14,ISA14-005,exercise,NOT RUN,
-3,CH14,Confidence check,confidence,NOT RUN,
+3,CH14,NB14-001,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,NB14-002,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,NB14-003,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,NB14-004,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,HDS14-001,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,RTL14-001,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,RTL14-002,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,RTL14-003,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,RTL14-004,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,RTL14-005,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,ISA14-001,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,ISA14-002,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,ISA14-003,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,ISA14-004,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,ISA14-005,exercise,PASS,CH14/ and evidence/CH14/
+3,CH14,Confidence check,confidence,OPEN,CH14/confidence_check.md
 4,CH15,NB15-001,exercise,NOT RUN,
 4,CH15,NB15-002,exercise,NOT RUN,
 4,CH15,NB15-003,exercise,NOT RUN,

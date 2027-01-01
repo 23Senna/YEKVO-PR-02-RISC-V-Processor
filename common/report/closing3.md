@@ -11,4 +11,24 @@
 | PR-D3.12 | Requirement-to-waveform matrix | 12.6.2 | PASS |
 | PR-D3.12 | First contradiction | 12.6.1, 12.9.2 | PASS |
 | PR-D3.13 | Multi-cycle RTL, state and commit trace, two-oracle comparison | 13.3.1, 13.6.3, 13.9.3 | PASS |
-| PR-D3.14 | Pipeline RTL, stage diagram, schedule and commit oracle | Chapter 14 | NOT RUN |
+| PR-D3.14 | Pipeline RTL, stage diagram, schedule and commit oracle | 14.3.1, 14.6.3, 14.6.4, 14.8.3 | PASS |
+| All | Exercise tracks, 57 of 57, and mini-projects, 2 of 2 | Chapters 11 to 14 | PASS |
+| All | Confidence checks, 55 statements | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
+
+## Gate Day 3
+
+| Condition | Evidence | Status |
+|---|---|---|
+| Single-cycle, multi-cycle and pipeline are compared by the same architectural effects | 14.9.4 | PASS |
+| The basic pipeline is not called hazard-complete | 14.2.4, 14.12.2 | PASS |
+| Claims stay inside the support and tests of Chapter 14 | 14.8.2, 14.8.3, 14.11.3 | PASS |
+
+## Open items
+
+| Item | Needed from |
+|---|---|
+| Confidence checks of Chapters 11 to 14, 55 statements | Participant |
+| Acceptance of the eight decision records ADR-CH11 to ADR-CH14 | Participant |
+| Oral defense, 12.9.2 | Participant |
+| Review by a second person | Peer |
+| Dependencies between instructions, and removal of wrong-path instructions | Chapters 15 and 16 |

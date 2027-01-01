@@ -1,0 +1,5 @@
+instructions,cycles,cpi,first_commit_cycle,cycles_with_five
+1,5,5.00,5,0
+2,6,3.00,5,0
+5,9,1.80,5,1
+20,24,1.20,5,16

@@ -1,0 +1,48 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL14-001,Valid updates during hold,PASS,FAIL,PASS,"MISMATCH t=20000 valid, cycle=1 reset_n,en,valid=101 expected=0 actual=1",DETECTED
+RTL14-001,Reset does not clear valid,PASS,FAIL,PASS,MISMATCH t=3000 valid in reset expected=0 actual=X,DETECTED
+RTL14-001,Valid updates during hold (assertion run),PASS,FAIL,PASS,"MISMATCH t=20000 valid, cycle=1 reset_n,en,valid=101 expected=0 actual=1",DETECTED
+RTL14-002,ID/EX takes the PC of the younger token,PASS,FAIL,PASS,MISMATCH t=50000 cycle=4 instruction=1 field=ID/EX pc expected=10126 actual=40195,DETECTED
+RTL14-002,ID/EX valid taken from the fetch slot,PASS,FAIL,PASS,MISMATCH t=20000 cycle=1 second valid expected=0 actual=1,DETECTED
+RTL14-003,MEM/WB takes the rd of the younger token,PASS,FAIL,PASS,MISMATCH t=50000 cycle=4 instruction=1 field=MEM/WB rd expected=1 actual=4,DETECTED
+RTL14-003,Last status bit dropped at MEM/WB,PASS,FAIL,PASS,MISMATCH t=50000 cycle=4 instruction=1 field=MEM/WB status expected=15 actual=14,DETECTED
+RTL14-004,Empty WB slot may write,PASS,FAIL,PASS,"MISMATCH t=655000 valid,illegal,deferred,access,target,rf,store=0000010 rd=1 expected=0 actual=2",DETECTED
+RTL14-004,Empty WB slot may store,PASS,FAIL,PASS,"MISMATCH t=325000 valid,illegal,deferred,access,target,rf,store=0000001 rd=0 expected=0 actual=1",DETECTED
+RTL14-004,Illegal instruction commits,PASS,FAIL,PASS,"MISMATCH t=30725000 valid,illegal,deferred,access,target,rf,store=1100000 rd=0 expected=0 actual=4",DETECTED
+RTL14-004,x0 may be written,PASS,FAIL,PASS,"MISMATCH t=21125000 valid,illegal,deferred,access,target,rf,store=1000010 rd=0 expected=4 actual=6",DETECTED
+RTL14-004,Empty WB slot may write (assertion run),PASS,FAIL,PASS,[650000] %Error: pipe_gate_sva.sv:3: Assertion failed in tb_pipe_gate.dut.u_sva.a_invalid_no_rf_write: 'assert' failed.,DETECTED
+RTL14-004,Empty WB slot may store (assertion run),PASS,FAIL,PASS,[320000] %Error: pipe_gate_sva.sv:4: Assertion failed in tb_pipe_gate.dut.u_sva.a_invalid_no_mem_write: 'assert' failed.,DETECTED
+RTL14-005,EX/MEM store data from the younger token,PASS,FAIL,PASS,MISMATCH t=51000 checker=bundle program=single_add cycle=4 stage=MEM field=store_data expected=7 actual=5,DETECTED
+RTL14-005 Boundary,Empty fetch slot becomes an instruction,PASS,FAIL,PASS,MISMATCH t=41000 checker=schedule program=length_1 cycle=3 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL14-005 Boundary,PC does not wait in an empty slot,PASS,FAIL,PASS,MISMATCH t=961000 checker=schedule program=idle_1 cycle=3 stage=IF field=fetch_pc expected=4 actual=8,DETECTED
+RTL14-005 Boundary,Empty fetch slot becomes an instruction (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 checker=schedule program=length_1 cycle=3 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL14-005 Reset,IF/ID valid not reset,PASS,FAIL,PASS,MISMATCH t=151000 depth=0 old effect after reset expected=0 actual=130,DETECTED
+RTL14-005 Reset,IF/ID valid not reset (assertion run),PASS,FAIL,PASS,[125000] %Error: regfile_sva.sv:6: Assertion failed in tb_pipe_reset.dut.u_regfile.u_sva.a_hold: 'assert' failed.,DETECTED
+RTL14-005 Chapter 11 programs,No redirect at commit,PASS,FAIL,PASS,MISMATCH t=591000 checker=schedule program=C cycle=14 stage=IF field=fetch_pc expected=4 actual=c,DETECTED
+RTL14-005 Far addresses,No redirect at commit,PASS,FAIL,PASS,MISMATCH t=71000 checker=schedule program=utility cycle=6 stage=IF field=fetch_pc expected=1000 actual=4,DETECTED
+RTL14-005 Seeds,Register write in MEM,PASS,FAIL,PASS,MISMATCH t=66000 checker=architecture program=seed_1 cycle=5 stage=WB field=register_state expected=76f3787 actual=8,DETECTED
+RTL14-005 Random with empty slots,EX/MEM write control from the younger token,PASS,FAIL,PASS,MISMATCH t=81000 checker=architecture program=seed_20270101 cycle=7 stage=WB field=rd_we expected=1 actual=0,DETECTED
+RTL14-005 Hazard-free random,MEM/WB rd from the decoder,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=free_0 cycle=5 stage=WB field=rd expected=c actual=16,DETECTED
+"RTL14-005 Hazard-free random, empty slots",Empty WB slot may write,PASS,FAIL,PASS,MISMATCH t=61000 checker=invariant program=idle_0 cycle=5 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL14-005 Three cores,EX/MEM write control from the younger token,PASS,FAIL,PASS,MISMATCH t=151000 core=pipeline program=ISA14-001 commit=9 field=rd_we expected=1 actual=0,DETECTED
+RTL14-005 Three cores,Multi-cycle core loses operand B,PASS,FAIL,PASS,MISMATCH t=91000 core=multi program=ISA14-001 commit=1 field=rd_data expected=6b actual=64,DETECTED
+NB14-004,ID/EX rd held from the previous token,PASS,FAIL,PASS,MISMATCH t=41000 checker=bundle program=golden cycle=3 stage=EX field=rd expected=5 actual=0,DETECTED
+NB14-004,EX/MEM write control from the younger token,PASS,FAIL,PASS,MISMATCH t=181000 checker=architecture program=stores cycle=7 stage=WB field=rd_we expected=0 actual=1,DETECTED
+NB14-004,MEM/WB valid one cycle late,PASS,FAIL,PASS,MISMATCH t=61000 checker=schedule program=golden cycle=5 stage=WB field=valid expected=1 actual=0,DETECTED
+NB14-004,Empty WB slot may write,PASS,FAIL,PASS,MISMATCH t=91000 checker=invariant program=golden cycle=8 stage=WB field=rd_we expected=0 actual=1,DETECTED
+NB14-004,Store strobe of the next token,PASS,FAIL,PASS,MISMATCH t=161000 checker=architecture program=stores cycle=5 stage=WB field=mem_wstrb expected=1 actual=2,DETECTED
+NB14-004,Commit PC of the next token,PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=golden cycle=5 stage=WB field=pc expected=1000 actual=1004,DETECTED
+NB14-004,Target status dropped at EX/MEM,PASS,FAIL,PASS,MISMATCH t=711000 checker=bundle program=jal_misaligned cycle=8 stage=WB field=next_pc expected=c actual=12,DETECTED
+NB14-004,MEM/WB rd from the ID/EX register,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+NB14-004,MEM/WB rd from the decoder,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=c,DETECTED
+NB14-004,MEM/WB bundle one cycle late,PASS,FAIL,PASS,MISMATCH t=61000 checker=schedule program=golden cycle=5 stage=WB field=valid expected=1 actual=0,DETECTED
+NB14-004,ID/EX rd held from the previous token (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 checker=bundle program=golden cycle=3 stage=EX field=rd expected=5 actual=0,DETECTED
+NB14-004,MEM/WB valid one cycle late (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=schedule program=golden cycle=5 stage=WB field=valid expected=1 actual=0,DETECTED
+NB14-004,Empty WB slot may write (assertion run),PASS,FAIL,PASS,[85000] %Error: pipe_gate_sva.sv:3: Assertion failed in tb_pipeline.dut.u_gate.u_sva.a_invalid_no_rf_write: 'assert' failed.,DETECTED
+NB14-004,Commit PC of the next token (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=golden cycle=5 stage=WB field=pc expected=1000 actual=1004,DETECTED
+NB14-004,MEM/WB rd from the ID/EX register (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+HDS14-001,MEM/WB rd from the ID/EX register,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+HDS14-001,MEM/WB rd from the decoder,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=c,DETECTED
+HDS14-001,MEM/WB rd from the ID/EX register (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+ISA14 Programs,Store strobe of the next token,PASS,FAIL,PASS,MISMATCH t=391000 checker=architecture program=ISA14-003 cycle=5 stage=WB field=mem_wstrb expected=1 actual=2,DETECTED
+ISA14 Programs,Register write in MEM,PASS,FAIL,PASS,MISMATCH t=66000 checker=architecture program=ISA14-001 cycle=5 stage=WB field=register_state expected=a actual=6b,DETECTED

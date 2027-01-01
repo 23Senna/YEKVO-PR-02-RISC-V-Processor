@@ -1,0 +1,5 @@
+rtl,observation,result
+Correct RTL,x5 = 17 in cycle 5,PASS
+MEM/WB rd from the ID/EX register,"cycle 5, WB, rd: expected 5, actual 9",FAIL
+MEM/WB rd from the decoder,"cycle 5, WB, rd: expected 5, actual 12",FAIL
+Repaired RTL,x5 = 17 in cycle 5,PASS

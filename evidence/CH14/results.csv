@@ -1,0 +1,49 @@
+exercise,check,result,detail
+RTL14-001,"simulation, icarus",PASS,checks=6002
+RTL14-001,"simulation, verilator",PASS,checks=6002
+RTL14-001,"lint, verilator -Wall",PASS,0 warnings
+RTL14-001,"synthesis, yosys",PASS,"0 latches, 33 cells"
+RTL14-002,"simulation, icarus",PASS,checks=25975
+RTL14-002,"simulation, verilator",PASS,checks=25975
+RTL14-002,"lint, verilator -Wall",PASS,0 warnings
+RTL14-002,"synthesis, yosys",PASS,"0 latches, 260 cells"
+RTL14-003,"simulation, icarus",PASS,checks=37975
+RTL14-003,"simulation, verilator",PASS,checks=37975
+RTL14-003,"lint, verilator -Wall",PASS,0 warnings
+RTL14-003,"synthesis, yosys",PASS,"0 latches, 390 cells"
+RTL14-004,"simulation, icarus",PASS,checks=4096
+RTL14-004,"simulation, verilator",PASS,checks=4096
+RTL14-004,"lint, verilator -Wall",PASS,0 warnings
+RTL14-004,"synthesis, yosys",PASS,"0 latches, 11 cells"
+RTL14-005,"simulation, icarus",PASS,checks=3476
+RTL14-005,"simulation, verilator",PASS,checks=3476
+RTL14-005,"lint, verilator -Wall",PASS,0 warnings
+RTL14-005,"synthesis, yosys",PASS,"0 latches, 6885 cells"
+RTL14-005 Boundary,"simulation, icarus",PASS,checks=15523
+RTL14-005 Boundary,"simulation, verilator",PASS,checks=15523
+RTL14-005 Reset,"simulation, icarus",PASS,checks=470
+RTL14-005 Reset,"simulation, verilator",PASS,checks=470
+RTL14-005 Chapter 11 programs,"simulation, icarus",PASS,checks=16910
+RTL14-005 Chapter 11 programs,"simulation, verilator",PASS,checks=16910
+RTL14-005 Far addresses,"simulation, icarus",PASS,checks=4575
+RTL14-005 Far addresses,"simulation, verilator",PASS,checks=4575
+RTL14-005 Seeds,"simulation, icarus",PASS,checks=13758
+RTL14-005 Seeds,"simulation, verilator",PASS,checks=13758
+RTL14-005 Random with empty slots,"simulation, icarus",PASS,checks=1138734
+RTL14-005 Random with empty slots,"simulation, verilator",PASS,checks=1138734
+RTL14-005 Hazard-free random,"simulation, icarus",PASS,checks=453831
+RTL14-005 Hazard-free random,"simulation, verilator",PASS,checks=453831
+"RTL14-005 Hazard-free random, empty slots","simulation, icarus",PASS,checks=288847
+"RTL14-005 Hazard-free random, empty slots","simulation, verilator",PASS,checks=288847
+RTL14-005 Three cores,"simulation, icarus",PASS,checks=887437
+RTL14-005 Three cores,"simulation, verilator",PASS,checks=887437
+NB14-004,"simulation, icarus",PASS,checks=3535
+NB14-004,"simulation, verilator",PASS,checks=3535
+HDS14-001,"simulation, icarus",PASS,checks=497
+HDS14-001,"simulation, verilator",PASS,checks=497
+ISA14 Programs,"simulation, icarus",PASS,checks=2624
+ISA14 Programs,"simulation, verilator",PASS,checks=2624
+ISA14 Outside the profile,"simulation, icarus",PASS,checks=2378
+ISA14 Outside the profile,"simulation, verilator",PASS,checks=2378
+RTL14-005,"three cores, schedule and coverage, python",PASS,"21905 commits equal to the oracle, 41568 cycles equal to the schedule model, 18918 instructions equal on three cores, 0 differences, 0 coverage holes"
+NB14-004,"first difference of each checker, icarus",PASS,10 of 10 first differences equal to the prediction; 8 of 10 also in every other checker

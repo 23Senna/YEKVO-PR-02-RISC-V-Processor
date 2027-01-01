@@ -1,0 +1,10 @@
+program,instructions,single_cycle,multi_cycle,pipeline,pipeline_cpi
+A,5,5,20,18,3.60
+B,9,9,42,20,2.22
+C,9,9,36,37,4.11
+ISA14-001,10,10,40,14,1.40
+ISA14-002,9,9,40,13,1.44
+ISA14-003,7,7,35,11,1.57
+"5 recorded seeds, empty slots added",147,147,610,318,2.16
+"200 hazard-free programs, no empty slots",6034,6034,25674,6834,1.13
+"400 random programs, empty slots added",12562,12562,52177,25820,2.06

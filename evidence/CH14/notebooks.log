@@ -1,0 +1,187 @@
+=== HDS14-001 | PASS
+1 Meaning (step model): addi x5,x2,7: 10 + 7 = 17, destination x5
+2 Schedule model: commit in cycle 5
+3 RTL: PC 00001000, x5 = 17, supported, cycle 5
+4 Defect: MEM/WB rd from the ID/EX register -> MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9
+4 Defect: MEM/WB rd from the decoder -> MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=c
+4 Defect: MEM/WB rd from the ID/EX register (assertion run) -> MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=WB field=rd expected=5 actual=9
+
+=== ISA14 | PASS
+ISA14-001 cycle  5 addi x1,x0,11          x1 = 0000000B
+ISA14-001 cycle  6 add x2,x20,x21         x2 = 0000006B
+ISA14-001 cycle  7 sub x3,x22,x23         x3 = 6DCBA988
+ISA14-001 cycle  8 xori x4,x24,-1         x4 = F0F0FF00
+ISA14-001 cycle  9 slli x5,x20,4          x5 = 00000640
+ISA14-001 cycle 10 sltu x6,x21,x22        x6 = 00000001
+ISA14-001 cycle 11 lui x7,0x12345         x7 = 12345000
+ISA14-001 cycle 12 and x8,x23,x24         x8 = 02040078
+ISA14-001 cycle 13 or x9,x20,x24          x9 = 0F0F00FF
+ISA14-001 cycle 14 auipc x10,0x1          x10 = 00001024
+ISA14-002 cycle  5 lw x1,0(x10)           x1 = 80FF7F01
+ISA14-002 cycle  6 addi x2,x20,1          x2 = 00000065
+ISA14-002 cycle  7 lb x3,5(x10)           x3 = FFFFFF80
+ISA14-002 cycle  8 xor x4,x20,x21         x4 = 00000063
+ISA14-002 cycle  9 lhu x5,6(x10)          x5 = 00009ABC
+ISA14-002 cycle 10 add x6,x1,x20          x6 = 80FF7F65
+ISA14-002 cycle 11 sub x7,x3,x21          x7 = FFFFFF79
+ISA14-002 cycle 12 lw x0,0(x10)           x0 stays 0, memory was read
+ISA14-002 cycle 13 add x8,x5,x20          x8 = 00009B20
+ISA14-003 cycle  5 sb x11,0(x10)      80 0001 000000D4
+ISA14-003 cycle  6 sb x12,1(x10)      80 0010 00004400
+ISA14-003 cycle  7 sb x13,6(x10)      84 0100 00880000
+ISA14-003 cycle  8 sh x14,8(x10)      88 0011 0000BBCC
+ISA14-003 cycle  9 sh x11,14(x10)     8C 1100 C3D40000
+ISA14-003 cycle 10 sw x12,16(x10)     90 1111 11223344
+ISA14-003 cycle 11 sw x13,-4(x10)     7C 1111 55667788
+final words {'7C': '55667788', '80': '80FF44D4', '84': '9A8880DE', '88': '0000BBCC', '8C': 'C3D40000', '90': '11223344'}
+ISA14-004 | x4 = 0000001E | x4 = 00000066 | Chapter 15
+load_use | x4 = 80FF7F02 | x4 = 00000034 | Chapter 15
+store_load | x4 = A1B2C3D4 | x4 = 80FF7F01 | Chapter 15
+ISA14-005 stages in cycle 5: {'IF': '10', 'ID': '0c', 'EX': '08', 'MEM': '04', 'WB': '00'}
+fetch in cycle 6: 00000018
+registers written by the pipeline: [3, 4, 5, 6, 8]   correct: only x8
+
+=== NB14-001 | PASS
+1 instructions
+cycle    IF   ID   EX  MEM   WB
+    1    I0    -    -    -    -
+    2     -   I0    -    -    -
+    3     -    -   I0    -    -
+    4     -    -    -   I0    -
+    5     -    -    -    -   I0
+2 instructions
+cycle    IF   ID   EX  MEM   WB
+    1    I0    -    -    -    -
+    2    I1   I0    -    -    -
+    3     -   I1   I0    -    -
+    4     -    -   I1   I0    -
+    5     -    -    -   I1   I0
+    6     -    -    -    -   I1
+5 instructions
+cycle    IF   ID   EX  MEM   WB
+    1    I0    -    -    -    -
+    2    I1   I0    -    -    -
+    3    I2   I1   I0    -    -
+    4    I3   I2   I1   I0    -
+    5    I4   I3   I2   I1   I0
+    6     -   I4   I3   I2   I1
+    7     -    -   I4   I3   I2
+    8     -    -    -   I4   I3
+    9     -    -    -    -   I4
+20 instructions, first 6 and last 5 cycles
+cycle    IF   ID   EX  MEM   WB
+    1    I0    -    -    -    -
+    2    I1   I0    -    -    -
+    3    I2   I1   I0    -    -
+    4    I3   I2   I1   I0    -
+    5    I4   I3   I2   I1   I0
+    6    I5   I4   I3   I2   I1
+  ...
+cycle    IF   ID   EX  MEM   WB
+    1   I19  I18  I17  I16  I15
+    2     -  I19  I18  I17  I16
+    3     -    -  I19  I18  I17
+    4     -    -    -  I19  I18
+    5     -    -    -    -  I19
+1 instructions: 5 cycles, CPI 5.00, first commit in cycle 5, 0 cycles with five instructions
+2 instructions: 6 cycles, CPI 3.00, first commit in cycle 5, 0 cycles with five instructions
+5 instructions: 9 cycles, CPI 1.80, first commit in cycle 5, 1 cycles with five instructions
+20 instructions: 24 cycles, CPI 1.20, first commit in cycle 5, 16 cycles with five instructions
+cycle    IF   ID   EX  MEM   WB
+    1    I0    -    -    -    -
+    2    I1   I0    -    -    -
+    3     -   I1   I0    -    -
+    4     -    -   I1   I0    -
+    5    I2    -    -   I1   I0
+    6    I3   I2    -    -   I1
+    7    I4   I3   I2    -    -
+    8     -   I4   I3   I2    -
+    9     -    -   I4   I3   I2
+   10     -    -    -   I4   I3
+   11     -    -    -    -   I4
+commit cycles [('I0', 5), ('I1', 6), ('I2', 9), ('I3', 10), ('I4', 11)]
+
+=== NB14-002 | PASS
+Architectural trace
+  0  PC 00  addi x1,x0,11          x1 = 0000000B
+  1  PC 04  add x2,x20,x21         x2 = 0000006B
+  2  PC 08  sub x3,x22,x23         x3 = 6DCBA988
+  3  PC 0C  xori x4,x24,-1         x4 = F0F0FF00
+  4  PC 10  slli x5,x20,4          x5 = 00000640
+  5  PC 14  sltu x6,x21,x22        x6 = 00000001
+  6  PC 18  lui x7,0x12345         x7 = 12345000
+  7  PC 1C  and x8,x23,x24         x8 = 02040078
+  8  PC 20  or x9,x20,x24          x9 = 0F0F00FF
+  9  PC 24  auipc x10,0x1          x10 = 00001024
+Cycle trace
+  cycle   IF   ID   EX  MEM   WB
+      1   I0    -    -    -    -
+      2   I1   I0    -    -    -
+      3   I2   I1   I0    -    -
+      4   I3   I2   I1   I0    -
+      5   I4   I3   I2   I1   I0
+      6   I5   I4   I3   I2   I1
+      7   I6   I5   I4   I3   I2
+      8   I7   I6   I5   I4   I3
+      9   I8   I7   I6   I5   I4
+     10   I9   I8   I7   I6   I5
+     11    -   I9   I8   I7   I6
+     12    -    -   I9   I8   I7
+     13    -    -    -   I9   I8
+     14    -    -    -    -   I9
+RTL commits equal to the architectural trace: 10
+RTL commit cycles equal to the cycle trace: 10
+Cycle 7: five instructions are in the pipeline: IF I6, ID I5, EX I4, MEM I3, WB I2
+Before the end of this cycle only I0 to I1 have changed registers: x1 = 0000000B, x2 = 0000006B, x3 = 00000033 (old)
+
+=== NB14-003 | PASS
+seed 20270101
+   0  sb x15,-145(x28)         reads [15, 28] writes -
+   1  lui x7,0xf11ac           reads [] writes x7
+   2  lhu x22,-156(x28)        reads [28] writes x22
+   3  sll x8,x1,x19            reads [1, 19] writes x8
+   4  lui x15,0x6107a          reads [] writes x15
+   5  slti x4,x18,376          reads [18] writes x4
+   6  xor x13,x29,x17          reads [17, 29] writes x13
+   7  sb x29,-234(x27)         reads [27, 29] writes -
+   8  srai x5,x18,27           reads [18] writes x5
+   9  bltu x30,x17,.+240       reads [17, 30] writes -
+  10  auipc x0,0xa3d23         reads [] writes -
+  11  auipc x31,0x56a6c        reads [] writes x31
+violations: []
+lui x7,0xf11ac -> add x1,x7,x0
+REJECTED ('RAW', 1, 2, 1, 4, 15)
+1000 seeds, 30313 instructions, 0 programs with a violation
+REJECTED | ISA14-004 | add x3,x1,x2 | add x4,x3,x3 | RAW | 1 | 4 | Chapter 15
+REJECTED | load_use | lw x3,0(x10) | addi x4,x3,1 | RAW | 1 | 4 | Chapter 15
+REJECTED | store_load | sw x11,0(x10) | lw x4,0(x10) | MEM | 1 | 2 | Chapter 15
+REJECTED | ISA14-005 | beq x2,x2,.+24 | addi x8,x0,6 | FLOW | 1 | 5 | Chapter 16
+REJECTED | after_ecall | ecall | ecall | FLOW | 1 | 5 | Chapter 16
+[32m[32m[1m183 passed[0m[32m
+
+=== NB14-004 | PASS
+ 2 ID/EX rd held from the previous token      equal     bundle golden cycle 3 EX rd: 5, 0
+   schedule: none | bundle: golden 3 rd | invariant: none | commits: golden 5 rd_we
+ 3 EX/MEM write control from the younger token equal     architecture stores cycle 7 WB rd_we: 0, 1
+   schedule: none | bundle: none | invariant: none | commits: stores 7 rd_we
+ 4 MEM/WB valid one cycle late                equal     schedule golden cycle 5 WB valid: 1, 0
+   schedule: golden 5 valid | bundle: none | invariant: none | commits: golden 6 pc
+ 5 Empty WB slot may write                    first equal, one more checker reacts invariant golden cycle 8 WB rd_we: 0, 1
+   schedule: none | bundle: none | invariant: golden 8 rd_we | commits: idle 7 register_state
+ 6 Store strobe of the next token             equal     architecture stores cycle 5 WB mem_wstrb: 1, 2
+   schedule: none | bundle: none | invariant: none | commits: stores 5 mem_wstrb
+ 7 Commit PC of the next token                equal     architecture golden cycle 5 WB pc: 1000, 1004
+   schedule: none | bundle: none | invariant: none | commits: golden 5 pc
+ 8 Target status dropped at EX/MEM            first equal, one more checker reacts bundle jal_misaligned cycle 8 WB next_pc: c, 12
+   schedule: jal_misaligned 9 fetch_pc | bundle: jal_misaligned 8 next_pc | invariant: none | commits: jal_misaligned 8 status
+ 9 MEM/WB rd from the ID/EX register          equal     bundle golden cycle 5 WB rd: 5, 9
+   schedule: none | bundle: golden 5 rd | invariant: none | commits: golden 5 rd
+10 MEM/WB rd from the decoder                 equal     bundle golden cycle 5 WB rd: 5, c
+   schedule: none | bundle: golden 5 rd | invariant: none | commits: golden 5 rd
+11 MEM/WB bundle one cycle late               equal     schedule golden cycle 5 WB valid: 1, 0
+   schedule: golden 5 valid | bundle: golden 6 pc | invariant: none | commits: jal_misaligned 14 pc
+10 of 10 first differences equal; 8 of 10 equal in every checker
+schedule      sees 3 of 10 defects; missed: [2, 3, 5, 6, 7, 9, 10]
+bundle        sees 5 of 10 defects; missed: [3, 4, 5, 6, 7]
+invariant     sees 1 of 10 defects; missed: [2, 3, 4, 6, 7, 8, 9, 10, 11]
+architecture  sees 10 of 10 defects; missed: []

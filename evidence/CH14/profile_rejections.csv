@@ -1,0 +1,6 @@
+program,instruction,next_executed,rule,distance,needed,solved_in
+ISA14-004,"add x3,x1,x2","add x4,x3,x3",RAW,1,4,Chapter 15
+load_use,"lw x3,0(x10)","addi x4,x3,1",RAW,1,4,Chapter 15
+store_load,"sw x11,0(x10)","lw x4,0(x10)",MEM,1,2,Chapter 15
+ISA14-005,"beq x2,x2,.+24","addi x8,x0,6",FLOW,1,5,Chapter 16
+after_ecall,ecall,ecall,FLOW,1,5,Chapter 16

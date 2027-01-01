@@ -1,0 +1,9 @@
+coverage_point,bins_hit,bins,fewest_hits
+"5 stages, used and empty",10,10,19663
+0 to 5 instructions in the pipeline,6,6,1337
+"9 instruction classes in EX, MEM and WB",27,27,361
+"Commits back to back, and an empty slot between",2,2,4870
+5 final status values,5,5,11
+"Write value: result, load, link, x0",4,4,676
+Reset with 0 to 4 instructions after IF,5,5,1
+"Smallest allowed distance: RAW, MEM, FLOW",3,3,7

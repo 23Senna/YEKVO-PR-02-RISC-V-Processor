@@ -1,0 +1,11 @@
+commit,instruction,result,fetch_cycle,commit_cycle
+0,"addi x1,x0,11",x1 = 0000000B,1,5
+1,"add x2,x20,x21",x2 = 0000006B,2,6
+2,"sub x3,x22,x23",x3 = 6DCBA988,3,7
+3,"xori x4,x24,-1",x4 = F0F0FF00,4,8
+4,"slli x5,x20,4",x5 = 00000640,5,9
+5,"sltu x6,x21,x22",x6 = 00000001,6,10
+6,"lui x7,0x12345",x7 = 12345000,7,11
+7,"and x8,x23,x24",x8 = 02040078,8,12
+8,"or x9,x20,x24",x9 = 0F0F00FF,9,13
+9,"auipc x10,0x1",x10 = 00001024,10,14
