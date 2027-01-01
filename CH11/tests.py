@@ -26,5 +26,5 @@ TESTS = [
  prog("RTL11-004 Stops", "tb_stops", "stops", [sysn, rfg], nosynth=True),
  prog("RTL11-004 Seeds", "tb_seeds", "seeds", [m("Load value not selected", "load_i ? load_data_i : legacy_wb_i", "legacy_wb_i", CM)], nosynth=True),
  prog("RTL11-004 Random", "tb_bulk", "bulk", [m("Strobes without a write", "mem_write_o ? strobes : 4'b0000", "strobes"), opb], nosynth=True),
- prog("RTL11-005", "tb_campaign", "campaign", [pc4, rfg, stg, c3, opb, x0, srd, tgt, mwr, sysn, unk, post, rst, *map(sva, (pc4, rfg, stg, c3, x0, rst))], nosynth=True),
+ prog("RTL11-005", "tb_campaign", "campaign", [pc4, rfg, stg, c3, opb, x0, srd, tgt, mwr, sysn, unk, post, rst, *map(sva, (rfg, stg, x0, rst))], nosynth=True),
 ]

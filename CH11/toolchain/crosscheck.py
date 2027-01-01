@@ -15,7 +15,7 @@ def li(i, v): h = (v + 0x800) >> 12 & 0xFFFFF; return [f"lui x{i},0x{h:x}", f"ad
 def on_spike(src, init, data):
     """Registers are set by a short prologue. Every committed instruction is replayed in the reference model. Returns commits and differences."""
     pro = [l for i, v in init.items() if i != 30 for l in li(i, v)] + ["auipc x30,0", "addi x30,x30,8"]; im = {sp.BASE + 4 * i: w for i, w in enumerate(gnu(pro + src))}; s, rows = run(im, 3000, State(sp.BASE))
-    C_, trap, _ = sp.spike("\n".join(pro + src) + "\nend: j end\n.org 0x10000\n.space 0x400", len(rows) + 3); ref = [q for q in rows if q["status"] == "supported"]; bad = []
+    C_, trap, _ = sp.spike("\n".join(pro + src) + "\nend: j end\n.org 0x10000\n.space 0x400", len(rows) + 8); ref = [q for q in rows if q["status"] == "supported"]; bad = []
     for c, q in zip(C_, ref):
         n = SIZE.get(q["name"]); ok = c.pc == q["pc"] and c.word == q["instruction"] and (c.value == q["rd_data"] and c.rd == q["rd"] if q["rd_we"] else not c.rd) and (n is None or c.addr == q["ea"]) and (not q["mem_write"] or c.data == q["rs2_data"] % 256 ** n)
         if not ok: bad.append((hex(c.pc), hex(c.word)))

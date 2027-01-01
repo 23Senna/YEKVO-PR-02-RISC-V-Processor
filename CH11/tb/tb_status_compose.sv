@@ -1,4 +1,5 @@
-module tb_status_compose; `include "tb_common.svh"
+module tb_status_compose;
+  `include "tb_common.svh"
   logic clk = 0; logic [8:0] i = 9'b100000000; logic raw; logic [4:0] s, e; int fd, n = 0;
   always #5 clk = ~clk;
   edurv32_status_compose dut (.ch9_supported_i(i[8]), .ch9_deferred_i(i[7]), .ch9_illegal_i(i[6]), .is_memory_i(i[5]), .mem_supported_i(i[4]), .mem_illegal_i(i[3]), .access_misaligned_i(i[2]), .target_misaligned_i(i[1]), .internal_illegal_i(i[0]),
