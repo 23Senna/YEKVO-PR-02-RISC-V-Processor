@@ -32,7 +32,7 @@
 | Pengujian Bab 11 sampai 14 | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
 | manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
 
-Manifest sudah diisi. Statusnya tetap OPEN karena WBS mengizinkan PASS hanya setelah reviewer mengulang pengujian.
+Manifest tetap OPEN sampai reviewer mengulang pengujian.
 
 ## Open items
 

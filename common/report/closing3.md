@@ -32,7 +32,7 @@
 | Tests of Chapters 11 to 14 | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
 | manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
 
-The manifest is filled in. It stays OPEN because the WBS allows PASS only after a reviewer has repeated the tests.
+The manifest stays OPEN until a reviewer has repeated the tests.
 
 ## Open items
 

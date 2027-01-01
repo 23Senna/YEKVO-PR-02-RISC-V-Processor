@@ -32,7 +32,7 @@
 | <<Tests of Chapters 11 to 14~Pengujian Bab 11 sampai 14>> | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
 | manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
 
-<<The manifest is filled in. It stays OPEN because the WBS allows PASS only after a reviewer has repeated the tests.~Manifest sudah diisi. Statusnya tetap OPEN karena WBS mengizinkan PASS hanya setelah reviewer mengulang pengujian.>>
+<<The manifest stays OPEN until a reviewer has repeated the tests.~Manifest tetap OPEN sampai reviewer mengulang pengujian.>>
 
 ## Open items
 
