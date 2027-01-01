@@ -25,7 +25,7 @@ if __name__ == "__main__":
         print("as -march=rv32i -mabi=ilp32; spike --isa=rv32i --priv=m --log-commits"); bad = 0
         for n, src in SRC.items():
             L = [l.split("#")[0].strip() for l in src.splitlines()]; g = gnu([l for l in L if l]); S = [l if n != "B" or i else "lui x1,0x80010" for i, l in enumerate(L)]; k, b, s, rows, C_ = on_spike(S, {27: 0}, 0); rows = [q for q in rows if q["status"] == "supported"]; off = len(rows); bad += len(b)
-            print(f"\nProgram {n}: predicted words equal to the assembler: {'PASS' if g == HAND[n] else 'MISMATCH'}; Spike against the reference: {k} instructions, {len(b)} differences"); bad += g != HAND[n]; lab = dict(zip([4 * i for i in range(len(L))], L)); p0 = sp.BASE + 16
+            print(f"\nProgram {n}: predicted words equal to the assembler: {'PASS' if g == HAND[n] else 'MISMATCH'}; Spike against the reference: {k} instructions, {len(b)} differences"); bad += g != HAND[n]; lab = dict(zip([4 * i for i in range(len(S))], S)); p0 = sp.BASE + 16
             for c, q in zip(C_[4:off], rows[4:]): print(f"  {c.pc - p0:02X}  {c.word:08X}  {lab.get(c.pc - p0, ''):24} {f'x{c.rd} = {c.value:08X}' if c.rd else f'address {c.addr:08X}' if c.addr is not None else ''}")
         sys.exit(bad > 0)
     bad = [n for n in SRC if gnu([q.split("#")[0] for q in SRC[n].splitlines()]) != HAND[n]]; print(f"hand-predicted words of Programs A to C: {sum(map(len, HAND.values()))}, programs with a mismatch: {bad or 'none'}")

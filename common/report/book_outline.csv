@@ -520,3 +520,448 @@ task,ISA10-002,LH vs LHU,10.9
 task,ISA10-003,SB Byte-Lane Sweep,10.9
 task,ISA10-004,Alignment Boundary,10.9
 task,ISA10-005,Load to x0 Still Reads Memory,10.9
+chapter,11,Complete Single-Cycle EduRV-32,11
+section,11.1,Opening Engineering Question: What Must a Utility Processor Actually Do?,11.1
+section,11.1.1,BIBC Step 1: Need - Turn Data and Events into Deterministic State Changes,11.1.1
+section,11.1.2,BIBC Steps 2-3: Stimulus and Observation,11.1.2
+section,11.1.3,"BIBC Steps 4-6: Signature, Functional Hypothesis, and Representation",11.1.3
+section,11.1.4,BIBC Step 7: From Observed Functions to Component Responsibilities,11.1.4
+section,11.2,Big-Picture UtilitySoC View: Where Chapter 11 Sits,11.2
+section,11.2.1,"What ""Complete"" Means in Chapter 11",11.2.1
+section,11.2.2,Architecture Inherited from Chapters 4-10,11.2.2
+section,11.2.3,Whole-Core Architectural State and External Boundaries,11.2.3
+section,11.2.4,"One Cycle, One Architectural Decision",11.2.4
+section,11.3,Instruction-Fetch Contract,11.3
+section,11.3.1,The Commit Boundary: What May Change at the Edge?,11.3.1
+section,11.3.2,Whole-Core Status Composition,11.3.2
+section,11.3.3,Current Chapter 11 Integration Architecture,11.3.3
+section,11.3.4,Architecture-to-HDS Derivation,11.3.4
+section,11.4,Compact Hardware Design Specification,11.4
+section,11.4.1,Architecture-to-HDS Traceability,11.4.1
+section,11.4.2,Whole-Core Interface Freeze,11.4.2
+section,11.4.3,The Independent Whole-Core Reference Model,11.4.3
+section,11.4.4,Architectural Trace: Make the Whole Processor Observable,11.4.4
+section,11.5,Program and Memory Models for Verification,11.5
+section,11.5.1,Composition Strategy: Reuse Frozen Blocks Without Freezing a Bad Wrapper,11.5.1
+section,11.5.2,Whole-Core Commit Composer RTL,11.5.2
+section,11.5.3,Complete Single-Cycle Core RTL,11.5.3
+section,11.5.4,A Small but Important RTL Review: Status Must Not Create Side Effects,11.5.4
+section,11.6,"Verification Plan: Programs, Not Just Instructions",11.6
+section,11.6.1,Directed Program A: Arithmetic State Propagation,11.6.1
+section,11.6.2,Directed Program B: Memory Round Trip,11.6.2
+section,11.6.3,Directed Program C: Branch and Jump History,11.6.3
+section,11.6.4,Boundary and Random Program Tests,11.6.4
+section,11.7,Assertions: Whole-Core Safety Becomes Executable,11.7
+section,11.7.1,Functional Coverage: Did the Whole Core Exercise Its Contracts?,11.7.1
+section,11.7.2,Mandatory Whole-Core Defect Injection,11.7.2
+section,11.7.3,Root Cause: Find the First Broken Responsibility,11.7.3
+section,11.7.4,The Single-Cycle Critical Path Is Now Visible,11.7.4
+section,11.8,Exercise Execution Standard,11.8
+section,11.8.1,Tools and Learning Links,11.8.1
+section,11.8.2,Notebook Exercise Track,11.8.2
+task,NB11-001,Architectural State-Step Table,11.8.2
+task,NB11-002,First-Divergence Trace Comparator,11.8.2
+task,NB11-003,Program-Level Reference Runner,11.8.2
+task,NB11-004,Random Short-Program Generator,11.8.2
+section,11.8.3,RTL Exercise Track,11.8.3
+task,RTL11-001,Whole-Core Status Composer,11.8.3
+task,RTL11-002,Final Commit Composer,11.8.3
+task,RTL11-003,Complete Core Structural Integration,11.8.3
+task,RTL11-004,Program-Level Self-Checking Testbench,11.8.3
+task,RTL11-005,Integration Mutation Campaign,11.8.3
+section,11.8.4,ISA Exercise Track,11.8.4
+task,ISA11-001,Assemble and Trace an Arithmetic Dependency Chain,11.8.4
+task,ISA11-002,Store-Then-Load Round Trip,11.8.4
+task,ISA11-003,Branch Loop and JAL Link,11.8.4
+task,ISA11-004,Deferred and Illegal Stop Signatures,11.8.4
+task,ISA11-005,"Misalignment as Runtime Evidence, Not Encoding Illegality",11.8.4
+section,11.9,Integrated Mini Project: Release the First Whole-Core Evidence Package,11.9
+section,11.9.1,AI Companion: Use AI to Inspect the Evidence Chain,11.9.1
+section,11.9.2,Engineering Decisions for the Chapter 11 Baseline,11.9.2
+section,11.9.3,Misconception Repair,11.9.3
+section,11.9.4,Functional Evidence Package,11.9.4
+section,11.10,EduRV-32 Processor Progress,11.10
+section,11.10.1,Production Relevance: UtilityCore-32 and UtilitySoC-32,11.10.1
+section,11.10.2,Engineering Confidence Check,11.10.2
+section,11.10.3,Chapter 11 Readiness Gate,11.10.3
+section,11.10.4,Bridge to Chapter 12,11.10.4
+chapter,12,Understanding BIBC for Microprocessor Design,12
+section,12.1,Opening Engineering Question: Where Does Processor Truth Live?,12.1
+section,12.1.1,The Big Picture: A Processor Lives Inside an Engineering Evidence System,12.1.1
+section,12.1.2,BIBC for Technical Documentation,12.1.2
+section,12.1.3,Step 1 - Need: Begin with the Engineering Problem,12.1.3
+section,12.2,Step 2 - Document as Stimulus: Observe Before You Classify,12.2
+section,12.2.1,"Step 3 - Observation: What Is Stated, Missing, or Ambiguous?",12.2.1
+section,12.2.2,Step 4 - Signature: Recognize the Type of Engineering Artifact,12.2.2
+section,12.2.3,"Step 5 - Functional Hypothesis: Infer Responsibility, Not a Favorite Solution",12.2.3
+section,12.3,Step 6 - Representation: Convert Prose into Something Engineers Can Test,12.3
+section,12.3.1,Step 7 - Component and Architecture Responsibility,12.3.1
+section,12.3.2,Step 8 - From Architecture to HDS and Verification Obligation,12.3.2
+section,12.3.3,Step 9 - Implementation and Evidence Close the Loop,12.3.3
+section,12.4,The Five Layers of Engineering Truth,12.4
+section,12.4.1,A World of Technical Documentation,12.4.1
+section,12.4.2,Document Authority Is Not the Same as Document Detail,12.4.2
+section,12.4.3,The Document Card: One Page of Provenance Before Interpretation,12.4.3
+section,12.5,What Students May Bring into the BIBC Input Pack,12.5
+section,12.5.1,"Technical Document Intake: Collect, Register, Classify, Then Reason",12.5.1
+section,12.5.2,From Documents to Architecture Questions,12.5.2
+section,12.5.3,From Documents to HDS: Convert Ambiguity into Testable Obligations,12.5.3
+section,12.6,"Traceability Is a Causal Graph, Not a Spreadsheet Ritual",12.6
+section,12.6.1,"Contradictions, Gaps, and Stale Documents Are Engineering Findings",12.6.1
+section,12.6.2,Document-to-Signal BIBC: Turn a Claim into an Observable Signature,12.6.2
+section,12.6.3,The Engineering Evidence Chain Across the Semiconductor Lifecycle,12.6.3
+section,12.7,"Stage Gates: Evidence Decisions, Not Calendar Milestones",12.7
+section,12.7.1,Configuration and Change Control Preserve Design Intent,12.7.1
+section,12.7.2,Reproducible Engineering Environment Is Part of the Evidence,12.7.2
+section,12.7.3,BIBC Documentation Lab: Unknown Document Set,12.7.3
+section,12.8,BIBC Documentation Lab: Find the First Contradiction,12.8
+section,12.8.1,BIBC Documentation Lab: Requirement to Waveform,12.8.1
+section,12.8.2,BIBC Documentation Lab: Evidence Without Labels,12.8.2
+section,12.8.3,Mini-Project: Build a Processor Documentation Baseline,12.8.3
+section,12.9,"AI Companion: Use AI to Accelerate Reading, Not Transfer Authority",12.9
+section,12.9.1,Misconception Repair,12.9.1
+section,12.9.2,Chapter 12 Exercise Tracks,12.9.2
+task,NB12-001,Build a Document Inventory,12.9.2
+task,NB12-002,Authority-Layer Classifier,12.9.2
+task,NB12-003,Traceability Graph Builder,12.9.2
+task,NB12-004,Contradiction Detector,12.9.2
+task,DOC12-001,Document Card for an Unknown Artifact,12.9.2
+task,DOC12-002,Requirement to HDS,12.9.2
+task,DOC12-003,Interface Contract Reconstruction,12.9.2
+task,DOC12-004,First Contradiction and Authority Resolution,12.9.2
+task,DOC12-005,Controlled Change-Impact Analysis,12.9.2
+task,SYS12-001,Requirement to Waveform,12.9.2
+task,SYS12-002,Evidence Boundary Challenge,12.9.2
+task,SYS12-003,Reproducibility Record,12.9.2
+task,SYS12-004,Ten-Document Engineering Defense,12.9.2
+task,SYS12-005,Independent Document-to-Design Transfer,12.9.2
+section,12.9.3,Chapter 12 Readiness Gate,12.9.3
+section,12.10,Bridge to Chapter 13: Change Timing Without Losing Meaning,12.10
+chapter,13,Multi-Cycle Processor,13
+section,13.1,Opening Engineering Question: Can Meaning Survive More Than One Clock?,13.1
+section,13.1.1,BIBC Step 1: Need - Relax the One-Cycle Implementation Burden,13.1.1
+section,13.1.2,BIBC Steps 2-3: Stimulus and Observation - Watch One Load Unfold,13.1.2
+section,13.1.3,"BIBC Step 4: Signature - Internal Motion, One Architectural Commit",13.1.3
+section,13.1.4,BIBC Step 5: Functional Hypothesis - The Processor Needs Temporal State,13.1.4
+section,13.2,BIBC Step 6: Representation - From One Long Path to Micro-Operations,13.2
+section,13.2.1,BIBC Step 7: Component and Architecture - Name the Responsibilities,13.2.1
+section,13.2.2,Architecture Inherited from Chapters 0-12,13.2.2
+section,13.2.3,What Changes and What Does Not,13.2.3
+section,13.2.4,The Five-Phase Baseline,13.2.4
+section,13.3,Instruction-Class Schedules,13.3
+section,13.3.1,Current Chapter 13 Multi-Cycle Architecture,13.3.1
+section,13.3.2,Controller FSM: Time Becomes an Explicit Design Object,13.3.2
+section,13.3.3,The Commit Boundary Is More Important Than the State Names,13.3.3
+section,13.3.4,Memory Latency: Teach the Boundary Without Silently Changing It,13.3.4
+section,13.4,Loads and Stores Across Time,13.4
+section,13.4.1,Branches and Jumps: Redirect Only When the Instruction Commits,13.4.1
+section,13.4.2,"Deferred, Illegal, and Misaligned Behavior Across Phases",13.4.2
+section,13.4.3,Reset and Microarchitectural State,13.4.3
+section,13.4.4,BIBC Step 8: Architecture-to-HDS Derivation,13.4.4
+section,13.5,Hardware Design Specification: Multi-Cycle Core Contract,13.5
+section,13.5.1,Architecture-to-HDS Traceability,13.5.1
+section,13.5.2,BIBC Step 9A: Independent Architectural Expectation,13.5.2
+section,13.5.3,BIBC Step 9B: Separate Cycle-Schedule Model,13.5.3
+section,13.5.4,Bounded RTL: Phase Controller,13.5.4
+section,13.6,Bounded RTL: Temporary-State Bank,13.6
+section,13.6.1,Bounded RTL: Commit Gate,13.6.1
+section,13.6.2,Integrated Multi-Cycle Core Composition,13.6.2
+section,13.6.3,"Verification Architecture: Two Comparisons, Not One",13.6.3
+section,13.6.4,Directed Verification: One Instruction Class at a Time,13.6.4
+section,13.7,Boundary Verification: Where Timing and Meaning Meet,13.7
+section,13.7.1,Random and Model-Based Program Comparison,13.7.1
+section,13.7.2,Assertions: Protect the Temporal Contract,13.7.2
+section,13.7.3,Coverage: Did We Exercise the Temporal Space?,13.7.3
+section,13.7.4,Intentional Defect Campaign,13.7.4
+section,13.8,First-Divergence Debugging in a Multi-Cycle Core,13.8
+section,13.8.1,"Root Cause, Repair, and Regression",13.8.1
+section,13.8.2,"Cycle Count, CPI, and What We May Conclude",13.8.2
+section,13.8.3,Area and Power Intuition Without Premature Claims,13.8.3
+section,13.8.4,Production Relevance - UtilityCore-32 / UtilitySoC-32,13.8.4
+section,13.9,Integration Delta from Chapter 11,13.9
+section,13.9.1,Global Processor View,13.9.1
+section,13.9.2,Tool and Reproducibility Record,13.9.2
+section,13.9.3,Exercise Tracks,13.9.3
+task,NB13-001,Temporal State Explorer,13.9.3
+task,NB13-002,Architectural Equivalence Oracle,13.9.3
+task,NB13-003,Cycle Count and CPI Explorer,13.9.3
+task,NB13-004,Mutation Signature Search,13.9.3
+task,RTL13-001,Phase Controller FSM,13.9.3
+task,RTL13-002,Instruction and Operand Holding Registers,13.9.3
+task,RTL13-003,Execute and Memory Temporary Registers,13.9.3
+task,RTL13-004,Commit Gate and Side-Effect Control,13.9.3
+task,RTL13-005,Integrated Multi-Cycle EduRV-32 Slice,13.9.3
+task,ISA13-001,"Same ADD, Different Timing",13.9.3
+task,ISA13-002,Load Temporal Trace,13.9.3
+task,ISA13-003,Store Commit Boundary,13.9.3
+task,ISA13-004,Branch Redirect at Commit,13.9.3
+task,ISA13-005,Deferred and Illegal Hold Behavior,13.9.3
+section,13.9.4,"AI Companion: Ask for Temporal Risks, Not a Finished CPU",13.9.4
+section,13.10,Misconception Repair,13.10
+section,13.10.1,Functional Evidence Package,13.10.1
+section,13.10.2,Processor Inventory,13.10.2
+section,13.10.3,Capability Delta,13.10.3
+section,13.10.4,Engineering Confidence Check,13.10.4
+section,13.11,Chapter 13 Readiness Gate,13.11
+section,13.11.1,Bridge to Chapter 14: From Sequencing to Overlap,13.11.1
+chapter,14,Five-Stage Pipeline,14
+section,14.1,Opening Engineering Question: Can Instructions Overlap Without Changing Meaning?,14.1
+section,14.1.1,BIBC Step 1: Need - Use More Than One Resource Per Cycle,14.1.1
+section,14.1.2,BIBC Steps 2-3: Stimulus and Observation - Three Independent Instructions,14.1.2
+section,14.1.3,BIBC Step 4: Signature - Occupancy Overlap with Ordered Commit,14.1.3
+section,14.1.4,BIBC Step 5: Functional Hypothesis - We Need Instruction-Carrying Stage State,14.1.4
+section,14.2,BIBC Step 6: Representation - From Sequential Phases to a Space-Time Diagram,14.2
+section,14.2.1,BIBC Step 7: Name the Five Responsibilities,14.2.1
+section,14.2.2,Architecture Inherited from Chapters 0-13,14.2.2
+section,14.2.3,What Changes and What Does Not,14.2.3
+section,14.2.4,The Chapter 14 Hazard-Free Acceptance Profile,14.2.4
+section,14.3,Pipeline Registers as Controlled Interfaces,14.3
+section,14.3.1,Current Chapter 14 Five-Stage Architecture,14.3.1
+section,14.3.2,The IF Stage: Instruction Identity Begins with PC and Valid,14.3.2
+section,14.3.3,The ID Stage: Decode Meaning Must Travel with the Instruction,14.3.3
+section,14.3.4,"The EX Stage: Results Become Candidates, Not Yet Authority",14.3.4
+section,14.4,The MEM Stage: Memory Behavior with Token Ownership,14.4
+section,14.4.1,WB/COMMIT: Ordered Architectural Completion,14.4.1
+section,14.4.2,"Pipeline Fill, Steady State, and Drain",14.4.2
+section,14.4.3,"Latency, Initiation Interval, Throughput, and CPI",14.4.3
+section,14.4.4,Reset and Pipeline Validity,14.4.4
+section,14.5,"Illegal, Deferred, and Misaligned Tokens in a Pipeline",14.5
+section,14.5.1,From Technical Specification to Total HDS Baseline,14.5.1
+section,14.5.2,Architecture Levels: From Requirement to IP Block,14.5.2
+section,14.5.3,Four HDS-to-IP Mapping Patterns,14.5.3
+section,14.5.4,Architecture-to-HDS Derivation,14.5.4
+section,14.6,Hardware Design Specification: HDS-PL-001-050,14.6
+section,14.6.1,Selected HDS Architecture Realization View - HDS-PL-026,14.6.1
+section,14.6.2,Architecture-to-HDS Traceability,14.6.2
+section,14.6.3,Independent Architectural Model: Keep ISA Meaning Sequential,14.6.3
+section,14.6.4,Independent Cycle-Schedule Model: Predict Occupancy Separately,14.6.4
+section,14.7,Bounded RTL: A Generic Pipeline Register,14.7
+section,14.7.1,Bounded RTL: Stage-Bundle Types,14.7.1
+section,14.7.2,Bounded RTL: Commit Gate,14.7.2
+section,14.7.3,Integrated Pipeline Composition,14.7.3
+section,14.7.4,"From Meaning to Evidence - One Complete Trace: ADDI x5,x2,7",14.7.4
+section,14.8,Verification Architecture: Architectural Oracle + Schedule Oracle + DUT,14.8
+section,14.8.1,Directed Verification: Establish Stage Ownership First,14.8.1
+section,14.8.2,"Boundary Verification: Fill, Drain, Bubble, Reset, and Status",14.8.2
+section,14.8.3,Random and Model-Based Hazard-Free Program Comparison,14.8.3
+section,14.8.4,Assertions: Protect the Pipeline Contract Every Cycle,14.8.4
+section,14.9,Coverage: Did We Exercise the Pipeline Space?,14.9
+section,14.9.1,Intentional Defect Campaign,14.9.1
+section,14.9.2,First-Divergence Debugging in an Overlapped Core,14.9.2
+section,14.9.3,"Root Cause, Repair, and Regression",14.9.3
+section,14.9.4,What Chapter 14 May and May Not Claim About Performance,14.9.4
+section,14.10,Production Relevance - UtilityCore-RV32 / UtilitySoC-RV32,14.10
+section,14.10.1,One-Chip / Two-Chip Consequence,14.10.1
+section,14.10.2,Integration Delta from Chapter 13,14.10.2
+section,14.10.3,Global Processor and Tape-Out Path View,14.10.3
+section,14.10.4,Tool and Reproducibility Record,14.10.4
+section,14.11,Exercise Tracks,14.11
+task,NB14-001,Pipeline Space-Time Explorer,14.11
+task,NB14-002,Architectural Trace versus Cycle Trace,14.11
+task,NB14-003,Hazard-Free Program Generator,14.11
+task,NB14-004,Pipeline Mutation Signature Search,14.11
+task,HDS14-001,Reconstruct HDS-PL-026 from Meaning to Evidence,14.11
+task,RTL14-001,Valid-Payload Pipeline Register,14.11
+task,RTL14-002,IF/ID and ID/EX Bundle Boundaries,14.11
+task,RTL14-003,EX/MEM and MEM/WB Boundaries,14.11
+task,RTL14-004,Controlled WB/COMMIT Gate,14.11
+task,RTL14-005,Integrated Hazard-Free Five-Stage Slice,14.11
+task,ISA14-001,Independent Arithmetic Stream,14.11
+task,ISA14-002,Independent Load and ALU Stream,14.11
+task,ISA14-003,Independent Store Stream,14.11
+task,ISA14-004,Profile Violation - Deliberate RAW Dependency,14.11
+task,ISA14-005,Profile Violation - Taken Branch with Younger Tokens,14.11
+section,14.11.1,"AI Companion: Ask for Missing Responsibilities, Not a Finished Pipeline",14.11.1
+section,14.11.2,Misconception Repair,14.11.2
+section,14.11.3,Functional Evidence Package,14.11.3
+section,14.11.4,Processor Inventory,14.11.4
+section,14.12,Capability Delta,14.12
+section,14.12.1,Engineering Confidence Check,14.12.1
+section,14.12.2,Chapter 14 Readiness Gate,14.12.2
+section,14.12.3,Bridge to Chapter 15: When Independent Instructions Stop Being Independent,14.12.3
+section,14.12.4,"Acronyms, Abbreviations, and Symbols - Quick Reference",14.12.4
+chapter,15,"Data Hazards, Stalls, and Forwarding",15
+section,15.1,Opening Engineering Question: Which Value Does the Consumer Actually Own?,15.1
+section,15.1.1,BIBC Step 1: Need - Execute Dependent Code Without Waiting for Register,15.1.1
+section,15.1.2,BIBC Steps 2-3: Stimulus and Observation - A RAW Producer/Consumer Pair,15.1.2
+section,15.1.3,BIBC Step 4: Signature - Newest Correct Value or an Explicit Wait,15.1.3
+section,15.2,"BIBC Step 5: Functional Hypothesis - Dependency, Availability, and Priority",15.2
+section,15.2.1,BIBC Step 6: Representation - Dependency and Availability Graph,15.2.1
+section,15.2.2,BIBC Step 7: Name the New Responsibilities,15.2.2
+section,15.2.3,Inherited Chapter 14 Contracts and the Deferred Responsibility Now Closed,15.2.3
+section,15.3,From Technical Specification to the Chapter 15 HDS-DH Family,15.3
+section,15.3.1,Architecture Levels for Data-Hazard Correctness,15.3.1
+section,15.3.2,"Chapter 15 HDS Family: What Is New, What Is Inherited, and Who Owns It?",15.3.2
+section,15.3.3,Hardware Design Specification: HDS-DH-001-050,15.3.3
+section,15.4,Selected HDS Architecture Realization View - HDS-DH-026,15.4
+section,15.4.1,Forwarding Architecture for EX Operands,15.4.1
+section,15.4.2,Load-Use Hazard: When Forwarding Is Too Early,15.4.2
+section,15.4.3,Store Address and Store Data Are Separate Dependency Problems,15.4.3
+section,15.5.1,"Youngest-Producer Priority: Why ""Nearest Mux"" Is Not the Rule",15.5.1
+section,15.5.2,Independent Architectural Oracle: Do Not Add Forwarding to ISA Truth,15.5.2
+section,15.5.3,Independent Availability and Schedule Model,15.5.3
+section,15.6,Bounded RTL: Forwarding Select Logic,15.6
+section,15.6.1,Bounded RTL: Load-Use Stall Detector,15.6.1
+section,15.6.2,"Bounded RTL: Hold PC and IF/ID, Inject an ID/EX Bubble",15.6.2
+section,15.6.3,Integrated Hazard Unit and IP-Block Responsibility,15.6.3
+section,15.7,From Meaning to Evidence - One Complete Trace: RAW Forwarding,15.7
+section,15.7.1,"Verification Architecture: Meaning, Availability, and DUT",15.7.1
+section,15.7.2,Directed Verification Matrix,15.7.2
+section,15.7.3,Assertions for Data-Hazard Invariants,15.7.3
+section,15.8,"Coverage: Exercise Dependency Distance, Source, and Stall Cause",15.8
+section,15.8.1,Intentional Defect Campaign,15.8.1
+section,15.8.2,First-Divergence Debugging for Dependency Failures,15.8.2
+section,15.8.3,Repair and Regression,15.8.3
+section,15.9,Performance Meaning: Stalls Are Correctness Mechanisms with a Cost,15.9
+section,15.9.1,Production Relevance - UtilityCore-RV32 / UtilitySoC-RV32,15.9.1
+section,15.9.2,Integration Delta from Chapter 14,15.9.2
+section,15.9.3,Global Processor and Tape-Out Path View,15.9.3
+section,15.10,Tool and Reproducibility Record,15.10
+section,15.10.1,Exercise Tracks,15.10.1
+task,NB15-001,Producer/Consumer Dependency Explorer,15.10.1
+task,NB15-002,Availability and Forwarding Schedule Model,15.10.1
+task,NB15-003,Youngest-Producer Priority Search,15.10.1
+task,NB15-004,Stall/Bubble Token Accounting,15.10.1
+task,HDS15-001,Reconstruct HDS-DH-026 from Meaning to Evidence,15.10.1
+task,RTL15-001,Source-Use-Aware Comparator,15.10.1
+task,RTL15-002,Dual-Stage Forwarding Priority Unit,15.10.1
+task,RTL15-003,Load-Use Stall and Bubble Controller,15.10.1
+task,RTL15-004,Store Address and Store-Data Forwarding,15.10.1
+task,RTL15-005,Integrated Hazard-Capable Five-Stage Core,15.10.1
+task,ISA15-001,Back-to-Back ALU Dependency,15.10.1
+task,ISA15-002,"Two Producers, One Destination",15.10.1
+task,ISA15-003,Load-Use Dependency,15.10.1
+task,ISA15-004,Dependent Store,15.10.1
+task,ISA15-005,"Data-Correct Branch Operand, Control Hazard Deferred",15.10.1
+section,15.10.2,"AI Companion: Ask About Ownership and Availability, Not ""Add Forwarding""",15.10.2
+section,15.10.3,Misconception Repair,15.10.3
+section,15.11,Functional Evidence Package,15.11
+section,15.11.1,Processor Inventory,15.11.1
+section,15.11.2,Capability Delta,15.11.2
+section,15.11.3,Engineering Confidence Check,15.11.3
+section,15.12,Chapter 15 Readiness Gate,15.12
+section,15.12.1,Bridge to Chapter 16: Correct Data Can Still Belong to the Wrong Path,15.12.1
+section,15.12.2,"Acronyms, Abbreviations, and Symbols - Quick Reference",15.12.2
+chapter,16,"Control Hazards, Redirect, Kill, and Precise Commit",16
+section,16.1,"Opening Engineering Question: Correct Data, Wrong Instruction?",16.1
+section,16.1.1,BIBC Step 1: Need - Preserve Program Meaning After a Redirect,16.1.1
+section,16.1.2,BIBC Steps 2-3: Stimulus and Observation,16.1.2
+section,16.1.3,BIBC Step 4: Signature - Redirect Plus Revoked Authority,16.1.3
+section,16.2,BIBC Steps 5-7: Responsibilities Before Component Names,16.2
+section,16.2.1,Inherited Chapter 14 and Chapter 15 Contracts,16.2.1
+section,16.2.2,Architecture Levels for Control-Hazard Correctness,16.2.2
+section,16.2.3,Hardware Design Specification: HDS-CH-001-050,16.2.3
+section,16.3,Selected HDS Architecture Realization - HDS-CH-026,16.3
+section,16.3.1,Anchor C - HDS to Complete L4 IP Architecture,16.3.1
+section,16.3.2,"L4 IP Purpose, Boundary, and Non-Responsibilities",16.3.2
+section,16.3.3,L4 External Interfaces and Internal Responsibilities,16.3.3
+section,16.4,L4 State Ownership and Temporal Contract,16.4
+section,16.4.1,Redirect versus Stall: Priority Without Resurrection,16.4.1
+section,16.4.2,Anchor C Continued - L4 IP to Selected L5 RTL Architecture,16.4.2
+section,16.4.3,The Appendix F Short Memory Rule Applied to Chapter 16,16.4.3
+section,16.5,Selected RTL Responsibility Map,16.5
+section,16.5.1,Bounded RTL: Redirect Qualification and Next-PC Selection,16.5.1
+section,16.5.2,Bounded RTL: Younger-Token Kill Generator,16.5.2
+section,16.5.3,A Safer Next-State Pattern for Redirect and Stall Integration,16.5.3
+section,16.6,Precise Commit: Kill Must Reach Every Side-Effect Boundary,16.6
+section,16.6.1,Independent Architectural Oracle,16.6.1
+section,16.6.2,Independent Schedule and Authority Model,16.6.2
+section,16.6.3,From Meaning to Evidence - One Complete Golden Worked Trace,16.6.3
+section,16.7,Directed Verification Matrix,16.7
+section,16.7.1,Assertions for Redirect and Authority Invariants,16.7.1
+section,16.7.2,"Coverage: Path, Kill Depth, and Side-Effect Risk",16.7.2
+section,16.7.3,Intentional Defect Campaign,16.7.3
+section,16.8,First-Divergence Debugging,16.8
+section,16.8.1,Repair and Cumulative Regression,16.8.1
+section,16.8.2,Performance Meaning and Physical Awareness,16.8.2
+section,16.8.3,Production Relevance - Why Wrong-Path Effects Matter,16.8.3
+section,16.9,Integration Delta from Chapter 15,16.9
+section,16.9.1,Global Roadmap: Chapter 16 to Chapter 17 Processor Integration,16.9.1
+section,16.9.2,Tool and Reproducibility Record,16.9.2
+section,16.9.3,Exercise Tracks - Chapter 16 Is the Student Design Transition,16.9.3
+task,NB16-001,Accepted-Path Authority Explorer,16.9.3
+task,NB16-002,Redirect and Kill Schedule Model,16.9.3
+task,NB16-003,Redirect-versus-Stall Explorer,16.9.3
+task,HDS16-001,Reconstruct HDS-CH-026 from a Blank Page,16.9.3
+task,IP16-001,Build the L4 Redirect and Wrong-Path Authority Control IP,16.9.3
+task,RTL16-001,Redirect Qualifier,16.9.3
+task,RTL16-002,Younger-Token Kill Generator,16.9.3
+task,RTL16-003,PC and Valid Next-State Integration,16.9.3
+task,RTL16-004,Wrong-Path Side-Effect Check,16.9.3
+task,RTL16-005,Integrated Ch14-Ch16 Five-Stage Core,16.9.3
+task,ISA16-001,Taken Branch with Visible Wrong-Path Writes,16.9.3
+task,ISA16-002,Not-Taken Branch Must Not False-Kill,16.9.3
+task,ISA16-003,Wrong-Path Store Must Never Escape,16.9.3
+task,ISA16-004,JAL Owner Remains Authoritative,16.9.3
+task,ISA16-005,Data Hazard Feeding a Branch,16.9.3
+section,16.10,"AI Companion: Ask About Authority, Not ""Write a Flush Unit""",16.10
+section,16.10.1,Misconception Repair,16.10.1
+section,16.10.2,Functional Evidence Package and Repository Layout,16.10.2
+section,16.10.3,Processor Inventory and Capability Delta,16.10.3
+section,16.11,Engineering Confidence Check,16.11
+section,16.11.1,Chapter 16 Readiness Gate,16.11.1
+section,16.11.2,Bridge to Chapter 17 - From Verified Blocks to a Complete Processor Core,16.11.2
+section,16.11.3,"Acronyms, Abbreviations, and Symbols - Quick Reference",16.11.3
+chapter,17,From Verified Blocks to a Complete Processor Core,17
+section,17.1,Opening Engineering Question: We Have Verified Blocks - Do We Have a Processor?,17.1
+section,17.1.1,"BIBC Step 1: Need - One Executable Machine, Not a Folder of Modules",17.1.1
+section,17.1.2,BIBC Steps 2-3: Put Every Block on the Table Before Drawing Wires,17.1.2
+section,17.1.3,BIBC Step 4: Signature - An Ordered Architectural Commit Trace,17.1.3
+section,17.1.4,BIBC Steps 5-7: Connect Contracts Before Signals,17.1.4
+section,17.2,Four Views Before One Full Processor Schematic,17.2
+section,17.2.1,View 1 - Processor Datapath,17.2.1
+section,17.2.2,View 2 - Pipeline State and Token Movement,17.2.2
+section,17.2.3,"View 3 - Control Overlay: Decode, Hazard, Stall, Redirect, and Kill",17.2.3
+section,17.2.4,View 4 - Commit and Architectural Authority,17.2.4
+section,17.3,The Interface Connection Matrix - The Most Important Integration Artifact,17.3
+section,17.3.1,"Classify Every Connection: Data, Control, Status/Authority, State Transfer,",17.3.1
+section,17.3.2,Architecture Levels for Processor Integration,17.3.2
+section,17.3.3,From Existing HDS Families to the Chapter 17 HDS-PI Family,17.3.3
+section,17.3.4,Hardware Design Specification: HDS-PI-001-050,17.3.4
+section,17.4,Selected HDS Architecture Realization - HDS-PI-026,17.4
+section,17.4.1,Anchor C - Selected L4 IP: The Integrated EduRV-32 Processor Core,17.4.1
+section,17.4.2,L4 External Interface Contract,17.4.2
+section,17.4.3,L4 Internal Responsibility Hierarchy,17.4.3
+section,17.4.4,The Full Integrated Processor Schematic,17.4.4
+section,17.5,State-Ownership and Next-State Priority Matrix,17.5
+section,17.5.1,Reset Integration: The First Full-Core Transaction,17.5.1
+section,17.5.2,Anchor C Continued - L4 Integrated Core to L5 RTL Hierarchy,17.5.2
+section,17.5.3,Bundle Types: Make Same-Token Relationships Visible in RTL,17.5.3
+section,17.5.4,Full Top-Level RTL Architecture - edurv32_core,17.5.4
+section,17.6,Preferred Single-Owner Next-State Pattern,17.6
+section,17.6.1,Full-Core RTL Connection Review Checklist,17.6.1
+section,17.6.2,The First Complete Processor Program,17.6.2
+section,17.6.3,Integrated L6 Evidence Architecture,17.6.3
+section,17.6.4,Independent Architectural Oracle,17.6.4
+section,17.7,Independent Schedule and Integration Model,17.7
+section,17.7.1,From Meaning to Evidence - One Complete Processor Golden Trace,17.7.1
+section,17.7.2,Directed Integration Verification Matrix,17.7.2
+section,17.7.3,Assertions for Integration Invariants,17.7.3
+section,17.7.4,Coverage for Processor Integration,17.7.4
+section,17.8,Intentional Integration Defect Campaign,17.8
+section,17.8.1,First-Divergence Debugging for Integration Failures,17.8.1
+section,17.8.2,Repair and Cumulative Regression,17.8.2
+section,17.8.3,Performance and Physical Awareness Without False Closure,17.8.3
+section,17.8.4,Production Relevance - Why Integration Is Its Own Engineering Discipline,17.8.4
+section,17.9,Integration Delta from Chapter 16,17.9
+section,17.9.1,Global Roadmap - The Missing Bridge Is Now Closed,17.9.1
+section,17.9.2,Tool and Reproducibility Record,17.9.2
+section,17.9.3,"Exercise Tracks - Integration Should Feel Systematic, Not Mysterious",17.9.3
+task,ARCH17-001,Processor Responsibility Inventory,17.9.3
+task,ARCH17-002,Interface Connection Matrix,17.9.3
+task,ARCH17-003,Four Schematic Views,17.9.3
+task,ARCH17-004,Full Processor Schematic Review,17.9.3
+task,RTL17-001,Structural Top-Level Skeleton,17.9.3
+task,RTL17-002,State-Owner Priority Implementation,17.9.3
+task,RTL17-003,Same-Token Memory Transaction,17.9.3
+task,RTL17-004,Same-Token Commit Transaction,17.9.3
+task,ISA17-001,First Complete Processor Program,17.9.3
+task,DBG17-001,"Correct Blocks, Broken Processor",17.9.3
+task,EVID17-001,Build the Processor Integration Evidence Package,17.9.3
+section,17.9.4,"AI Companion: Ask About Connections and Ownership, Not ""Wire My CPU""",17.9.4
+section,17.10,Misconception Repair,17.10
+section,17.10.1,Functional Evidence Package and Repository Layout,17.10.1
+section,17.10.2,Processor Inventory and Capability Delta,17.10.2
+section,17.10.3,Engineering Confidence Check,17.10.3
+section,17.10.4,Chapter 17 Processor Integration Gate - P0,17.10.4
+section,17.11,Bridge to Chapter 18 - FPGA: A World of Models,17.11

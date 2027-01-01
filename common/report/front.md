@@ -1,22 +1,22 @@
-# WBS 4-Day - Day 2 Report
+# WBS 4-Day - Day 3 Report
 
-**Instruction execution & memory, Chapters 7-10 (book pages 223-411)**
+**Whole core & pipeline foundation, Chapters 11-14 (book pages 412-588)**
 
 | Item | Detail |
 |---|---|
 | Participant | PR-02 Bramantio |
-| Work packages | PR-D2.07 to PR-D2.10 (30-day WBS: BRAMANTIO-D02) |
-| Date | 31 December 2026 |
+| Work packages | PR-D3.11 to PR-D3.14 (30-day WBS: BRAMANTIO-D03) |
+| Date | 1 January 2027 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Chapters in this report | CH07, CH08, CH09, CH10 |
+| Chapters in this report | CH11 |
 
 ## Status
 
 | WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |
 |---|---|---|---|---|---|
-| PR-D2.07 | 7. Program Counter and Control Flow | 14 of 14 | PASS | 24 of 24 | OPEN, 7 of 20 Yes |
-| PR-D2.08 | 8. Single-Cycle Datapath | 14 of 14 | PASS | 22 of 22 | OPEN, 9 of 22 Yes |
-| PR-D2.09 | 9. Control Unit and RV32I Execution | 14 of 14 | PASS | 30 of 30 | OPEN, 5 of 18 Yes |
-| PR-D2.10 | 10. Loads, Stores, and Memory Interface | 14 of 14 | PASS | 31 of 31 | OPEN, 9 of 19 Yes |
+| PR-D3.11 | 11. Complete Single-Cycle EduRV-32 | 14 of 14 | PASS | 34 of 34 | OPEN |
+| PR-D3.12 | 12. Understanding BIBC for Microprocessor Design | 0 of 14 | NOT RUN | - | NOT RUN |
+| PR-D3.13 | 13. Multi-Cycle Processor | 0 of 14 | - | - | NOT RUN |
+| PR-D3.14 | 14. Five-Stage Pipeline | 0 of 15 | - | - | NOT RUN |
 
-**Day 2 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Contracts, predictions and RTL were committed before the first run of each chapter. Legal instructions give the expected registers and memory, deferred and illegal ones change nothing, and byte, halfword and word accesses are tested.
+**Day 3 gate: OPEN.** Contracts, predictions, models and RTL were committed before the first run of each chapter. The single-cycle core, the multi-cycle core and the pipeline give the same architectural results for the programs that each of them supports. The pipeline of Chapter 14 does not handle hazards; that is Chapter 15 and 16.

@@ -1,0 +1,12 @@
+# Day 3 Closing
+
+## WBS checklist: core work and minimum evidence
+
+| WBS | Required | Section in this report | Status |
+|---|---|---|---|
+| PR-D3.11 | Core RTL | 11.3.3, 11.8.3 | PASS |
+| PR-D3.11 | Architectural trace | 11.6, 11.8.3 | PASS |
+| PR-D3.11 | Cumulative regression | End of Day 3 | NOT RUN |
+| PR-D3.12 | Documentation baseline, requirement-to-waveform matrix | Chapter 12 | NOT RUN |
+| PR-D3.13 | Multi-cycle RTL, state and commit trace, two-oracle comparison | Chapter 13 | NOT RUN |
+| PR-D3.14 | Pipeline RTL, stage diagram, schedule and commit oracle | Chapter 14 | NOT RUN |

@@ -1,0 +1,27 @@
+0:	00481863          	bne	x16,x4,10 <_start+0x10>
+4:	031d8583          	lb	x11,49(x27)
+8:	074da223          	sw	x20,100(x27)
+c:	f83e0083          	lb	x1,-125(x28)
+10:	400c5633          	sra	x12,x24,x0
+14:	edfde437          	lui	x8,0xedfde
+18:	6cf86893          	ori	x17,x16,1743
+1c:	012bfc63          	bgeu	x23,x18,34 <_start+0x34>
+20:	00400e93          	addi	x29,x0,4
+24:	0154b4b3          	sltu	x9,x9,x21
+28:	fffe8e93          	addi	x29,x29,-1
+2c:	fe0e9ce3          	bne	x29,x0,24 <_start+0x24>
+30:	013a7663          	bgeu	x20,x19,3c <_start+0x3c>
+34:	03348263          	beq	x9,x19,58 <_start+0x58>
+38:	002cacb3          	slt	x25,x25,x2
+3c:	05ada623          	sw	x26,76(x27)
+40:	00300e93          	addi	x29,x0,3
+44:	008453b3          	srl	x7,x8,x8
+48:	012d1133          	sll	x2,x26,x18
+4c:	0f0e2803          	lw	x16,240(x28)
+50:	fffe8e93          	addi	x29,x29,-1
+54:	fe0e98e3          	bne	x29,x0,44 <_start+0x44>
+58:	064f02e7          	jalr	x5,100(x30)
+5c:	040da583          	lw	x11,64(x27)
+60:	004bc463          	blt	x23,x4,68 <_start+0x68>
+64:	084e0903          	lb	x18,132(x28)
+68:	00000073          	ecall

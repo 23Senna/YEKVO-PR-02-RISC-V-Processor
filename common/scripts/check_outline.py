@@ -17,7 +17,7 @@ for c in sys.argv[1:]:
                 elif (len(m[1]) == 2) != (cur.count(".") == 1): e = "heading level"
                 elif order[cur] <= last: e = "order"
                 last = order.get(cur, last)
-            elif m := re.match(r"#### ((?:NB|RTL|ISA)\d+-\d+): (.*)", l):
+            elif m := re.match(r"#### ((?:NB|RTL|ISA|DOC|SYS|HDS|IP|ARCH|DBG|EVID|MODEL|FAIL|FPGA)\d+-\d+): (.*)", l):
                 r = T.get(m[1]); ntask += 1; seen.append(m[1])
                 if not r or r["title"] != m[2] or r["section"] != cur: e = f"book says: {r}"
             elif l.startswith("#") and not l.startswith("#### "): e = "heading format"

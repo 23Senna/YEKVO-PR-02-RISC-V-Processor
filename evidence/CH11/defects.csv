@@ -1,0 +1,35 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL11-001,Load or store stays deferred,PASS,FAIL,PASS,"MISMATCH t=126000 inputs=010110000 {supported,deferred,illegal,access,target} expected=10 actual=8",DETECTED
+RTL11-001,Internal fault not reported,PASS,FAIL,PASS,"MISMATCH t=16000 inputs=100000001 {supported,deferred,illegal,access,target} expected=4 actual=10",DETECTED
+RTL11-001,Misaligned access counted as supported,PASS,FAIL,PASS,"MISMATCH t=166000 inputs=010110100 {supported,deferred,illegal,access,target} expected=2 actual=12",DETECTED
+RTL11-002,Register write without the accept gate,PASS,FAIL,PASS,MISMATCH t=16000 inputs=0000001 register write expected=0 actual=1,DETECTED
+RTL11-002,Target misalignment not checked,PASS,FAIL,PASS,MISMATCH t=686000 inputs=1000100 accept expected=0 actual=1,DETECTED
+RTL11-002,Load value not selected,PASS,FAIL,PASS,MISMATCH t=16000 inputs=0000001 value for rd expected=f67c4cf7 actual=c8ac39ea,DETECTED
+RTL11-002,Register write without the accept gate (assertion run),PASS,FAIL,PASS,[10000] %Error: compose_sva.sv:12: Assertion failed in tb_commit_compose.dut.u_sva.a_write: 'assert' failed.,DETECTED
+RTL11-003,Fetch ignores PC bit 12,PASS,FAIL,PASS,MISMATCH t=96000 program=utility cycle=0 pc=00000000 instruction=0000106f field=next_pc expected=1000 actual=0,DETECTED
+RTL11-004,Next PC is always PC + 4,PASS,FAIL,PASS,MISMATCH t=226000 program=C cycle=2 pc=00000008 instruction=fe009ee3 field=next_pc expected=4 actual=c,DETECTED
+RTL11-004,Trace reports the PC after the update,PASS,FAIL,PASS,MISMATCH t=26000 program=A cycle=0 pc=00000000 instruction=00500093 field=pc expected=0 actual=4,DETECTED
+RTL11-004 Boundary,x0 reported as written,PASS,FAIL,PASS,MISMATCH t=26000 program=boundary cycle=0 pc=00000000 instruction=00508013 field=rd_we expected=0 actual=1,DETECTED
+RTL11-004 Boundary,Commit while reset is active,PASS,FAIL,PASS,MISMATCH t=386000 program=reset cycle=0 pc=00000000 instruction=00108093 field=rd_data expected=b actual=d,DETECTED
+RTL11-004 Stops,Deferred instruction advances the PC,PASS,FAIL,PASS,MISMATCH t=36000 program=ecall cycle=1 pc=00000004 instruction=00000073 field=next_pc expected=4 actual=8,DETECTED
+RTL11-004 Stops,Register write without the accept gate,PASS,FAIL,PASS,MISMATCH t=396000 program=misaligned_load cycle=1 pc=00000004 instruction=0000a183 field=rd_we expected=0 actual=1,DETECTED
+RTL11-004 Seeds,Load value not selected,PASS,FAIL,PASS,MISMATCH t=376000 program=seed_2 cycle=3 pc=0000000c instruction=08ae5503 field=rd_data expected=0 actual=38a,DETECTED
+RTL11-004 Random,Strobes without a write,PASS,FAIL,PASS,MISMATCH t=26000 program=seed_20270101 cycle=0 pc=00000000 instruction=0047b633 field=mem_wstrb expected=0 actual=1,DETECTED
+RTL11-004 Random,Operand B not changed for a load or store,PASS,FAIL,PASS,MISMATCH t=56000 program=seed_20270101 cycle=3 pc=0000000c instruction=019d8403 field=mem_addr expected=118 actual=29fcd2ec,DETECTED
+RTL11-005,Next PC is always PC + 4,PASS,FAIL,PASS,MISMATCH t=226000 program=C cycle=2 pc=00000008 instruction=fe009ee3 field=next_pc expected=4 actual=c,DETECTED
+RTL11-005,Register write without the accept gate,PASS,FAIL,PASS,MISMATCH t=506000 program=misaligned_load cycle=1 pc=00000004 instruction=0000a183 field=rd_we expected=0 actual=1,DETECTED
+RTL11-005,Store write without any gate,PASS,FAIL,PASS,MISMATCH t=576000 program=misaligned_store cycle=2 pc=00000008 instruction=0030a0a3 field=mem_write expected=0 actual=1,DETECTED
+RTL11-005,Load uses write-back code 3,PASS,FAIL,PASS,MISMATCH t=136000 program=B cycle=4 pc=00000010 instruction=00008183 field=status expected=10 actual=4,DETECTED
+RTL11-005,Operand B not changed for a load or store,PASS,FAIL,PASS,MISMATCH t=126000 program=B cycle=3 pc=0000000c instruction=0020a023 field=mem_addr expected=40 actual=11223384,DETECTED
+RTL11-005,Load to x0 cancels the read,PASS,FAIL,PASS,MISMATCH t=176000 program=B cycle=8 pc=00000020 instruction=0000a003 field=mem_read expected=1 actual=0,DETECTED
+RTL11-005,Store writes a register,PASS,FAIL,PASS,MISMATCH t=566000 program=misaligned_store cycle=1 pc=00000004 instruction=0030a223 field=rd_we expected=0 actual=1,DETECTED
+RTL11-005,Misaligned target ignored,PASS,FAIL,PASS,MISMATCH t=636000 program=misaligned_jal cycle=1 pc=00000004 instruction=006001ef field=status expected=1 actual=10,DETECTED
+RTL11-005,Misaligned store is accepted,PASS,FAIL,PASS,MISMATCH t=576000 program=misaligned_store cycle=2 pc=00000008 instruction=0030a0a3 field=status expected=2 actual=10,DETECTED
+RTL11-005,Deferred instruction advances the PC,PASS,FAIL,PASS,MISMATCH t=326000 program=ecall cycle=1 pc=00000004 instruction=00000073 field=next_pc expected=4 actual=8,DETECTED
+RTL11-005,Unknown opcode executes as ADD,PASS,FAIL,PASS,MISMATCH t=446000 program=illegal_opcode cycle=1 pc=00000004 instruction=002081ff field=status expected=4 actual=10,DETECTED
+RTL11-005,Trace reports the PC after the update,PASS,FAIL,PASS,MISMATCH t=26000 program=A cycle=0 pc=00000000 instruction=00500093 field=pc expected=0 actual=4,DETECTED
+RTL11-005,Commit while reset is active,PASS,FAIL,PASS,MISMATCH t=686000 program=reset cycle=0 pc=00000000 instruction=00108093 field=rd_data expected=b actual=d,DETECTED
+RTL11-005,Register write without the accept gate (assertion run),PASS,FAIL,PASS,[1000] %Error: compose_sva.sv:12: Assertion failed in tb_campaign.t.dut.u_commit.u_sva.a_write: 'assert' failed.,DETECTED
+RTL11-005,Store write without any gate (assertion run),PASS,FAIL,PASS,[575000] %Error: core_sva.sv:7: Assertion failed in tb_campaign.t.dut.u_sva.a_no_bad_memory: 'assert' failed.,DETECTED
+RTL11-005,Load to x0 cancels the read (assertion run),PASS,FAIL,PASS,[175000] %Error: core_sva.sv:12: Assertion failed in tb_campaign.t.dut.u_sva.a_load_reads: 'assert' failed.,DETECTED
+RTL11-005,Commit while reset is active (assertion run),PASS,FAIL,PASS,[5000] %Error: core_sva.sv:16: Assertion failed in tb_campaign.t.dut.u_sva.a_reset: 'assert' failed.,DETECTED

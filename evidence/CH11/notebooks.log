@@ -1,0 +1,110 @@
+=== ISA11 | PASS
+ISA11-001 manual decode
+  002081B3 0000000 00010 00001 000 00011 0110011 -> funct7 0, rs2 2, rs1 1, funct3 0, rd 3, opcode 33: add x3,x1,x2
+  00500093 0000000 00101 00000 000 00001 0010011 -> immediate 5, rs1 0, funct3 0, rd 1, opcode 13: addi x1,x0,5
+ISA11-002 bytes before 00 00 00 00, after 44 33 22 11 | last row: read 1 register commit 0
+ISA11-003 PC history 00 04 08 04 08 04 08 0C 14 | x5 = 0x10 | 10 visited: False
+ISA11-004 ecall              00000073 ecall              deferred           address or target 00000000  state unchanged: True
+ISA11-004 ebreak             00100073 ebreak             deferred           address or target 00000000  state unchanged: True
+ISA11-004 fence              0FF0000F fence              deferred           address or target 00000000  state unchanged: True
+ISA11-004 illegal_funct7     022081B3 .word 0x022081b3   illegal            address or target 00000000  state unchanged: True
+ISA11-004 illegal_opcode     002081FF .word 0x002081ff   illegal            address or target 00000000  state unchanged: True
+ISA11-004 illegal_store      0030B023 .word 0x0030b023   illegal            address or target 00000000  state unchanged: True
+ISA11-005 misaligned_load    0000A183 lw x3,0(x1)        access_misaligned  address or target 00000042  state unchanged: True
+ISA11-005 misaligned_store   0030A0A3 sw x3,1(x1)        access_misaligned  address or target 00000041  state unchanged: True
+ISA11-005 misaligned_half    00309023 sh x3,0(x1)        access_misaligned  address or target 00000041  state unchanged: True
+ISA11-005 misaligned_jal     006001EF jal x3,.+6         target_misaligned  address or target 0000000A  state unchanged: True
+ISA11-005 misaligned_jalr    002081E7 jalr x3,2(x1)      target_misaligned  address or target 00000042  state unchanged: True
+ISA11-005 misaligned_branch  00000363 beq x0,x0,.+6      target_misaligned  address or target 0000000A  state unchanged: True
+
+=== NB11-001 | PASS
+add x3,x1,x2      OP                supported          next PC 00000104  x3 = 00000047  -                             PASS
+addi x3,x2,-8     OP-IMM            supported          next PC 00000104  x3 = FFFFFFFF  -                             PASS
+lui x3,0x12345    LUI               supported          next PC 00000104  x3 = 12345000  -                             PASS
+auipc x3,0x1      AUIPC             supported          next PC 00000104  x3 = 00001100  -                             PASS
+beq x1,x1,.+16    BRANCH taken      supported          next PC 00000110  -              -                             PASS
+bltu x4,x2,.+16   BRANCH not taken  supported          next PC 00000104  -              -                             PASS
+jal x5,.-32       JAL               supported          next PC 000000E0  x5 = 00000104  -                             PASS
+jalr x5,5(x1)     JALR              supported          next PC 00000044  x5 = 00000104  -                             PASS
+lb x3,2(x1)       LOAD              supported          next PC 00000104  x3 = FFFFFFFF  read 00000040                 PASS
+lw x0,0(x1)       LOAD to x0        supported          next PC 00000104  -              read 00000040                 PASS
+sh x2,2(x1)       STORE             supported          next PC 00000104  -              write 00000040 1100 00070000  PASS
+ecall             deferred          deferred           next PC 00000100  -              -                             PASS
+.word 0xFFFFFFFF  illegal           illegal            next PC 00000100  -              -                             PASS
+lw x3,1(x1)       misaligned data   access_misaligned  next PC 00000100  -              -                             PASS
+jal x3,.+6        misaligned target target_misaligned  next PC 00000100  -              -                             PASS
+15 cases; x0 = 0 in every row; the four unhandled cases change nothing
+
+=== NB11-002 | PASS
+clean trace: PASS: traces are equal
+one defect: FIRST DIVERGENCE
+  row         : 4
+  program     : C
+  cycle       : 4
+  pc          : 00000008
+  instruction : fe009ee3
+  field       : next_pc
+  expected    : 00000004
+  actual      : 0000000c
+
+two defects: row 4 field next_pc (the later defect in row 7 is not reported)
+first defect repaired: row 7 field rd_data
+both repaired: PASS: traces are equal
+short trace: row count
+
+=== NB11-003 | PASS
+Program A
+   0 00000000 00500093 addi x1,x0,5         x1 = 00000005                        next 00000004
+   1 00000004 00700113 addi x2,x0,7         x2 = 00000007                        next 00000008
+   2 00000008 002081B3 add x3,x1,x2         x3 = 0000000C                        next 0000000C
+   3 0000000C 40118233 sub x4,x3,x1         x4 = 00000007                        next 00000010
+   4 00000010 002242B3 xor x5,x4,x2         x5 = 00000000                        next 00000014
+Program B
+   0 00000000 04000093 addi x1,x0,64        x1 = 00000040                        next 00000004
+   1 00000004 11223137 lui x2,0x11223       x2 = 11223000                        next 00000008
+   2 00000008 34410113 addi x2,x2,836       x2 = 11223344                        next 0000000C
+   3 0000000C 0020A023 sw x2,0(x1)          write 00000040 1111 11223344         next 00000010
+   4 00000010 00008183 lb x3,0(x1)          x3 = 00000044 read 00000040          next 00000014
+   5 00000014 0030C203 lbu x4,3(x1)         x4 = 00000011 read 00000040          next 00000018
+   6 00000018 00209283 lh x5,2(x1)          x5 = 00001122 read 00000040          next 0000001C
+   7 0000001C 0000A303 lw x6,0(x1)          x6 = 11223344 read 00000040          next 00000020
+   8 00000020 0000A003 lw x0,0(x1)          read 00000040                        next 00000024
+  bytes 40 to 43: 44 33 22 11
+Program C
+   0 00000000 00300093 addi x1,x0,3         x1 = 00000003                        next 00000004
+   1 00000004 FFF08093 addi x1,x1,-1        x1 = 00000002                        next 00000008
+   2 00000008 FE009EE3 bne x1,x0,.-4                                             next 00000004
+   3 00000004 FFF08093 addi x1,x1,-1        x1 = 00000001                        next 00000008
+   4 00000008 FE009EE3 bne x1,x0,.-4                                             next 00000004
+   5 00000004 FFF08093 addi x1,x1,-1        x1 = 00000000                        next 00000008
+   6 00000008 FE009EE3 bne x1,x0,.-4                                             next 0000000C
+   7 0000000C 008002EF jal x5,.+8           x5 = 00000010                        next 00000014
+   8 00000014 00700393 addi x7,x0,7         x7 = 00000007                        next 00000018
+Program utility
+   0 00000000 0000106F jal x0,.+4096                                             next 00001000
+   1 00001000 00052283 lw x5,0(x10)         x5 = 000000E6 read 00002000          next 00001004
+   2 00001004 00128293 addi x5,x5,1         x5 = 000000E7                        next 00001008
+   3 00001008 0055A023 sw x5,0(x11)         write 00002004 1111 000000E7         next 0000100C
+  memory 2004 = 231
+all final states and intermediate values match the predictions
+
+=== NB11-004 | PASS
+seed 1: 19 instructions, 30 trace rows, ends at the final ECALL: True
+seed 2: 14 instructions, 12 trace rows, ends at the final ECALL: True
+seed 3: 26 instructions, 36 trace rows, ends at the final ECALL: True
+seed 4: 28 instructions, 30 trace rows, ends at the final ECALL: True
+seed 5: 27 instructions, 39 trace rows, ends at the final ECALL: True
+405 programs, length 11 to 48, trace rows 5 to 77, unexpected stops: 0
+instructions per class: {'AUIPC': 290, 'BRANCH': 1747, 'JAL': 422, 'JALR': 469, 'LOAD': 1356, 'LUI': 307, 'OP': 2573, 'OP-IMM': 3081, 'STORE': 901}
+
+seed 1, first ten lines:
+sh x12,2(x28)
+jalr x16,13(x30)
+sll x26,x25,x26
+sb x28,-212(x27)
+xori x24,x1,1796
+addi x29,x0,4
+sh x10,74(x27)
+addi x18,x14,1265
+ori x9,x0,1095
+addi x29,x29,-1

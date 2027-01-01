@@ -1,0 +1,28 @@
+exercise,check,result,detail
+RTL11-001,"simulation, icarus",PASS,checks=49
+RTL11-001,"simulation, verilator",PASS,checks=49
+RTL11-001,"lint, verilator -Wall",PASS,0 warnings
+RTL11-001,"synthesis, yosys",PASS,"0 latches, 14 cells"
+RTL11-002,"simulation, icarus",PASS,checks=3073
+RTL11-002,"simulation, verilator",PASS,checks=3073
+RTL11-002,"lint, verilator -Wall",PASS,0 warnings
+RTL11-002,"synthesis, yosys",PASS,"0 latches, 38 cells"
+RTL11-003,"simulation, icarus",PASS,checks=8600
+RTL11-003,"simulation, verilator",PASS,checks=8600
+RTL11-003,"lint, verilator -Wall",PASS,0 warnings
+RTL11-003,"synthesis, yosys",PASS,"0 latches, 6284 cells"
+RTL11-004,"simulation, icarus",PASS,checks=1807
+RTL11-004,"simulation, verilator",PASS,checks=1807
+RTL11-004 Boundary,"simulation, icarus",PASS,checks=2135
+RTL11-004 Boundary,"simulation, verilator",PASS,checks=2135
+RTL11-004 Stops,"simulation, icarus",PASS,checks=5290
+RTL11-004 Stops,"simulation, verilator",PASS,checks=5290
+RTL11-004 Seeds,"simulation, icarus",PASS,checks=7901
+RTL11-004 Seeds,"simulation, verilator",PASS,checks=7901
+RTL11-004 Random,"simulation, icarus",PASS,checks=668091
+RTL11-004 Random,"simulation, verilator",PASS,checks=668091
+RTL11-005,"simulation, icarus",PASS,checks=4821
+RTL11-005,"simulation, verilator",PASS,checks=4821
+RTL11-003,"frozen sources, sha256",PASS,"33 files of Chapters 4 to 10 compared with revision 3e809d7, 17 used by the core, 0 changed"
+RTL11-004,"trace comparison, python",PASS,"7 suites, 12876 rows, 0 with a divergence, 0 coverage holes"
+RTL11-005,"double guards, icarus",PASS,2 single changes are hidden by the other guard; both guards together are tested as a defect

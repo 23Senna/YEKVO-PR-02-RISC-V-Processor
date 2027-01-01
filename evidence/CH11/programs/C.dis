@@ -1,0 +1,6 @@
+0:	00300093          	addi	x1,x0,3
+4:	fff08093          	addi	x1,x1,-1
+8:	fe009ee3          	bne	x1,x0,4 <loop>
+c:	008002ef          	jal	x5,14 <done>
+10:	06300313          	addi	x6,x0,99
+14:	00700393          	addi	x7,x0,7

@@ -1,22 +1,22 @@
-# WBS 4-Day - Day 2 Report
+# WBS 4-Day - Day 3 Report
 
-**Instruction execution & memory, Chapters 7-10 (book pages 223-411)**
+**Whole core & pipeline foundation, Chapters 11-14 (book pages 412-588)**
 
 | Hal | Rincian |
 |---|---|
 | Peserta | PR-02 Bramantio |
-| Paket kerja | PR-D2.07 sampai PR-D2.10 (WBS 30 hari: BRAMANTIO-D02) |
-| Tanggal | 31 Desember 2026 |
+| Paket kerja | PR-D3.11 sampai PR-D3.14 (WBS 30 hari: BRAMANTIO-D03) |
+| Tanggal | 1 Januari 2027 |
 | Tool | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Bab dalam laporan ini | CH07, CH08, CH09, CH10 |
+| Bab dalam laporan ini | CH11 |
 
 ## Status
 
 | WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |
 |---|---|---|---|---|---|
-| PR-D2.07 | 7. Program Counter and Control Flow | 14 of 14 | PASS | 24 of 24 | OPEN, 7 of 20 Yes |
-| PR-D2.08 | 8. Single-Cycle Datapath | 14 of 14 | PASS | 22 of 22 | OPEN, 9 of 22 Yes |
-| PR-D2.09 | 9. Control Unit and RV32I Execution | 14 of 14 | PASS | 30 of 30 | OPEN, 5 of 18 Yes |
-| PR-D2.10 | 10. Loads, Stores, and Memory Interface | 14 of 14 | PASS | 31 of 31 | OPEN, 9 of 19 Yes |
+| PR-D3.11 | 11. Complete Single-Cycle EduRV-32 | 14 of 14 | PASS | 34 of 34 | OPEN |
+| PR-D3.12 | 12. Understanding BIBC for Microprocessor Design | 0 of 14 | NOT RUN | - | NOT RUN |
+| PR-D3.13 | 13. Multi-Cycle Processor | 0 of 14 | - | - | NOT RUN |
+| PR-D3.14 | 14. Five-Stage Pipeline | 0 of 15 | - | - | NOT RUN |
 
-**Day 2 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Kontrak, prediksi, dan RTL di-commit sebelum pengujian pertama setiap bab. Instruksi yang sah menghasilkan register dan memori yang diharapkan, instruksi deferred dan ilegal tidak mengubah apa pun, dan akses byte, halfword, serta word sudah diuji.
+**Day 3 gate: OPEN.** Kontrak, prediksi, model, dan RTL di-commit sebelum pengujian pertama setiap bab. Core single-cycle, core multi-cycle, dan pipeline memberikan hasil arsitektural yang sama untuk program yang didukung masing-masing. Pipeline Bab 14 tidak menangani hazard; itu adalah Bab 15 dan 16.

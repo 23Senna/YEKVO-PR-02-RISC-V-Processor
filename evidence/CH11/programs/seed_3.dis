@@ -1,0 +1,26 @@
+0:	01ab76b3          	and	x13,x22,x26
+4:	abd89a37          	lui	x20,0xabd89
+8:	91b10997          	auipc	x19,0x91b10
+c:	0316f063          	bgeu	x13,x17,2c <_start+0x2c>
+10:	019f0ae7          	jalr	x21,25(x30)
+14:	009d0263          	beq	x26,x9,18 <_start+0x18>
+18:	00300e93          	addi	x29,x0,3
+1c:	f16d9c83          	lh	x25,-234(x27)
+20:	9277e493          	ori	x9,x15,-1753
+24:	fffe8e93          	addi	x29,x29,-1
+28:	fe0e9ae3          	bne	x29,x0,1c <_start+0x1c>
+2c:	00200e93          	addi	x29,x0,2
+30:	01091713          	slli	x14,x18,0x10
+34:	fffe8e93          	addi	x29,x29,-1
+38:	fe0e9ce3          	bne	x29,x0,30 <_start+0x30>
+3c:	fb7d8023          	sb	x23,-96(x27)
+40:	0ae34693          	xori	x13,x6,174
+44:	0dfe4483          	lbu	x9,223(x28)
+48:	001a5a33          	srl	x20,x20,x1
+4c:	016ec5b3          	xor	x11,x29,x22
+50:	02dd8b03          	lb	x22,45(x27)
+54:	00ba49b3          	xor	x19,x20,x11
+58:	b5bc6d13          	ori	x26,x24,-1189
+5c:	01346c33          	or	x24,x8,x19
+60:	406d8b33          	sub	x22,x27,x6
+64:	00000073          	ecall

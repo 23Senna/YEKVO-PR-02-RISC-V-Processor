@@ -1,0 +1,9 @@
+addi x1,x0,0x40
+lui x2,0x11223
+addi x2,x2,0x344
+sw x2,0(x1)
+lb x3,0(x1)
+lbu x4,3(x1)
+lh x5,2(x1)
+lw x6,0(x1)
+lw x0,0(x1)

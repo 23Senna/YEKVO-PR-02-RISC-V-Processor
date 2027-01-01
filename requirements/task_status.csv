@@ -151,22 +151,22 @@ day,chapter,item,type,status,evidence
 2,CH10,ISA10-005,exercise,PASS,CH10/ and evidence/CH10/
 2,CH10,HDS-Driven Memory Execution,mini-project,PASS,CH10/ and evidence/CH10/
 2,CH10,Confidence check,confidence,"OPEN, 9 of 19 Yes",CH10/confidence_check.md
-3,CH11,NB11-001,exercise,NOT RUN,
-3,CH11,NB11-002,exercise,NOT RUN,
-3,CH11,NB11-003,exercise,NOT RUN,
-3,CH11,NB11-004,exercise,NOT RUN,
-3,CH11,RTL11-001,exercise,NOT RUN,
-3,CH11,RTL11-002,exercise,NOT RUN,
-3,CH11,RTL11-003,exercise,NOT RUN,
-3,CH11,RTL11-004,exercise,NOT RUN,
-3,CH11,RTL11-005,exercise,NOT RUN,
-3,CH11,ISA11-001,exercise,NOT RUN,
-3,CH11,ISA11-002,exercise,NOT RUN,
-3,CH11,ISA11-003,exercise,NOT RUN,
-3,CH11,ISA11-004,exercise,NOT RUN,
-3,CH11,ISA11-005,exercise,NOT RUN,
-3,CH11,First Whole-Core Evidence Package,mini-project,NOT RUN,
-3,CH11,Confidence check,confidence,NOT RUN,
+3,CH11,NB11-001,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,NB11-002,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,NB11-003,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,NB11-004,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,RTL11-001,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,RTL11-002,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,RTL11-003,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,RTL11-004,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,RTL11-005,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,ISA11-001,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,ISA11-002,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,ISA11-003,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,ISA11-004,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,ISA11-005,exercise,PASS,CH11/ and evidence/CH11/
+3,CH11,First Whole-Core Evidence Package,mini-project,PASS,CH11/ and evidence/CH11/
+3,CH11,Confidence check,confidence,OPEN,CH11/confidence_check.md
 3,CH12,NB12-001,exercise,NOT RUN,
 3,CH12,NB12-002,exercise,NOT RUN,
 3,CH12,NB12-003,exercise,NOT RUN,
