@@ -1,0 +1,466 @@
+{
+ "id": "BRAMANTIO-D02",
+ "participant": "PR-02 Bramantio",
+ "date": "2026-12-31",
+ "status": "OPEN",
+ "status_reason": "All recorded tests pass. The WBS allows PASS only after a reviewer has repeated them.",
+ "source_commits": [
+  "9c6e2cc"
+ ],
+ "environment": {
+  "container": "hpretl/iic-osic-tools:2026.12",
+  "tool_versions": "evidence/CH00/tool_versions.txt"
+ },
+ "replay": "docker run --rm -v \"<PR-02>:/src:ro\" hpretl/iic-osic-tools:2026.12 --skip bash /src/common/scripts/clean_repro.sh CH07 CH08 CH09 CH10",
+ "chapters": [
+  {
+   "id": "PR-D2.07",
+   "chapter": "CH07",
+   "command": "python3 common/scripts/run.py CH07",
+   "prediction": "CH07/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 24,
+    "defects": 24,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 24/24"
+   },
+   "tasks": [
+    {
+     "item": "NB7-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB7-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB7-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB7-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL7-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL7-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL7-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL7-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL7-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA7-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA7-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA7-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA7-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA7-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Verified Control-Flow Explorer",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 7 of 20 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH07/branch_table.csv": "412d2600bf9a4090f9405e42a0c38ecaaa87e22f253bb6e3428a7a87665231bf",
+    "evidence/CH07/control_flow_coverage.csv": "1dc0bc4b830ade15996118ddcc75a79a94fbe1acf899cf48a5da54e6b21d8107",
+    "evidence/CH07/defects.csv": "62969758fbc968e54948aac5b1bc1f97c020c24b75da6c4b16f509f5bd6b0972",
+    "evidence/CH07/nb7_001_transitions.csv": "645be3267cbd5263635c0185d6685b5511291b7fbb11c96c92c5cb6cd0af3c8b",
+    "evidence/CH07/notebooks.log": "640bd7a006dd623443547f4362964023d8bfd815ab7fc08f917930945c9005cd",
+    "evidence/CH07/program_order_trace.csv": "4a7115259a604e635e511365777b294b16683a4d01c8981b705050f0152e7272",
+    "evidence/CH07/regression.log": "555dc0ffae5edb1f8e61bc6ce4d8a900c3355520d6a4423db17d8573f52986e3",
+    "evidence/CH07/results.csv": "df74bf450b41aa32f498f516946d3f5c9b3d7f5a2cb19e12a8ae5d723c065c73",
+    "evidence/CH07/source_hashes.txt": "258c1f33ac9ccc60fbc942a9301e5a96d797517fe0a1036c6a29f31129109600",
+    "CH07/predictions.md": "53f5c0948f4487ac6e7d81c5a9a3ec1d37a783fc881a3e54ff10217157e385f2"
+   }
+  },
+  {
+   "id": "PR-D2.08",
+   "chapter": "CH08",
+   "command": "python3 common/scripts/run.py CH08",
+   "prediction": "CH08/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 22,
+    "defects": 22,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 22/22"
+   },
+   "tasks": [
+    {
+     "item": "NB8-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB8-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB8-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB8-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL8-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL8-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL8-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL8-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL8-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA8-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA8-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA8-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA8-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA8-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Controlled One-Cycle Execution Slice",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 9 of 22 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH08/controlled_slice_trace.csv": "220e4035f4a48cafabfc3f69de4ee9dc241ffc26c244b25ebb42b155c2c4ed29",
+    "evidence/CH08/defects.csv": "9b438ca5534045df02e6304ff2ddc2ef91060f7cbf64626b86a6f415c168b611",
+    "evidence/CH08/nb8_001_route_table.csv": "97d532f639dbe8a343e0d9be2ef4c5f03c62a3e6a237a8132fd821aa38374089",
+    "evidence/CH08/nb8_003_alias.csv": "395859c508b85fc86b3a5f9daf81c96f4a04631df137abc61bd42ea2b9a1ea2b",
+    "evidence/CH08/nb8_004_delay_budget.csv": "594031c9f1d416c45fcd40c0524cafcb8e1ce28cb2efa79c9139c1a25ffd6025",
+    "evidence/CH08/notebooks.log": "b48f77cfea719f82d22c846ce86620c1ef551c8a18a32eb73f84e02d9e02e2a8",
+    "evidence/CH08/regression.log": "49c22af23c4c12986d150f2444ca2f0e6b5318bce3e840ce2bc67b7ec569a82c",
+    "evidence/CH08/results.csv": "c08aeaf297b16ad0b7b456faf825578233e94ae68d71c6eac717398417aa0f54",
+    "evidence/CH08/route_coverage.csv": "96a22ca619cf461c4f55d6a3de1ff6f39823f86350c9e0cbf71b91da2609561b",
+    "evidence/CH08/route_trace.csv": "a1906de6589a86e79f5636ba65a89b132843c6d95c356155c1edefe82522e749",
+    "evidence/CH08/source_hashes.txt": "84dca839ed1a81dbc4a7009175f3176d5a3895854d78927ea5c4f9d2b84c3c19",
+    "CH08/predictions.md": "66a936dc774b78fa0e46195efa768522653e6ec9e2dfd88cd99537b46c1d10bd"
+   }
+  },
+  {
+   "id": "PR-D2.09",
+   "chapter": "CH09",
+   "command": "python3 common/scripts/run.py CH09",
+   "prediction": "CH09/predictions.md",
+   "actual": {
+    "checks_passed": 24,
+    "checks": 24,
+    "defects_detected_and_repaired": 30,
+    "defects": 30,
+    "clean_copy": "clean 24/24 PASS | defects detected and repaired 30/30"
+   },
+   "tasks": [
+    {
+     "item": "NB9-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB9-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB9-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB9-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL9-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL9-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL9-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL9-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL9-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA9-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA9-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA9-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA9-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA9-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Instruction-Driven Non-Memory Core Slice",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 5 of 18 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH09/branch_jump_trace.csv": "e440ca91b45ababf654491c3344338116f07a12bedda1c8596ce0aea18f16731",
+    "evidence/CH09/control_coverage.csv": "3b880a7a59c7e03bcc23ffa99197d5d3291dca38ba1a346119e84abc6a68f4a2",
+    "evidence/CH09/defects.csv": "bfe141304dc8b52d6d16ebc26b6519bf7dc67ee9461f93ea80bc71b10b97b28b",
+    "evidence/CH09/instruction_to_state_trace.csv": "a0e3fc3e199095d17deb41aa73e1e3e80875e45fb31c9bce273c2bba9aa45932",
+    "evidence/CH09/nb9_001_control_table.csv": "72c713298d985d7babb1f0c7983432e7f03de23204148c0fb9336f73a260f32f",
+    "evidence/CH09/nb9_003_mutations.csv": "f7783f2fd4ec9e05d6dc1e20d39c470ea62bfeddd90d4d4d38e967909f9f2cc5",
+    "evidence/CH09/nb9_004_trace.csv": "460e1354c8f94dfc559cd65ac665d546c80f441b216cc27983c4a55c1a023b92",
+    "evidence/CH09/notebooks.log": "51a6f88ee44662bf13d4d0292de180dd6181cfb20382cf04afee9fa41a4b4972",
+    "evidence/CH09/regression.log": "3e9d59fbf838680f4cd1bbd22dc7cc66d8ba5bebaa27fa104061c0cfea34afdd",
+    "evidence/CH09/results.csv": "6672cfe2d6917f9343376e7f63d8843c52112d41b69269e61e52cc94789f2a7e",
+    "evidence/CH09/route_control_trace.csv": "e036666a643f30c44d479bdee16a415fdcbf13fbe0714727c3dafb959dff9c35",
+    "evidence/CH09/source_hashes.txt": "d230ac77d6ecd3843196dad9926b1b43661c993694eb1af5b537632e5bf0e35d",
+    "CH09/predictions.md": "80202a804d92d03b61d5bf7ab343202763f088376fcb09c4018f345c11f2c244"
+   }
+  },
+  {
+   "id": "PR-D2.10",
+   "chapter": "CH10",
+   "command": "python3 common/scripts/run.py CH10",
+   "prediction": "CH10/predictions.md",
+   "actual": {
+    "checks_passed": 32,
+    "checks": 32,
+    "defects_detected_and_repaired": 31,
+    "defects": 31,
+    "clean_copy": "clean 32/32 PASS | defects detected and repaired 31/31"
+   },
+   "tasks": [
+    {
+     "item": "NB10-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB10-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB10-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB10-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL10-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL10-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL10-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL10-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL10-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA10-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA10-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA10-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA10-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA10-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "HDS-Driven Memory Execution",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 9 of 19 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH10/defects.csv": "9cd4f537045232fe457b5288b45f9e16aaa1113ac684219ff28584f4da02233c",
+    "evidence/CH10/load_store_trace.csv": "bc181762ea9776a2a1e31497c737d17539d1a84e123db5b1f5c93b178261bd83",
+    "evidence/CH10/memory_coverage.csv": "6f218b057edbec8bbd83df15b699877d569d23235ab07496fffb529bf6e26393",
+    "evidence/CH10/memory_program_trace.csv": "78b9ca6b7253a3cf395dc1d906603e55f72943487eb661900ef94fe7f61d0c0a",
+    "evidence/CH10/nb10_001_architecture_matrix.csv": "25c43895f46c709dd68258d11c4d550ca80fdc8e5c72239c7dc6cba4d516b965",
+    "evidence/CH10/nb10_002_access_matrix.csv": "4b23a53a7ea0fe45869b142f425b75556819ea58b4439b7636fcddf1fd5acd2a",
+    "evidence/CH10/nb10_003_lanes.csv": "c6877fffd8a3a6aa7c8b10ee9749a58e1a3fcad58c887a7c177ae0bbb2ba063a",
+    "evidence/CH10/nb10_004_mutations.csv": "6ad8b31b05705a3b42de44dda100c79b7451f3aefda741213bd9c3d30d6560e1",
+    "evidence/CH10/notebooks.log": "bbb5bfef40b1bda887c700e56808856a8ec7288a9f28f454328bbfb459327551",
+    "evidence/CH10/regression.log": "516c8ef8e077f75b1c08332101a6181ffc8087129467232d0b2eccce52fc5345",
+    "evidence/CH10/results.csv": "233f3baa41e95eb0add5cf4a1dd896bcf0e06f9c57dc2b59a258b7e7e2d0b898",
+    "evidence/CH10/source_hashes.txt": "508fcce52fa4ac8c0d65477e8669af8e4494e8a17a91db36448c33cd9a22bee2",
+    "CH10/predictions.md": "c186ce39c7887ed42e20017944b65c9fce6ab0b58f2f8171890d70d4b66a6c8e"
+   }
+  }
+ ],
+ "day_artifacts_sha256": {
+  "evidence/DAY2/clean_reproduction.log": "ffd2d396ebdaa1eaceaf99d5e9d68cf98f2f8423938754e7ad072ffe13f4d0a1",
+  "DAY2_Laporan.docx": "15043154e03cf49bf7882bf65e2000252001e007f61a42ef4fa671d33440cb45",
+  "my_work/day2_hand_predictions.md": "01cf1d126eb55d12223dce89b0feb29fe84e37fad83354f173ecf77c6cfefda8",
+  "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
+ },
+ "limits": [
+  "Simulation and generic synthesis only: no timing, FPGA or ASIC result",
+  "No replay by a reviewer yet"
+ ],
+ "ai_provenance": "ai_review/day2.md",
+ "reviewer": null,
+ "replay_by_reviewer": "NOT RUN"
+}

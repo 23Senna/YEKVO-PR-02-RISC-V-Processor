@@ -1,0 +1,528 @@
+{
+ "id": "BRAMANTIO-D03",
+ "participant": "PR-02 Bramantio",
+ "date": "2027-01-01",
+ "status": "OPEN",
+ "status_reason": "All recorded tests pass. The WBS allows PASS only after a reviewer has repeated them.",
+ "source_commits": [
+  "97527ed"
+ ],
+ "environment": {
+  "container": "hpretl/iic-osic-tools:2026.12",
+  "tool_versions": "evidence/CH00/tool_versions.txt"
+ },
+ "replay": "docker run --rm -v \"<PR-02>:/src:ro\" hpretl/iic-osic-tools:2026.12 --skip bash /src/common/scripts/clean_repro.sh CH11 CH12 CH13 CH14",
+ "chapters": [
+  {
+   "id": "PR-D3.11",
+   "chapter": "CH11",
+   "command": "python3 common/scripts/run.py CH11",
+   "prediction": "CH11/predictions.md",
+   "actual": {
+    "checks_passed": 27,
+    "checks": 27,
+    "defects_detected_and_repaired": 34,
+    "defects": 34,
+    "clean_copy": "clean 27/27 PASS | defects detected and repaired 34/34"
+   },
+   "tasks": [
+    {
+     "item": "NB11-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB11-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB11-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB11-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL11-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL11-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL11-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL11-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL11-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA11-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA11-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA11-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA11-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA11-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "First Whole-Core Evidence Package",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH11/core_coverage.csv": "b244b690aaa9c9641ef521fd73548c33311f4784e1d65538edc91d22029086ac",
+    "evidence/CH11/defects.csv": "d9259dbab6ee938853d2563bca8b56769b5b25e28e1b3fdcd11cdd6cefd4dc26",
+    "evidence/CH11/frozen_sources.csv": "90b07cb759f995f2aa4e15077477ce82998dc6f610873eae797c91134d014d6a",
+    "evidence/CH11/nb11_001_state_steps.csv": "15f68fc04132c56df714a14a3d0403b6113b600bf72251b9c8dd8a88c17d7ee0",
+    "evidence/CH11/nb11_003_programs.csv": "ce7f3134f81e413d5bbc9133d089989a1fcba4ba25272bf45b5b2437ff93c4d3",
+    "evidence/CH11/notebooks.log": "79bd35b947034f51d0407baf4082dfe6bd3ca0411956b6a32ffa0ec24cdf0345",
+    "evidence/CH11/regression.log": "c126f261ebdf6f80c383b0a78670f3bda7e2aeacd90f5ea05195f90b209428db",
+    "evidence/CH11/results.csv": "ceba40290ae268bc9df9b1b7f06df983109989ae3791f8675209f3f860ee1e34",
+    "evidence/CH11/seed_manifest.csv": "d4c228f9bcce56ec511b0be2189a763a0d0464d208bcda112bc01316304742ad",
+    "evidence/CH11/source_hashes.txt": "2226baf7d8c19c933fbe3bc7e6e22acdf344ea72631f7ccf5590ac5ce31ac7b7",
+    "evidence/CH11/trace_boundary_ref.csv": "32d3c7e1504e236f674fe30d351a83aa3a99c4488ab3b7cc01f58cb4fd90f2de",
+    "evidence/CH11/trace_boundary_rtl.csv": "32d3c7e1504e236f674fe30d351a83aa3a99c4488ab3b7cc01f58cb4fd90f2de",
+    "evidence/CH11/trace_bulk_rtl.csv": "0fd0647189aff4bfb4402d1b1411cd3691add0f19f9745cfa5e4e36cc4b4da44",
+    "evidence/CH11/trace_campaign_ref.csv": "f58c914cc99dc5a7455762ce8767549384114c75e16272203409a172358f97a0",
+    "evidence/CH11/trace_campaign_rtl.csv": "f58c914cc99dc5a7455762ce8767549384114c75e16272203409a172358f97a0",
+    "evidence/CH11/trace_directed_ref.csv": "6d7f7339f7014b6e688fcbeae8f7c69f0e4bdba0b4ba5902875a0b629f809fd3",
+    "evidence/CH11/trace_directed_rtl.csv": "6d7f7339f7014b6e688fcbeae8f7c69f0e4bdba0b4ba5902875a0b629f809fd3",
+    "evidence/CH11/trace_seeds_ref.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "evidence/CH11/trace_seeds_rtl.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "evidence/CH11/trace_smoke_ref.csv": "4d86ced0db81bffe92e679580175f444fd20084f0c48cc80dd94268acc08537e",
+    "evidence/CH11/trace_smoke_rtl.csv": "4d86ced0db81bffe92e679580175f444fd20084f0c48cc80dd94268acc08537e",
+    "evidence/CH11/trace_stops_ref.csv": "14fe6f413c030988a2a64768b50182eaf6b2b8c0484b23c50f5ae7c482a425aa",
+    "evidence/CH11/trace_stops_rtl.csv": "14fe6f413c030988a2a64768b50182eaf6b2b8c0484b23c50f5ae7c482a425aa",
+    "CH11/predictions.md": "f5b56cd95ce3cc4a62a60c580091436336c4427eab83e36f5758a42ef5cf6e41"
+   }
+  },
+  {
+   "id": "PR-D3.12",
+   "chapter": "CH12",
+   "command": "python3 common/scripts/run.py CH12",
+   "prediction": "CH12/predictions.md",
+   "actual": {
+    "checks_passed": 19,
+    "checks": 19,
+    "defects_detected_and_repaired": 30,
+    "defects": 30,
+    "clean_copy": "clean 19/19 PASS | defects detected and repaired 30/30"
+   },
+   "tasks": [
+    {
+     "item": "NB12-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB12-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB12-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB12-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "DOC12-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "DOC12-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "DOC12-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "DOC12-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "DOC12-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "SYS12-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "SYS12-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "SYS12-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "SYS12-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "SYS12-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Processor Documentation Baseline",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH12/authority_map.csv": "8ec98d71c90201a285157f987e9469e6d6e424e2e5913678f97496d532dc9eb9",
+    "evidence/CH12/contradictions.csv": "4845167eba901f7373c250f2ed8d4ddb398407bcb4a9abef08ec136b487851d0",
+    "evidence/CH12/defects.csv": "81608f2c303d2c0db8b12c1a02877e7adadeac32aa530e2701e1fbd7520d8eb3",
+    "evidence/CH12/document_inventory.csv": "07c6ad0e842e482554ea6c64a2a0a9f5d05cc705b4ee44dbb9586d967c2a67a9",
+    "evidence/CH12/notebooks.log": "ed236225240a5ca99f7235f06df1675813e6a4d367f12d4efa9a66578ae05d60",
+    "evidence/CH12/observed_waveform.csv": "4282754dc7b19dc523220c0f881f51523bc60d4a0784e3c5f10b9ad9ed71537e",
+    "evidence/CH12/port_differences.csv": "5bf8658e2b31873a58dfbf32c06f8df5b09ffa4d20905fe70af2914fe5217eb8",
+    "evidence/CH12/regression.log": "337d2bb189b932c16f6e492dd624ec5a99536affb0c938b9246ec00d0a2b42b1",
+    "evidence/CH12/reproducibility.csv": "e64e561f14356c07eaff219704f00b2402bd4f36e4b26c96ef6d6a66195ee05f",
+    "evidence/CH12/reproducibility.log": "bc996336b623906a9e3fa6856cea91bf22e18c062c82c098433f646c316f1019",
+    "evidence/CH12/requirement_waveform_matrix.csv": "1a147ea4ccbd531dc33380e2841be3847206a76bd4c753b7efe469f5bc99acd8",
+    "evidence/CH12/results.csv": "a7848bfed6d667e491717c8d54fa62d3995595bca62f3645d6a51ea45c304e32",
+    "evidence/CH12/source_hashes.txt": "9f7a37c85b53d021f091746031fed4a76c48151f6e53ed2a1c64339695b9a16d",
+    "evidence/CH12/sram_behaviour.csv": "827691b903583c63a6b94f13ffac2e224aff4554442217eca8e3bab1da8ad8a4",
+    "evidence/CH12/sram_inventory.csv": "e344ce12728f4cab4d03ae9a345718a89300dc5e7cefa0707aa97034a5d1d674",
+    "evidence/CH12/sram_views.csv": "a8fbd95d5353336146bf13a9a8a1f44f9e19a3ca77986ee65491dda002c5fd81",
+    "CH12/predictions.md": "2ca4e45bf67ccb2cdc5f561440997d14e4218a50a012ef5387a1dbffeba181f0"
+   }
+  },
+  {
+   "id": "PR-D3.13",
+   "chapter": "CH13",
+   "command": "python3 common/scripts/run.py CH13",
+   "prediction": "CH13/predictions.md",
+   "actual": {
+    "checks_passed": 44,
+    "checks": 44,
+    "defects_detected_and_repaired": 50,
+    "defects": 50,
+    "clean_copy": "clean 44/44 PASS | defects detected and repaired 50/50"
+   },
+   "tasks": [
+    {
+     "item": "NB13-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB13-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB13-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB13-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL13-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL13-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL13-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL13-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL13-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA13-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA13-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA13-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA13-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA13-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH13/core_coverage.csv": "5c8623eeb43a6ff6ef699efb0d4574a78bda30201923c5b1d9ba10ce39acd34f",
+    "evidence/CH13/cycle_counts.csv": "08ecb891d9fc0e316cf309eabae48177676bd622a7419b6c07522e842cb36e20",
+    "evidence/CH13/defects.csv": "53e66fb6abe144dafc780521a470b74dde06c7d5ddf5d20f5a53a00b2be516d8",
+    "evidence/CH13/equivalence.csv": "3a7a5c235ed2394342807ac20bc1eef72ed33bcababc0f2f3e84ec923f0e9411",
+    "evidence/CH13/nb13_001_lifetimes.csv": "c64753ce1ecb28eb65dfe3c66f253f30df1617f925b2a7a747327b239d671a7a",
+    "evidence/CH13/nb13_003_cpi.csv": "a30f73ff693e13d9036bc1472188cd12550a8e8236b852cbcaa0c325ce3f02f4",
+    "evidence/CH13/nb13_004_signatures.csv": "a3ff6fb2c46eac8a78545f5e03dacc210559e1bc94d26ff61c7f8c7eea96fd38",
+    "evidence/CH13/notebooks.log": "f5ed52e6bd10d52d2c56f95780d783ac6e8dc7a5602f1b7d63fb39159ebacc87",
+    "evidence/CH13/path_boundary_rtl.csv": "9bd08dbc1a6f0cd3a1f6bb4fc965fe0e28829e1c744e4cca80d4706f2e6a82dc",
+    "evidence/CH13/path_campaign_rtl.csv": "174907de645248f33c536c286f545df9890d6b81c8a915c5047db78b1434089a",
+    "evidence/CH13/path_directed_rtl.csv": "14c5980fd2f67581056398da0f8738358b89e053870e659e16ed81d38a91a28b",
+    "evidence/CH13/path_isa_rtl.csv": "6d12a6fab0923115f425d2f70aad83cf367f2f389cddc90116e2955266f7c04a",
+    "evidence/CH13/path_seeds_rtl.csv": "963fc4748b4eadb860f4858580fb522f9324836bf8a0217919141616a475ac7a",
+    "evidence/CH13/path_smoke_rtl.csv": "57ef395579d7a4f56b21e1a22dbc440e6416dca06e5d6ba79fc9c58d4fa51cf3",
+    "evidence/CH13/path_stops_rtl.csv": "7332a4eaf562b8d8dad33c242a93a6dd2ede920f664e8451465a323fe3c47d86",
+    "evidence/CH13/regression.log": "bd396f205df62d1b2f28fc226d81a64236e98b346f167d0f0d98231348e841ed",
+    "evidence/CH13/results.csv": "095a473b49bcdd55b270cafb4f65cad5e3dbb237a43ecac722afbb2d71de8349",
+    "evidence/CH13/source_hashes.txt": "74fb6c119fd6d6d2f7bb631c5b6c9b00e9bae0f7951916dc90fc8eb540ab3d0e",
+    "evidence/CH13/trace_boundary_ref.csv": "11d822c067a2a194259d7e5b34d3a6cec9ef1a080fac450f56a9f831be9d9208",
+    "evidence/CH13/trace_boundary_rtl.csv": "11d822c067a2a194259d7e5b34d3a6cec9ef1a080fac450f56a9f831be9d9208",
+    "evidence/CH13/trace_campaign_ref.csv": "f58c914cc99dc5a7455762ce8767549384114c75e16272203409a172358f97a0",
+    "evidence/CH13/trace_campaign_rtl.csv": "f58c914cc99dc5a7455762ce8767549384114c75e16272203409a172358f97a0",
+    "evidence/CH13/trace_directed_ref.csv": "6d7f7339f7014b6e688fcbeae8f7c69f0e4bdba0b4ba5902875a0b629f809fd3",
+    "evidence/CH13/trace_directed_rtl.csv": "6d7f7339f7014b6e688fcbeae8f7c69f0e4bdba0b4ba5902875a0b629f809fd3",
+    "evidence/CH13/trace_isa_ref.csv": "4de4bb873c8d5c38da1034469775c0e6da16b991dacfd10ad06bcfdc873bb381",
+    "evidence/CH13/trace_isa_rtl.csv": "4de4bb873c8d5c38da1034469775c0e6da16b991dacfd10ad06bcfdc873bb381",
+    "evidence/CH13/trace_seeds_ref.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "evidence/CH13/trace_seeds_rtl.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "evidence/CH13/trace_smoke_ref.csv": "4d86ced0db81bffe92e679580175f444fd20084f0c48cc80dd94268acc08537e",
+    "evidence/CH13/trace_smoke_rtl.csv": "4d86ced0db81bffe92e679580175f444fd20084f0c48cc80dd94268acc08537e",
+    "evidence/CH13/trace_stops_ref.csv": "14fe6f413c030988a2a64768b50182eaf6b2b8c0484b23c50f5ae7c482a425aa",
+    "evidence/CH13/trace_stops_rtl.csv": "14fe6f413c030988a2a64768b50182eaf6b2b8c0484b23c50f5ae7c482a425aa",
+    "CH13/predictions.md": "ea8f0c02aa2c62e070b46041f1820ce6a280b93dbe8e55fe6999e58574c7acdc"
+   }
+  },
+  {
+   "id": "PR-D3.14",
+   "chapter": "CH14",
+   "command": "python3 common/scripts/run.py CH14",
+   "prediction": "CH14/predictions.md",
+   "actual": {
+    "checks_passed": 48,
+    "checks": 48,
+    "defects_detected_and_repaired": 47,
+    "defects": 47,
+    "clean_copy": "clean 48/48 PASS | defects detected and repaired 47/47"
+   },
+   "tasks": [
+    {
+     "item": "NB14-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB14-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB14-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB14-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "HDS14-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL14-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL14-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL14-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL14-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL14-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA14-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA14-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA14-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA14-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA14-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH14/checker_matrix.csv": "45cec92c454a92f8d4ca36644eb6a18e0b7993dfc5b4ed3658be5fff6ec48eb8",
+    "evidence/CH14/core_coverage.csv": "ad3dfa13a8f8c64be4b8b9cf6fb598cdfee02d5ab7bff33b751a6822314a671a",
+    "evidence/CH14/defects.csv": "887ef994d41b3be29557f42f16c73e576c594ad34ceae37fa97c4da260256ab7",
+    "evidence/CH14/hds_pl_026.csv": "40b3219376d4f4ab1a550282e38b4c2e6f32721c812b4da4742987cd0ca95dff",
+    "evidence/CH14/nb14_001_cycles.csv": "edad54f9552f48e6ad2dbbb108c556495a2678a8da905abb831aea0157debf98",
+    "evidence/CH14/nb14_002_traces.csv": "e1c087d9f1d31823c55d54b03af6d72f9db91016a6ead6b8da79d08639da101c",
+    "evidence/CH14/notebooks.log": "1b4f748b25ccc883c8f3a2eae363eb3d3c440ed6cd25d26d889c1f401e38565b",
+    "evidence/CH14/outside_profile.csv": "35935fae8adebe91b3a1a17075e20171292c0053d1ef72f909d40304416dd553",
+    "evidence/CH14/profile_rejections.csv": "30df427b458980ed66c1d5939e405c78a78e3fdc4d9df271cbe653187bd16b0c",
+    "evidence/CH14/regression.log": "b3f51fcc294ebdef5ad0971e22f32aebc998d883e847d69ed6acb254e6582e6d",
+    "evidence/CH14/reset_depth_rtl.csv": "f41617b2435f4b0733c0b2491e5864f763068672d2acfeef9b17777f84b57205",
+    "evidence/CH14/results.csv": "916d7d9cf854b9a6a8fc7df440a5dc8317d6fb3ff220f3738b66ea93151d5ac7",
+    "evidence/CH14/source_hashes.txt": "56d33ebd9ab69a5a262099cd7053fbfb5450e254f41554d477f5f397658c962b",
+    "evidence/CH14/stages_boundary_rtl.csv": "194c17e1fc4fc233b8f79bc4252922c03518d252bb22de33cb2c48b532266cf9",
+    "evidence/CH14/stages_campaign_rtl.csv": "e4c04f45cd27c7f309f773909f0030698ee732601903e2254e42db4d142c9dcc",
+    "evidence/CH14/stages_directed_rtl.csv": "59fc65ffc94264f5b96b8ce85ba68a56b05988124f490330872a74ad26cbe761",
+    "evidence/CH14/stages_golden_rtl.csv": "f9a1a5c25cfcd668479d0104dfa29f2b2c55ecc089dbaa4c268b964caa784ac6",
+    "evidence/CH14/stages_isa_rtl.csv": "33fffc0f6f6ae3b6bffcaabd3fde79f54f9e209d59dcd9b4034bf5a2987bfca1",
+    "evidence/CH14/stages_old_far_rtl.csv": "6ff761b8034483e1329d45e44fb2751e5c7864e0525bbcdc316affbfd046b2ef",
+    "evidence/CH14/stages_old_rtl.csv": "288809feb033224d8004b80cd7b34b6ff1d1ca74b119aaf96de25e74c6e8cce6",
+    "evidence/CH14/stages_outside_rtl.csv": "b41c3e1299dccf6c707c6d39447419ece924c4bb36362cdd756c1a5efd528392",
+    "evidence/CH14/stages_seeds_rtl.csv": "effd634655e87041a3aeafa6041748fc5a2308e21e3bf61f4ae57557d62bb43d",
+    "evidence/CH14/three_cores.csv": "4d246e5e3af2b03609a67c19fd7becea1140828adafcfa58104cbb65c6fa0e46",
+    "evidence/CH14/trace_boundary_ref.csv": "dd9ae13fa8b1bb38f0671b67813f1c90a1cc82cd27afcda71ae7c7a2d176f161",
+    "evidence/CH14/trace_boundary_rtl.csv": "dd9ae13fa8b1bb38f0671b67813f1c90a1cc82cd27afcda71ae7c7a2d176f161",
+    "evidence/CH14/trace_campaign_ref.csv": "b370341668d315b6239447102c900465dfd77c257044d9c5e4e3f4469f729c7a",
+    "evidence/CH14/trace_campaign_rtl.csv": "b370341668d315b6239447102c900465dfd77c257044d9c5e4e3f4469f729c7a",
+    "evidence/CH14/trace_directed_ref.csv": "4ebff6b4eec892777c8e7025fcb4c54509f0cfa37e8be26d30faedf665b62f71",
+    "evidence/CH14/trace_directed_rtl.csv": "4ebff6b4eec892777c8e7025fcb4c54509f0cfa37e8be26d30faedf665b62f71",
+    "evidence/CH14/trace_golden_ref.csv": "4750196d94d46559cd1849cb404fe127115ed9d56857c58b9fae740df9034662",
+    "evidence/CH14/trace_golden_rtl.csv": "4750196d94d46559cd1849cb404fe127115ed9d56857c58b9fae740df9034662",
+    "evidence/CH14/trace_isa_ref.csv": "53c3d71bafaaff3bbb82c611045a65b4880f97f3f783aaffaf03c377c099c644",
+    "evidence/CH14/trace_isa_rtl.csv": "53c3d71bafaaff3bbb82c611045a65b4880f97f3f783aaffaf03c377c099c644",
+    "evidence/CH14/trace_old_far_ref.csv": "fec1e8e2fb2d4e4b8480be405444f0c32d2e71b284a9b4eddc254ff2dec86e9f",
+    "evidence/CH14/trace_old_far_rtl.csv": "fec1e8e2fb2d4e4b8480be405444f0c32d2e71b284a9b4eddc254ff2dec86e9f",
+    "evidence/CH14/trace_old_ref.csv": "8a84df658aa0c56e2aaa17567cc054815874ddea3fd5cfa3e6951980582017c5",
+    "evidence/CH14/trace_old_rtl.csv": "8a84df658aa0c56e2aaa17567cc054815874ddea3fd5cfa3e6951980582017c5",
+    "evidence/CH14/trace_outside_rtl.csv": "f4fa09a0d127658d4f87a8356dd3425f4ade54d2986ff5ee0f7de51f141e2fce",
+    "evidence/CH14/trace_seeds_ref.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "evidence/CH14/trace_seeds_rtl.csv": "29af936a16328834eafe0ec95b2ea31740d36d0a49da0579f7b7b2381adbf94f",
+    "CH14/predictions.md": "7065690f457be3ad010e6a9d4fdcce5c7774c505cb635dbe51ae089c0434aab1"
+   }
+  }
+ ],
+ "day_artifacts_sha256": {
+  "evidence/DAY3/clean_reproduction.log": "f3a085dad00e553c3d0a9408a9ae4097f148b511a202f8b516659486627b10d1",
+  "DAY3_Laporan.docx": "8a4d61b39a74670d9b984ca6fb60c8373b09414cf1ceac0bfb3e13b64fd5b6f3",
+  "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
+ },
+ "limits": [
+  "The Chapter 14 pipeline has no forwarding, stall or flush; it runs only programs inside the hazard-free profile",
+  "Simulation and generic synthesis only: no timing, FPGA or ASIC result",
+  "No replay by a reviewer yet"
+ ],
+ "ai_provenance": "OPEN: no record for this day yet",
+ "reviewer": null,
+ "replay_by_reviewer": "NOT RUN"
+}

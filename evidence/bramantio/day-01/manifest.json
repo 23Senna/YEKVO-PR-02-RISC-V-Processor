@@ -1,0 +1,644 @@
+{
+ "id": "BRAMANTIO-D01",
+ "participant": "PR-02 Bramantio",
+ "date": "2026-12-30",
+ "status": "OPEN",
+ "status_reason": "All recorded tests pass. The WBS allows PASS only after a reviewer has repeated them.",
+ "source_commits": [
+  "3faaa27"
+ ],
+ "environment": {
+  "container": "hpretl/iic-osic-tools:2026.12",
+  "tool_versions": "evidence/CH00/tool_versions.txt"
+ },
+ "replay": "docker run --rm -v \"<PR-02>:/src:ro\" hpretl/iic-osic-tools:2026.12 --skip bash /src/common/scripts/clean_repro.sh CH00 CH01 CH02 CH03 CH04 CH05 CH06",
+ "chapters": [
+  {
+   "id": "PR-D1.00",
+   "chapter": "CH00",
+   "command": "python3 common/scripts/run.py CH00",
+   "prediction": null,
+   "actual": {
+    "checks_passed": 8,
+    "checks": 8,
+    "defects_detected_and_repaired": 2,
+    "defects": 2,
+    "clean_copy": "clean 8/8 PASS | defects detected and repaired 2/2"
+   },
+   "tasks": [
+    {
+     "item": "Reproducible Engineering Baseline",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 16 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH00/clean_reproduction.log": "f5f25c48fa99a398058c3fca5c838ce14ae7b3e859481423723f00dc92d2fc57",
+    "evidence/CH00/defects.csv": "ec9787999761ca78411c519413a9a506de83d2e1390ad248cf23cb10f07c877f",
+    "evidence/CH00/notebooks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/CH00/pass_fail_pass.log": "1e16f0c3b2be3d0448cf7929fc618e78801aa8101a3514944cbb8b3d220ac83f",
+    "evidence/CH00/regression.log": "9d2b617ba135c494ea6b1ab85ef3639d42ddec37a5bd6d52841f3916dd2d9878",
+    "evidence/CH00/results.csv": "c7a1ae03ad5e13e80ce27b99055df78842924dbfaa5be3844e87c63aac9945ef",
+    "evidence/CH00/source_hashes.txt": "3f6781d23e393b37c68eb8001355a6cdec156efe75b1b1f2c023ef640fbdb867",
+    "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
+   }
+  },
+  {
+   "id": "PR-D1.01",
+   "chapter": "CH01",
+   "command": "python3 common/scripts/run.py CH01",
+   "prediction": "CH01/predictions.md",
+   "actual": {
+    "checks_passed": 16,
+    "checks": 16,
+    "defects_detected_and_repaired": 8,
+    "defects": 8,
+    "clean_copy": "clean 16/16 PASS | defects detected and repaired 8/8"
+   },
+   "tasks": [
+    {
+     "item": "NB01-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB01-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL01-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL01-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL01-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA01-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA01-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA01-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Bitfield Inspector",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 17 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH01/bitfield_crosscheck.csv": "77709e94f311a6b713dcec6f3630c3badd1ae075c77a63160367a72ef7b2752d",
+    "evidence/CH01/defects.csv": "3ee6bca49fd2131b0dcfc7d7042056be37e85de4b4521ed2b40d841e9bf83a7c",
+    "evidence/CH01/isa01_001_bits.csv": "c71f1d08a928dce42b0fa4f7e6ce9e4716d9d91410344b031f01b2ba733c4c32",
+    "evidence/CH01/notebooks.log": "bbf2dfc079afc894c3eb54293a53bbef32dd4b5cf0f871ea3d8a25b10b360483",
+    "evidence/CH01/regression.log": "a9c4e3910607fd53ec865f4899291423700c3d341ba54bac081a23a26d1c95c6",
+    "evidence/CH01/results.csv": "121062115453dc58539900417ac443e0c034d52364e48bfeaace2ea04a90f969",
+    "evidence/CH01/source_hashes.txt": "ccf475dcd7a2bb2055471e7f9c77e979ac8040ea0f90eb71df242d925e5e31cd",
+    "CH01/predictions.md": "93d09f1121fce78418ce70309c4c573147e3ea3f57284d780bd7b539c0820481"
+   }
+  },
+  {
+   "id": "PR-D1.02",
+   "chapter": "CH02",
+   "command": "python3 common/scripts/run.py CH02",
+   "prediction": "CH02/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 8,
+    "defects": 8,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 8/8"
+   },
+   "tasks": [
+    {
+     "item": "NB02-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB02-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB02-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL02-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL02-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL02-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL02-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA02-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA02-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA02-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Instruction Field Router",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 3 of 22 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH02/defects.csv": "3426134572e416b8ffc78298ce5bd4aabdf7a95249314427be8b283f66b0bfad",
+    "evidence/CH02/notebooks.log": "0191c06d001c89973904e7fc258a07c2bbf3679d239855e887726522152e417e",
+    "evidence/CH02/regression.log": "8a64741e7d198f4989782d7a1589ac0ef14d3ff46b2a6bc8ffea048cf4dd8704",
+    "evidence/CH02/results.csv": "fb58104743edcedc7c72db52480199c72afdf13a83dd156c0895e79321031eaf",
+    "evidence/CH02/router_crosscheck.csv": "25de5782fa9ae63498e4c9c200740a64e7adab9e18c521af9a452be5d86330d4",
+    "evidence/CH02/source_hashes.txt": "9a8cc708309cb1c3bdd5989f3b8b536eb0626cb4f58671aaf86bd2f9d2444ec7",
+    "CH02/predictions.md": "fd02ee20989c0feaa3dae942919b3cbad5c29d5ab26ac7cba6c0c04a2a4fee15"
+   }
+  },
+  {
+   "id": "PR-D1.03",
+   "chapter": "CH03",
+   "command": "python3 common/scripts/run.py CH03",
+   "prediction": "CH03/predictions.md",
+   "actual": {
+    "checks_passed": 28,
+    "checks": 28,
+    "defects_detected_and_repaired": 16,
+    "defects": 16,
+    "clean_copy": "clean 28/28 PASS | defects detected and repaired 16/16"
+   },
+   "tasks": [
+    {
+     "item": "NB3-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB3-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB3-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB3-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB3-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB3-006",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL3-006",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA3-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA3-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA3-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA3-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Verified Control Sequencer",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 24 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH03/defects.csv": "656fa49564c32ca51e1c93ba90eac76d53e22ae6a10e90fb194ad80f1c16769b",
+    "evidence/CH03/notebooks.log": "bf8add06329bcb860a09fd8d76bc95a92b235a40f4109f2a6a27d468d4987a61",
+    "evidence/CH03/regression.log": "64eb13d6b3372b16a8af67917b29db109d6aac96057fead548e89397540b7787",
+    "evidence/CH03/results.csv": "7db1a17b264449c32c4efae0b9a376aadf06add2299deb0c7c19e8b5a9cb378b",
+    "evidence/CH03/sequencer_trace.csv": "2c8c194d55e73c302f618cfaf39347ca03058d9d1949f2ae39b8e31fbb4aa671",
+    "evidence/CH03/source_hashes.txt": "42d5e1002cd2a68350858bb955929f9de02fa321e85392ac55359c96d410264f",
+    "CH03/predictions.md": "33f7fc453b43a31d6d94010ea3a8dc1f492351137044b8b67a05fcf876a08154"
+   }
+  },
+  {
+   "id": "PR-D1.04",
+   "chapter": "CH04",
+   "command": "python3 common/scripts/run.py CH04",
+   "prediction": "CH04/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 14,
+    "defects": 14,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 14/14"
+   },
+   "tasks": [
+    {
+     "item": "NB4-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB4-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB4-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB4-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL4-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL4-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL4-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL4-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL4-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA4-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA4-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA4-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA4-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Verified ALU Release Candidate",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 23 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH04/defects.csv": "dd2a25f8b151e55813cdcd6b28731db76bfda64e427b03e9524d144914625d02",
+    "evidence/CH04/notebooks.log": "6056fd0cf15efe2358347620ed05cdc2db9c89eaa48197b21f07bdc5b3bdcf47",
+    "evidence/CH04/regression.log": "41db16668303fd46fdd491de8cc2e0ab4f7d2081091528acda14345dc9f54b53",
+    "evidence/CH04/results.csv": "aa53fec7f54fec9b87242ce47d4a0879e57391c2c9523ceb95d9f62ab69d5290",
+    "evidence/CH04/source_hashes.txt": "62a197cd89fe4fe72ba4773cb3fc7d88434173b9075a70e0997363207e3f54b7",
+    "CH04/predictions.md": "844c7fb3e22c7af6f2d56639949aea6ca6a0fb3379b18416684ae64cee5afd29"
+   }
+  },
+  {
+   "id": "PR-D1.05",
+   "chapter": "CH05",
+   "command": "python3 common/scripts/run.py CH05",
+   "prediction": "CH05/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 14,
+    "defects": 14,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 14/14"
+   },
+   "tasks": [
+    {
+     "item": "NB5-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB5-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB5-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB5-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL5-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL5-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL5-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL5-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL5-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA5-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA5-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA5-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA5-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Verified Register-ALU Slice",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 22 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH05/defects.csv": "f554a313240e5e3efd4dd8fbefbb4377c29f1fa133b65eac3851fba3482de71c",
+    "evidence/CH05/notebooks.log": "0d39ae6300b415997861070ca4e51b47a64f094f8fa7f8c146c222c0afa2f2a0",
+    "evidence/CH05/regfile_coverage.csv": "4462cce2617c61a29c4c719f29a94d437554206df078784b7d3fd44c1078ebe5",
+    "evidence/CH05/regfile_trace.csv": "d78c39283c7e776f25ef9e74dba762f235f82581c3cee7a7b039b04583bc60d4",
+    "evidence/CH05/regression.log": "c0c76a660240c80f7315e795754e23c86f9216b91fe1aa3eb4035e5c19e98120",
+    "evidence/CH05/results.csv": "fb1406fdf93902a405e674e6f6672772fdb04a03b16494434946d4e114391262",
+    "evidence/CH05/slice_trace.csv": "24033eb011e560b5c03f1306bc1610bf67e0e3e4405034686b66ea010a83bf09",
+    "evidence/CH05/source_hashes.txt": "58740fc3b2c55eccfc82c6aaff2f169580f061430293d2ee95dd39c8f62d866f",
+    "CH05/predictions.md": "8262cae3419a4e7e587134e35c03cb72441804862eb25a882d258b917fa6429c"
+   }
+  },
+  {
+   "id": "PR-D1.06",
+   "chapter": "CH06",
+   "command": "python3 common/scripts/run.py CH06",
+   "prediction": "CH06/predictions.md",
+   "actual": {
+    "checks_passed": 20,
+    "checks": 20,
+    "defects_detected_and_repaired": 13,
+    "defects": 13,
+    "clean_copy": "clean 20/20 PASS | defects detected and repaired 13/13"
+   },
+   "tasks": [
+    {
+     "item": "NB6-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB6-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB6-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "NB6-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL6-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL6-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL6-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL6-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "RTL6-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA6-001",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA6-002",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA6-003",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA6-004",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "ISA6-005",
+     "type": "exercise",
+     "status": "PASS"
+    },
+    {
+     "item": "Machine Word to ALU Evidence",
+     "type": "mini-project",
+     "status": "PASS"
+    },
+    {
+     "item": "Confidence check",
+     "type": "confidence",
+     "status": "OPEN, 4 of 22 Yes"
+    }
+   ],
+   "artifacts_sha256": {
+    "evidence/CH06/decode_coverage.csv": "243264b423b5cea445be86b1f4114f343cff56c07ded1b084680c5ffe9d70e8b",
+    "evidence/CH06/defects.csv": "2e2a2cd525dd9823ade2d45f9bad8dee413830babe79b3ad35ced6302cf196f1",
+    "evidence/CH06/imm_crosscheck.csv": "e130ba8465c2b1245a9a755f1a14973c8037b56b66056def085947fca0c5eb07",
+    "evidence/CH06/nb6_001_fields.csv": "a2bbd29959b4487aef8f98002b2063f5b0dc425da09fa53c5b1363c6dabb9354",
+    "evidence/CH06/notebooks.log": "146f5de8883c7139fe7822248c34c90497824bdf008a6539fceb51eb01d64179",
+    "evidence/CH06/regression.log": "acd4ed51538a6507c0749f2b3c590e34bd6565685cd5d3ae766e6d1f969d7117",
+    "evidence/CH06/results.csv": "98ac82376f8d2df7657dbf9f964ed4130b2a44e7420f1dba49daad318e784351",
+    "evidence/CH06/source_hashes.txt": "d641ae03af37b0f251ae485164c8c8e6db2c453acf8e939cc7bbdf7c95809099",
+    "evidence/CH06/word_to_alu_trace.csv": "dc1d86fa00918b114b6568776fdccfa6511d44e9eeae04780b86a039b0b55a52",
+    "CH06/predictions.md": "60cbd1e182e7c4118dbc3962f6e216d268f70810971dba2926109cc90b5c355c"
+   }
+  }
+ ],
+ "day_artifacts_sha256": {
+  "evidence/DAY1/clean_reproduction.log": "d1f92bd763556362ae72172aa990d1f207235f22c57e469b195360e249c7a12b",
+  "DAY1_Laporan.docx": "32ec5b513e898d9892e1ebe0803c8192767c2d372164c900853acfde6357edc1",
+  "my_work/day1_hand_predictions.md": "93ddad29d1e984d6b1cf74d7df1442e3f8b06064b9562318587857a54c5a7195",
+  "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
+ },
+ "limits": [
+  "Simulation and generic synthesis only: no timing, FPGA or ASIC result",
+  "No replay by a reviewer yet"
+ ],
+ "ai_provenance": "ai_review/day1.md",
+ "reviewer": null,
+ "replay_by_reviewer": "NOT RUN"
+}
