@@ -1,0 +1,78 @@
+=== NB12-001 | PASS
+LP-001 D01.txt 373 6448ca0e A | approved | current
+LP-002 D02.txt 482 3098e1cf 1.2 | approved | current
+LP-003 D03.txt 481 3ffdd351 1.0 | released | superseded
+LP-004 D04.txt 524 c74286e0 1.1 | released | current
+LP-005 D05.txt 404 72b42fa4 1.1 | released | current
+LP-006 D06.txt 321 849a08c4 unknown | unknown | unknown
+LP-007 D07.txt 517 a32a0a0a unknown | unknown | unknown
+LP-008 D08.txt 1599 4cb77a80 unknown | unknown | unknown
+LP-009 D09.txt 649 df06b9b0 unknown | unknown | unknown
+LP-010 D10.txt 260 7e58012b unknown | unknown | unknown
+LP-011 D11.txt 6098 48656867 31aabaf | unknown | unknown
+LP-012 D12.txt 468 b244b690 unknown | unknown | unknown
+LP-013 D13.txt 357 4ebaf566 unknown | unknown | unknown
+LP-014 D14.txt 270 8209fdd0 unknown | unknown | unknown
+LP-015 D15.txt 419 ca849c65 1 | approved | current
+LP-016 D16.txt 1014 ddf22d31 unknown | unknown | unknown
+LP-017 D17.txt 179 06e4db09 unknown | unknown | unknown
+LP-018 D18.txt 786 57c83582 unknown | Proposed.  | candidate
+LP-019 D19.txt 524 c74286e0 1.1 | released | copy of LP-004
+LP-020 D20.txt 1469 5045b094 unknown | unknown | unknown
+no revision: 12
+repeatable: yes
+
+=== NB12-002 | PASS
+D01.txt 2 Project | requirement | high | Owner:; Status:; shall
+D02.txt 2 Project | architecture | high | Owner:; Status:; Responsibility of each part
+D03.txt 2 Project | requirement | high | Owner:; Status:; shall
+D04.txt 2 Project | requirement | high | Owner:; Status:; shall
+D05.txt 2 Project | interface | high | Owner:; Status:; | Port | Direction | Width
+D06.txt 2 Project | block drawing | medium | digraph
+D07.txt 1 Normative | external rule | high | Every implementation must; Source: public RISC-V unprivilege
+D08.txt 3 Executable | reference model | high | def step(
+D09.txt 4 Implementation | RTL | high | module sampler_fetch; always_ff
+D10.txt 3 Executable | expected result | high | expect_eq(
+D11.txt 5 Evidence | log | high | === RTL11-004 Stops | simulation, icarus; source revision:
+D12.txt 5 Evidence | coverage | high | bins_hit
+D13.txt 5 Evidence | tool report | high | Printing statistics
+D14.txt 5 Evidence | waveform | high | $enddefinitions
+D15.txt 2 Project | decision | high | Owner:; Status:; Decision:
+D16.txt 3 Executable | golden vector | high | 00000000 00300093 10000
+D17.txt 4 Implementation | firmware | high | .globl
+D18.txt 2 Project | decision | high | | Status |; | Decision |
+D19.txt 2 Project | requirement | high | Owner:; Status:; shall
+D20.txt 3 Executable | assertion | high | assert property
+{'Project': 9, 'Normative': 1, 'Executable': 4, 'Implementation': 2, 'Evidence': 4}
+empty file: {'layer': 0, 'name': 'unknown', 'family': 'unknown', 'reason': 'no known signature', 'confidence': 'none'}
+
+=== NB12-003 | PASS
+links without proof: []
+6 Need -> Requirement -> Architecture -> HDS row -> Assertion -> Evidence
+7 Need -> Requirement -> Architecture -> HDS row -> Model -> Test -> Evidence
+7 Need -> Requirement -> Architecture -> HDS row -> Model -> Test -> Evidence
+7 Need -> Requirement -> Architecture -> HDS row -> RTL -> Assertion -> Evidence
+7 Need -> Requirement -> Architecture -> HDS row -> RTL -> Test -> Evidence
+7 Need -> Requirement -> Architecture -> HDS row -> RTL -> Test -> Evidence
+6 Need -> Requirement -> Architecture -> HDS row -> Test -> Evidence
+6 Need -> Requirement -> Architecture -> HDS row -> Test -> Evidence
+open: ['Decision: accept ADR-CH11-001', 'Decision: second-person review']
+explicit only: 0
+
+=== NB12-004 | PASS
+reset address D02.txt revision 1.2 line 11 0x00000000 = 0
+store strobe width D02.txt revision 1.2 line 10 4 = 4
+reset address D03.txt revision 1.0 line 7 0x00000080 = 128
+store strobe width D03.txt revision 1.0 line 10 4 = 4
+reset address D04.txt revision 1.1 line 8 32'h0000_0000 = 0
+store strobe width D04.txt revision 1.1 line 11 4 = 4
+store strobe width D05.txt revision 1.1 line 12 4 = 4
+reset address D06.txt revision unknown line 3 0x00000080 = 128
+reset address D09.txt revision unknown line 12 32'h0000_0080 = 128
+store strobe width D09.txt revision unknown line 7 [3:0]  mem_wstrb_o = 4
+reset address D10.txt revision unknown line 4 32'h0000_0080 = 128
+reset address D15.txt revision 1 line 7 0x00000000 = 0
+reset address D19.txt revision 1.1 line 8 32'h0000_0000 = 0
+store strobe width D19.txt revision 1.1 line 11 4 = 4
+16 conflicts: {'reset address'}
+[128, 128, 128]

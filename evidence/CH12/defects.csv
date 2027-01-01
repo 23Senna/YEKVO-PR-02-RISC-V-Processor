@@ -1,0 +1,31 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+NB12-001,Unknown status is called current,PASS,FAIL,PASS,MISMATCH file=D06.txt field=freshness expected=unknown actual=current,DETECTED
+NB12-001,Two files get the same ID,PASS,FAIL,PASS,MISMATCH local IDs are not unique,DETECTED
+NB12-001,Replaced revision stays current,PASS,FAIL,PASS,MISMATCH file=D03.txt field=freshness expected=superseded actual=current,DETECTED
+NB12-002,Classified by file extension,PASS,FAIL,PASS,MISMATCH file=D01.txt layer expected=2 actual=0 reason=no known signature,DETECTED
+NB12-002,Every document with a status line is a project decision,PASS,FAIL,PASS,MISMATCH file=D08.txt layer expected=3 actual=2 reason=def,DETECTED
+NB12-003,An open link is drawn as explicit,PASS,FAIL,PASS,MISMATCH explicit link without its text: Evidence: trace_stops_rtl.csv -> Decision: second-person review,DETECTED
+NB12-003,The requirement link is lost,PASS,FAIL,PASS,MISMATCH no complete path from need to evidence,DETECTED
+NB12-004,Values are compared as text,PASS,FAIL,PASS,MISMATCH false conflict: reset address D02.txt D04.txt,DETECTED
+NB12-004,The detector chooses the later file,PASS,FAIL,PASS,MISMATCH the detector chose a source: reset address D02.txt D03.txt D03.txt,DETECTED
+NB12-004,The test is not read,PASS,FAIL,PASS,MISMATCH not reported: reset address D02.txt D10.txt,DETECTED
+DOC12-001,A missing status is written as a fact,PASS,FAIL,PASS,MISMATCH DOC12-001_document_card.md:12 not in PDK:lib/RM_IHPSG13_1P_1024x32_c2_bm_bist_typ_1p20V_25C.lib.gz: status : released,DETECTED
+DOC12-002,An open question is answered without a source,PASS,FAIL,PASS,MISMATCH DOC12-002_requirement_to_hds.md:17 not in CH12/lab_pack/D02.txt: 10 clock cycles,DETECTED
+DOC12-003,A property has no source,PASS,FAIL,PASS,MISMATCH DOC12-003_interface_contract.md:19 not in CH11/rtl/edurv32_singlecycle_core.sv: mem_ready_i,DETECTED
+DOC12-003 Ports,Widths are not compared,PASS,FAIL,PASS,,DETECTED
+DOC12-004,The wrong document is quoted,PASS,FAIL,PASS,MISMATCH DOC12-004_contradiction.md:10 not in CH12/lab_pack/D02.txt: Reset start address: 0x00000080.,DETECTED
+DOC12-005,One affected assertion file is left out,PASS,FAIL,PASS,MISMATCH affected file is not in the impact matrix: CH10/sva/core_sva.sv,DETECTED
+DOC12-005,One affected document is left out,PASS,FAIL,PASS,MISMATCH affected file is not in the impact matrix: requirements/hds/HDS-CH10.md,DETECTED
+DOC12-005 Request,A benefit is claimed without a measurement,PASS,FAIL,PASS,MISMATCH DOC12-005_change_impact.md:13 not in evidence/CH11/results.csv: 5 percent,DETECTED
+SYS12-001,Commit while reset is active,PASS,FAIL,PASS,MISMATCH t=1000 cycle=0 commit_valid expected=0 actual=1,DETECTED
+SYS12-001,Reset address of the old revision,PASS,FAIL,PASS,MISMATCH t=1000 cycle=0 imem_addr expected=0 actual=80,DETECTED
+SYS12-001,Illegal store decoded as a word store,PASS,FAIL,PASS,MISMATCH t=38000 cycle=4 commit_valid expected=0 actual=1,DETECTED
+SYS12-001 Matrix,A requirement without any case is accepted,PASS,FAIL,PASS,MISMATCH HDS-CORE-023 cases 0 violations 0 first none,DETECTED
+SYS12-001 Matrix,Trace with one wrong write,PASS,FAIL,PASS,"MISMATCH HDS-CORE-023 cases 459 violations 3 first stops: misaligned_load, cycle 1",DETECTED
+SYS12-002,A claim is larger than its artifact,PASS,FAIL,PASS,MISMATCH SYS12-002_evidence_boundary.md:10 not in evidence/CH11/results.csv: 100 MHz,DETECTED
+SYS12-004,A link of the chain has no evidence,PASS,FAIL,PASS,"MISMATCH SYS12-004_engineering_defense.md:15 not in evidence/CH11/defects.csv: Store write without any gate,PASS,PASS,PASS",DETECTED
+SYS12-005,Read data expected in the same cycle,PASS,FAIL,PASS,MISMATCH 2 read word 5 11223344 xxxxxxxx 11223344 11223344,DETECTED
+SYS12-005,Wrong width in the expected table,PASS,FAIL,PASS,MISMATCH width of A_ADDR 12 10 10 - 10 10 no,DETECTED
+SYS12-005 Plan,A recommendation is written as a fact,PASS,FAIL,PASS,MISMATCH SYS12-005_action_plan.md:41 not in requirements/adr/ADR-CH11-001.md: multi-cycle core works,DETECTED
+CH12 Mini-project,A family without files has no explanation,PASS,FAIL,PASS,"MISMATCH 10_prototype_silicon: status present, files 0",DETECTED
+CH12 Mini-project,Decision records are not assigned to a family,PASS,FAIL,PASS,MISMATCH requirements/adr/ADR-CH01-001.md: families [],DETECTED

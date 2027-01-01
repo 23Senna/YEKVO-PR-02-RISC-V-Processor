@@ -1,0 +1,18 @@
+digraph trace {
+  rankdir=LR; nodesep=0.25; ranksep=0.45; node [shape=box, fontname="Liberation Serif", fontsize=12]; edge [fontname="Liberation Serif", fontsize=10];
+  "Need:\nstored data stay correct" -> "Requirement:\nHDS-CORE-023" [style=dashed, label="derived into (inferred)"];
+  "Requirement:\nHDS-CORE-023" -> "Architecture:\nADR-CH11-001 stop policy" [style=solid, label="allocated to"];
+  "Architecture:\nADR-CH11-001 stop policy" -> "HDS row:\nany other status blocks the memory write" [style=solid, label="specified by"];
+  "HDS row:\nany other status blocks the memory write" -> "Model:\nstep_model.py" [style=dashed, label="modelled by (inferred)"];
+  "HDS row:\nany other status blocks the memory write" -> "RTL:\nedurv32_singlecycle_core.sv" [style=dashed, label="implemented by (inferred)"];
+  "HDS row:\nany other status blocks the memory write" -> "Test:\nRTL11-004 Stops" [style=solid, label="verified by"];
+  "HDS row:\nany other status blocks the memory write" -> "Assertion:\na_no_bad_memory" [style=solid, label="verified by"];
+  "Model:\nstep_model.py" -> "Test:\nRTL11-004 Stops" [style=dashed, label="gives the expected trace (inferred)"];
+  "RTL:\nedurv32_singlecycle_core.sv" -> "Test:\nRTL11-004 Stops" [style=solid, label="tested by"];
+  "RTL:\nedurv32_singlecycle_core.sv" -> "Assertion:\na_no_bad_memory" [style=solid, label="checked by"];
+  "Test:\nRTL11-004 Stops" -> "Evidence:\nresults.csv" [style=solid, label="recorded in"];
+  "Test:\nRTL11-004 Stops" -> "Evidence:\ntrace_stops_rtl.csv" [style=solid, label="recorded in"];
+  "Assertion:\na_no_bad_memory" -> "Evidence:\ndefects.csv" [style=solid, label="sensitivity shown in"];
+  "Evidence:\nresults.csv" -> "Decision:\naccept ADR-CH11-001" [style=dotted, label="supports (missing)"];
+  "Evidence:\ntrace_stops_rtl.csv" -> "Decision:\nsecond-person review" [style=dotted, label="supports (missing)"];
+}

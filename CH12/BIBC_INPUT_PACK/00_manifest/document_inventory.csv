@@ -1,0 +1,907 @@
+id,file,bytes,git_blob,revision,date,family,layer
+BL-0001,.gitattributes,46,a345f8cd77e9a6b41a47a221ffd6bbfcd9c1e6de,05c0bed,2026-12-29,12_governance,2 Project
+BL-0002,.gitignore,52,21112b9a67cf18bbcdbd5e09a55fe01859c0a204,05c0bed,2026-12-29,12_governance,2 Project
+BL-0003,CH00/REPORT.id.md,6610,40eaa37fd1ffb88178edfaf4163485cb9a31d8b9,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0004,CH00/REPORT.md,6442,ab1d03cfce56a8420a5b2025c43bcf40b9edd0cf,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0005,CH00/confidence_check.md,1761,45a44eebe9fcd888837975ad0550e4c5d100438a,93ba644,2026-12-31,13_student_analysis,-
+BL-0006,CH00/engineering_notebook.md,794,dbbde872111820db68b47c480c5ad00962ae07a2,652a413,2026-12-29,13_student_analysis,-
+BL-0007,CH00/ip_manifest.md,922,7db467d808230e2c45095994a1debe02ece9821e,fffe609,2026-12-30,12_governance,2 Project
+BL-0008,CH00/logic_diagram.dot,555,9efa489b6e710861a3912fdf26a1627004f8a191,4980101,2026-12-30,03_architecture,2 Project
+BL-0009,CH00/model/and_model.py,856,39519389d80bc5e378db2c006c589d011c12ed51,4980101,2026-12-30,05_models,3 Executable
+BL-0010,CH00/open_limitations.md,485,3238277e4bbc497588d49fec111c340761b6367f,652a413,2026-12-29,12_governance,2 Project
+BL-0011,CH00/pass_fail_pass.sh,722,bb39feb0809ddc749871c25b0f69fbdea7eecafe,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0012,CH00/rtl/and_gate.sv,116,09bce0352fa61f1b47d7727fb3c94c466f4f29f0,a10735f,2026-12-29,06_implementation,4 Implementation
+BL-0013,CH00/tb/and_gate_model_tb.sv,392,647218e4555a79723ac132523a6eb59d8f0f565c,4980101,2026-12-30,07_verification,5 Evidence
+BL-0014,CH00/tb/and_gate_tb.sv,598,e5ec66012c11778b7adc51620aee6d292670da08,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0015,CH00/tests.py,532,2f62db848af44f3eb2fe41a1c30db55dcc27ccf6,4980101,2026-12-30,07_verification,5 Evidence
+BL-0016,CH01/REPORT.id.md,7525,63eda20792d0b7031be1a73f726e96aa334a9799,040130b,2026-12-31,13_student_analysis,-
+BL-0017,CH01/REPORT.md,7162,66006bdc0ea4a4a60e662b996f85a8f466f36c47,040130b,2026-12-31,13_student_analysis,-
+BL-0018,CH01/answers.md,2492,bd5bd25412d6a393f0f2410f91bcc35d0826275b,79ac8ac,2026-12-29,13_student_analysis,-
+BL-0019,CH01/bitfield_diagram.dot,434,3c001af9ccf4930b92f1a343e3ac3d6244b24656,fffe609,2026-12-30,03_architecture,2 Project
+BL-0020,CH01/confidence_check.md,1926,610cfe5b7d83bedbf6b7302255fabc2b89edcc2e,93ba644,2026-12-31,13_student_analysis,-
+BL-0021,CH01/ip_manifest.md,1323,2ec584c4c1c1c010f14369faf1b4c556569e63c9,fffe609,2026-12-30,12_governance,2 Project
+BL-0022,CH01/logic_diagram.dot,598,5b029c68c0e0540c9b72e074b145e6fc21cb9e8d,fffe609,2026-12-30,03_architecture,2 Project
+BL-0023,CH01/model/bits.py,1850,ce3aadacdafdc096b96217c7f57e4218d53305fb,7398f87,2026-12-29,05_models,3 Executable
+BL-0024,CH01/model/gen_vectors.py,1291,76296e5a3fe6d287cad6e63a144bfa67516afdfc,7398f87,2026-12-29,05_models,3 Executable
+BL-0025,CH01/model/test_bits.py,743,493ad1ab2c423509b9f264ad2797d848502e1d09,7398f87,2026-12-29,05_models,3 Executable
+BL-0026,CH01/notebook/ISA01.ipynb,3374,3cb8927966c69a3436ebdca9a400af7d38aacc5d,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0027,CH01/notebook/ISA01.py,1265,ec6f76499d32bdb644929d44bd05b9b39559d6a6,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0028,CH01/notebook/NB01-001.ipynb,3956,841d632f6a935f22557359061297f287215e7716,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0029,CH01/notebook/NB01-001.py,1485,1ff169ad2dcd434dcec49fa65b28a2b4dcaaa26b,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0030,CH01/notebook/NB01-002.ipynb,2894,d27bc962890bfe341fe0ea2c287cb3b6599cbae2,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0031,CH01/notebook/NB01-002.py,1145,d5049d03c3350a2228b218d823b97f0c8326b3bb,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0032,CH01/predictions.md,647,7236190565b05316bb739e4341e4e71a46830833,7398f87,2026-12-29,05_models,3 Executable
+BL-0033,CH01/rtl/ch01_width_review.sv,771,4e231edaa760e0a0782b7274f885eb933f5e06ac,7398f87,2026-12-29,06_implementation,4 Implementation
+BL-0034,CH01/rtl/edurv32_bit_mask.sv,294,c32b91b874920d869de8b0c0d1f870c7bfc624b9,7398f87,2026-12-29,06_implementation,4 Implementation
+BL-0035,CH01/rtl/edurv32_logic_unit.sv,442,4d761041f0278595430e906cd5cdc74d94da5026,7398f87,2026-12-29,06_implementation,4 Implementation
+BL-0036,CH01/rtl/edurv32_mask_unit.sv,349,d00cebb1fcfeff22a55dba9a9984eca4d531183d,7398f87,2026-12-29,06_implementation,4 Implementation
+BL-0037,CH01/tb/tb_ch01_width_review.sv,944,d0d98009e1490e02c9f37969f6ba07e38bcbbff2,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0038,CH01/tb/tb_edurv32_bit_mask.sv,762,1f5afc5b406d9c2f11c400f034fcb2332e440501,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0039,CH01/tb/tb_edurv32_logic_unit.sv,618,078c26f73e11edc9b7432583c024285e1163dedd,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0040,CH01/tb/tb_edurv32_mask_unit.sv,406,b8fc820c0d8185631fafe77c1e96a7cb6640c53e,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0041,CH01/tests.py,2177,bd5c27b098ad3e55e1a3717d037787e35e47cfd4,7398f87,2026-12-29,07_verification,5 Evidence
+BL-0042,CH02/REPORT.id.md,6982,6ab1e58c130e4ba543ef3a1177663c20fb2ed726,040130b,2026-12-31,13_student_analysis,-
+BL-0043,CH02/REPORT.md,6721,ac4a05fee9d3a86b11985cb625f3f835785e55c0,040130b,2026-12-31,13_student_analysis,-
+BL-0044,CH02/answers.md,1302,57dd06ce5db053aad01267e7e446456ec5f62742,4788cac,2026-12-29,13_student_analysis,-
+BL-0045,CH02/confidence_check.md,2247,ce45e5e91572e9080a5b3fa60e631759b58d43f6,93ba644,2026-12-31,13_student_analysis,-
+BL-0046,CH02/field_router.dot,799,128ffa1594dde4740ee4d4c885a884aae8ff8e55,4788cac,2026-12-29,03_architecture,2 Project
+BL-0047,CH02/ip_manifest.md,1556,afdbc2dcc696df719e23d4eecd47795d321a01e1,fffe609,2026-12-30,12_governance,2 Project
+BL-0048,CH02/model/comb.py,1634,84b8b1bf8ab3b2bb6904f24da51cfca0a24cf7e3,1a2a0b3,2026-12-29,05_models,3 Executable
+BL-0049,CH02/model/gen_vectors.py,1162,a929f6e82a5c2c732ff96c278b053e3cfd12d1f1,1a2a0b3,2026-12-29,05_models,3 Executable
+BL-0050,CH02/model/test_comb.py,628,02a8c9d7ca0e0f57585367cbad39669ec576e5cd,1a2a0b3,2026-12-29,05_models,3 Executable
+BL-0051,CH02/notebook/ISA02.ipynb,3366,ec7359234b362c59030c50101f80e370266de517,2911723,2026-12-29,07_verification,5 Evidence
+BL-0052,CH02/notebook/ISA02.py,1235,0b12c44c772ad11efced5923a580ccf07505573c,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0053,CH02/notebook/NB02-001.ipynb,4001,e2b060160d7e5270c8cf272d6cedf6c78f053e1b,2911723,2026-12-29,07_verification,5 Evidence
+BL-0054,CH02/notebook/NB02-001.py,1513,4564ccf472f1c9299c916637026dad13a619792b,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0055,CH02/notebook/NB02-002.ipynb,1710,62b26ad760931d9856f623890de0f86b9d8ea622,2911723,2026-12-29,07_verification,5 Evidence
+BL-0056,CH02/notebook/NB02-002.py,814,7a0a13f4055ef6365f17619e4272b40d176ef89a,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0057,CH02/notebook/NB02-003.ipynb,2394,a60af575f4a05e5de13a68b02dad179aeb789f9a,2911723,2026-12-29,07_verification,5 Evidence
+BL-0058,CH02/notebook/NB02-003.py,1046,d25b73402ef2382a0b8cf54d79dd98d45873b243,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0059,CH02/predictions.md,782,ffb8a07a5c3944e30d492186ffff3c31d718bdbe,1a2a0b3,2026-12-29,05_models,3 Executable
+BL-0060,CH02/reject_bad_config.sh,574,b4c04d7cc4d8aa29ca55a9becfff1afd0934cc6c,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0061,CH02/rtl/edurv32_compare.sv,285,c3b416b43730d115b1c3f40cfbb4e9262b386b5a,1a2a0b3,2026-12-29,06_implementation,4 Implementation
+BL-0062,CH02/rtl/edurv32_decoder.sv,279,c19cfd7315c0c92196dccb78ea442a81731e1c6f,1a2a0b3,2026-12-29,06_implementation,4 Implementation
+BL-0063,CH02/rtl/edurv32_field_router.sv,491,f4fefaba86f5a7377bf2a41eed3fc17d6ecc6e8e,1a2a0b3,2026-12-29,06_implementation,4 Implementation
+BL-0064,CH02/rtl/edurv32_mux.sv,724,a954d39f058582910311aab9f6808521c2005070,1a2a0b3,2026-12-29,06_implementation,4 Implementation
+BL-0065,CH02/rtl/edurv32_priority8.sv,605,2f0636c57525378e173e8b1c4de61ea49576c4e5,1a2a0b3,2026-12-29,06_implementation,4 Implementation
+BL-0066,CH02/sva/edurv32_decoder_sva.sv,401,23e31b3505ede979f36af59791c1b356e68f3306,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0067,CH02/tb/tb_edurv32_compare.sv,424,099278d5d25f9b967df5c117e6afd924da9ff97d,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0068,CH02/tb/tb_edurv32_decoder.sv,894,e6587e47830060fd4ac0170315129fe5144fb043,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0069,CH02/tb/tb_edurv32_field_router.sv,924,552de5f850b7942e459599b7c11d1916d458cd70,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0070,CH02/tb/tb_edurv32_mux.sv,1424,55a6564d03aeecc2fb66ac401d048d6b48cde0eb,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0071,CH02/tb/tb_edurv32_priority8.sv,497,8c101c5691f2383e7a433b964090e8038d07d95d,1a2a0b3,2026-12-29,07_verification,5 Evidence
+BL-0072,CH02/tests.py,2420,86089ba50a43efa76b1d646e3ce6f01cb3f0287c,2911723,2026-12-29,07_verification,5 Evidence
+BL-0073,CH03/REPORT.id.md,10845,5c93566ed4a9014095c7acf197c320c95ffbf7fa,040130b,2026-12-31,13_student_analysis,-
+BL-0074,CH03/REPORT.md,10410,3bfbef0bf8d68dec36ad11de7a86098e7a252f00,040130b,2026-12-31,13_student_analysis,-
+BL-0075,CH03/answers.md,2171,68cc2faf63288ee7a3e0443f0188792ed5103021,b64b8c1,2026-12-29,13_student_analysis,-
+BL-0076,CH03/confidence_check.md,2258,14b0e1917f8b6e59f70421996973637d4caf39ff,93ba644,2026-12-31,13_student_analysis,-
+BL-0077,CH03/ip_manifest.md,1796,673e19f959598eb71bb94e5db38e86e323008ae6,fffe609,2026-12-30,12_governance,2 Project
+BL-0078,CH03/logic_diagram.dot,1082,4cd2ae4d6f9c01b4ec3b588fa51a29b88cdd8eba,c31f709,2026-12-30,03_architecture,2 Project
+BL-0079,CH03/model/gen_vectors.py,3861,4b88b351d3c9e589e1b4cbaeb8568c554b2270ae,b64b8c1,2026-12-29,05_models,3 Executable
+BL-0080,CH03/model/seq.py,1431,5b6992dc8aceb04ed62c66bca51898018006865c,9f80ed7,2026-12-29,05_models,3 Executable
+BL-0081,CH03/model/test_seq.py,755,ff75ffc0f132b953b8ce6c928298a95ed72dbbbf,9f80ed7,2026-12-29,05_models,3 Executable
+BL-0082,CH03/notebook/ISA3.ipynb,3061,125a72f01cb54f70742b6d03b08d8b56e13760f7,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0083,CH03/notebook/ISA3.py,1073,d4a2e2f50e177e5b6b332acfd9ba315485256787,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0084,CH03/notebook/NB3-001.ipynb,3192,7c206b426ba39d6aa12e4a78b205ddf63dfea5ff,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0085,CH03/notebook/NB3-001.py,1770,2f0e2ac3da11b02be285b05b2c173f234cc1e709,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0086,CH03/notebook/NB3-002.ipynb,2122,8b4caed867c0ad1f44896fbc61a577b81515035c,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0087,CH03/notebook/NB3-002.py,802,6e8088bc1482bb795db179939784e0d5e2b4b667,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0088,CH03/notebook/NB3-003.ipynb,2171,2cfda8a6a8a850832129ed6d4558f883d6f707ed,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0089,CH03/notebook/NB3-003.py,821,e6aea0dcede789d2dcf9dc37baefafd3d94877c5,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0090,CH03/notebook/NB3-004.ipynb,1984,76f9165e47f55646f1cbaca70524bfcedf2ef324,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0091,CH03/notebook/NB3-004.py,857,c90dff60d4833f7b9a84d7fa4ecb1ecfa9a89dba,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0092,CH03/notebook/NB3-005.ipynb,1908,386003c34a6a51c4ff491f4993ab0d4999778b46,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0093,CH03/notebook/NB3-005.py,706,f7daf182c433ab3e4710bf0af7c604eadb5a50a4,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0094,CH03/notebook/NB3-006.ipynb,2287,20759eba9d8ac51de144fe1e3b2985335ab24bc0,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0095,CH03/notebook/NB3-006.py,1008,c7add0995ab082028b6595497048d9eb75324480,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0096,CH03/predictions.md,788,355ffced85e6f818df999f3b41f79838c91fe5ef,9f80ed7,2026-12-29,05_models,3 Executable
+BL-0097,CH03/rtl/edurv32_counter.sv,355,555efaa9a496dfe1b1cdb6e999a43c9541eccf7e,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0098,CH03/rtl/edurv32_dff.sv,136,869a88b1dba6abebadb6e5133197b3f85649de01,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0099,CH03/rtl/edurv32_fsm3.sv,845,c53b4ca47705c4284bd54a52e79f45d4a1b4358d,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0100,CH03/rtl/edurv32_register.sv,360,d61a24f647e123bd3b03084eed32db33c0c7737c,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0101,CH03/rtl/edurv32_sequencer.sv,1065,052598a8faf522f194fbdc80ec341dc8c71119ed,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0102,CH03/rtl/edurv32_sync2.sv,428,dcbf32dc8c7d0473b1a2130c83da8e17202c52c2,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0103,CH03/rtl/edurv32_updown_counter.sv,472,49f5f5c6c0e8c32661880477f4bd2b2db82b5be8,9f80ed7,2026-12-29,06_implementation,4 Implementation
+BL-0104,CH03/state_diagrams.dot,549,0dcef7f6da2d21fef346999be85d86da4ff269a0,4788cac,2026-12-29,03_architecture,2 Project
+BL-0105,CH03/sva/counter_sva.sv,489,2a4448f0227f772e53510da787ba6f4f751bcb6c,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0106,CH03/sva/dff_sva.sv,247,e601dac368aa7c2088d427e5a37a4b2bb1111ae6,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0107,CH03/sva/fsm3_sva.sv,385,9d90aaa57ac26c59912952079a04636ecefd8caf,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0108,CH03/sva/register_sva.sv,477,5e63b238f572a2730ee9ed33875c750d677ec90f,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0109,CH03/sva/sequencer_sva.sv,524,3bff21e2dd2fe8590cb595e5235ad5d935ca4cdb,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0110,CH03/sva/sync2_sva.sv,265,5226545e3ddd590d02816e0628369c3ec42a4657,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0111,CH03/sva/updown_sva.sv,508,016a757ebcad44d628b7ace47a5500ac583716e3,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0112,CH03/tb/tb_counter.sv,820,f289128a2dc13c21a7e3e2bd56c0b768a2951271,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0113,CH03/tb/tb_dff.sv,641,8842c4b9b340221ac0b964b07c208f3812d2b8ad,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0114,CH03/tb/tb_fsm3.sv,964,b232b347103d7493826566959dc9de724b7777bb,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0115,CH03/tb/tb_register.sv,1265,bd9e65f3461afbbd9490857b9aa515dc530e65b2,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0116,CH03/tb/tb_sequencer.sv,1539,94739eebc74ddcea37202da25e91ceb52b6ac966,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0117,CH03/tb/tb_sync2.sv,818,75fc777deb3cc8e78173b11b0248a30672bc513c,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0118,CH03/tb/tb_updown.sv,610,dcb2c718bb86718d4041b62993a91fdf9e4b12cb,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0119,CH03/tests.py,2695,43d7354d9e70a5d0614cffbdc383024bae3df347,9f80ed7,2026-12-29,07_verification,5 Evidence
+BL-0120,CH04/REPORT.id.md,9419,a675da7c15d4c047c0d9121e904652bbab326b63,040130b,2026-12-31,13_student_analysis,-
+BL-0121,CH04/REPORT.md,9130,1b82ad3ca092edaa827e2addf2f654927db2cd06,040130b,2026-12-31,13_student_analysis,-
+BL-0122,CH04/answers.md,1908,172735ff475f2b0b59dca7e8fe110940d9c6731e,f412a84,2026-12-29,13_student_analysis,-
+BL-0123,CH04/confidence_check.md,2202,a1208593302cff68341fd2be0ef50f2277f5f03b,93ba644,2026-12-31,13_student_analysis,-
+BL-0124,CH04/ip_manifest.md,1541,117880287b64f1ec1b9fd9048deb637072ac2f46,fffe609,2026-12-30,12_governance,2 Project
+BL-0125,CH04/logic_diagram.dot,1132,01a70f7496bdca2ec48f8da984c1140478c090cd,6e87387,2026-12-30,03_architecture,2 Project
+BL-0126,CH04/model/alu_model.py,1653,e1e078c3d194075dcb73aa2ebece6719ae2674b0,a282b4d,2026-12-29,05_models,3 Executable
+BL-0127,CH04/model/gen_vectors.py,1019,b6a07ae3e22f4026aaba6ca5552ec11cc93ea5d9,a282b4d,2026-12-29,05_models,3 Executable
+BL-0128,CH04/model/test_alu_model.py,795,05dbfee923f21c59956b1c8c769f093475d16c41,a282b4d,2026-12-29,05_models,3 Executable
+BL-0129,CH04/notebook/ISA4.ipynb,2325,be7b159049cec243fc45d045fb3064fba0ef21d6,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0130,CH04/notebook/ISA4.py,774,659e0a7817a5bc5cf6f252800f69a8f2f861fd77,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0131,CH04/notebook/NB4-001.ipynb,3086,1416b2a1a23f7c68fc61cfcccfa7a1131d19d570,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0132,CH04/notebook/NB4-001.py,1086,67230faef249a8218245ce7e202b72862cfc25c1,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0133,CH04/notebook/NB4-002.ipynb,2681,431ade59fe5c40a61186cc10e1c98804dcf0fdbc,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0134,CH04/notebook/NB4-002.py,605,f83a88fd0bef4da04fba3268c13edaa16ae89502,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0135,CH04/notebook/NB4-003.ipynb,2079,83bb2c50b4d9d736d905111271246a97ca37a303,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0136,CH04/notebook/NB4-003.py,1002,a6a49a6adcb78f6a0bef60e359095b22f92bce37,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0137,CH04/notebook/NB4-004.ipynb,3138,2a646aa1964cf694f7f767479f433d08da208332,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0138,CH04/notebook/NB4-004.py,966,054bd123fb602914d7b85744d67c88ebf5074eef,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0139,CH04/predictions.md,632,cf2c7334da75ba852412d2230a9b16e9e3a52ee5,a282b4d,2026-12-29,05_models,3 Executable
+BL-0140,CH04/rtl/edurv32_addsub.sv,543,804bd83d15040493dae5a5c002fa1746527c7145,a282b4d,2026-12-29,06_implementation,4 Implementation
+BL-0141,CH04/rtl/edurv32_alu.sv,1887,d7a015e5e1da1f01c8a6ec37687987b2a8a61aab,a282b4d,2026-12-29,06_implementation,4 Implementation
+BL-0142,CH04/rtl/edurv32_full_adder.sv,248,01e5d946351d0bca567cef94b4a35f9e2e3ec872,a282b4d,2026-12-29,06_implementation,4 Implementation
+BL-0143,CH04/rtl/edurv32_ripple_adder.sv,514,0bcb69678541b87ef8c793372d38778a20300045,a282b4d,2026-12-29,06_implementation,4 Implementation
+BL-0144,CH04/rtl/edurv32_shift_compare.sv,514,eb9ebb52d677f3ba4fd2b15706207aeeb84b5d5b,a282b4d,2026-12-29,06_implementation,4 Implementation
+BL-0145,CH04/sva/alu_sva.sv,702,4c98170c63e2eff45f0dac55ac1ad966e5331797,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0146,CH04/tb/tb_addsub.sv,1195,d41b595c718cbf71acd0f46134c9d5e282944eb0,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0147,CH04/tb/tb_edurv32_alu.sv,927,be4d1909b7823a2f0cbf63649a5ae0d64f90a99c,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0148,CH04/tb/tb_full_adder.sv,413,bf4e9bc1d2e2fe5d0602206ffbc686b04faf1295,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0149,CH04/tb/tb_ripple_adder.sv,757,52a7799ec0e01447b6bd509ebb118f680724b162,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0150,CH04/tb/tb_shift_compare.sv,493,eb0fb077d488898b9ec8e752c7489e2ddb164b45,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0151,CH04/tests.py,2864,4009b0e05922ced6f07ccced498d93d2213d84d2,a282b4d,2026-12-29,07_verification,5 Evidence
+BL-0152,CH05/REPORT.id.md,9164,146ad682c989de8d6b96ccf70881f65476d76a51,040130b,2026-12-31,13_student_analysis,-
+BL-0153,CH05/REPORT.md,8820,d95e2e2c381f7880b834f1c2cd54d1552896d1b5,040130b,2026-12-31,13_student_analysis,-
+BL-0154,CH05/answers.md,1711,d414916ef2e773a9166a2ae386d7132e8ffcc2c9,e4f74ef,2026-12-29,13_student_analysis,-
+BL-0155,CH05/confidence_check.md,2372,89ea55d8409379135e7f87766b892025b5f080b2,93ba644,2026-12-31,13_student_analysis,-
+BL-0156,CH05/ip_manifest.md,1701,3f176d74509f433897fead6373b948c433581465,fffe609,2026-12-30,12_governance,2 Project
+BL-0157,CH05/logic_diagram.dot,923,35e159dae024de2cb270b4bf8566a6612c54ab0b,6e87387,2026-12-30,03_architecture,2 Project
+BL-0158,CH05/model/gen_vectors.py,2155,4a21c11f396e9e7bfeae55729d198d51409ebcef,81d6fcf,2026-12-29,05_models,3 Executable
+BL-0159,CH05/model/regfile_model.py,549,900dd35d990e30946c9e7fcd5c8fd2190a7267c0,81d6fcf,2026-12-29,05_models,3 Executable
+BL-0160,CH05/model/test_regfile_model.py,605,1a7af52954ada475f21f95c0ca3ecd7386d03424,81d6fcf,2026-12-29,05_models,3 Executable
+BL-0161,CH05/notebook/ISA5.ipynb,2135,bc2521b1852df4100b52bac5719d688ffa41170a,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0162,CH05/notebook/ISA5.py,690,36d0267a89a024cd53154f63f97372361b422a5d,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0163,CH05/notebook/NB5-001.ipynb,1326,954466d1822602d1548de20061de74bbb03f3874,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0164,CH05/notebook/NB5-001.py,510,69dce149ebbc14e3f659c441ff2b2a8ad11cbada,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0165,CH05/notebook/NB5-002.ipynb,1515,de459b14616d7ff7344e813d606560e73605a798,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0166,CH05/notebook/NB5-002.py,519,81ad83adcd1631a0104ebc40689cffd67cc88c02,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0167,CH05/notebook/NB5-003.ipynb,2074,a79ac36a827716599470c4db7bf239d2d0d8f4dc,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0168,CH05/notebook/NB5-003.py,1095,4c836f9615d8f984bed90c5dfccaf31be3f926e7,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0169,CH05/notebook/NB5-004.ipynb,2173,8685825a045f1e1d035a9b6e1878458d9cb5fa46,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0170,CH05/notebook/NB5-004.py,1193,63288f6218eace56394a5247bd5f4e189d4c8b43,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0171,CH05/predictions.md,569,ea8db236efb441d10eb2321184e90a899d11e9d0,81d6fcf,2026-12-29,05_models,3 Executable
+BL-0172,CH05/rtl/edurv32_bank_1r1w.sv,350,671a16e6a80819d21ed7157c5a4ea14b5612ebef,81d6fcf,2026-12-29,06_implementation,4 Implementation
+BL-0173,CH05/rtl/edurv32_bank_2r1w.sv,455,3a4c5b61dd2a0b053c9558692460e09053ec17da,81d6fcf,2026-12-29,06_implementation,4 Implementation
+BL-0174,CH05/rtl/edurv32_regfile.sv,687,0c6af97ca61c6a5c52cce66622f00140003eb7e2,81d6fcf,2026-12-29,06_implementation,4 Implementation
+BL-0175,CH05/rtl/edurv32_rf_alu_slice.sv,971,e4ee6d3f45fc24b3291ddc840855bc7eb3033f19,81d6fcf,2026-12-29,06_implementation,4 Implementation
+BL-0176,CH05/sva/regfile_sva.sv,914,e25326374075db2c31244127e8706db48e0332b2,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0177,CH05/tb/tb_bank_1r1w.sv,1114,61a6ead847577d3fc85c9863b2b4be2192ddc379,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0178,CH05/tb/tb_bank_2r1w.sv,811,e18e29b5dd0f285e7b9adc66093be20c4fd681fa,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0179,CH05/tb/tb_edurv32_regfile.sv,3691,f75e0ebc59f970720af8a632629cc369022bca09,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0180,CH05/tb/tb_regfile_x0.sv,971,417951161745424adea89b3014ea0bc528e37794,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0181,CH05/tb/tb_rf_alu_slice.sv,1385,8b9be2e1f81a3d8aa816ce4080a9abcc9b70f4f4,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0182,CH05/tests.py,2769,c43215c5167550b1f387d55121a04f56a15363a7,81d6fcf,2026-12-29,07_verification,5 Evidence
+BL-0183,CH06/REPORT.id.md,13162,069bc3058d02048bde02991a97d98f794344240e,040130b,2026-12-31,13_student_analysis,-
+BL-0184,CH06/REPORT.md,12848,e6f39d93e9c1fd5520fa98f5e8a05668612304b6,040130b,2026-12-31,13_student_analysis,-
+BL-0185,CH06/answers.md,2604,2d68784feb574bb1e13bcb20ea7f589aa872ecc6,738492c,2026-12-29,13_student_analysis,-
+BL-0186,CH06/confidence_check.md,2288,90b10fc28ec419d6d708507398f9c2a81455b65f,93ba644,2026-12-31,13_student_analysis,-
+BL-0187,CH06/ip_manifest.md,1833,d81a66287dcb5a3087e611ffd3afa640ea584bdb,fffe609,2026-12-30,12_governance,2 Project
+BL-0188,CH06/logic_diagram.dot,956,aa5aac7114beeae97933d38cb51c29b8c0ae68c5,6e87387,2026-12-30,03_architecture,2 Project
+BL-0189,CH06/model/gen_vectors.py,4983,b396cd2e1c4aa09899f33076c18c18c3d8773231,65b2177,2026-12-29,05_models,3 Executable
+BL-0190,CH06/model/rv32i.py,2987,dde3c68d9c048bb6dd53fe8239190f0e5ce55ec8,65b2177,2026-12-29,05_models,3 Executable
+BL-0191,CH06/model/test_rv32i.py,1416,f693a1107261856c27100e695a1a9a5a579d54c4,65b2177,2026-12-29,05_models,3 Executable
+BL-0192,CH06/notebook/ISA6.ipynb,1770,b464de42b362ce69c1ca67264a3081c4eaddad56,738492c,2026-12-29,07_verification,5 Evidence
+BL-0193,CH06/notebook/ISA6.py,608,28262345882c72d94c9f9f3cc76e24699df2e496,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0194,CH06/notebook/NB6-001.ipynb,3821,649b18ee5c3ce8983c5488617b92c2d0580af791,738492c,2026-12-29,07_verification,5 Evidence
+BL-0195,CH06/notebook/NB6-001.py,1219,608759e00a743355d285e63e17398abbf16133a9,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0196,CH06/notebook/NB6-002.ipynb,2913,779ded027c61cbd1fb1977d71b508cc11527b777,738492c,2026-12-29,07_verification,5 Evidence
+BL-0197,CH06/notebook/NB6-002.py,862,b359521c480f119b3cf541e2fe35b541843c4536,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0198,CH06/notebook/NB6-003.ipynb,3056,047bc87dddfb8c32f2a712ae35851ed650dd2484,738492c,2026-12-29,07_verification,5 Evidence
+BL-0199,CH06/notebook/NB6-003.py,962,075a6d2eea4f62c30cb0febd435a2f6206f1e8e3,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0200,CH06/notebook/NB6-004.ipynb,2845,3d62c71d04fad44a49e553eb8ec8d99fa657fb02,738492c,2026-12-29,07_verification,5 Evidence
+BL-0201,CH06/notebook/NB6-004.py,1554,a10bf1112f16fc7aa3b94e20b933f4f9cc5d3059,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0202,CH06/predictions.md,978,a93a665fb83331d1cfeb453a6adacceb63e912ca,65b2177,2026-12-29,05_models,3 Executable
+BL-0203,CH06/rtl/edurv32_alu_decode.sv,2368,11fcbbbb0e700b49b6033bb9079e9ec8469494a0,65b2177,2026-12-29,06_implementation,4 Implementation
+BL-0204,CH06/rtl/edurv32_decode_slice.sv,1515,4e5b33a321860d3353f3e8ed1fd522115caa5b4c,65b2177,2026-12-29,06_implementation,4 Implementation
+BL-0205,CH06/rtl/edurv32_imm_gen.sv,1041,4b0df5af22b14dc8198dd8e50679bea287a02752,46e5009,2026-12-29,06_implementation,4 Implementation
+BL-0206,CH06/rtl/edurv32_instruction_fields.sv,516,35ea2e9d3c6a265b2cfe86ca39f7d9513ceaaa65,65b2177,2026-12-29,06_implementation,4 Implementation
+BL-0207,CH06/sva/decode_sva.sv,531,7fb78774ded8bada121ff20e4f2ea80aa168ea3e,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0208,CH06/sva/fields_sva.sv,630,33e5df166fb8dff16c57f1d4072417da0081f688,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0209,CH06/sva/imm_sva.sv,463,3dd168a4a189de2aaa9248e8c2b495b7d1c3ff16,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0210,CH06/tb/tb_alu_decode_imm.sv,735,66c755ed99ab2ad0dab99fec644d8124db74135f,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0211,CH06/tb/tb_alu_decode_op.sv,733,a5915828c42647d622d9c9fb2ccad4e799617f79,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0212,CH06/tb/tb_decode_slice.sv,1573,f4479fe32df61eee2e5e6a3e1b54ac52fc487041,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0213,CH06/tb/tb_fields.sv,855,888a7e8c358c79880e3260af5d323795350eda84,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0214,CH06/tb/tb_imm_gen.sv,708,aada5a3562419556be56aa9eb2e896c5171754aa,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0215,CH06/tests.py,3154,c7b3931a09384fff9c68ff48a5877e2338eea24a,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0216,CH06/toolchain/crosscheck.py,3030,c56f49ecf33826607843073367ef82056d45c9e0,65b2177,2026-12-29,07_verification,5 Evidence
+BL-0217,CH07/REPORT.id.md,10591,58b06b2d295d9eedda4fd4bd59650f3f114737e9,4538206,2026-12-31,13_student_analysis,-
+BL-0218,CH07/REPORT.md,10419,c6575026723a275f678758dfabe4ce5560c3d730,4538206,2026-12-31,13_student_analysis,-
+BL-0219,CH07/answers.md,1471,0b054de1393eb3034cc102e8aa7410c661fc89c0,79bed71,2026-12-31,13_student_analysis,-
+BL-0220,CH07/confidence_check.md,2291,f75ef1a549bb588a12bea291e481e2d70f66e5c9,4538206,2026-12-31,13_student_analysis,-
+BL-0221,CH07/ip_manifest.md,2009,e8b6c6253184305fa404e927159e066424214b3e,79bed71,2026-12-31,12_governance,2 Project
+BL-0222,CH07/logic_diagram.dot,963,b7601599ed4d4fb416785567c1f94f128df9749e,502ff67,2026-12-31,03_architecture,2 Project
+BL-0223,CH07/model/control_flow_model.py,3071,8ef88812c1945f5d491acdeb499efaee005cfccf,54def8f,2026-12-31,05_models,3 Executable
+BL-0224,CH07/model/gen_vectors.py,6224,dbb66ab4dcc15f6be7c000fc1660f902c001aece,502ff67,2026-12-31,05_models,3 Executable
+BL-0225,CH07/model/test_control_flow_model.py,1737,ed9add94f9bc79922b71ce07d4b051e0d6319d83,54def8f,2026-12-31,05_models,3 Executable
+BL-0226,CH07/notebook/ISA7.ipynb,3174,0fd338750ecf3436881ce9d0ded3456b61346e72,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0227,CH07/notebook/ISA7.py,1289,8167c3b14e0462947f161111bff5a87bfbac5498,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0228,CH07/notebook/NB7-001.ipynb,2458,75c1e1382c3fc2092d724c4220869cb9baf639d5,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0229,CH07/notebook/NB7-001.py,1167,a7297dc572a1807521c4b124c3bd2a5dfef0b665,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0230,CH07/notebook/NB7-002.ipynb,4111,78c2c94ec16275efa8d28ec41ab7e84608c569d0,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0231,CH07/notebook/NB7-002.py,861,5fa34be48c6f1027fd765a34f3bf3144a69f8757,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0232,CH07/notebook/NB7-003.ipynb,2986,273f58af9b1ca9c8344ff3b719de62c193795b26,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0233,CH07/notebook/NB7-003.py,1226,763a8862f8e0caebbd8ce3232d163a08fa94fdec,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0234,CH07/notebook/NB7-004.ipynb,3217,8caaeb6c63961fa77ffd8d65554351725a1940b1,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0235,CH07/notebook/NB7-004.py,1756,3cc6e70c7c2eccc3cf0863d8b5bf09e4a5b6db48,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0236,CH07/predictions.md,2029,821c68f6ac33336e2f1579ef08134a758d42f366,54def8f,2026-12-31,05_models,3 Executable
+BL-0237,CH07/rtl/edurv32_branch_compare.sv,780,dd5e86269c951065a6305e04e0271996a7bd28ff,54def8f,2026-12-31,06_implementation,4 Implementation
+BL-0238,CH07/rtl/edurv32_cf_slice.sv,2381,69eb6016ca707fb5a423e046176b0a2d9e3b8ad6,54def8f,2026-12-31,06_implementation,4 Implementation
+BL-0239,CH07/rtl/edurv32_control_decode.sv,319,b99b55d6f4bc775020519eeb359541b5dfac1fea,54def8f,2026-12-31,06_implementation,4 Implementation
+BL-0240,CH07/rtl/edurv32_control_flow.sv,1613,bcb2cb6cfb91b6f7248dbe91be8ff49bf39076f0,54def8f,2026-12-31,06_implementation,4 Implementation
+BL-0241,CH07/rtl/edurv32_pc.sv,287,79a38038bdcc2afd22da6c6dc7ff0d194fd47e6d,54def8f,2026-12-31,06_implementation,4 Implementation
+BL-0242,CH07/sva/control_flow_sva.sv,761,069cab8130adfc72c99b9700cf3033c46a1f80da,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0243,CH07/sva/pc_sva.sv,522,1f0c9deaf5b7c0ac5b382136318908bdb15a5db6,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0244,CH07/sva/slice_sva.sv,327,ccc1f09a081a24bc32b59c02537a2cfdf033050d,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0245,CH07/tb/tb_branch_compare.sv,759,486b6c0b1ca987046b9a251e5fa50911e7a37219,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0246,CH07/tb/tb_cf_slice.sv,1771,18ebc4dd5b535d37898720c8ce2a4df362124ee2,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0247,CH07/tb/tb_cf_trace.sv,2116,0303bd48940be51a23d50333d7330e9156a5d71f,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0248,CH07/tb/tb_control_flow.sv,1027,7bcdc67ac84c8e710c7654cbd0242f15e83e74d1,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0249,CH07/tb/tb_pc.sv,953,a1376058fd6aed8aa6a903df5ea0c768d45d87da,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0250,CH07/tests.py,3504,3293a03be4da9b0fc7f6cd0052e7470b7d2ec668,54def8f,2026-12-31,07_verification,5 Evidence
+BL-0251,CH07/toolchain/crosscheck.py,3551,33897f877cf86ed5f2ef46ebbe4904ecb57b9853,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0252,CH08/REPORT.id.md,10509,04b92e24168e566f6321be240a4f063c36c1cd8b,4538206,2026-12-31,13_student_analysis,-
+BL-0253,CH08/REPORT.md,10259,c9d2b59feb7ff30cf912ff286e4224291f24f5b6,4538206,2026-12-31,13_student_analysis,-
+BL-0254,CH08/answers.md,1547,56e14654d0d99e5b79eb61fd86b6830e00da82f1,e494e23,2026-12-31,13_student_analysis,-
+BL-0255,CH08/confidence_check.md,2381,b04bd6f5376ad403b95b78ba58b3a139c7b31a80,4538206,2026-12-31,13_student_analysis,-
+BL-0256,CH08/ip_manifest.md,2006,750ce2fd6da5cafc0f90f2ba9888ee9bdd18937c,e494e23,2026-12-31,12_governance,2 Project
+BL-0257,CH08/logic_diagram.dot,1014,4f8d319cca2f61aee6e185d9007c2284976f9d35,cb23fc9,2026-12-31,03_architecture,2 Project
+BL-0258,CH08/model/datapath_oracle.py,3038,20b6d27fcfd1a6c6f9a72344bc382504f05c498f,4640c0c,2026-12-31,05_models,3 Executable
+BL-0259,CH08/model/gen_vectors.py,7471,3220853dc099a2978819dce6070c1180937a28ab,502ff67,2026-12-31,05_models,3 Executable
+BL-0260,CH08/model/test_datapath_oracle.py,1721,9829ac1776a048ea6ece276927c873f4249d55c6,502ff67,2026-12-31,05_models,3 Executable
+BL-0261,CH08/notebook/ISA8.ipynb,4777,86c67e24932bd85477d1793095d3ff69a1dfb716,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0262,CH08/notebook/ISA8.py,1949,f8ada060767b819e25f958a4f6244ba6c299b096,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0263,CH08/notebook/NB8-001.ipynb,4110,a983433d0293206c7e250f56e8398163418dfc05,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0264,CH08/notebook/NB8-001.py,1609,1ba90463a8fdc4fb1131450ae8600b686e4970d1,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0265,CH08/notebook/NB8-002.ipynb,3140,0f3614b79d8ded2dbd77caea8e543a1ee9d88e9a,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0266,CH08/notebook/NB8-002.py,1796,4772d1746771c5cd0ace20c39a51b7091edfab40,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0267,CH08/notebook/NB8-003.ipynb,2465,1ae2ad16cc2627760b2a1b64e5125a8b4f681d7d,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0268,CH08/notebook/NB8-003.py,1206,152552777f8625c52ebbd20fa7d7b4103511312f,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0269,CH08/notebook/NB8-004.ipynb,2833,7d87076c34a705d89c53a9e03453c63cd791a1df,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0270,CH08/notebook/NB8-004.py,1484,238d8332aa0e38c4a42eaede80ae0fc3785fcc93,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0271,CH08/predictions.md,1896,1cfe9d78897ba17e0bf2d3abd6c0af9ab565a573,502ff67,2026-12-31,05_models,3 Executable
+BL-0272,CH08/rtl/edurv32_alu_a_select.sv,401,272346f738f4a026d7f3034d30aacfe0fbba1c17,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0273,CH08/rtl/edurv32_alu_b_select.sv,210,363a63e6f690617629d820cebb796658c72ba267,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0274,CH08/rtl/edurv32_controlled_slice.sv,2909,56e0fcd59992936caecc3311aec193b7f152db67,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0275,CH08/rtl/edurv32_datapath_select.sv,965,b459522b235427bffc8d9ecbd8c92b75638faa9b,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0276,CH08/rtl/edurv32_single_cycle_datapath.sv,1829,cd842f47fec167146d8df07461cfc8a19fbcb55c,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0277,CH08/rtl/edurv32_wb_select.sv,469,11b8c9d513eec80e479fa03f98a23a02a9f31b14,502ff67,2026-12-31,06_implementation,4 Implementation
+BL-0278,CH08/sva/datapath_sva.sv,249,13a2f843ef36af89ff6f0ae66ce29c79410e862b,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0279,CH08/sva/select_sva.sv,1329,af64f4cd26b690d1f800a57354b670265e2624f4,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0280,CH08/sva/slice_sva.sv,628,62e8dbd95541982287ad3b24d6d76aaf38193887,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0281,CH08/tb/tb_datapath.sv,2260,19b0f39549b76387b5761cc140d039c557a9d125,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0282,CH08/tb/tb_selects.sv,1450,1701e89e4bb00e17d713a3fbb2f1068463ab1d21,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0283,CH08/tb/tb_slice.sv,3041,04228b778b409db6b72cc7b448cacd45a9e635e7,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0284,CH08/tests.py,3810,d6988b1531da511b0d2d029415bf84c7e4c5944a,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0285,CH08/toolchain/crosscheck.py,3367,7d35016a495c21e9fd6cb94b6f6370efe042b8cd,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0286,CH09/REPORT.id.md,10613,31f1e4937e4613ac3353c6ce879c91d4ecee721f,4538206,2026-12-31,13_student_analysis,-
+BL-0287,CH09/REPORT.md,10275,181d953ec955820bc543a7e1730d150f20d1f774,4538206,2026-12-31,13_student_analysis,-
+BL-0288,CH09/answers.md,1506,a7a84727c4e8632247526f339e899796ef15bd35,e5cf866,2026-12-31,13_student_analysis,-
+BL-0289,CH09/confidence_check.md,1896,02511fb647f648b5c29963b88a10f38565efbac5,4538206,2026-12-31,13_student_analysis,-
+BL-0290,CH09/ip_manifest.md,3777,5d3b2382f3e35af4ae00bc32fd2e86821b99b202,e5cf866,2026-12-31,12_governance,2 Project
+BL-0291,CH09/logic_diagram.dot,951,7ee35821f38d7a35d6b6e7b610a55a5eef6b325f,cb23fc9,2026-12-31,03_architecture,2 Project
+BL-0292,CH09/model/control_oracle.py,5305,72605dfbf0d1b4742a44732330a61d65927586c4,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0293,CH09/model/gen_vectors.py,5898,84577ef39215bc1821b15282c27118544c88a4a3,4640c0c,2026-12-31,05_models,3 Executable
+BL-0294,CH09/model/test_control_oracle.py,1601,ebf87a2cb9c9a078d144448afe149867f1ac428d,4640c0c,2026-12-31,05_models,3 Executable
+BL-0295,CH09/notebook/ISA9.ipynb,5031,8cebe63f125f65ca58d07776ae1ed2324b79cd31,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0296,CH09/notebook/ISA9.py,1458,bcd23ad5d88ce0f8c2713cff9b2a2d4a37a92fdf,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0297,CH09/notebook/NB9-001.ipynb,4690,09ed0f41e478560513d098341ff4e035eff2ac75,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0298,CH09/notebook/NB9-001.py,1881,547cd827b70a42b4b41e324920108e05abcfc05b,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0299,CH09/notebook/NB9-002.ipynb,2350,f4b9eda07c1936bfe2b980406a0a29e1dbef74f1,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0300,CH09/notebook/NB9-002.py,1198,64a3ad74beced52905aa71cd1727da630f689a3c,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0301,CH09/notebook/NB9-003.ipynb,4596,4fb09d2740ba19b4f033fab2b6d1051ea0a40d93,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0302,CH09/notebook/NB9-003.py,2696,5033ae9a4458045935fb7d208948d36477190d77,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0303,CH09/notebook/NB9-004.ipynb,3831,991c4f21e89081b80dfd25cd6acbbcf5faeac29a,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0304,CH09/notebook/NB9-004.py,1172,4b06ba5fc5f1000bef14aea76ad88a61208399fc,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0305,CH09/predictions.md,1483,bce6bfda3225229390750c8896596ba98f16d7ff,4640c0c,2026-12-31,05_models,3 Executable
+BL-0306,CH09/rtl/edurv32_control_unit.sv,3162,6911ee28969674ec5c9e6e09a5f0dc5f39d44338,4640c0c,2026-12-31,06_implementation,4 Implementation
+BL-0307,CH09/rtl/edurv32_nonmem_core.sv,3113,345b40a74c93ff5f51b38cbd2dbceefe5041823c,4640c0c,2026-12-31,06_implementation,4 Implementation
+BL-0308,CH09/sva/control_sva.sv,1388,aee2e228a9c2ad85324fc305c30205bdeffff584,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0309,CH09/sva/core_sva.sv,511,8e4301325a54928258d29d4be5d6fef34c2ac446,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0310,CH09/tb/tb_control_unit.sv,2419,17a92635c62bb3aa5dd7825df8db29cfdcdfbf9a,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0311,CH09/tb/tb_core.sv,4964,98bf3aa234c0c54c273aeca49022407f76c2c5a9,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0312,CH09/tests.py,3647,ea3626076a5c9c95beb2d8f757bd5fec707e2141,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0313,CH09/toolchain/crosscheck.py,2615,f6f6ce9e9ac7d3aaa656ab3dbe02e5cf800207fd,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0314,CH10/REPORT.id.md,12780,3ec0f39378168fdd69b390132acb6d1f8b9d82ca,4538206,2026-12-31,13_student_analysis,-
+BL-0315,CH10/REPORT.md,12527,b52c67a5b892a0d0a442e45842a1b2bef7c93ac4,4538206,2026-12-31,13_student_analysis,-
+BL-0316,CH10/answers.md,1806,56f926404d2f68ff1c0fddd016009d358f452903,5e9c533,2026-12-31,13_student_analysis,-
+BL-0317,CH10/confidence_check.md,1859,0196afb19a55a84238269c2e95c35d5a57077cf6,4538206,2026-12-31,13_student_analysis,-
+BL-0318,CH10/ip_manifest.md,4475,819090131f900d9487f86e523686f4f650e5d2af,5e9c533,2026-12-31,12_governance,2 Project
+BL-0319,CH10/logic_diagram.dot,885,6cb9f408a8be7d7fc6d6004d350f0028a0e0b03f,d0198fd,2026-12-31,03_architecture,2 Project
+BL-0320,CH10/model/gen_vectors.py,6501,967ecd01180ba8cf6e2cc90e2c9197b37564472d,5e9c533,2026-12-31,05_models,3 Executable
+BL-0321,CH10/model/memory_model.py,5062,6812617c64732aad7ef74f9ae113d1b7868d9ed8,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0322,CH10/model/test_memory_model.py,1785,e4f71b26a3e222b8216a0d19dc36e7854f401747,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0323,CH10/notebook/ISA10.ipynb,3255,5e0c3be1100ed75b62807bd2f3022c84f2f073b8,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0324,CH10/notebook/ISA10.py,1628,19a2625de5966e2a4fcddbef3c3598c14ebd0094,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0325,CH10/notebook/NB10-001.ipynb,5333,6fd0372f2ced036fe96151825f8718696f14cb17,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0326,CH10/notebook/NB10-001.py,2689,adce7eacdb6b8b80e7f745eb97f99b22f9d81bea,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0327,CH10/notebook/NB10-002.ipynb,6909,60e901e20fa2e3390d9f477739aec9f306059b33,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0328,CH10/notebook/NB10-002.py,2472,f912365cae05a8b406238993445dc11919824aee,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0329,CH10/notebook/NB10-003.ipynb,3717,c25aef472a02d8cc7304e633e6c046fd4927fb71,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0330,CH10/notebook/NB10-003.py,1318,05e0b7ba1bef045c544d2a9518ef1422cbd7fc5c,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0331,CH10/notebook/NB10-004.ipynb,6034,e3434a71ce5acbe47d74219c7d7c0ad8a753a2a5,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0332,CH10/notebook/NB10-004.py,3362,b5e62b2e55f4c06da2f549dc0e7a593258586587,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0333,CH10/predictions.md,1920,dc6cb6e9f42890c781f0ff9bb67d74548a00ca9c,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0334,CH10/rtl/edurv32_load_unit.sv,1122,3c9214bf6cf73a8e68272e634d11368830db3560,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0335,CH10/rtl/edurv32_mem_compose.sv,764,9f14afe3bcf991355487baf2fc323940e2ad5a94,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0336,CH10/rtl/edurv32_mem_core.sv,5532,14ca9ffd699ae15c08b2b6e9fe033409ef0412d6,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0337,CH10/rtl/edurv32_mem_decode.sv,867,b755e041ec21f112198ad2608b56eb5092ee9159,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0338,CH10/rtl/edurv32_mem_path.sv,1008,ab4dc967b2d770c487920975e83f16d588f2cc59,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0339,CH10/rtl/edurv32_store_unit.sv,847,b7fe443495fb2a4ce418d432f7bdf1294e04840a,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0340,CH10/rtl/edurv32_teaching_memory.sv,885,bf4c18373bd6a7aa70f67ec02cfae06c6985a8f3,cb23fc9,2026-12-31,06_implementation,4 Implementation
+BL-0341,CH10/sva/core_sva.sv,1291,ee0f3046353f67947556effed6e2ec3ab3d5288f,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0342,CH10/sva/load_unit_sva.sv,522,7374197eb6fc8b3f23f6e93a54621aefda0edc54,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0343,CH10/sva/mem_decode_sva.sv,487,6351f1ae4e3dad40972ff48d23762ae47b9c5205,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0344,CH10/sva/mem_path_sva.sv,853,3fd043d473a71e103706468edd1c99d6edac8d00,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0345,CH10/sva/store_unit_sva.sv,487,b0cef84edfc71ce2c257db78adc16973dd9a55ac,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0346,CH10/tb/tb_core.sv,5205,d6923350ef5b006cf55e246ba2b5b2a1e1f803ab,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0347,CH10/tb/tb_load_unit.sv,636,8b8794bf2471eb8574a56f4a7844eb96cada0ba5,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0348,CH10/tb/tb_mem_decode.sv,745,7a067db540a7314bc55333aec05da7740827faed,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0349,CH10/tb/tb_mem_path.sv,866,8450c934985e7b351c08aae984f261191c7358cb,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0350,CH10/tb/tb_store_unit.sv,1324,cf82512f8451dcac39c50bedeb168db2a912ee42,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0351,CH10/tests.py,4736,cacdb0afe2782412ab0da9d28c852892bc630c9e,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0352,CH10/toolchain/crosscheck.py,3522,6912e3753328bf0ef6ade2bb3365ea9ba0a9d162,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0353,CH11/REPORT.id.md,14165,6ddc6b94ec41c1a1b6be2f37209582659dd81bd6,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0354,CH11/REPORT.md,13702,da2be41fad48b2127d090dfb02c2538f664e3dac,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0355,CH11/answers.md,2381,09130ccfc4bbbafffe6ae2ba69630ca35e3edbac,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0356,CH11/confidence_check.md,1565,dbcb5242437f5fe72ad2dbfc39aeb74de1cc4a16,5139e07,2027-01-01,13_student_analysis,-
+BL-0357,CH11/ip_manifest.md,7567,5e415fc16f092a4f4cb4d6b219f4aa3e035f2176,d6a84c8,2027-01-01,12_governance,2 Project
+BL-0358,CH11/logic_diagram.dot,1345,b444be3ce4064d9e36a0cea839f6bd9e91096380,5139e07,2027-01-01,03_architecture,2 Project
+BL-0359,CH11/model/compose_model.py,776,7d7d1a48c5a8065f85965e0ed673883fc9056bc3,5139e07,2027-01-01,05_models,3 Executable
+BL-0360,CH11/model/gen_vectors.py,4086,8c7b3f1e03b7ea93559499206f838654426776ba,5139e07,2027-01-01,05_models,3 Executable
+BL-0361,CH11/model/isa.py,5523,3e077f3863786e68b411c26dbdc79e6ef347198a,5139e07,2027-01-01,05_models,3 Executable
+BL-0362,CH11/model/programs.py,5958,6d4de48b55d6ab3fde89b9c7cfe296c728d73be4,5139e07,2027-01-01,05_models,3 Executable
+BL-0363,CH11/model/step_model.py,4006,d34cac997c88b34a5ffb9ad434c0f286ba7442b8,5139e07,2027-01-01,05_models,3 Executable
+BL-0364,CH11/model/test_step_model.py,5532,b36b38162b637917c7cfd57746e0f983f0cfc6eb,5139e07,2027-01-01,05_models,3 Executable
+BL-0365,CH11/model/trace_compare.py,1226,e7d385252e0900ce3b4f023171357208f3a45476,5139e07,2027-01-01,05_models,3 Executable
+BL-0366,CH11/notebook/ISA11.ipynb,4484,bc3677be9c3f08c9b4d77859b9ff8c57afbc1bd3,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0367,CH11/notebook/ISA11.py,1581,9f5e9aed75a9fcd2677b5b7e45598b1b877b0e0c,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0368,CH11/notebook/NB11-001.ipynb,5598,e2ae369412e04bf3966b7b367efe5805a0ab5186,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0369,CH11/notebook/NB11-001.py,2561,188be0f306c01e52918e0c1eac386ca38e4b87c0,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0370,CH11/notebook/NB11-002.ipynb,2878,52e5db4a1e50ac8717f9501ff6ab21bae895ebd1,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0371,CH11/notebook/NB11-002.py,1273,a3b92fddb28f887ea46639eb575eaf41eafd91ad,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0372,CH11/notebook/NB11-003.ipynb,5652,f824ff1528fff488d3bab98417b5a21b07d5c837,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0373,CH11/notebook/NB11-003.py,1698,f4d9d180f7a35bd5a135dcde793b4b3935cf883b,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0374,CH11/notebook/NB11-004.ipynb,3148,f50acbc73911e07a8a453138976e91526f8c26d0,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0375,CH11/notebook/NB11-004.py,1325,67af6995874a282201fe9c9c5fc66f1c13f21460,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0376,CH11/predictions.md,3674,516e6635ae8906f30f51d2ddded22d0ad435e78b,5139e07,2027-01-01,05_models,3 Executable
+BL-0377,CH11/rtl/edurv32_commit_compose.sv,872,ac0f1d184b9edf0a0bb51c628adf748ee0e39772,5139e07,2027-01-01,06_implementation,4 Implementation
+BL-0378,CH11/rtl/edurv32_singlecycle_core.sv,6370,8608060ac1f747163cd97e197af3990fb86cb290,5139e07,2027-01-01,06_implementation,4 Implementation
+BL-0379,CH11/rtl/edurv32_status_compose.sv,1202,2daf64d5ffe398c3da1395558b4217b1faa922a6,5139e07,2027-01-01,06_implementation,4 Implementation
+BL-0380,CH11/sva/compose_sva.sv,882,20a697a492b6f0eda5bb10bc670309fa5053efa6,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0381,CH11/sva/core_sva.sv,2042,11b29cf3753a4de25df0685891421635d66a817d,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0382,CH11/tb/edurv32_dmem_model.sv,808,f2b4b097fbefa72911d79728c69a2ead6f6a75a0,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0383,CH11/tb/edurv32_imem_model.sv,337,99b68d1ef22be8bb6822c1917fe5a05b5aa0f380,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0384,CH11/tb/tb_commit_compose.sv,869,a03946c7282824bf57f4ea49be634f4e14c550b8,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0385,CH11/tb/tb_core.sv,5010,800980448ad7673ed9bea708be7c9e3764559ac3,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0386,CH11/tb/tb_status_compose.sv,896,bc874e2a4cd69512372420ed98ae025ec9c25579,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0387,CH11/tests.py,5482,c82176a7b4c809b3888b5c2046cb8765608197f3,31aabaf,2027-01-01,07_verification,5 Evidence
+BL-0388,CH11/toolchain/crosscheck.py,4579,9099057cdb0b7b14a0f44fb7ab9b265f8fcbd2b2,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0389,CH11/toolchain/freeze.py,1376,329a652384ecfdafd627dc3f0bb5f4c5cbd65c54,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0390,CH11/toolchain/guards.py,1018,4753768a281daea92c34e973ed46a35c2f6126b3,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0391,CH11/toolchain/trace_check.py,3661,34e0aa3a5582e66846013f31519405ac45ca55d9,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0392,DAY1_Laporan.docx,2244992,d6f7d43049ff02843c0fac3ed1bc0086799d4e40,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0393,DAY2_Laporan.docx,2032154,42094c7665e31939ca3a3de1ff2f4e8f6900857f,4538206,2026-12-31,13_student_analysis,-
+BL-0394,DAY3_Laporan.docx,617141,d7363e297ad96c44ee2aa568a9ed08a054c7b801,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0395,README.md,1374,d18ea567fd531f6ed8b0f7af9451e3f6cb80c25f,05c0bed,2026-12-29,12_governance,2 Project
+BL-0396,common/report/book_outline.csv,57881,e2b0fcd53897fb0c2d8c9c2e3e7834e788f79efe,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0397,common/report/closing.id.md,2515,b4dbbfbcaee0c2527a224e8b3c208a3748263fa7,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0398,common/report/closing.md,2464,af19e0d50ea6f7165eacc16abc01cdbbf86cbce9,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0399,common/report/closing2.id.md,1540,f179b9f6217bf52c42f9ac57aba9f3104016fe62,4538206,2026-12-31,13_student_analysis,-
+BL-0400,common/report/closing2.md,1524,bed831db6f5c7994e5e878ff6d4ed70154afb627,4538206,2026-12-31,13_student_analysis,-
+BL-0401,common/report/closing3.id.md,579,9b254ab01b02b3a0836ef07a57ea058921ecb094,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0402,common/report/closing3.md,593,db020078a46205e3cf22d86793a2d5dc1f78d874,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0403,common/report/front.id.md,1178,a4942dc5f5b9e9eb9207cc7015f7f1053ecd329b,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0404,common/report/front.md,1217,6fc0327d433579c27c47453f818e691d44b1535d,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0405,common/report/id.json,38848,9c08f375cb8dbdcce33974783e73477fadfa71d2,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0406,common/report/src/CH00.md,10544,1e569cc22d4cd7c33b51b3ba8e9712e930fd92b8,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0407,common/report/src/CH01.md,10838,84305ff91df9ac55d9f231557c267786415994a8,040130b,2026-12-31,13_student_analysis,-
+BL-0408,common/report/src/CH02.md,10419,234e79137c367d1f49f4e00bfc20cfe46e9690aa,040130b,2026-12-31,13_student_analysis,-
+BL-0409,common/report/src/CH03.md,16565,328fe61d6fbb18458ba00d9be9783a9cedba1c4a,040130b,2026-12-31,13_student_analysis,-
+BL-0410,common/report/src/CH04.md,12960,b4903126ccb3ee95bdb61f4eb3e01a0fa4dd4a67,040130b,2026-12-31,13_student_analysis,-
+BL-0411,common/report/src/CH05.md,13559,f3e12e3215ad6159383c5dce990ed1153dff5ccb,040130b,2026-12-31,13_student_analysis,-
+BL-0412,common/report/src/CH06.md,17521,fbd7bfa3cd2f2da7350810dca3c2d0407a46f850,040130b,2026-12-31,13_student_analysis,-
+BL-0413,common/report/src/CH07.md,15998,1320ddce5014fbe0c014844b7c122487b3bc7a88,4538206,2026-12-31,13_student_analysis,-
+BL-0414,common/report/src/CH08.md,15480,f6a6553781192e42576d4ce4e39aeb8a42be1499,4538206,2026-12-31,13_student_analysis,-
+BL-0415,common/report/src/CH09.md,15369,f599a5558ed05f0e3272b66001d327e19556c30f,4538206,2026-12-31,13_student_analysis,-
+BL-0416,common/report/src/CH10.md,18884,57a6bdddf7f22485654dafae95618317f0e16039,4538206,2026-12-31,13_student_analysis,-
+BL-0417,common/report/src/CH11.md,21706,82f816f7e210b0322b9ea26f95ae7eaf858ff550,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0418,common/report/src/closing.md,3992,9b021e5ff86d0fd724f562a8ded8b56744b1f840,1fb14c3,2026-12-31,13_student_analysis,-
+BL-0419,common/report/src/closing2.md,2438,7ec87bf9ebb41a67604c59494a2226608917b450,4538206,2026-12-31,13_student_analysis,-
+BL-0420,common/report/src/closing3.md,930,3a78748946f9818b18632bad88b96bcd4ef632f3,d6a84c8,2027-01-01,13_student_analysis,-
+BL-0421,common/scripts/answers.py,840,1a93a5219d9f4ce4875acac4185345bc9ff69583,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0422,common/scripts/build_word.sh,709,87f1991633363d8deac70b2a3b5863db43a1b7ec,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0423,common/scripts/chapter.sh,501,547e10286bc9817718fed2a925eac727889c2042,652a413,2026-12-29,07_verification,5 Evidence
+BL-0424,common/scripts/check_id.py,1407,c0536887f45979c9f42d5536c2642dbfce6112b4,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0425,common/scripts/check_outline.py,2829,61a22621efcb0037601451d269de407f20742975,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0426,common/scripts/clean_repro.sh,668,143f95890717511c9695cf6db6344a8be3db6905,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0427,common/scripts/clean_wave.sh,687,935c20947ed4c3f44ef81a596f85267f8b8deb5d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0428,common/scripts/clean_waves.py,957,513a738b3b540604775a4f58f45dcd3e8ead2044,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0429,common/scripts/days.py,449,6eebbd355af2849d4b9f7bc5eded0b50e58d363d,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0430,common/scripts/finish.sh,411,04781817f15de5155cdfee93b86dc4c0d6fd1cd4,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0431,common/scripts/front.py,4893,5466746297feb5e97230705f441a6fbdc14de068,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0432,common/scripts/manifest.py,2656,d185d20b7368380fef2bbeeb26bb409b0559b38b,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0433,common/scripts/nb.py,1580,fe325e5dab582b6b3012682c807595f71677563a,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0434,common/scripts/run.py,9551,091dff1085eda79de67f18b7a02e00dcd3ec92da,5139e07,2027-01-01,07_verification,5 Evidence
+BL-0435,common/scripts/shot.py,2902,ef8ec53bd7a2d2ee8a184db58ef392a15fef30e8,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0436,common/scripts/spike.py,2258,ec7d77d84f94cc9fc2c066ee410692eb0fcd72b8,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0437,common/scripts/split_lang.py,1304,dd5cede9935b54a8491d5c656f700012db5eb818,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0438,common/scripts/status.py,1021,97a33e5e2f5126f31da4207a5b6006203f219d1d,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0439,common/scripts/versions.sh,345,2190d024ea73c3e2a58e1827323560d994453f9b,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0440,common/scripts/wave.py,3339,4ca1b69dd64c5de58d28a31f332e2fc64de7abb3,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0441,common/scripts/waves.py,1386,f43a1dc1ffd97d6dc15b9b21a4bf9a73fb12b4cc,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0442,common/tb/tb_common.svh,661,3ef541b1b66d7c0700614c4fb79a84538c83476a,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0443,evidence/CH00/captures/gtkwave_clean.png,14216,8342b74aed6029009fb25e9e074f1509309a7092,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0444,evidence/CH00/captures/gtkwave_defect.png,13781,279a24c542895c818b7c32987f4f3a47d3d15917,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0445,evidence/CH00/captures/logic_diagram.png,35396,3b5910867ea01e348d979f09941975ef2107839f,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0446,evidence/CH00/captures/pass_fail_pass.png,41369,83f0162606ac48c6a1e4737855734143adcc1a56,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0447,evidence/CH00/captures/regression.png,14723,f24ddc40342081a10d7f2177df05d5bdbbfc0355,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0448,evidence/CH00/captures/tool_versions.png,44449,939f96277cb79a5b4c5574ad63320c13b9e7fdac,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0449,evidence/CH00/clean_reproduction.log,809,d9be4bedb77cc467bfddb7cb2f417b09430548cf,812125a,2026-12-29,07_verification,5 Evidence
+BL-0450,evidence/CH00/defects.csv,294,28705e9e67dffb3e0774d120d582e35467575048,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0451,evidence/CH00/notebooks.log,0,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0452,evidence/CH00/pass_fail_pass.log,685,e68ea7a253b7ac7e28c30e97ac4576b94b897ae5,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0453,evidence/CH00/regression.log,4159,5e304b77a1dbc7f25c6729e831843abec61d8902,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0454,evidence/CH00/results.csv,453,c554b96a8f0806f44381727bc18e46e78a26e7e4,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0455,evidence/CH00/source_hashes.txt,271,fe6ed6f30bc7d74e405f4a2e3444f25299f92aba,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0456,evidence/CH00/tool_versions.txt,617,deed530f38e85da4cca607417de4f27200a5fefa,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0457,evidence/CH00/vectors/and.txt,24,57ae1a8d614a5acab2332664e003d3d6ced00c80,3faaa27,2026-12-30,05_models,3 Executable
+BL-0458,evidence/CH00/waves/CH00 AND gate_defect1.png,31900,75e73305dd37898f7460abee1eedcd9c2ec7f36b,a10735f,2026-12-29,07_verification,5 Evidence
+BL-0459,evidence/CH00/waves/CH00 AND gate_defect1.vcd,458,91e5228884a77eb74c647abca8541ecf89f94e44,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0460,evidence/CH00/waves/CH00 model check_defect1.png,28162,ed9430c2aeb526e0cf41c37b2eddfb62f2473d5f,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0461,evidence/CH00/waves/CH00 model check_defect1.vcd,801,59fee956433b5e885e8d15125352152f5026d7e4,3faaa27,2026-12-30,07_verification,5 Evidence
+BL-0462,evidence/CH01/bitfield_crosscheck.csv,9224,4a042a31acf662c8b8689a2c937dad29a7136832,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0463,evidence/CH01/captures/bitfield_diagram.png,23660,ecb36be0b00e8d039dcfbc3524a66e8142435ca9,fffe609,2026-12-30,07_verification,5 Evidence
+BL-0464,evidence/CH01/captures/logic_diagram.png,52427,e1f8150ea5d6a2dc31cd8f19d776db0c8dd29672,fffe609,2026-12-30,07_verification,5 Evidence
+BL-0465,evidence/CH01/captures/regression.png,17864,4aab516baffcac7a67d090d3ca5a27fa9200ec10,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0466,evidence/CH01/defects.csv,1153,392207d41e2f340aa53d989e2d5a87f9259629d6,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0467,evidence/CH01/isa01_001_bits.csv,315,2e85c60964103f49fd092a601ed30080ddac801c,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0468,evidence/CH01/notebooks.log,1608,3108d6a60e3717a7f91789a63996a418fc5045a3,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0469,evidence/CH01/regression.log,12826,6243b3142508b846f9c7a7a6fb120bbed2fa71f0,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0470,evidence/CH01/results.csv,881,292c42d7360c8416fa841de34ba8c43a97ce50b8,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0471,evidence/CH01/source_hashes.txt,776,91d6f53991626b21e874db2a2e613adc517ec6d6,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0472,evidence/CH01/vectors/bit_mask.txt,6032,aeaf66c9d2643884782ef7aa459239af5e631ba1,79ac8ac,2026-12-29,05_models,3 Executable
+BL-0473,evidence/CH01/vectors/mask_unit.txt,32480,f86c5367925491b5c0b3d00fdf3592df50987633,79ac8ac,2026-12-29,05_models,3 Executable
+BL-0474,evidence/CH01/waves/Bitfield Inspector_defect1.png,55329,6a43a36151487b0fc99cc8480fe35f57d9f30f6c,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0475,evidence/CH01/waves/Bitfield Inspector_defect1.vcd,48882,489973285227227b5bf3ec64d608bddb5b8241ac,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0476,evidence/CH01/waves/RTL01-001_clean.png,27685,760cb137845476c97300622f706c8e10738b4d84,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0477,evidence/CH01/waves/RTL01-001_clean.vcd,1097,75eacf99df3803b8b8541f325e8545fee181b716,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0478,evidence/CH01/waves/RTL01-001_defect1.png,36870,8911f948ebeee66633fd2ad861c934aa0799ae16,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0479,evidence/CH01/waves/RTL01-001_defect1.vcd,1099,9e5612c6d9b9a0f890b08bea5cecead1d67fea38,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0480,evidence/CH01/waves/RTL01-002_defect1.png,45773,cc06502e9fc4c7d6a8bfffc01178e648c8945a8d,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0481,evidence/CH01/waves/RTL01-002_defect1.vcd,251981,ad24d542edd18bb1904c73d703a6911b08d8d1c6,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0482,evidence/CH01/waves/RTL01-003_defect1.png,51641,78ddb4a6124f68162f466685747c710d96fa8a57,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0483,evidence/CH01/waves/RTL01-003_defect1.vcd,8523111,4b8d3fe0eb20896a1ccd2511dcd4f445d6c0108a,79ac8ac,2026-12-29,07_verification,5 Evidence
+BL-0484,evidence/CH02/captures/field_router.png,56861,f9abddabb6d1671659dd13bb04ca9c9e8ff01b77,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0485,evidence/CH02/captures/regression.png,19195,dbc4f9d95e67b592cba4f68a59e278725dda0dad,2911723,2026-12-29,07_verification,5 Evidence
+BL-0486,evidence/CH02/defects.csv,1245,5a40d4d035f2bbb273d67811ff9ccfb81804800a,2911723,2026-12-29,07_verification,5 Evidence
+BL-0487,evidence/CH02/notebooks.log,1602,beca9e42203114d24098337c2dd674ea8c9773d5,2911723,2026-12-29,07_verification,5 Evidence
+BL-0488,evidence/CH02/regression.log,19422,ddf8d705f2da1287748865390f0609a02d321917,2911723,2026-12-29,07_verification,5 Evidence
+BL-0489,evidence/CH02/results.csv,1062,507ba6fb9bd1b0c046ba8eab404fccb9642d8ce2,2911723,2026-12-29,07_verification,5 Evidence
+BL-0490,evidence/CH02/router_crosscheck.csv,16200,0ac26e221c4071a9be80a9eeda9609347633a35c,2911723,2026-12-29,07_verification,5 Evidence
+BL-0491,evidence/CH02/source_hashes.txt,1054,9ab7c4c3a0c51e565602bf25440eda07eb7bcb8a,2911723,2026-12-29,07_verification,5 Evidence
+BL-0492,evidence/CH02/vectors/compare.txt,8280,54fe083aeb72c57fa8307ada5d04896be0525c56,2911723,2026-12-29,05_models,3 Executable
+BL-0493,evidence/CH02/vectors/router.txt,9398,d46d5e9f20fe13e36335fc6a9ece7a858024a914,2911723,2026-12-29,05_models,3 Executable
+BL-0494,evidence/CH02/waves/Field Router_clean.png,33400,520a54a20a6fb38e94a12146eb2f6c32b3af4331,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0495,evidence/CH02/waves/Field Router_clean.vcd,65330,580eeb50329470ab27fd7a029d7c0d8c6f9863aa,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0496,evidence/CH02/waves/Field Router_defect1.png,41824,60353f6ead9f03f7403636fe2b61c8098bc985a7,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0497,evidence/CH02/waves/Field Router_defect1.vcd,67364,f40a2707effac7efcbc3553edebe6c44f0847fad,2911723,2026-12-29,07_verification,5 Evidence
+BL-0498,evidence/CH02/waves/RTL02-001_defect1.png,38232,7b95c64a0b6e196c603714745b49183442f4b81d,2911723,2026-12-29,07_verification,5 Evidence
+BL-0499,evidence/CH02/waves/RTL02-001_defect1.vcd,311563,6e25cc9673e553ef3ba5133d569e6369ecb0018e,2911723,2026-12-29,07_verification,5 Evidence
+BL-0500,evidence/CH02/waves/RTL02-002_defect1.png,36272,900b2a24c6b59251023ea92dd0208faa044abdef,2911723,2026-12-29,07_verification,5 Evidence
+BL-0501,evidence/CH02/waves/RTL02-002_defect1.vcd,8313,fb40e565f2b7755d0edbe32bcc9c548021b3a77a,2911723,2026-12-29,07_verification,5 Evidence
+BL-0502,evidence/CH02/waves/RTL02-003_defect1.png,34632,47e0da6ed9ced7919cab331701984b0960ddfa95,2911723,2026-12-29,07_verification,5 Evidence
+BL-0503,evidence/CH02/waves/RTL02-003_defect1.vcd,22523,ef53d32fdddea6b8f5be912718909ee90e52a81e,2911723,2026-12-29,07_verification,5 Evidence
+BL-0504,evidence/CH02/waves/RTL02-004_defect1.png,34266,a2023901183592116b88b5885b2931269747ab0a,2911723,2026-12-29,07_verification,5 Evidence
+BL-0505,evidence/CH02/waves/RTL02-004_defect1.vcd,57488,d00b06760d2c2ad8c521bc6f90eedf4ea181550f,2911723,2026-12-29,07_verification,5 Evidence
+BL-0506,evidence/CH03/captures/gtkwave_sequencer.png,25475,40f845f49e8ce32968273ac5d89ee37febf15828,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0507,evidence/CH03/captures/logic_diagram.png,34731,220c0abf52c27f7d932e9ea19da586edfe4171ab,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0508,evidence/CH03/captures/nb3_001.png,19056,2a8f2174352973eefb5e42b31d67ae67687167ff,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0509,evidence/CH03/captures/regression.png,24175,862f0919da4700ff3bafef9f30b5eb14d2e68354,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0510,evidence/CH03/captures/state_diagram.png,73750,ba693b9e6a08a0ad94b6f59ed14ec0577b5f47ac,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0511,evidence/CH03/defects.csv,2405,c3620afb3b501817db96be0546b9fe591fd8fd5b,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0512,evidence/CH03/notebooks.log,2126,336358512f5b8b30c6c6490134c82cc2799d4180,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0513,evidence/CH03/regression.log,24497,5a3a69bbf621c19caecced2eae7a0aa93d0a5603,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0514,evidence/CH03/results.csv,1458,ce478322590cada86c5c16cccfd22307e7999834,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0515,evidence/CH03/sequencer_trace.csv,7438,522b28a134efba2b38396a9f6e72104b5c05d551,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0516,evidence/CH03/source_hashes.txt,1891,b9475b759c8e2dc0d8cd9506906b18ed85d73c9e,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0517,evidence/CH03/vectors/counter.txt,10152,bf64f75b2626bf159d172883c8224719b915def4,b64b8c1,2026-12-29,05_models,3 Executable
+BL-0518,evidence/CH03/vectors/fsm3.txt,5088,e3638694691db27bca82edf47619149664672e5c,b64b8c1,2026-12-29,05_models,3 Executable
+BL-0519,evidence/CH03/vectors/sequencer.txt,6102,022eb18158414a831323cbbb05bf3e35b215f1ab,b64b8c1,2026-12-29,05_models,3 Executable
+BL-0520,evidence/CH03/vectors/updown.txt,2857,f2c8ac7f086f16a127ed3b4f494ab037fa8cd432,b64b8c1,2026-12-29,05_models,3 Executable
+BL-0521,evidence/CH03/waves/Control Sequencer_defect1.png,50247,91a8ef961dbd6731853cf704e7a5726f877d69cc,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0522,evidence/CH03/waves/Control Sequencer_defect1.vcd,34741,e1afb6d0aa052fff98be1adda7e8e212b65f93f6,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0523,evidence/CH03/waves/RTL3-001_defect1.png,26800,94a16fdadb237034d392a19732b900eb4264759d,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0524,evidence/CH03/waves/RTL3-001_defect1.vcd,9295,c0626c1be4c86dade065f1bb079cc0f4f7ead6a2,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0525,evidence/CH03/waves/RTL3-002_defect1.png,45988,c10f55fa9f5e4d2f01d6a54aee9bb098bd33d2d2,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0526,evidence/CH03/waves/RTL3-002_defect1.vcd,61343,0bf858a7880d9467b31142a68dc5396b71850da3,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0527,evidence/CH03/waves/RTL3-003_defect1.png,32843,258aed7b1cd700ab3bdddf4ceb1fe285d9077634,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0528,evidence/CH03/waves/RTL3-003_defect1.vcd,56212,2cff3187ca954fc17ab0d321f216bed144f6e8bc,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0529,evidence/CH03/waves/RTL3-004_defect1.png,32092,086f92d510d7507149b93a36bcf56c163de0c010,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0530,evidence/CH03/waves/RTL3-004_defect1.vcd,25902,0048639d457d2735af848c25cea8a2b2c9fd961d,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0531,evidence/CH03/waves/RTL3-005_defect1.png,44735,42e126f7fb1c290d922d6eb01439906ea12fc46f,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0532,evidence/CH03/waves/RTL3-005_defect1.vcd,28576,93b6acbee51cb59959d7ff447a4cd00efbdc815e,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0533,evidence/CH03/waves/RTL3-006_defect1.png,36342,ecbcec34743036470f90edadc714df6e28460f5a,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0534,evidence/CH03/waves/RTL3-006_defect1.vcd,17293,15dfa8a42aaa57dee15fedf101c3eef3557d586c,b64b8c1,2026-12-29,07_verification,5 Evidence
+BL-0535,evidence/CH04/captures/logic_diagram.png,186768,5aa30815d4fd519227dc37244a476156be6ebbe2,6e87387,2026-12-30,07_verification,5 Evidence
+BL-0536,evidence/CH04/captures/regression.png,18983,cd2d68ddc9b32df1e729785ed8b79249c5ea58dd,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0537,evidence/CH04/defects.csv,2081,2f6fbb647bec11e02a0afa5cc6222a29c42ff36b,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0538,evidence/CH04/notebooks.log,3301,b6fd009ea795181421436fd51d89babf9473b2df,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0539,evidence/CH04/regression.log,40867,b248cb92a5d9381594cc8ec825bf3c55d9d7a956,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0540,evidence/CH04/results.csv,1053,0070e24ea26ae4e485fdb9a86d3e577107f4a74b,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0541,evidence/CH04/source_hashes.txt,1022,956fb29867b15285c981f325452060acc6fca993,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0542,evidence/CH04/vectors/addsub.txt,26130,a98fb1b15a143c350ed2e4ac0c330a5fb0588a0f,f412a84,2026-12-29,05_models,3 Executable
+BL-0543,evidence/CH04/vectors/alu.txt,209040,6b54c59a067eeda53942380ef42475294281c87f,f412a84,2026-12-29,05_models,3 Executable
+BL-0544,evidence/CH04/vectors/shift_compare.txt,65325,bf9591c8b4c55ac19d42216dc3247ebb38a17150,f412a84,2026-12-29,05_models,3 Executable
+BL-0545,evidence/CH04/waves/RTL4-001_defect1.png,29198,8d9874cb6eccd6b64b58c1092f87d0116a3a2eee,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0546,evidence/CH04/waves/RTL4-001_defect1.vcd,1042,b21b7c6f3e3705c897317027464c0e38f4629344,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0547,evidence/CH04/waves/RTL4-002_defect1.png,46754,b16c6233619ac06bfe3f438e503fe6d3ddb87a80,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0548,evidence/CH04/waves/RTL4-002_defect1.vcd,21826274,b7ae2eb89f27de2ea79c62a5ca33eb6d95486c82,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0549,evidence/CH04/waves/RTL4-003_defect1.png,51069,3db9b460be642e0d228b02304703db83c0eebe27,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0550,evidence/CH04/waves/RTL4-003_defect1.vcd,300214,caad5e3e046454cbdbc2ad06b7e42965c2e803db,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0551,evidence/CH04/waves/RTL4-004_defect1.png,45264,c466aa1d275eae5b7c56639f7b0d45c6bd05ed2b,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0552,evidence/CH04/waves/RTL4-004_defect1.vcd,286795,aeb628d53d8912fb67b29936dee4835ada914e02,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0553,evidence/CH04/waves/RTL4-005 ALU_clean.png,45963,abd3a8d3d8a9365989c7b4b8c0389d8fdc512da8,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0554,evidence/CH04/waves/RTL4-005 ALU_clean.vcd,1318426,7849f179570def0b193d4624eb0294f497bd0b9e,c31f709,2026-12-30,07_verification,5 Evidence
+BL-0555,evidence/CH04/waves/RTL4-005 ALU_defect1.png,61438,ac564d6e4936f2f2fd62c41ea691da426fb4b3e5,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0556,evidence/CH04/waves/RTL4-005 ALU_defect1.vcd,1323375,81b0a019d1d6fc09dd3cb686f2078f8db5966f6d,f412a84,2026-12-29,07_verification,5 Evidence
+BL-0557,evidence/CH05/captures/gtkwave_regfile.png,38100,7728af7446220010ab3010989b7d62ce734c52ac,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0558,evidence/CH05/captures/logic_diagram.png,93888,4c484e0d0024ef91799a7c10416ab12ebde2d061,6e87387,2026-12-30,07_verification,5 Evidence
+BL-0559,evidence/CH05/captures/regression.png,19823,05a1ffc28aeec44ac4507e6196028ff08a477a21,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0560,evidence/CH05/defects.csv,1993,50460276b4c1810612bc995dccebd139176e5347,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0561,evidence/CH05/notebooks.log,1212,75b9cd2ee1c56aaf1bb3e7a6a8da414e66eea725,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0562,evidence/CH05/regfile_coverage.csv,382,8a618df33175f2a3ead6aa1269fdded6466d3443,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0563,evidence/CH05/regfile_trace.csv,3504,7204cc79caabad6a7971297a830d6010bfbd8546,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0564,evidence/CH05/regression.log,28506,20fcb8179e8a3120285ab30877dae75986c076b7,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0565,evidence/CH05/results.csv,1062,85bbbd1f9165b518449a7f4ff7b7b702f0bae463,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0566,evidence/CH05/slice_trace.csv,2001,55c9873c8d614a61b5bf80361c15049fe7a9d517,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0567,evidence/CH05/source_hashes.txt,1111,b967220414027ffddcf1d064106c5dc62ddb1644,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0568,evidence/CH05/vectors/regfile.txt,57390,14c35747ddf996c42ccc65e28f388e35c2b1eed2,e4f74ef,2026-12-29,05_models,3 Executable
+BL-0569,evidence/CH05/vectors/slice.txt,38289,92d851774425a6527cfaa6f8029c14e8d36c27b0,e4f74ef,2026-12-29,05_models,3 Executable
+BL-0570,evidence/CH05/waves/RTL5-001_defect1.png,39767,32f5dfbdca8b0d90d8c49bc35104ec0b86c8e861,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0571,evidence/CH05/waves/RTL5-001_defect1.vcd,20027,5ffa3621b2d0e8557b64d245fdfb4f4144d936f4,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0572,evidence/CH05/waves/RTL5-002_defect1.png,42489,45e11a7bb0853f070face7191a8d9bca074504c4,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0573,evidence/CH05/waves/RTL5-002_defect1.vcd,70872,e3b2c80870e32c22266670a6ac748e96780d4917,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0574,evidence/CH05/waves/RTL5-003_defect1.png,52564,2140e3e8e609073c1febf6ce4313f3373aab492e,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0575,evidence/CH05/waves/RTL5-003_defect1.vcd,11359,e34358bc38cd73c861494430d5d495389971fce8,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0576,evidence/CH05/waves/RTL5-004_defect1.png,67010,25d5f205550576132473f3328ae66a36e4ae83bf,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0577,evidence/CH05/waves/RTL5-004_defect1.vcd,505880,1dddfcf4878c20dd5f33fbeb1a7f066c51a77b80,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0578,evidence/CH05/waves/RTL5-005 Slice_defect1.png,58098,90402825c1c021951147273021e80deedfa549ef,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0579,evidence/CH05/waves/RTL5-005 Slice_defect1.vcd,481149,f1e4e07d1745d421f39d426f223e13be97691da9,e4f74ef,2026-12-29,07_verification,5 Evidence
+BL-0580,evidence/CH06/captures/assembler.png,44314,5a824db71e45d5aac5bf8dcb9f30cd0ffde10a1a,738492c,2026-12-29,07_verification,5 Evidence
+BL-0581,evidence/CH06/captures/gtkwave_word_to_alu.png,34270,34006504f720ba2b74e0c8bf51b3ebb810c4e9c7,738492c,2026-12-29,07_verification,5 Evidence
+BL-0582,evidence/CH06/captures/logic_diagram.png,126427,8db6cfae50bc200f65a0c328eb0a17da76a0393e,6e87387,2026-12-30,07_verification,5 Evidence
+BL-0583,evidence/CH06/captures/regression.png,20176,09bea41600278fb01a386eca89153e558c7974a3,738492c,2026-12-29,07_verification,5 Evidence
+BL-0584,evidence/CH06/decode_coverage.csv,684,ee10eac6f8548031e702ae82eb53946867731cc9,738492c,2026-12-29,07_verification,5 Evidence
+BL-0585,evidence/CH06/defects.csv,2052,565523f17489f2ace307286b5b930c9ad9787752,738492c,2026-12-29,07_verification,5 Evidence
+BL-0586,evidence/CH06/imm_crosscheck.csv,6632,f9850a0c679cc9bd76cd8264a17942f7f978c2a5,738492c,2026-12-29,07_verification,5 Evidence
+BL-0587,evidence/CH06/nb6_001_fields.csv,818,9a1488777c57c32b13ff836409f49f7fdd0979b6,738492c,2026-12-29,07_verification,5 Evidence
+BL-0588,evidence/CH06/notebooks.log,4258,48388231347b6ed17f1e5789b100bfc645fb3ebe,738492c,2026-12-29,07_verification,5 Evidence
+BL-0589,evidence/CH06/regression.log,45304,4525ac6d68b13d3d7b2d2e940f149fe3e6c55825,738492c,2026-12-29,07_verification,5 Evidence
+BL-0590,evidence/CH06/results.csv,1057,75ed0115a58ff002ad7588b4e2a3ff5fdb6ef8c0,738492c,2026-12-29,07_verification,5 Evidence
+BL-0591,evidence/CH06/source_hashes.txt,1575,01340ac7beced22d809e757689daedb6acfe38f0,738492c,2026-12-29,07_verification,5 Evidence
+BL-0592,evidence/CH06/vectors/arithmetic_oracle.csv,57405,746342642cb6de739f5abcf356b41d77823dcc82,738492c,2026-12-29,05_models,3 Executable
+BL-0593,evidence/CH06/vectors/decode_imm.txt,16384,bb6b75b4bad62a2529c9f80a7043f582055f37cb,738492c,2026-12-29,05_models,3 Executable
+BL-0594,evidence/CH06/vectors/decode_op.txt,80896,b01a52fe8a8cd4a68347755641b521d57e7694e4,738492c,2026-12-29,05_models,3 Executable
+BL-0595,evidence/CH06/vectors/fields.txt,16661,4e7f529f4e641a6e8d49408e233b856618498811,738492c,2026-12-29,05_models,3 Executable
+BL-0596,evidence/CH06/vectors/imm.txt,16874,07de32f74903d6a3c9bc74be7823740193f2253a,738492c,2026-12-29,05_models,3 Executable
+BL-0597,evidence/CH06/vectors/slice.txt,43181,1e276630891081930ead11dbbd7f30ea6d139618,738492c,2026-12-29,05_models,3 Executable
+BL-0598,evidence/CH06/waves/RTL6-001_defect1.png,52257,d95558da56f8f300a77b68e9294eb2c48a3e89b5,738492c,2026-12-29,07_verification,5 Evidence
+BL-0599,evidence/CH06/waves/RTL6-001_defect1.vcd,150943,a45ae3bb2f8e66640f7ab4c07c412e45b540a1bc,738492c,2026-12-29,07_verification,5 Evidence
+BL-0600,evidence/CH06/waves/RTL6-002_defect1.png,58294,614e3fbfccb0911f22480366cb7bb3508d38ac7a,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0601,evidence/CH06/waves/RTL6-002_defect1.vcd,136536,cf15e9f68c64b58cb3dc44eb280cb3d9c5e2736c,738492c,2026-12-29,07_verification,5 Evidence
+BL-0602,evidence/CH06/waves/RTL6-003_defect1.png,50110,c6acb6d02651a4ae95643e12adf1616a70c5a1ec,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0603,evidence/CH06/waves/RTL6-003_defect1.vcd,223160,7e63ba0bbf1698a1dc22c5eaeec855f3374871c1,738492c,2026-12-29,07_verification,5 Evidence
+BL-0604,evidence/CH06/waves/RTL6-004_defect1.png,47536,ad40bf65050b2b6bc2000abcfbc785e31be89b5f,4788cac,2026-12-29,07_verification,5 Evidence
+BL-0605,evidence/CH06/waves/RTL6-004_defect1.vcd,68716,7d3f324d7a4542ed03333ca101a8830df5866b0c,738492c,2026-12-29,07_verification,5 Evidence
+BL-0606,evidence/CH06/waves/RTL6-005 Slice_defect1.png,66062,4c83abba84b42d6785b2acd8a94cb35c31cf5db4,738492c,2026-12-29,07_verification,5 Evidence
+BL-0607,evidence/CH06/waves/RTL6-005 Slice_defect1.vcd,672854,44428fcc2f76920477ad08bf19e852628589421e,738492c,2026-12-29,07_verification,5 Evidence
+BL-0608,evidence/CH06/word_to_alu_trace.csv,2166,94f2a7f20d0f39bdf10899f5bfc9063ad5f37c41,738492c,2026-12-29,07_verification,5 Evidence
+BL-0609,evidence/CH07/branch_table.csv,15421,54794d2d92fee2928bc4d9f32aa6fb03d3f5ef22,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0610,evidence/CH07/captures/assembler_spike.png,68945,eb59cf74dc493a4f171ce0fb2108e935114b254b,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0611,evidence/CH07/captures/gtkwave_pc_trace.png,31493,78e0a5e765b8c24af439693522148013c3341678,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0612,evidence/CH07/captures/logic_diagram.png,135267,9ac5a43ef77685edfe5fd393286f14e3a204c80c,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0613,evidence/CH07/captures/regression.png,18934,069f9e06f5184864d13b79acc26fdd5fb8593e5e,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0614,evidence/CH07/control_flow_coverage.csv,624,5930309ad8744b4cdd25aa6ea0937bee27f68f37,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0615,evidence/CH07/defects.csv,3413,290a5f8ecf9faa475f9bfc046fe357a8e986fc38,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0616,evidence/CH07/nb7_001_transitions.csv,328,f5814425f4fae4317adf00d53ad3559c8e0477ce,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0617,evidence/CH07/notebooks.log,4915,51ab0ee88ddf57087067b57c560eacaae76f17c6,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0618,evidence/CH07/program_order_trace.csv,1077,b6dc7375c4e25c20dea3bd442df5a6b8ad505316,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0619,evidence/CH07/regression.log,105344,ff76cad3e082cdd5ff1e80c127669d583a3f77f0,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0620,evidence/CH07/results.csv,1038,9687afc1f288f54235a158d7b1f1fda01c151b78,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0621,evidence/CH07/source_hashes.txt,1760,2a39c2a6b7c8adee9bd28b2d83bcd057696ffdf4,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0622,evidence/CH07/vectors/branch.txt,65312,3852fcbfdcc82ee85914a6923f1786bbc16c63ec,502ff67,2026-12-31,05_models,3 Executable
+BL-0623,evidence/CH07/vectors/flow.txt,300816,1ae8d36437ed7caa2758640a5ecaeef203cbe069,502ff67,2026-12-31,05_models,3 Executable
+BL-0624,evidence/CH07/vectors/pc.txt,6000,188dcc21cbeff26508d57d44299f0e64a8ecd298,502ff67,2026-12-31,05_models,3 Executable
+BL-0625,evidence/CH07/vectors/program.hex,288,47deb164d5a3d3d8c130cc43ec73607319dbc4d9,502ff67,2026-12-31,05_models,3 Executable
+BL-0626,evidence/CH07/vectors/program_regs.txt,69,2ddd37d014a5f23cbebe97bf579ae7a89a8fe646,502ff67,2026-12-31,05_models,3 Executable
+BL-0627,evidence/CH07/vectors/program_trace.txt,947,2fbbc9a80faaca5420fdec1b3956aeb774681c29,502ff67,2026-12-31,05_models,3 Executable
+BL-0628,evidence/CH07/vectors/slice.txt,175659,c0e8cda1b204b81abbd70cc449f4a5a87916c68e,502ff67,2026-12-31,05_models,3 Executable
+BL-0629,evidence/CH07/waves/RTL7-001_defect1.png,35618,3714895a9ba028e7b7ef158283938ea41ae979ca,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0630,evidence/CH07/waves/RTL7-001_defect1.vcd,59746,dce5e8a87b2acd28955af35643ca194ff7ed8307,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0631,evidence/CH07/waves/RTL7-002_defect1.png,41937,f7254f37c91f5c6f5851ebabd6c82b1d9ae78ebe,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0632,evidence/CH07/waves/RTL7-002_defect1.vcd,453287,93686973d577be16dc54e0785d107ab1a530645f,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0633,evidence/CH07/waves/RTL7-003_defect1.png,66471,203c38b5736e78418722c2cd13fdeb3ad5453c04,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0634,evidence/CH07/waves/RTL7-003_defect1.vcd,3006046,28c6dd59467f00fbf471a512d7f720ffc80bb2a4,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0635,evidence/CH07/waves/RTL7-004_defect1.png,106514,cea98f90c6c43f7f5eb5a048b2354df57a5247ec,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0636,evidence/CH07/waves/RTL7-004_defect1.vcd,2936838,b04ef376d4a18a683bfbff1a16043c93e8eb44c2,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0637,evidence/CH07/waves/RTL7-005_defect1.png,59965,665ac22c2126ccb416fc2cc08771fac979a4642a,502ff67,2026-12-31,07_verification,5 Evidence
+BL-0638,evidence/CH07/waves/RTL7-005_defect1.vcd,13636,8db97678aba913bd99f447395a26c8e1a0c076de,79bed71,2026-12-31,07_verification,5 Evidence
+BL-0639,evidence/CH08/captures/assembler_spike.png,106346,efa845fc2d4fbee90198b8e764f6120aa2efd5f0,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0640,evidence/CH08/captures/gtkwave_slice.png,43661,503cdcb74b5d38ed9b8aafd0ecf3826a83d208c5,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0641,evidence/CH08/captures/logic_diagram.png,161322,d6f0bc7d8222ad83398aa7e3630a12e5f825c759,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0642,evidence/CH08/captures/regression.png,19630,2db1f41d6abd37a47b3e26599282a5ef5a791217,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0643,evidence/CH08/controlled_slice_trace.csv,1433,5d4083b94da30226029ab5cfe6156b5f36adbb2f,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0644,evidence/CH08/defects.csv,3085,c606b9486edb7cbad9990149fa8fec7599c6f333,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0645,evidence/CH08/nb8_001_route_table.csv,1909,af9d97f877fd5b14e3fa78eb3a76698199f40092,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0646,evidence/CH08/nb8_003_alias.csv,194,26d62603fb69794e4d678b26f4afb9ead02eb32a,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0647,evidence/CH08/nb8_004_delay_budget.csv,169,8e5030a33e839e0163f7b3603121145df9775a73,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0648,evidence/CH08/notebooks.log,4002,561bc2222f46bb981439fac85608a8aecbb2d509,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0649,evidence/CH08/regression.log,129536,8e9f65cade7849e30e0215e331249982d4daa6da,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0650,evidence/CH08/results.csv,1043,988ebc03f77a0671d070d5c0318674f73ae94d14,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0651,evidence/CH08/route_coverage.csv,585,a30d94a4e5ee5d83926b5f4a6a1cd5f6eac11946,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0652,evidence/CH08/route_trace.csv,1435,408cae874140fcf23b235885ea3ff48155249dc6,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0653,evidence/CH08/source_hashes.txt,2255,60cca3cd73a55cfa339eb086789ea0ddeea8c28c,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0654,evidence/CH08/vectors/datapath.txt,1085455,4d6379e6bf39e9dd0583f0f31400a325f00442b3,4640c0c,2026-12-31,05_models,3 Executable
+BL-0655,evidence/CH08/vectors/datapath_final.txt,288,51f2970d6ac7f17270e971ac73903fa40bf22101,4640c0c,2026-12-31,05_models,3 Executable
+BL-0656,evidence/CH08/vectors/sel_a.txt,37324,e10e171e9249f32f5f74d614b0b4dc383af4c542,4640c0c,2026-12-31,05_models,3 Executable
+BL-0657,evidence/CH08/vectors/sel_b.txt,58058,e98bb5a96eed4371434aa0328eb133cba0214f2c,4640c0c,2026-12-31,05_models,3 Executable
+BL-0658,evidence/CH08/vectors/sel_wb.txt,48160,ee4d2fd8de7fd8f6c90a913b8b19fc6ae12e4c7b,4640c0c,2026-12-31,05_models,3 Executable
+BL-0659,evidence/CH08/vectors/slice.txt,587057,2de9eb5e341dd2100c82a738f24d9708b104750b,4640c0c,2026-12-31,05_models,3 Executable
+BL-0660,evidence/CH08/vectors/slice_final.txt,288,e46ddad602bbf20edccbc75dc1047f3b41779572,4640c0c,2026-12-31,05_models,3 Executable
+BL-0661,evidence/CH08/waves/RTL8-001_defect1.png,45345,61432c91c5522864f9fdb5b639a75e3fb7c77a70,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0662,evidence/CH08/waves/RTL8-001_defect1.vcd,288399,990b0d698113be16f8ff5d372be67d74f6dd467f,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0663,evidence/CH08/waves/RTL8-002_defect1.png,59299,2a4886bad89d0db51b56c440d30b6c666b8e327f,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0664,evidence/CH08/waves/RTL8-002_defect1.vcd,554542,f0ad7b7d046ffbd144fb0d7d484d038e96ca93f6,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0665,evidence/CH08/waves/RTL8-003_defect1.png,57663,075adeed50637e1d81aa4bf63fd6db918d2fd2dc,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0666,evidence/CH08/waves/RTL8-003_defect1.vcd,400000,af54ae350ea61b6ffe540e393366bb80f007d6b3,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0667,evidence/CH08/waves/RTL8-004_defect1.png,66465,de12b7ceedfbba112b1ea6315415ac298abb2b79,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0668,evidence/CH08/waves/RTL8-004_defect1.vcd,27531402,b40001952bc28160b69ca61838ff1686e1e9d8d8,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0669,evidence/CH08/waves/RTL8-005_defect1.png,60746,486bb3e57ea9fd5b9a3759f513aa8c4f761f65eb,4640c0c,2026-12-31,07_verification,5 Evidence
+BL-0670,evidence/CH08/waves/RTL8-005_defect1.vcd,20519898,e6ad118cace78e0b3af4c3467c3f0e7f30ea1be1,e494e23,2026-12-31,07_verification,5 Evidence
+BL-0671,evidence/CH09/branch_jump_trace.csv,2826,7d124917b522eccf29fb64e7619923024bbdaabc,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0672,evidence/CH09/captures/assembler_spike.png,130551,6c9e4798533058b2da5fd92d1cb3d38fb64468f7,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0673,evidence/CH09/captures/gtkwave_core.png,42276,6aa9d5a9efe5cc4651a37ab56e1630218c38435a,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0674,evidence/CH09/captures/logic_diagram.png,172597,ab5d359f1f8635ad4c06de397c77c6356d27a284,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0675,evidence/CH09/captures/regression.png,22618,6266340bd4925026f315ad23b276da59935498a0,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0676,evidence/CH09/control_coverage.csv,652,8050058040d97d1eb1c2f17093f08417ed0c2db5,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0677,evidence/CH09/defects.csv,4355,bd4dd95fe2b5b8dac2e4bb799b14260f98f2228c,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0678,evidence/CH09/instruction_to_state_trace.csv,2264,e7159992a81d3bdc47be416f886102ebc3474bbb,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0679,evidence/CH09/nb9_001_control_table.csv,1039,a14af44badd062d44025c8dd1306df9e1d4293eb,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0680,evidence/CH09/nb9_003_mutations.csv,781,8fdacb3f51ed4e519ef87240da8668f20aa24499,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0681,evidence/CH09/nb9_004_trace.csv,696,fad463efa156f3f2697d1a4f08f91d4ac510e9a8,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0682,evidence/CH09/notebooks.log,6726,1ccd7e8c64745111aafc5c8b8ad40776b6ca5a95,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0683,evidence/CH09/regression.log,208526,137f1393e95fb2d364acdd88a8ea6e3fdd19a566,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0684,evidence/CH09/results.csv,1287,ef364fb7c7b710da5836c6c010a9b621587bb675,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0685,evidence/CH09/route_control_trace.csv,3748,cc45dd2b4ad35fec8c1cff66193f4d9873418026,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0686,evidence/CH09/source_hashes.txt,2641,84bc3ecf76f825ac20cd1d0c2541f26e3b9aa618,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0687,evidence/CH09/vectors/control_all.txt,2031616,49b03e4dba38ea32dff37601599c3a869aa7a8b0,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0688,evidence/CH09/vectors/flow.txt,450018,845c3f9bda99cb70b007be918e55467ede3fc724,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0689,evidence/CH09/vectors/flow_final.txt,288,42d2111e6814444e515445b6aeea996a8ad34fad,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0690,evidence/CH09/vectors/mini.hex,288,7a936733a1e95d32dc0a77cba9901d5dd933e436,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0691,evidence/CH09/vectors/mini_trace.txt,2355,894f16aebf8088f13f0aca3eb3f70c47e2972602,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0692,evidence/CH09/vectors/random.hex,36864,d1b0790bd7a881f813002ca4835e25853353e75d,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0693,evidence/CH09/vectors/random_trace.txt,447052,b3c698ccb1fe03041fdc506a596584d5dcc0c3e9,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0694,evidence/CH09/vectors/routes.txt,451074,ae4e0d77870b7ca524e3e2709194dbdd92c7d528,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0695,evidence/CH09/vectors/routes_final.txt,288,a4049f06bb13c44e6da426303769b2f615851a8e,cb23fc9,2026-12-31,05_models,3 Executable
+BL-0696,evidence/CH09/waves/RTL9-001_defect1.png,43607,48badde2637c35122274527e772b0a86103ef72c,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0697,evidence/CH09/waves/RTL9-001_defect1.vcd,3079268,68a8bf4ef95b6107902819ed95c155e218974a16,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0698,evidence/CH09/waves/RTL9-003_defect1.png,68770,46190edbc13043ac64420f0652b70dd921480902,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0699,evidence/CH09/waves/RTL9-003_defect1.vcd,8127560,6df150f4569542ffa712e7ca3a0c98026097a6f6,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0700,evidence/CH09/waves/RTL9-004_defect1.png,86482,6675d7ad212555a5d3ba93014b53e6d16b5fdbfd,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0701,evidence/CH09/waves/RTL9-004_defect1.vcd,13615728,c2778f2a54c2521580eaa47b5cb14a0b893ac03a,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0702,evidence/CH09/waves/RTL9-005 Program_defect1.png,60350,ca18d69c1145f5948721338b552a4acefdef2e09,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0703,evidence/CH09/waves/RTL9-005 Program_defect1.vcd,32297,0626ccb25a938b0ec7e8a39d5427612fa0c5134b,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0704,evidence/CH09/waves/RTL9-005_defect1.png,70854,538690ceac990c162ea0f312f56258c01c7a328e,cb23fc9,2026-12-31,07_verification,5 Evidence
+BL-0705,evidence/CH09/waves/RTL9-005_defect1.vcd,1542287,b91ed2b3d8c66c038d3c8eaf4f0d3f652f398997,e5cf866,2026-12-31,07_verification,5 Evidence
+BL-0706,evidence/CH10/captures/assembler_spike.png,104977,d27ee108bf6b4c5c99311537408b97cd96f0b3a5,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0707,evidence/CH10/captures/gtkwave_memory.png,44396,729897045f5dbcac07f2e7d533aa6eb95aebf623,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0708,evidence/CH10/captures/logic_diagram.png,126242,4e3a50fcd5608966a164b12cc95d099f79e7e2a1,d0198fd,2026-12-31,07_verification,5 Evidence
+BL-0709,evidence/CH10/captures/regression.png,27734,20d80696b4732345c57354e6e3cfc77d5c6e6503,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0710,evidence/CH10/defects.csv,4612,fe8481ed6b6edb75058e0289a03bb561042310f3,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0711,evidence/CH10/load_store_trace.csv,7542,f868a20884307a2188d849c9a5127ff070dc124b,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0712,evidence/CH10/memory_coverage.csv,194,9f130fd305b7d12349560f30f3a6f096e7ba0f22,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0713,evidence/CH10/memory_program_trace.csv,2653,b908771c450224c32ee0379534bd41630f60736c,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0714,evidence/CH10/nb10_001_architecture_matrix.csv,1109,871d087bf9526f31f87f78baad6747ae2a27bffd,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0715,evidence/CH10/nb10_002_access_matrix.csv,1332,35cbc2353f7e77cc3a7f713924b65423b41d547f,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0716,evidence/CH10/nb10_003_lanes.csv,324,ca5f0e4de84ad2db2540df833431c12da07b42a1,ac6fd36,2026-12-31,07_verification,5 Evidence
+BL-0717,evidence/CH10/nb10_004_mutations.csv,921,b9f36021cf6c185cf5a40c85ef09cd96bbebdcb9,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0718,evidence/CH10/notebooks.log,7592,870872cfa3665184af89dacb6fc39aec4cf62ebf,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0719,evidence/CH10/regression.log,232304,d21452e3e2ecf30bb32545f57837d230ac29d6c9,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0720,evidence/CH10/results.csv,1785,2d4098c0a1e2005fe85e767ccd52206b810f9760,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0721,evidence/CH10/source_hashes.txt,3470,e76c028b5330a47130078a828d8335fd7886dbe4,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0722,evidence/CH10/vectors/chapter9.txt,450114,39fa40da0a2b3e971ad087ec6fff0dce1f0e33ff,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0723,evidence/CH10/vectors/chapter9_final.hex,9216,3f38521ad037fe02ac77ee7094c2ea5eff521a81,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0724,evidence/CH10/vectors/chapter9_mem.hex,9216,3f38521ad037fe02ac77ee7094c2ea5eff521a81,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0725,evidence/CH10/vectors/decode_all.txt,15360,74a7932de596fd9bc95e071b169469ebf7611ed0,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0726,evidence/CH10/vectors/load.txt,127296,fc8a3dde84be59514041d69425246918109c5dc6,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0727,evidence/CH10/vectors/matrix.txt,16634,c1a0e946bf9c77321c27cead4db5ee43769f8b44,5e9c533,2026-12-31,05_models,3 Executable
+BL-0728,evidence/CH10/vectors/matrix_final.hex,9216,2f417923ac2e6dd20e6380277fcb8cb16c6f7138,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0729,evidence/CH10/vectors/matrix_mem.hex,9216,eba362a7f6f9eec9e879e9a81267ab2dae4801f8,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0730,evidence/CH10/vectors/mini.hex,288,5fda105fc8b06ac755fb34c15a51ee98190d6957,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0731,evidence/CH10/vectors/mini.txt,2540,4424f9364f834606f29b373c4ef34a85f1e568a9,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0732,evidence/CH10/vectors/mini_final.hex,9216,aba5a658d38af94c025e106e2d874487ab3397ee,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0733,evidence/CH10/vectors/mini_mem.hex,9216,59a4a3fa650f960dc9424b9d4ee625438fb64c24,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0734,evidence/CH10/vectors/path.txt,36720,c32aa77a8651574ee8a8e62edd55c11fc9e9c434,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0735,evidence/CH10/vectors/random.txt,861714,2bcb1abb8494a592670373046ef6c430137e7a1a,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0736,evidence/CH10/vectors/random_final.hex,9216,82f5fb1dc289e9aae3e58d472da7dd5e32e1182d,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0737,evidence/CH10/vectors/random_mem.hex,9216,35ff5ee4e4d2e27351dfd2119b5f6d235d200731,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0738,evidence/CH10/vectors/store.txt,118482,26c361a154f7257b3989ef62c480a7f94c76433a,ac6fd36,2026-12-31,05_models,3 Executable
+BL-0739,evidence/CH10/waves/RTL10-001_defect1.png,43310,b454f5baacfc127e473b68dc7d87a36665458b32,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0740,evidence/CH10/waves/RTL10-001_defect1.vcd,41509,a5bb4c6854bcbae74448c244d07adad13f2c6a68,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0741,evidence/CH10/waves/RTL10-002_defect1.png,40199,b8aa026071d6159aba44058a1d6441ede9838924,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0742,evidence/CH10/waves/RTL10-002_defect1.vcd,519952,71a5a54ad6f6d13d22464ba6085ef1c5211ee884,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0743,evidence/CH10/waves/RTL10-003_defect1.png,46814,a5ad2821815654975414782fcd30c63ca803189b,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0744,evidence/CH10/waves/RTL10-003_defect1.vcd,1531589,884a5d7d3d5f1e06d387e40fccaca31bcb5b92bb,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0745,evidence/CH10/waves/RTL10-004_defect1.png,57117,12ee46c28dab082cdb88a7222644e86cce3b56cc,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0746,evidence/CH10/waves/RTL10-004_defect1.vcd,230259,3a503591730606a72703d28d99e23985ef7bca3d,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0747,evidence/CH10/waves/RTL10-005 Chapter 9_defect1.png,76118,c88ae4b72228bcef3989ddcd17775d13755eb8af,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0748,evidence/CH10/waves/RTL10-005 Chapter 9_defect1.vcd,4724900,3d2f7fb9bdcdfa9441f3cb1326703a1d36c1a351,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0749,evidence/CH10/waves/RTL10-005 Matrix_defect1.png,84773,9e9c634d8ad820ef5cdfa4a7a8ddd43883adc3a5,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0750,evidence/CH10/waves/RTL10-005 Matrix_defect1.vcd,273048,d327cb4a623aa18f247e7b11d932a3663a397abd,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0751,evidence/CH10/waves/RTL10-005 Program_defect1.png,71242,fa3fcdcbeeb7894ecf0d6a13eaece6264777c1ca,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0752,evidence/CH10/waves/RTL10-005 Program_defect1.vcd,40466,c657de6b47506cec3f6e544c84b43178e40bb7f3,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0753,evidence/CH10/waves/RTL10-005_defect1.png,128970,00ffdb8517b81b320233df84fb539414f5db6fd1,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0754,evidence/CH10/waves/RTL10-005_defect1.vcd,21000231,01b0627ff7f034c165ec426dec9add0f24a104fc,5e9c533,2026-12-31,07_verification,5 Evidence
+BL-0755,evidence/CH11/captures/assembler_spike.png,81186,f706ac9f4eee9899d16ce3bcb7f971ad4efec27a,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0756,evidence/CH11/captures/gtkwave_program_b.png,41291,d703293465bab5bb78b1737dff1fe81b8b6aaecb,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0757,evidence/CH11/captures/gtkwave_program_c.png,36545,fd4d9386d3d2a5eadf2addd61f94f36c545f0d6d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0758,evidence/CH11/captures/logic_diagram.png,282191,633ff6f1dd147c2b8b3bc369db880cf3a7c32cc8,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0759,evidence/CH11/captures/regression.png,29438,c90a1eacc1ba58b4a7ffa50fc4acb2ee009153b0,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0760,evidence/CH11/core_coverage.csv,468,c89a9333a082c7e0d13b76ffb03f849f1ad33137,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0761,evidence/CH11/defects.csv,5999,31854af4713e4dd355cdb341a7f9633e00443c46,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0762,evidence/CH11/frozen_sources.csv,2538,240e88420659a42e1e127c65d3dc40698f564348,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0763,evidence/CH11/nb11_001_state_steps.csv,983,880547bd3d357486515fff4436e1de8e61909e65,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0764,evidence/CH11/nb11_003_programs.csv,1749,61af3c9f714c3a46918d7fae11f938e04c8d22e2,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0765,evidence/CH11/notebooks.log,7855,191bc97842050b475372b3fc7f4b7b17056f471b,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0766,evidence/CH11/programs/A.dis,176,ae229326dbccbf3f37cda46ae8e85b8280ff5c01,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0767,evidence/CH11/programs/A.hex,45,ee8fea4e2c3eef7b853de12ced56037a106b1bde,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0768,evidence/CH11/programs/A.s,65,ab44e2c25a89c574b9714733105a65b7f0292751,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0769,evidence/CH11/programs/B.dis,362,99589a3f16b822264f369877002b03eff2c2b705,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0770,evidence/CH11/programs/B.hex,81,16aee6e4d001b4256cc8dd282372a2827711e07d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0771,evidence/CH11/programs/B.s,121,00d55f5183ee98f862cbaf094cb53d8851e32360,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0772,evidence/CH11/programs/C.dis,224,8e895f92281c7fd980beabe4e1ee77ee5dc097b9,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0773,evidence/CH11/programs/C.hex,54,fdfc2e738f55029c6a941c3fb01b9b722b3c9a53,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0774,evidence/CH11/programs/C.s,113,7742845acb3050cf5599e435abc7cb5ba14f17e7,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0775,evidence/CH11/programs/boundary.dis,1494,caf81bcaca3a8da06b00e48b64e4a5eed09f4c4b,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0776,evidence/CH11/programs/boundary.hex,351,8e78871b301f1ba71e419a150d3cf21a6fc7e881,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0777,evidence/CH11/programs/ebreak.dis,100,ae36b6c4940fabb7bdcf90d3a74f6466f0b25add,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0778,evidence/CH11/programs/ebreak.hex,27,8ef9f83670ddd0dbfdc86816c745fcb52237de4b,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0779,evidence/CH11/programs/ecall.dis,99,d7188ec631772093e2c7a7b30412cb80288875f7,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0780,evidence/CH11/programs/ecall.hex,27,1f15c59d9e20caa84f77dd8a8052b875038ad395,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0781,evidence/CH11/programs/fence.dis,109,42c6228e3745c2fd280ba6661a2968158aa705ea,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0782,evidence/CH11/programs/fence.hex,27,ab5b3029749d417891e40c6f8475c2679b7bf6c8,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0783,evidence/CH11/programs/illegal_funct7.dis,110,37e6cb3e2491e5e1b8d954179a20518a2a1f452b,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0784,evidence/CH11/programs/illegal_funct7.hex,27,bda51532a04ce4f48c3fea29caed1a01501f88cb,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0785,evidence/CH11/programs/illegal_opcode.dis,110,06d74b08e8a1e6e01b23b72062086aa7f6d66f00,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0786,evidence/CH11/programs/illegal_opcode.hex,27,639e978ed18f013af641cc9a669381a801c1aa47,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0787,evidence/CH11/programs/illegal_store.dis,110,df72da529e49d8fdfd9e59d48fd7b658a61ad9b7,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0788,evidence/CH11/programs/illegal_store.hex,27,71caca41cffae8134e3325acaecf3787743c6799,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0789,evidence/CH11/programs/misaligned_branch.dis,88,37d355bea61305a471e16f40500f105a3e407d20,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0790,evidence/CH11/programs/misaligned_branch.hex,18,b56fcf3586875263ba18e8617b36b38518e07c4d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0791,evidence/CH11/programs/misaligned_half.dis,70,ffaf74f207d7b11853fe29a8d9e04d08f975b2ae,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0792,evidence/CH11/programs/misaligned_half.hex,18,eb7736feb4cd26141e50ced4b6ef93dc5d44402c,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0793,evidence/CH11/programs/misaligned_jal.dis,115,1af39dc1e505afecbdc23a1672618c5c8173a7ba,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0794,evidence/CH11/programs/misaligned_jal.hex,27,3a241381e2a4f7d7a0e81968d3028686a9a24884,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0795,evidence/CH11/programs/misaligned_jalr.dis,72,6cbd1b4faf05824767f5cb36d521d54d606a8254,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0796,evidence/CH11/programs/misaligned_jalr.hex,18,9f37b452662ab90be63f177db9a720c75f5b22eb,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0797,evidence/CH11/programs/misaligned_load.dis,105,6056f709c8da5920218b527c2eb76e9c0ccac2a7,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0798,evidence/CH11/programs/misaligned_load.hex,27,eaa932c4025340af7ab4e7a0bda06f72ef51a08e,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0799,evidence/CH11/programs/misaligned_store.dis,139,e00fb899a99453a2dae67b98420d601b57bc80a2,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0800,evidence/CH11/programs/misaligned_store.hex,36,dec7cdc7ac5779663aeee913f1abb5f2425c9bbc,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0801,evidence/CH11/programs/reset.dis,70,0ab3609c913bec96199be74ee2c7f6d93af14189,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0802,evidence/CH11/programs/reset.hex,18,fe0fbeecfd4a28bd85360a7d9faa0b6c712d8d46,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0803,evidence/CH11/programs/seed_1.dis,758,ef3e8ff73dedbdb85cea7ab255e2d98d925d8ae7,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0804,evidence/CH11/programs/seed_1.hex,171,bf7dcd9465b1401fd1c5bc11692f57b1c3735cf2,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0805,evidence/CH11/programs/seed_1.s,703,86b35dbf8de4631ca1c27a0fa35d5882148ca026,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0806,evidence/CH11/programs/seed_2.dis,537,9faef6fa4ed07360d25976a6d69f042aeb4337df,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0807,evidence/CH11/programs/seed_2.hex,126,6292a12e4cb77447546dbe645c93d56ba62a8a74,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0808,evidence/CH11/programs/seed_2.s,622,9219c47a61b34447594f21c8e985f526b5c46d07,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0809,evidence/CH11/programs/seed_3.dis,1050,44272f292df7ca976e1c80edc0c73cfe84fef59e,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0810,evidence/CH11/programs/seed_3.hex,234,d6c4c5443e7356fde82b1e029a77dc940d0f0663,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0811,evidence/CH11/programs/seed_3.s,819,af83c444388034edc4beef474feee1fa4042cf96,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0812,evidence/CH11/programs/seed_4.dis,1097,01d2317c6b6a59770994d43bcafc1b885797b84f,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0813,evidence/CH11/programs/seed_4.hex,252,1f860a81d5cae8e92a80dbf375097e79383fadd5,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0814,evidence/CH11/programs/seed_4.s,838,9a3c271cb8e52ebc29e5e13605eea48c0d5bd852,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0815,evidence/CH11/programs/seed_5.dis,1114,955835dccb26fd481c0175472175783b10cdd1c0,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0816,evidence/CH11/programs/seed_5.hex,243,02f2c46d1fa4705c728d3e03d2255e929e8e442a,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0817,evidence/CH11/programs/seed_5.s,826,a61241fbf61d935d8d896acd41cd740ee8d0342d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0818,evidence/CH11/regression.log,331909,53d51c7194820a5ca62416af351c6750e273ffcb,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0819,evidence/CH11/results.csv,1665,6488b03c34999ab91cee347844433f0796260291,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0820,evidence/CH11/seed_manifest.csv,122,03155e1f0932f2f5321c88e0c8b044cb29ebe9a1,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0821,evidence/CH11/source_hashes.txt,3591,f9ddedb638ce056723f5f7ad43d2ffacb8b1dc2e,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0822,evidence/CH11/trace_boundary_ref.csv,3309,58a3e7a69feed490e3610aa0f4fbfbb72b858d75,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0823,evidence/CH11/trace_boundary_rtl.csv,3309,58a3e7a69feed490e3610aa0f4fbfbb72b858d75,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0824,evidence/CH11/trace_bulk_rtl.csv,1182810,8564cb46f84cd0b202efcda3103fe95f2ead9036,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0825,evidence/CH11/trace_campaign_ref.csv,4527,a1004609817a2ddccbbf80d9b14ae147ffe7c877,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0826,evidence/CH11/trace_campaign_rtl.csv,4527,a1004609817a2ddccbbf80d9b14ae147ffe7c877,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0827,evidence/CH11/trace_directed_ref.csv,1972,9d8ad19b2b23786088da4dc8c05f4e1057c18a78,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0828,evidence/CH11/trace_directed_rtl.csv,1972,9d8ad19b2b23786088da4dc8c05f4e1057c18a78,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0829,evidence/CH11/trace_seeds_ref.csv,12911,1de19471a0b3a6b0d3ae41d961d7115645276080,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0830,evidence/CH11/trace_seeds_rtl.csv,12911,1de19471a0b3a6b0d3ae41d961d7115645276080,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0831,evidence/CH11/trace_smoke_ref.csv,862,6d7606a3b1de9ef0339d2f2fe2eb7e764aa24ea1,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0832,evidence/CH11/trace_smoke_rtl.csv,862,6d7606a3b1de9ef0339d2f2fe2eb7e764aa24ea1,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0833,evidence/CH11/trace_stops_ref.csv,4758,17e7f55f755ae9acbaba882fb5d3de82022d1169,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0834,evidence/CH11/trace_stops_rtl.csv,4758,17e7f55f755ae9acbaba882fb5d3de82022d1169,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0835,evidence/CH11/vectors/boundary.txt,3736,4ff85a96b84d7763bdd68aea626e90c97f24f9d4,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0836,evidence/CH11/vectors/bulk.txt,1183948,4f58188097171c9ad5b38afbe04116bea797aca1,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0837,evidence/CH11/vectors/campaign.txt,7387,3b6b3340bc2bd0f5b4c60298ac5cf0b192be8868,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0838,evidence/CH11/vectors/commit.txt,39936,1a3ab8eb3f74c31f312bf9299eb5dbc490cedd83,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0839,evidence/CH11/vectors/directed.txt,2784,c527265886d7382355fae8a7e7ca2186451ca6d9,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0840,evidence/CH11/vectors/seeds.txt,13696,713e4398b3128153efe32a6f4dfcbf702023e1ec,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0841,evidence/CH11/vectors/smoke.txt,1395,43c5d1a778017d68b71facae752f9012ee591844,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0842,evidence/CH11/vectors/status.txt,384,35a217348303edd2176b185d2c252ab609e39dd7,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0843,evidence/CH11/vectors/stops.txt,8156,ff8dbe4c4f89d4ad12b788a80351637d2a7da1c7,d6a84c8,2027-01-01,05_models,3 Executable
+BL-0844,evidence/CH11/waves/RTL11-001_defect1.png,45546,28b29935bcadd44ff0cc2cfe3be55eac17deed42,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0845,evidence/CH11/waves/RTL11-001_defect1.vcd,3154,21f6d7ad4c40af23c273dd4ed302c195a615eda1,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0846,evidence/CH11/waves/RTL11-002_defect1.png,71281,be89d9cff242c813d4061addffb81e407da18869,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0847,evidence/CH11/waves/RTL11-002_defect1.vcd,341717,1c5958937aaf4dda9466b744600112cfab986ac2,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0848,evidence/CH11/waves/RTL11-003_defect1.png,67938,023cd851cd23d76a04b0c69aa3505db40ab67665,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0849,evidence/CH11/waves/RTL11-003_defect1.vcd,25511,cb9354f823e27a24dc53156c6d88973972230dd4,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0850,evidence/CH11/waves/RTL11-004 Boundary_defect1.png,56665,f252a6c8e5784a04885d83998f0af8b82ea793a5,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0851,evidence/CH11/waves/RTL11-004 Boundary_defect1.vcd,18423,bf113ad4425c48f73fd354d9e32013ae85f8c60d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0852,evidence/CH11/waves/RTL11-004 Random_defect1.png,58692,40903c0f8248f712fccb9aae963a6ead579021df,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0853,evidence/CH11/waves/RTL11-004 Random_defect1.vcd,19512,bac1e68d5eb66fe672acd89f6ea61894fac09cf3,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0854,evidence/CH11/waves/RTL11-004 Seeds_defect1.png,77903,2a2d4551a68354a828ea8171fd9cd23e78fca029,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0855,evidence/CH11/waves/RTL11-004 Seeds_defect1.vcd,89628,c6a0037ceb2bd76d872334b30531d52bbd3a96aa,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0856,evidence/CH11/waves/RTL11-004 Stops_defect1.png,60133,c3a15e457641c8f7c2852747a023edb362503883,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0857,evidence/CH11/waves/RTL11-004 Stops_defect1.vcd,19404,a247a9d9d6bb987ea39dd62e5fa5aebbb50d791f,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0858,evidence/CH11/waves/RTL11-004_defect1.png,63300,4f62ad891f1e17cef9aa83c8409981759aec5321,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0859,evidence/CH11/waves/RTL11-004_defect1.vcd,44065,af2f56e9999da078e439729338f8968f7317a646,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0860,evidence/CH11/waves/RTL11-005_defect1.png,63493,2616aa8b72f6b50ea961b4f80ad11867da62f96d,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0861,evidence/CH11/waves/RTL11-005_defect1.vcd,44065,0bbd6f999b40c87fb68b81280e30d9a8e05cb6b4,d6a84c8,2027-01-01,07_verification,5 Evidence
+BL-0862,evidence/DAY1/clean_reproduction.log,4005,9c1c47fdc768eb4952d7d6a68aa66f268da7c10e,6e87387,2026-12-30,07_verification,5 Evidence
+BL-0863,evidence/DAY2/clean_reproduction.log,6743,8ffc9e6ef4dfe0208f19d85dbd8f251bf47870d9,d0198fd,2026-12-31,07_verification,5 Evidence
+BL-0864,evidence/ENVIRONMENT.md,2169,a2a014d9bf51ce4ef2f44e444a52d25b1f3201e1,05c0bed,2026-12-29,07_verification,5 Evidence
+BL-0865,requirements/adr/ADR-CH01-001.md,792,1f62bc2b6c9bf4e2e3e0638c7c57f558ef70ff84,040130b,2026-12-31,03_architecture,2 Project
+BL-0866,requirements/adr/ADR-CH02-001.md,771,fad1c98316d4437a6f6635c301f14b629508cfba,040130b,2026-12-31,03_architecture,2 Project
+BL-0867,requirements/adr/ADR-CH03-001.md,692,dbb117ca3b8433f8eaa0dfe39981aed4faa329fe,040130b,2026-12-31,03_architecture,2 Project
+BL-0868,requirements/adr/ADR-CH03-002.md,741,99edf8f2ba3854797e5842bb580cd358c4bfe6f6,040130b,2026-12-31,03_architecture,2 Project
+BL-0869,requirements/adr/ADR-CH04-001.md,695,b8dfb5fc1a2a31632cf56dbfede165ed0cc29879,040130b,2026-12-31,03_architecture,2 Project
+BL-0870,requirements/adr/ADR-CH05-001.md,677,fb99d87e41a2a61c7aac11469cbd9ab5fa7c9cd4,040130b,2026-12-31,03_architecture,2 Project
+BL-0871,requirements/adr/ADR-CH05-002.md,617,fb20b883a234fcf1d1d40130b4a8e0da80d8920f,040130b,2026-12-31,03_architecture,2 Project
+BL-0872,requirements/adr/ADR-CH06-001.md,688,bc0fb6ed4c3dbb93024e06760118fea447fa676c,040130b,2026-12-31,03_architecture,2 Project
+BL-0873,requirements/adr/ADR-CH07-001.md,765,7998666fa63af4f3c9c13a2c9f06ebf33084340d,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0874,requirements/adr/ADR-CH07-002.md,645,3de0fe31459ddccf5b9d5cdb8575f42067af60a4,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0875,requirements/adr/ADR-CH08-001.md,687,537bd2c98854a4b862fce96caad102486e929ec1,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0876,requirements/adr/ADR-CH08-002.md,644,9e5a06ef67643db8065f639664f68fe13cccf126,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0877,requirements/adr/ADR-CH09-001.md,664,f17d0bc92541021b40b51641362482879faa7b45,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0878,requirements/adr/ADR-CH10-001.md,772,8e0e8bea2e9edcd37c9e0ca88a2a7da3a5db111b,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0879,requirements/adr/ADR-CH10-002.md,745,48882e431b6e4b88ad237460ea07286fa61976db,56ca9ec,2026-12-31,03_architecture,2 Project
+BL-0880,requirements/adr/ADR-CH11-001.md,786,0340fc1e93808b2d6886ca21cce68f29577e6dfd,5139e07,2027-01-01,03_architecture,2 Project
+BL-0881,requirements/adr/ADR-CH11-002.md,702,509bd9d7984dc6dc237e554cea5f364e72f76fd2,5139e07,2027-01-01,03_architecture,2 Project
+BL-0882,requirements/adr/ADR-CH11-003.md,751,d0e721f0aca726267e22dd71a547ef4b24eb6099,5139e07,2027-01-01,03_architecture,2 Project
+BL-0883,requirements/change_control.md,1486,ddf748654de7389896707711a2ab1d1d8725f11f,fffe609,2026-12-30,12_governance,2 Project
+BL-0884,requirements/hds/HDS-CH02.md,1386,2c4639efb33668d8c60f3b6b2f22cfce5d738088,1a2a0b3,2026-12-29,04_hds_interfaces,2 Project
+BL-0885,requirements/hds/HDS-CH03.md,1604,765ef2ba4ac61634a7ea5056f6eb0bb7c73be77b,9f80ed7,2026-12-29,04_hds_interfaces,2 Project
+BL-0886,requirements/hds/HDS-CH04.md,959,9f07ce042d7f2d30994a8a093df992c35082ed08,b64b8c1,2026-12-29,04_hds_interfaces,2 Project
+BL-0887,requirements/hds/HDS-CH05.md,1152,323ce4d9851842d6faea64ef2eac0799ce41884f,81d6fcf,2026-12-29,04_hds_interfaces,2 Project
+BL-0888,requirements/hds/HDS-CH06.md,996,a52f24c39e204fc01bba9b611c7269f534422cf8,65b2177,2026-12-29,04_hds_interfaces,2 Project
+BL-0889,requirements/hds/HDS-CH07.md,1820,1e3bc920f1967ca0b2db679f6703c0ca3075fda9,54def8f,2026-12-31,04_hds_interfaces,2 Project
+BL-0890,requirements/hds/HDS-CH08.md,1485,227d3a90129218ccfa222d74f8b9af4c66fb8d84,502ff67,2026-12-31,04_hds_interfaces,2 Project
+BL-0891,requirements/hds/HDS-CH09.md,1810,f03dab0d976214972111fc813736a86f9307dd57,4640c0c,2026-12-31,04_hds_interfaces,2 Project
+BL-0892,requirements/hds/HDS-CH10.md,2459,42ac83582a04cd80fd6d72f7e4c4a130987a4594,cb23fc9,2026-12-31,04_hds_interfaces,2 Project
+BL-0893,requirements/hds/HDS-CH11.md,4015,cdd6acfe9fa6f782f398c3f4807904768c8b8396,5139e07,2027-01-01,04_hds_interfaces,2 Project
+BL-0894,requirements/interfaces/CH01_interfaces.md,790,058b8061e1119fcd32c7308526bec29e7cb8d77a,79ac8ac,2026-12-29,04_hds_interfaces,2 Project
+BL-0895,requirements/interfaces/CH02_interfaces.md,1355,506217a74ffcdc69bff3d4cb7c7ce629672b6dfa,1a2a0b3,2026-12-29,04_hds_interfaces,2 Project
+BL-0896,requirements/interfaces/CH03_interfaces.md,1280,be8f2c055d35315ef3c0a9cbb565c7dedea111e5,9f80ed7,2026-12-29,04_hds_interfaces,2 Project
+BL-0897,requirements/interfaces/CH04_interfaces.md,1322,a423731d5a77104c205419be6aa93c1d1389cfcc,b64b8c1,2026-12-29,04_hds_interfaces,2 Project
+BL-0898,requirements/interfaces/CH05_interfaces.md,1016,b484d9fd7ac701b5f78e7c2a135da0515ad561cb,81d6fcf,2026-12-29,04_hds_interfaces,2 Project
+BL-0899,requirements/interfaces/CH06_interfaces.md,1371,aa65f1eedc38edbb669385d59b432a4da4c248a5,65b2177,2026-12-29,04_hds_interfaces,2 Project
+BL-0900,requirements/interfaces/CH07_interfaces.md,1753,a10d51185c7df2be68a8c502e3512db1868ff873,54def8f,2026-12-31,04_hds_interfaces,2 Project
+BL-0901,requirements/interfaces/CH08_interfaces.md,1962,418d99a8f44d575ced619cf9159c03086d60ef2b,502ff67,2026-12-31,04_hds_interfaces,2 Project
+BL-0902,requirements/interfaces/CH09_interfaces.md,2030,6a1e29becb933970ff292cf3e451379191963bd1,4640c0c,2026-12-31,04_hds_interfaces,2 Project
+BL-0903,requirements/interfaces/CH10_interfaces.md,2083,5085276a08263a3d8bb2ae532cd2dad0a7b11884,cb23fc9,2026-12-31,04_hds_interfaces,2 Project
+BL-0904,requirements/interfaces/CH11_interfaces.md,2240,b3a7e7a0a222752c30b0faf67fbefcecb308fa47,5139e07,2027-01-01,04_hds_interfaces,2 Project
+BL-0905,requirements/progress_baseline.md,900,b2535e76409e99bd993df3562ec03afcae91667d,fffe609,2026-12-30,12_governance,2 Project
+BL-0906,requirements/task_status.csv,13637,a687c6519fe1e03b813d71cef6e832a09ac4daa1,d6a84c8,2027-01-01,12_governance,2 Project

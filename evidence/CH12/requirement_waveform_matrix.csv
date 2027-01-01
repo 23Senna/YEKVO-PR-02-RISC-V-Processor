@@ -1,0 +1,41 @@
+requirement,signals,expected_signature,cases,violations,example,verified_by
+HDS-CORE-001,"imem_addr, PC",fetch address of the next cycle = next PC,12442,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-002,-,not a waveform claim,0,0,-,RTL11-003: memory model answers in the same cycle
+HDS-CORE-003,"rst_n, PC",first cycle after reset: PC = 0,433,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-004,"rd_we, rd",no commit with rd = 0,855,0,"smoke: utility, cycle 0",waveform trace
+HDS-CORE-005,-,not a waveform claim,0,0,-,Source hash check
+HDS-CORE-006,-,not a waveform claim,0,0,-,Source hash check
+HDS-CORE-007,"instruction, status, mem_read, mem_write",accepted load or store makes one request,2384,0,"smoke: utility, cycle 1",waveform trace
+HDS-CORE-008,-,not a waveform claim,0,0,-,Chapter 8 selector tests
+HDS-CORE-009,-,not a waveform claim,0,0,-,Assertion a_code3 (internal signal)
+HDS-CORE-010,mem_addr,word address of rs1 + immediate,14,0,"directed: B, cycle 3",waveform trace
+HDS-CORE-011,-,not a waveform claim,0,0,-,Assertion a_address (internal signal)
+HDS-CORE-012,next_pc,"JAL: PC + immediate; JALR: rs1 + immediate, bit 0 = 0",354,0,"smoke: utility, cycle 0",waveform trace
+HDS-CORE-013,"mem_addr, mem_wstrb","aligned address; 1, 2 or 4 strobes for a store",2384,0,"smoke: utility, cycle 1",waveform trace
+HDS-CORE-014,"mem_read, rd_we","load to x0: read = 1, commit = 0",83,0,"directed: B, cycle 8",waveform trace
+HDS-CORE-015,"mem_write, rd_we",store: no register commit,945,0,"smoke: utility, cycle 3",waveform trace
+HDS-CORE-016,-,not a waveform claim,0,0,-,RTL11-002 (internal signal)
+HDS-CORE-017,"instruction, status","FENCE, ECALL, EBREAK: deferred",417,0,"stops: ecall, cycle 1",waveform trace
+HDS-CORE-018,"instruction, status",unknown opcode or field: illegal,15,0,"stops: illegal_funct7, cycle 1",waveform trace
+HDS-CORE-019,-,not a waveform claim,0,0,-,"Assertions a_accept, a_supported_commits"
+HDS-CORE-020,next_pc,"accepted, no control flow: PC + 4",9443,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-021,"status, next_pc",any other status: PC stays,459,0,"stops: ecall, cycle 1",waveform trace
+HDS-CORE-022,"status, rd_we",any other status: rd_we = 0,459,0,"stops: ecall, cycle 1",waveform trace
+HDS-CORE-023,"status, mem_write, mem_wstrb","any other status: no write, no strobe",459,0,"stops: ecall, cycle 1",waveform trace
+HDS-CORE-024,status,load or store at a bad address: access_misaligned,15,0,"stops: misaligned_load, cycle 1",waveform trace
+HDS-CORE-025,status,jump to a bad address: target_misaligned,9,0,"stops: misaligned_jal, cycle 1",waveform trace
+HDS-CORE-026,status,exactly one of five names,12876,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-027,-,not a waveform claim,0,0,-,RTL11-001 (internal fault inputs)
+HDS-CORE-028,"rd_we, rd_data",load: commit if rd is not x0; LBU and LHU upper bits 0,1448,0,"smoke: utility, cycle 1",waveform trace
+HDS-CORE-029,rd_data,"LUI: immediate; AUIPC: PC + immediate; JAL, JALR: PC + 4",1247,0,"directed: B, cycle 1",waveform trace
+HDS-CORE-030,"mem_write, mem_wstrb, rd_we","store: write = 1, strobes set, no register commit",936,0,"smoke: utility, cycle 3",waveform trace
+HDS-CORE-031,"commit_pc, commit_insn",both reported in every cycle,12876,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-032,"rd_we, rd, rd_data",a commit names rd and a known value,8803,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-033,"mem_read, mem_write",never both,2399,0,"smoke: utility, cycle 1",waveform trace
+HDS-CORE-034,all outputs,no unknown value,12876,0,"smoke: A, cycle 0",waveform trace
+HDS-CORE-035,-,not a waveform claim,0,0,-,Review: the model imports no RTL
+HDS-CORE-036,-,not a waveform claim,0,0,-,NB11-002
+HDS-CORE-037,-,not a waveform claim,0,0,-,RTL11-005 defect table
+HDS-CORE-038,-,not a waveform claim,0,0,-,ADR-CH11-001
+HDS-CORE-039,-,not a waveform claim,0,0,-,Scope statement
+HDS-CORE-040,-,not a waveform claim,0,0,-,Source hash check

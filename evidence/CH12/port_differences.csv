@@ -1,0 +1,5 @@
+source_a,module,port,value_a,source_b,value_b
+book section 11.4.2,edurv32_singlecycle_core,mem_write_o,out 32,RTL,out 1
+book section 11.4.2,edurv32_singlecycle_core,mem_wdata_o,out 4,RTL,out 32
+book section 11.4.2,edurv32_singlecycle_core,mem_wstrb_o,out 32,RTL,out 4
+book section 11.4.2,edurv32_singlecycle_core,mem_rdata_i,in 1,RTL,in 32

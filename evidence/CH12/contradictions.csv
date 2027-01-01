@@ -1,0 +1,17 @@
+claim,source_a,revision_a,value_a,source_b,revision_b,value_b,decision
+reset address,D02.txt,1.2,0x00000000,D03.txt,1.0,0x00000080,open
+reset address,D02.txt,1.2,0x00000000,D06.txt,unknown,0x00000080,open
+reset address,D02.txt,1.2,0x00000000,D09.txt,unknown,32'h0000_0080,open
+reset address,D02.txt,1.2,0x00000000,D10.txt,unknown,32'h0000_0080,open
+reset address,D03.txt,1.0,0x00000080,D04.txt,1.1,32'h0000_0000,open
+reset address,D03.txt,1.0,0x00000080,D15.txt,1,0x00000000,open
+reset address,D03.txt,1.0,0x00000080,D19.txt,1.1,32'h0000_0000,open
+reset address,D04.txt,1.1,32'h0000_0000,D06.txt,unknown,0x00000080,open
+reset address,D04.txt,1.1,32'h0000_0000,D09.txt,unknown,32'h0000_0080,open
+reset address,D04.txt,1.1,32'h0000_0000,D10.txt,unknown,32'h0000_0080,open
+reset address,D06.txt,unknown,0x00000080,D15.txt,1,0x00000000,open
+reset address,D06.txt,unknown,0x00000080,D19.txt,1.1,32'h0000_0000,open
+reset address,D09.txt,unknown,32'h0000_0080,D15.txt,1,0x00000000,open
+reset address,D09.txt,unknown,32'h0000_0080,D19.txt,1.1,32'h0000_0000,open
+reset address,D10.txt,unknown,32'h0000_0080,D15.txt,1,0x00000000,open
+reset address,D10.txt,unknown,32'h0000_0080,D19.txt,1.1,32'h0000_0000,open

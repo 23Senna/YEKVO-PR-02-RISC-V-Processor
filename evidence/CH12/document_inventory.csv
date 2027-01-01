@@ -1,0 +1,21 @@
+id,file,title,bytes,sha256,revision,date,status,freshness
+LP-001,D01.txt,"Field sampler, user need",373,6448ca0e4a3bb7327288f57df9d5f8acdc5402e4caca34d5d7617ce306df05cf,A,2026-12-20,approved,current
+LP-002,D02.txt,Sampler processor overview,482,3098e1cffe518ec24ad31051ae1c5f833d0a3d8922521c9c802070f2a91aea69,1.2,2026-12-28,approved,current
+LP-003,D03.txt,Sampler core requirements,481,3ffdd351f43d28cdd9e70429c493ce86b223f1c385bf83e5dff42f80564f0f6e,1.0,2026-12-22,released,superseded
+LP-004,D04.txt,Sampler core requirements,524,c74286e07e02d317bc339791e3c56ef0cbd8edaf95c47eeb9ad1a19878777235,1.1,2026-12-28,released,current
+LP-005,D05.txt,Sampler core port table,404,72b42fa47fd87b6e8cba1250cd946e4a39c6ff94f01a25eb2f4f5b39d2edf514,1.1,2026-12-28,released,current
+LP-006,D06.txt,unknown,321,849a08c4f666cd8183df9ee3e4d6d8e5493d4b1ff989cef7378b9b3e9a5530a6,unknown,unknown,unknown,unknown
+LP-007,D07.txt,"Base integer instruction set, rules used in this course (own words)",517,a32a0a0a7d2f2a6acd96f60aba98d5a7326ed3d2dbe38fca97de18b6a182fedc,unknown,unknown,unknown,unknown
+LP-008,D08.txt,unknown,1599,4cb77a801c6a82e3313975dd1391f0c38dd3edd61fd8688ee4623f97ee18244b,unknown,unknown,unknown,unknown
+LP-009,D09.txt,unknown,649,df06b9b081c47759ae70deafec5941a0cd9227b000214c9646e267254a45f195,unknown,unknown,unknown,unknown
+LP-010,D10.txt,unknown,260,7e58012bc0046f46f51736d48c88408b9ac8a9364bee76605a6997b0fbfaafa4,unknown,unknown,unknown,unknown
+LP-011,D11.txt,CH11 regression,6098,4865686738833d7d0750c11eb1526c2d360bc6d04261099777b559201fa4bd59,31aabaf,unknown,unknown,unknown
+LP-012,D12.txt,unknown,468,b244b690aaa9c9641ef521fd73548c33311f4784e1d65538edc91d22029086ac,unknown,unknown,unknown,unknown
+LP-013,D13.txt,unknown,357,4ebaf566cb3fc73253820c99c011a0233246698c0ba07e29823ef4019e2687eb,unknown,unknown,unknown,unknown
+LP-014,D14.txt,unknown,270,8209fdd09f77b372d4a77a9952797fe009abc312870c5714a737c5408124b240,unknown,unknown,unknown,unknown
+LP-015,D15.txt,"Change request CR-07, reset start address",419,ca849c650343c413b60018696ad14adb50c7a445bca31bd84714f4ec59e4a85b,1,2026-12-27,approved,current
+LP-016,D16.txt,unknown,1014,ddf22d3109927b77d0e493ae1fdcf5da6bc997bd93e74aa9a2d3fcd95357d679,unknown,unknown,unknown,unknown
+LP-017,D17.txt,unknown,179,06e4db09de65e7ad049c77a6fa597761feb83a2daed759693018bf551ae119f9,unknown,unknown,unknown,unknown
+LP-018,D18.txt,ADR-CH11-001 The core stops at an unhandled status; memories have no wait states,786,57c8358290f285e88c420e0aa55425d2b56de4141e502139e77097166dfc3841,unknown,unknown,Proposed. The participant must accept or change it.,candidate
+LP-019,D19.txt,Sampler core requirements,524,c74286e07e02d317bc339791e3c56ef0cbd8edaf95c47eeb9ad1a19878777235,1.1,2026-12-28,released,copy of LP-004
+LP-020,D20.txt,unknown,1469,5045b0940293418569f5e27cb4bf53fc5cbbf0b4b51600853163b130b9bae328,unknown,unknown,unknown,unknown

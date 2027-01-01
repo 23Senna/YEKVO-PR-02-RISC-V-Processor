@@ -45,6 +45,7 @@ def pycheck(ch, t, mutant=None):
         shutil.copytree(ROOT / ch, d / ch, ignore=shutil.ignore_patterns("__pycache__", "*.ipynb")); (d / "evidence" / ch).mkdir(parents=True)
         for p in (ROOT / "evidence").iterdir():
             if p.name != ch: os.symlink(p, d / "evidence" / p.name)
+        for f in t.get("need", []): shutil.copy(ROOT / f, d / f)   # saved results that this check reads
         if mutant:
             assert mutant["file"].startswith(ch + "/"), "only copied files may get a defect"
             p = d / mutant["file"]; s = p.read_text(encoding="utf-8")

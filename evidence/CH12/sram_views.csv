@@ -1,0 +1,22 @@
+item,expected,datasheet,verilog,timing_library,layout_view,netlist,agree
+width of A_CLK,1,1,1,1,1,1,yes
+width of A_MEN,1,1,1,1,1,1,yes
+width of A_WEN,1,1,1,1,1,1,yes
+width of A_REN,1,1,1,1,1,1,yes
+width of A_ADDR,10,10,10,-,10,10,yes
+width of A_DIN,32,32,32,32,32,32,yes
+width of A_BM,32,32,32,32,32,32,yes
+width of A_DOUT,32,32,32,32,32,32,yes
+width of A_DLY,1,1,1,1,1,1,yes
+width of A_BIST_EN,1,1,1,1,1,1,yes
+width of A_BIST_CLK,1,1,1,1,1,1,yes
+width of A_BIST_MEN,1,1,1,1,1,1,yes
+width of A_BIST_WEN,1,1,1,1,1,1,yes
+width of A_BIST_REN,1,1,1,1,1,1,yes
+width of A_BIST_ADDR,10,10,10,-,10,10,yes
+width of A_BIST_DIN,32,32,32,32,32,32,yes
+width of A_BIST_BM,32,32,32,32,32,32,yes
+"area, square micrometres",140182.69,140182.69,-,140182.69,140182.69,-,yes
+"clock to data, rising, slow_1p08V_125C, ns",7.32,7.32,-,7.25 to 7.55,-,-,yes
+"clock to data, rising, fast_1p32V_m55C, ns",2.69,2.69,-,2.66 to 2.79,-,-,yes
+"clock to data, rising, typ_1p20V_25C, ns",4.37,4.37,-,4.33 to 4.53,-,-,yes

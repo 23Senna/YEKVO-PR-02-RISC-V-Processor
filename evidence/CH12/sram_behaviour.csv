@@ -1,0 +1,9 @@
+step,operation,expected_before_edge,before_edge,expected_after_edge,after_edge
+0,write word 5,xxxxxxxx,xxxxxxxx,xxxxxxxx,xxxxxxxx
+1,write word 6,xxxxxxxx,xxxxxxxx,xxxxxxxx,xxxxxxxx
+2,read word 5,xxxxxxxx,xxxxxxxx,11223344,11223344
+3,read word 6,11223344,11223344,aabbccdd,aabbccdd
+4,memory not enabled,aabbccdd,aabbccdd,aabbccdd,aabbccdd
+5,write byte 1 of word 5,aabbccdd,aabbccdd,aabbccdd,aabbccdd
+6,read word 5,aabbccdd,aabbccdd,1122ee44,1122ee44
+7,write-through word 6,1122ee44,1122ee44,01020304,01020304

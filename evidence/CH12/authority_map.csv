@@ -1,0 +1,21 @@
+file,layer,name,family,reason,confidence
+D01.txt,2,Project,requirement,Owner:; Status:; shall,high
+D02.txt,2,Project,architecture,Owner:; Status:; Responsibility of each part,high
+D03.txt,2,Project,requirement,Owner:; Status:; shall,high
+D04.txt,2,Project,requirement,Owner:; Status:; shall,high
+D05.txt,2,Project,interface,Owner:; Status:; | Port | Direction | Width,high
+D06.txt,2,Project,block drawing,digraph,medium
+D07.txt,1,Normative,external rule,Every implementation must; Source: public RISC-V unprivileged speci,high
+D08.txt,3,Executable,reference model,def step(,high
+D09.txt,4,Implementation,RTL,module sampler_fetch; always_ff,high
+D10.txt,3,Executable,expected result,expect_eq(,high
+D11.txt,5,Evidence,log,"=== RTL11-004 Stops | simulation, icarus; source revision:",high
+D12.txt,5,Evidence,coverage,bins_hit,high
+D13.txt,5,Evidence,tool report,Printing statistics,high
+D14.txt,5,Evidence,waveform,$enddefinitions,high
+D15.txt,2,Project,decision,Owner:; Status:; Decision:,high
+D16.txt,3,Executable,golden vector,00000000 00300093 10000,high
+D17.txt,4,Implementation,firmware,.globl,high
+D18.txt,2,Project,decision,| Status |; | Decision |,high
+D19.txt,2,Project,requirement,Owner:; Status:; shall,high
+D20.txt,3,Executable,assertion,assert property,high

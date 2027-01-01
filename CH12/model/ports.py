@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def rtl_ports(text):
     """{module: {port: (direction, width)}}; the width is a number, or the text of a parameter expression."""
-    out = {}
+    out = {}; text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)   # comments may hold commas and brackets
     for m in re.finditer(r"^module (\w+)\s*(?:#\s*\(.*?\)\s*)?\((.*?)\);", text, re.M | re.S):
         cur = None; P = out[m[1]] = {}
-        for part in re.sub(r"//.*", "", m[2]).split(","):
+        for part in m[2].split(","):
             if q := re.match(r"\s*(?:(input|output)\s+)?(?:(?:logic|wire)\s*)?(\[[^\]]+\])?\s*(\w+)\s*$", part):
                 if q[1]: r = re.match(r"\[(\d+):0\]$", q[2] or "[0:0]"); cur = (q[1][:-3] if q[1] == "input" else "out", int(r[1]) + 1 if r else q[2])
                 P[q[3]] = cur

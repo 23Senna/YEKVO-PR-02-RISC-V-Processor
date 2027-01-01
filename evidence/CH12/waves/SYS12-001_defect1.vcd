@@ -1,0 +1,690 @@
+$date
+	Fri Jan  1 01:36:45 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_req_wave $end
+$var wire 32 ! word40 [31:0] $end
+$var wire 1 " we $end
+$var wire 32 # wb [31:0] $end
+$var wire 4 $ strb [3:0] $end
+$var wire 5 % st [4:0] $end
+$var wire 32 & rdata [31:0] $end
+$var wire 5 ' rd [4:0] $end
+$var wire 1 ( mw $end
+$var wire 1 ) mr $end
+$var wire 32 * md [31:0] $end
+$var wire 32 + ma [31:0] $end
+$var wire 32 , insn [31:0] $end
+$var wire 32 - ia [31:0] $end
+$var wire 1 . cv $end
+$var wire 32 / cpc [31:0] $end
+$var wire 32 0 ci [31:0] $end
+$var reg 1 1 clk $end
+$var reg 1 2 ecv $end
+$var reg 32 3 eia [31:0] $end
+$var reg 1 4 emw $end
+$var reg 1 5 er $end
+$var reg 4 6 es [3:0] $end
+$var reg 32 7 ew40 [31:0] $end
+$var reg 1 8 ewe $end
+$var reg 1 9 rst_n $end
+$var integer 32 : c [31:0] $end
+$var integer 32 ; checks [31:0] $end
+$var integer 32 < errors [31:0] $end
+$var integer 32 = fd [31:0] $end
+$var integer 32 > fo [31:0] $end
+$scope module dut $end
+$var wire 1 1 clk_i $end
+$var wire 32 ? commit_insn_o [31:0] $end
+$var wire 32 @ commit_pc_o [31:0] $end
+$var wire 5 A commit_rd_addr_o [4:0] $end
+$var wire 32 B commit_rd_data_o [31:0] $end
+$var wire 1 " commit_rd_we_o $end
+$var wire 1 . commit_valid_o $end
+$var wire 1 C exec_b_sel $end
+$var wire 32 D imem_addr_o [31:0] $end
+$var wire 1 ) mem_read_o $end
+$var wire 1 ( mem_write_o $end
+$var wire 1 9 rst_ni $end
+$var wire 1 E write_raw $end
+$var wire 1 F target_misaligned_raw $end
+$var wire 1 G target_misaligned_o $end
+$var wire 1 H supported_o $end
+$var wire 4 I strobes [3:0] $end
+$var wire 32 J rs2_data [31:0] $end
+$var wire 5 K rs2 [4:0] $end
+$var wire 32 L rs1_data [31:0] $end
+$var wire 5 M rs1 [4:0] $end
+$var wire 1 N route_illegal $end
+$var wire 1 O rf_we $end
+$var wire 32 P rf_wdata [31:0] $end
+$var wire 1 Q read_raw $end
+$var wire 5 R rd [4:0] $end
+$var wire 1 S raw_supported $end
+$var wire 32 T pc [31:0] $end
+$var wire 7 U opcode [6:0] $end
+$var wire 32 V next_pc_raw [31:0] $end
+$var wire 32 W next_pc_commit [31:0] $end
+$var wire 4 X mem_wstrb_o [3:0] $end
+$var wire 32 Y mem_wdata_o [31:0] $end
+$var wire 1 Z mem_unsigned $end
+$var wire 1 [ mem_supported $end
+$var wire 2 \ mem_size [1:0] $end
+$var wire 32 ] mem_rdata_i [31:0] $end
+$var wire 1 ^ mem_is_store $end
+$var wire 1 _ mem_is_load $end
+$var wire 1 ` mem_illegal $end
+$var wire 32 a mem_addr_o [31:0] $end
+$var wire 32 b load_data [31:0] $end
+$var wire 32 c legacy_wb [31:0] $end
+$var wire 1 d is_jalr $end
+$var wire 1 e is_jal $end
+$var wire 1 f is_branch $end
+$var wire 3 g imm_kind [2:0] $end
+$var wire 1 h imm_illegal $end
+$var wire 32 i imm [31:0] $end
+$var wire 32 j imem_rdata_i [31:0] $end
+$var wire 1 k illegal_o $end
+$var wire 7 l funct7 [6:0] $end
+$var wire 3 m funct3 [2:0] $end
+$var wire 1 n flow_illegal $end
+$var wire 1 o deferred_o $end
+$var wire 1 p dec_valid $end
+$var wire 4 q dec_op [3:0] $end
+$var wire 1 r dec_illegal $end
+$var wire 2 s ctl_wb_sel [1:0] $end
+$var wire 1 t ctl_rf_we $end
+$var wire 1 u ctl_b_sel $end
+$var wire 4 v ctl_alu_op [3:0] $end
+$var wire 2 w ctl_a_sel [1:0] $end
+$var wire 1 x ch9_supported $end
+$var wire 1 y ch9_illegal $end
+$var wire 1 z ch9_deferred $end
+$var wire 32 { alu_result [31:0] $end
+$var wire 1 | alu_illegal $end
+$var wire 32 } alu_b [31:0] $end
+$var wire 32 ~ alu_a [31:0] $end
+$var wire 1 !" access_misaligned_raw $end
+$var wire 1 "" access_misaligned_o $end
+$var wire 1 #" accept $end
+$scope module u_alu $end
+$var wire 1 $" add_overflow $end
+$var wire 32 %" b_effective [31:0] $end
+$var wire 1 &" sub_overflow $end
+$var wire 1 '" zero_o $end
+$var wire 1 (" subtract $end
+$var wire 4 )" operation_i [3:0] $end
+$var wire 1 *" negative_o $end
+$var wire 32 +" b_i [31:0] $end
+$var wire 33 ," arithmetic [32:0] $end
+$var wire 32 -" a_i [31:0] $end
+$var parameter 4 ." ALU_ADD $end
+$var parameter 4 /" ALU_AND $end
+$var parameter 4 0" ALU_OR $end
+$var parameter 4 1" ALU_SLL $end
+$var parameter 4 2" ALU_SLT $end
+$var parameter 4 3" ALU_SLTU $end
+$var parameter 4 4" ALU_SRA $end
+$var parameter 4 5" ALU_SRL $end
+$var parameter 4 6" ALU_SUB $end
+$var parameter 4 7" ALU_XOR $end
+$var reg 1 8" carry_o $end
+$var reg 1 | illegal_o $end
+$var reg 1 9" overflow_o $end
+$var reg 32 :" result_o [31:0] $end
+$upscope $end
+$scope module u_alu_decode $end
+$var wire 7 ;" opcode_i [6:0] $end
+$var wire 7 <" funct7_i [6:0] $end
+$var wire 3 =" funct3_i [2:0] $end
+$var parameter 4 >" ALU_ADD $end
+$var parameter 4 ?" ALU_AND $end
+$var parameter 4 @" ALU_OR $end
+$var parameter 4 A" ALU_SLL $end
+$var parameter 4 B" ALU_SLT $end
+$var parameter 4 C" ALU_SLTU $end
+$var parameter 4 D" ALU_SRA $end
+$var parameter 4 E" ALU_SRL $end
+$var parameter 4 F" ALU_SUB $end
+$var parameter 4 G" ALU_XOR $end
+$var parameter 7 H" F7_ALT $end
+$var parameter 7 I" F7_ZERO $end
+$var parameter 7 J" OPCODE_OP $end
+$var parameter 7 K" OPCODE_OP_IMM $end
+$var reg 4 L" alu_operation_o [3:0] $end
+$var reg 1 r illegal_o $end
+$var reg 1 M" operand_b_is_imm_o $end
+$var reg 1 p valid_o $end
+$upscope $end
+$scope module u_commit $end
+$var wire 1 #" accept_o $end
+$var wire 1 O rf_we_o $end
+$var wire 1 G target_misaligned_i $end
+$var wire 32 N" rf_wdata_o [31:0] $end
+$var wire 1 S raw_supported_i $end
+$var wire 1 _ load_i $end
+$var wire 32 O" load_data_i [31:0] $end
+$var wire 32 P" legacy_wb_i [31:0] $end
+$var wire 1 t legacy_rf_we_i $end
+$var wire 1 k illegal_i $end
+$var wire 1 o deferred_i $end
+$var wire 1 "" access_misaligned_i $end
+$upscope $end
+$scope module u_control $end
+$var wire 1 r alu_dec_illegal_i $end
+$var wire 4 Q" alu_dec_operation_i [3:0] $end
+$var wire 1 p alu_dec_valid_i $end
+$var wire 1 R" arithmetic_ok $end
+$var wire 1 y illegal_o $end
+$var wire 1 f is_branch_o $end
+$var wire 1 e is_jal_o $end
+$var wire 1 d is_jalr_o $end
+$var wire 1 t rf_we_o $end
+$var wire 1 S" relation_ok $end
+$var wire 7 T" opcode_i [6:0] $end
+$var wire 3 U" funct3_i [2:0] $end
+$var wire 4 V" alu_operation_o [3:0] $end
+$var parameter 4 W" ALU_ADD $end
+$var parameter 2 X" A_PC $end
+$var parameter 2 Y" A_RS1 $end
+$var parameter 3 Z" IMM_B $end
+$var parameter 3 [" IMM_I $end
+$var parameter 3 \" IMM_J $end
+$var parameter 3 ]" IMM_S $end
+$var parameter 3 ^" IMM_U $end
+$var parameter 2 _" WB_ALU $end
+$var parameter 2 `" WB_IMM $end
+$var parameter 2 a" WB_LINK $end
+$var reg 2 b" alu_a_sel_o [1:0] $end
+$var reg 1 u alu_b_sel_o $end
+$var reg 1 z deferred_o $end
+$var reg 3 c" imm_kind_o [2:0] $end
+$var reg 1 x supported_o $end
+$var reg 2 d" wb_sel_o [1:0] $end
+$var reg 1 e" writes_rd $end
+$upscope $end
+$scope module u_fields $end
+$var wire 5 f" rs2_o [4:0] $end
+$var wire 5 g" rs1_o [4:0] $end
+$var wire 5 h" rd_o [4:0] $end
+$var wire 7 i" opcode_o [6:0] $end
+$var wire 32 j" instruction_i [31:0] $end
+$var wire 7 k" funct7_o [6:0] $end
+$var wire 3 l" funct3_o [2:0] $end
+$upscope $end
+$scope module u_flow $end
+$var wire 1 m" branch_taken_o $end
+$var wire 3 n" funct3_i [2:0] $end
+$var wire 1 n illegal_o $end
+$var wire 1 f is_branch_i $end
+$var wire 1 e is_jal_i $end
+$var wire 1 d is_jalr_i $end
+$var wire 32 o" link_o [31:0] $end
+$var wire 1 p" overlap $end
+$var wire 1 q" redirect_o $end
+$var wire 1 F target_misaligned_o $end
+$var wire 32 r" target [31:0] $end
+$var wire 32 s" sum [31:0] $end
+$var wire 32 t" sequential_pc [31:0] $end
+$var wire 32 u" rs2_i [31:0] $end
+$var wire 32 v" rs1_i [31:0] $end
+$var wire 32 w" pc_i [31:0] $end
+$var wire 32 x" next_pc_o [31:0] $end
+$var wire 32 y" imm_i [31:0] $end
+$var wire 1 z" condition $end
+$var wire 32 {" base [31:0] $end
+$var wire 1 |" bad_relation $end
+$scope module u_compare $end
+$var wire 3 }" funct3_i [2:0] $end
+$var wire 1 z" taken_o $end
+$var wire 32 ~" rs2_i [31:0] $end
+$var wire 32 !# rs1_i [31:0] $end
+$var wire 1 "# less_unsigned $end
+$var wire 1 ## less_signed $end
+$var wire 1 $# equal $end
+$var reg 1 |" illegal_o $end
+$var reg 1 %# relation $end
+$upscope $end
+$upscope $end
+$scope module u_imm $end
+$var wire 3 &# imm_kind_i [2:0] $end
+$var wire 32 '# instruction_i [31:0] $end
+$var parameter 3 (# IMM_B $end
+$var parameter 3 )# IMM_I $end
+$var parameter 3 *# IMM_J $end
+$var parameter 3 +# IMM_S $end
+$var parameter 3 ,# IMM_U $end
+$var reg 1 h illegal_kind_o $end
+$var reg 32 -# imm_o [31:0] $end
+$upscope $end
+$scope module u_load $end
+$var wire 1 .# byte_fill $end
+$var wire 2 /# byte_offset_i [1:0] $end
+$var wire 1 0# half_fill $end
+$var wire 1 Z unsigned_i $end
+$var wire 2 1# size_i [1:0] $end
+$var wire 16 2# selected_half [15:0] $end
+$var wire 32 3# mem_rdata_i [31:0] $end
+$var reg 32 4# load_data_o [31:0] $end
+$var reg 8 5# selected_byte [7:0] $end
+$upscope $end
+$scope module u_mem_decode $end
+$var wire 3 6# funct3_i [2:0] $end
+$var wire 1 ` illegal_o $end
+$var wire 1 7# legal $end
+$var wire 1 Z load_unsigned_o $end
+$var wire 7 8# opcode_i [6:0] $end
+$var wire 1 [ supported_o $end
+$var wire 2 9# size_o [1:0] $end
+$var wire 1 ^ is_store_o $end
+$var wire 1 _ is_load_o $end
+$upscope $end
+$scope module u_mem_path $end
+$var wire 1 !" access_misaligned_o $end
+$var wire 32 :# effective_addr_i [31:0] $end
+$var wire 1 _ is_load_i $end
+$var wire 1 ^ is_store_i $end
+$var wire 1 Q mem_read_o $end
+$var wire 1 E mem_write_o $end
+$var wire 1 ;# request $end
+$var wire 2 <# size_i [1:0] $end
+$var wire 1 [ supported_i $end
+$var wire 32 =# mem_addr_o [31:0] $end
+$var reg 1 ># aligned $end
+$upscope $end
+$scope module u_pc $end
+$var wire 1 1 clk_i $end
+$var wire 32 ?# next_pc_i [31:0] $end
+$var wire 1 9 rst_ni $end
+$var reg 32 @# pc_o [31:0] $end
+$upscope $end
+$scope module u_regfile $end
+$var wire 1 1 clk_i $end
+$var wire 5 A# raddr1_i [4:0] $end
+$var wire 5 B# raddr2_i [4:0] $end
+$var wire 5 C# waddr_i [4:0] $end
+$var wire 32 D# wdata_i [31:0] $end
+$var wire 1 O we_i $end
+$var reg 32 E# rdata1_o [31:0] $end
+$var reg 32 F# rdata2_o [31:0] $end
+$upscope $end
+$scope module u_select $end
+$var wire 2 G# alu_a_sel_i [1:0] $end
+$var wire 1 C alu_b_sel_i $end
+$var wire 32 H# alu_result_i [31:0] $end
+$var wire 1 N illegal_o $end
+$var wire 32 I# imm_i [31:0] $end
+$var wire 32 J# pc_i [31:0] $end
+$var wire 32 K# rs1_data_i [31:0] $end
+$var wire 32 L# rs2_data_i [31:0] $end
+$var wire 2 M# wb_sel_i [1:0] $end
+$var wire 32 N# wb_data_o [31:0] $end
+$var wire 32 O# link [31:0] $end
+$var wire 1 P# illegal_wb $end
+$var wire 1 Q# illegal_a $end
+$var wire 32 R# alu_b_o [31:0] $end
+$var wire 32 S# alu_a_o [31:0] $end
+$scope module u_a $end
+$var wire 32 T# pc_i [31:0] $end
+$var wire 32 U# rs1_data_i [31:0] $end
+$var wire 2 V# sel_i [1:0] $end
+$var reg 32 W# data_o [31:0] $end
+$var reg 1 Q# illegal_o $end
+$upscope $end
+$scope module u_b $end
+$var wire 32 X# imm_i [31:0] $end
+$var wire 32 Y# rs2_data_i [31:0] $end
+$var wire 1 C sel_i $end
+$var wire 32 Z# data_o [31:0] $end
+$upscope $end
+$scope module u_w $end
+$var wire 32 [# alu_result_i [31:0] $end
+$var wire 32 \# imm_i [31:0] $end
+$var wire 32 ]# link_i [31:0] $end
+$var wire 2 ^# sel_i [1:0] $end
+$var reg 32 _# data_o [31:0] $end
+$var reg 1 P# illegal_o $end
+$upscope $end
+$upscope $end
+$scope module u_status $end
+$var wire 1 !" access_misaligned_i $end
+$var wire 1 "" access_misaligned_o $end
+$var wire 1 z ch9_deferred_i $end
+$var wire 1 y ch9_illegal_i $end
+$var wire 1 x ch9_supported_i $end
+$var wire 1 o deferred_o $end
+$var wire 1 k illegal_o $end
+$var wire 1 `# internal_illegal_i $end
+$var wire 1 a# is_memory_i $end
+$var wire 1 ` mem_illegal_i $end
+$var wire 1 [ mem_supported_i $end
+$var wire 1 S raw_supported_o $end
+$var wire 1 H supported_o $end
+$var wire 1 F target_misaligned_i $end
+$var wire 1 G target_misaligned_o $end
+$upscope $end
+$scope module u_store $end
+$var wire 2 b# byte_offset_i [1:0] $end
+$var wire 32 c# rs2_data_i [31:0] $end
+$var wire 2 d# size_i [1:0] $end
+$var wire 5 e# shift [4:0] $end
+$var reg 32 f# mem_wdata_o [31:0] $end
+$var reg 4 g# mem_wstrb_o [3:0] $end
+$upscope $end
+$upscope $end
+$scope module u_dmem $end
+$var wire 32 h# addr_i [31:0] $end
+$var wire 1 1 clk_i $end
+$var wire 1 ) read_i $end
+$var wire 32 i# wdata_i [31:0] $end
+$var wire 1 ( write_i $end
+$var wire 4 j# wstrb_i [3:0] $end
+$var wire 32 k# rdata_o [31:0] $end
+$var wire 8 l# index [7:0] $end
+$var parameter 32 m# AW $end
+$var parameter 32 n# WORDS $end
+$upscope $end
+$scope module u_imem $end
+$var wire 32 o# addr_i [31:0] $end
+$var wire 32 p# rdata_o [31:0] $end
+$var parameter 32 q# AW $end
+$var parameter 32 r# WORDS $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 s# i [31:0] $end
+$upscope $end
+$scope task chk $end
+$upscope $end
+$scope task finish_test $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100000000 r#
+b1000 q#
+b100000000 n#
+b1000 m#
+b11 ,#
+b1 +#
+b100 *#
+b0 )#
+b10 (#
+b1 a"
+b10 `"
+b0 _"
+b11 ^"
+b1 ]"
+b100 \"
+b0 ["
+b10 Z"
+b0 Y"
+b1 X"
+b0 W"
+b10011 K"
+b110011 J"
+b0 I"
+b100000 H"
+b100 G"
+b1 F"
+b110 E"
+b111 D"
+b1001 C"
+b1000 B"
+b101 A"
+b11 @"
+b10 ?"
+b0 >"
+b100 7"
+b1 6"
+b110 5"
+b111 4"
+b1001 3"
+b1000 2"
+b101 1"
+b11 0"
+b10 /"
+b0 ."
+$end
+#0
+$dumpvars
+b100000000 s#
+b100000000000000000010010011 p#
+b0 o#
+b10000 l#
+b0 k#
+b0 j#
+b0 i#
+b1000000 h#
+b1 g#
+b0 f#
+b0 e#
+b0 d#
+b0 c#
+b0 b#
+0a#
+0`#
+b1000000 _#
+b0 ^#
+b100 ]#
+b1000000 \#
+b1000000 [#
+b1000000 Z#
+b0 Y#
+b1000000 X#
+b0 W#
+b0 V#
+b0 U#
+b0 T#
+b0 S#
+b1000000 R#
+0Q#
+0P#
+b100 O#
+b1000000 N#
+b0 M#
+b0 L#
+b0 K#
+b0 J#
+b1000000 I#
+b1000000 H#
+b0 G#
+b0 F#
+b0 E#
+b1000000 D#
+b1 C#
+b0 B#
+b0 A#
+b0 @#
+b100 ?#
+1>#
+b1000000 =#
+b0 <#
+0;#
+b1000000 :#
+b0 9#
+b10011 8#
+17#
+b0 6#
+b0 5#
+b0 4#
+b0 3#
+b0 2#
+b0 1#
+00#
+b0 /#
+0.#
+b1000000 -#
+b100000000000000000010010011 '#
+b0 &#
+1%#
+1$#
+0##
+0"#
+b0 !#
+b0 ~"
+b0 }"
+0|"
+b0 {"
+1z"
+b1000000 y"
+b100 x"
+b0 w"
+b0 v"
+b0 u"
+b100 t"
+b1000000 s"
+b1000000 r"
+0q"
+0p"
+b100 o"
+b0 n"
+0m"
+b0 l"
+b10 k"
+b100000000000000000010010011 j"
+b10011 i"
+b1 h"
+b0 g"
+b0 f"
+1e"
+b0 d"
+b0 c"
+b0 b"
+b0 V"
+b0 U"
+b10011 T"
+1S"
+1R"
+b0 Q"
+b1000000 P"
+b0 O"
+b1000000 N"
+1M"
+b0 L"
+b0 ="
+b10 <"
+b10011 ;"
+b1000000 :"
+09"
+08"
+b0 -"
+b1000000 ,"
+b1000000 +"
+0*"
+b0 )"
+0("
+0'"
+0&"
+b1000000 %"
+0$"
+1#"
+0""
+0!"
+b0 ~
+b1000000 }
+0|
+b1000000 {
+0z
+0y
+1x
+b0 w
+b0 v
+1u
+1t
+b0 s
+0r
+b0 q
+1p
+0o
+0n
+b0 m
+b10 l
+0k
+b100000000000000000010010011 j
+b1000000 i
+0h
+b0 g
+0f
+0e
+0d
+b1000000 c
+b0 b
+b1000000 a
+0`
+0_
+0^
+b0 ]
+b0 \
+0[
+0Z
+b0 Y
+b0 X
+b100 W
+b100 V
+b10011 U
+b0 T
+1S
+b1 R
+0Q
+b1000000 P
+1O
+0N
+b0 M
+b0 L
+b0 K
+b0 J
+b1 I
+1H
+0G
+0F
+0E
+b0 D
+1C
+b1000000 B
+b1 A
+b0 @
+b100000000000000000010010011 ?
+b10000000000000000000000000000100 >
+b10000000000000000000000000000011 =
+b0 <
+b0 ;
+b0 :
+09
+08
+b0 7
+b0 6
+05
+04
+b0 3
+02
+01
+b100000000000000000010010011 0
+b0 /
+1.
+b0 -
+b100000000000000000010010011 ,
+b1000000 +
+b0 *
+0)
+0(
+b1 '
+b0 &
+b10000 %
+b0 $
+b1000000 #
+1"
+b0 !
+$end
+#1000
+b10 <
+b110 ;
+#5000
+11
+#7000
+b1 :

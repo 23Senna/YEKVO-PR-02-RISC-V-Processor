@@ -1,0 +1,20 @@
+exercise,check,result,detail
+NB12-001,"check, python",PASS,PASS files=20 unknown_revision=12 current=5
+NB12-002,"check, python",PASS,"PASS classified=20 per layer: Normative 1, Project 9, Executable 4, Implementation 2, Evidence 4"
+NB12-003,"check, python",PASS,PASS nodes=13 explicit=9 inferred=4 missing=2 complete paths=8
+NB12-004,"check, python",PASS,PASS claims=14 conflicts=16
+DOC12-001,"check, python",PASS,PASS claims=17 without provenance=0
+DOC12-002,"check, python",PASS,PASS claims=10 without provenance=0
+DOC12-003,"check, python",PASS,PASS claims=17 without provenance=0
+DOC12-003 Ports,"check, python",PASS,PASS project ports compared=271 differences=0; book ports compared=21 differences=4
+DOC12-004,"check, python",PASS,PASS claims=18 without provenance=0
+DOC12-005,"check, python",PASS,PASS files that use the selector=39 matrix rows=39 change=28
+DOC12-005 Request,"check, python",PASS,PASS claims=9 without provenance=0
+SYS12-001,"simulation, icarus",PASS,checks=73
+SYS12-001,"simulation, verilator",PASS,checks=73
+SYS12-001 Matrix,"check, python",PASS,PASS requirements=40 shown in waveforms=25 other evidence=15 trace rows=12876
+SYS12-002,"check, python",PASS,PASS claims=12 without provenance=0
+SYS12-004,"check, python",PASS,PASS claims=19 without provenance=0
+SYS12-005,"check, python",PASS,PASS package files=244 compared items=21 behaviour steps=8
+SYS12-005 Plan,"check, python",PASS,PASS claims=21 without provenance=0
+CH12 Mini-project,"check, python",PASS,PASS registered files=906 families=14 with files=7 explained without files=6
