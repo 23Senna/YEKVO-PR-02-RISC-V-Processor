@@ -1,0 +1,6 @@
+digraph sampler {
+  // block drawing of the sampler core
+  reset [label="Reset\nreset start address 0x00000080"];
+  pc [label="PC"]; imem [label="Instruction memory"]; dec [label="Decoder"]; rf [label="Registers"]; alu [label="ALU"]; dmem [label="Data memory"];
+  reset -> pc -> imem -> dec -> rf -> alu -> dmem -> rf;
+}

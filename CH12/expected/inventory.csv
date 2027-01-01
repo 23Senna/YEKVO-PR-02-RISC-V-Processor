@@ -1,0 +1,21 @@
+file,revision,status,freshness
+D01.txt,A,approved,current
+D02.txt,1.2,approved,current
+D03.txt,1.0,released,superseded
+D04.txt,1.1,released,current
+D05.txt,1.1,released,current
+D06.txt,unknown,unknown,unknown
+D07.txt,unknown,unknown,unknown
+D08.txt,unknown,unknown,unknown
+D09.txt,unknown,unknown,unknown
+D10.txt,unknown,unknown,unknown
+D11.txt,31aabaf,unknown,unknown
+D12.txt,unknown,unknown,unknown
+D13.txt,unknown,unknown,unknown
+D14.txt,unknown,unknown,unknown
+D15.txt,1,approved,current
+D16.txt,unknown,unknown,unknown
+D17.txt,unknown,unknown,unknown
+D18.txt,unknown,Proposed. The participant must accept or change it.,candidate
+D19.txt,1.1,released,copy of LP-004
+D20.txt,unknown,unknown,unknown

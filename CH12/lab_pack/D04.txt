@@ -1,0 +1,12 @@
+Title: Sampler core requirements
+Revision: 1.1
+Date: 2026-12-28
+Status: released
+Owner: hardware designer
+Replaces: Sampler core requirements 1.0
+
+SMP-01 The core shall set the PC to the reset start address 32'h0000_0000 while reset is active.
+SMP-02 An illegal instruction shall not write memory. Verified by: stop test.
+SMP-03 An illegal instruction shall not write a register. Verified by: stop test.
+SMP-04 The store strobe width shall be 4. Verified by: store test.
+SMP-05 The core shall count the cycles after a stop.

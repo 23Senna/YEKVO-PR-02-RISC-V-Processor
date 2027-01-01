@@ -1,0 +1,10 @@
+Title: Base integer instruction set, rules used in this course (own words)
+Source: public RISC-V unprivileged specification
+Edition: not recorded
+
+Every implementation must follow these rules:
+- Register x0 always reads as zero. A write to x0 has no effect.
+- All base instructions are 32 bits long and aligned to four bytes.
+- The two lowest bits of a 32-bit instruction are 11.
+- The position of the register fields is the same in all formats.
+The rules do not choose a reset address. That is left to the platform.

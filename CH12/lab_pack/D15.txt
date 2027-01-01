@@ -1,0 +1,11 @@
+Title: Change request CR-07, reset start address
+Revision: 1
+Date: 2026-12-27
+Status: approved
+Owner: processor architect
+
+Decision: the reset start address changes from 0x00000080 to 0x00000000.
+Reason: the boot program is linked at address 0.
+Updated: Sampler processor overview 1.2, Sampler core requirements 1.1.
+Still to update: block drawing, fetch unit, reset test.
+Verification: reset test and full regression.

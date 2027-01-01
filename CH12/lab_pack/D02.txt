@@ -1,0 +1,12 @@
+Title: Sampler processor overview
+Revision: 1.2
+Date: 2026-12-28
+Status: approved
+Owner: processor architect
+
+Responsibility of each part:
+- Commit control owns the decision to change the PC, a register or memory.
+- The decoder only reports what an instruction is. It does not block anything.
+- The data memory port carries one strobe for each byte: strobe width 4.
+Reset start address: 0x00000000.
+Trade-off: the core stops at an unhandled instruction. A trap handler comes later.

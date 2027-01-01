@@ -1,0 +1,16 @@
+from,to,relation,kind,source,anchor
+Need: stored data stay correct,Requirement: HDS-CORE-023,derived into,inferred,,
+Requirement: HDS-CORE-023,Architecture: ADR-CH11-001 stop policy,allocated to,explicit,requirements/adr/ADR-CH11-001.md,"HDS-CORE-002, 019 to 023, 038"
+Architecture: ADR-CH11-001 stop policy,HDS row: any other status blocks the memory write,specified by,explicit,requirements/hds/HDS-CH11.md,HDS-CORE-023 | Any other status blocks the memory write
+HDS row: any other status blocks the memory write,Model: step_model.py,modelled by,inferred,CH11/model/step_model.py,A status other than supported changes nothing
+HDS row: any other status blocks the memory write,RTL: edurv32_singlecycle_core.sv,implemented by,inferred,CH11/rtl/edurv32_singlecycle_core.sv,mem_write_o    = accept && write_raw
+HDS row: any other status blocks the memory write,Test: RTL11-004 Stops,verified by,explicit,requirements/hds/HDS-CH11.md,RTL11-004 Stops | a_no_bad_memory
+HDS row: any other status blocks the memory write,Assertion: a_no_bad_memory,verified by,explicit,requirements/hds/HDS-CH11.md,RTL11-004 Stops | a_no_bad_memory
+Model: step_model.py,Test: RTL11-004 Stops,gives the expected trace,inferred,CH11/model/gen_vectors.py,stops
+RTL: edurv32_singlecycle_core.sv,Test: RTL11-004 Stops,tested by,explicit,CH11/tests.py,"""RTL11-004 Stops"", ""tb_stops"""
+RTL: edurv32_singlecycle_core.sv,Assertion: a_no_bad_memory,checked by,explicit,CH11/sva/core_sva.sv,bind edurv32_singlecycle_core
+Test: RTL11-004 Stops,Evidence: results.csv,recorded in,explicit,evidence/CH11/results.csv,"RTL11-004 Stops,""simulation, icarus"",PASS"
+Test: RTL11-004 Stops,Evidence: trace_stops_rtl.csv,recorded in,explicit,evidence/CH11/trace_stops_rtl.csv,misaligned_store
+Assertion: a_no_bad_memory,Evidence: defects.csv,sensitivity shown in,explicit,evidence/CH11/defects.csv,core_sva.sv:7
+Evidence: results.csv,Decision: accept ADR-CH11-001,supports,missing,,
+Evidence: trace_stops_rtl.csv,Decision: second-person review,supports,missing,,

@@ -1,0 +1,13 @@
+cycle,rst_n,imem_addr,commit_valid,rd_we,mem_write,mem_wstrb,word_40,reason
+0,0,00000000,0,0,0,0000,00000000,reset: nothing commits
+1,0,00000000,0,0,0,0000,00000000,reset: nothing commits
+2,1,00000000,1,1,0,0000,00000000,"first instruction, addi x1,x0,0x40"
+3,1,00000004,1,0,1,1111,00000000,"sw x1,0(x1) requests the write"
+4,1,00000008,0,0,0,0000,00000040,"word written; illegal store: no write, PC stays"
+5,1,00000008,0,0,0,0000,00000040,still stopped
+6,0,00000000,0,0,0,0000,00000040,"reset in the middle of a cycle: PC is 0 before the next edge, memory keeps its word"
+7,1,00000000,1,1,0,0000,00000040,program starts again
+8,0,00000000,0,0,0,0000,00000000,the testbench cleared the word; reset arrives while sw waits for its edge: no write
+9,1,00000000,1,1,0,0000,00000000,program starts again; the word is still 0
+10,1,00000004,1,0,1,1111,00000000,sw requests the write
+11,1,00000008,0,0,0,0000,00000040,word written; stopped

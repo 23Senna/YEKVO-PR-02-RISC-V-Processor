@@ -1,0 +1,21 @@
+file,origin,planted problem
+D01,teaching,
+D02,teaching,
+D03,teaching,"older revision of D04, still marked released"
+D04,teaching,SMP-05 has no verification link
+D05,teaching,
+D06,teaching,"stale drawing: old reset address, no commit control"
+D07,"teaching, own words",edition of the normative source is missing
+D08,"CH11/model/step_model.py, function step",
+D09,teaching,reset address of the old revision; debug_toggle_o has no requirement
+D10,teaching,wrong expected signature: old reset address
+D11,"evidence/CH11/regression.log, two parts",
+D12,evidence/CH11/core_coverage.csv,
+D13,"evidence/CH11/regression.log, synthesis statistic of the commit composer",
+D14,teaching,
+D15,teaching,change not finished
+D16,"evidence/CH11/vectors/directed.txt, Program C",
+D17,teaching,
+D18,requirements/adr/ADR-CH11-001.md,
+D19,teaching,exact copy of D04
+D20,"CH11/sva/core_sva.sv, assertion lines",

@@ -14,6 +14,8 @@ o = [f"# {ch} evidence and reusable-IP manifest", "", "Interface revision: 1.0. 
      f"| Command | python3 common/scripts/run.py {ch} |", "| Tool versions | evidence/CH00/tool_versions.txt |", *([f"| Random seed | {m.SEED} |"] if hasattr(m, "SEED") else []), "| Revision reproduced from a clean copy | evidence/DAY" + str(day_of(ch)) + "/clean_reproduction.log |", "",
      "| Block | Parameters | RTL hash | Test | Assertions | Defects detected | Synthesis |", "|---|---|---|---|---|---|---|"]
 for t in m.TESTS:
+    if t.get("py"):
+        d = [r for r in de if r["exercise"] == t["id"]]; o.append(f"| {Path(t['src'][-1]).name} | none | {sha(t['src'][-1])} | {t['id']} | none | {sum(r['verdict'] == 'DETECTED' for r in d)} of {len(d)} | not hardware |"); continue
     f = next(x for x in t["src"] if Path(x).stem == t["synth"]); par = ", ".join(re.findall(r"parameter\s+int(?:\s+unsigned)?\s+(\w+\s*=\s*[^,\n)]+)", (R / f).read_text())) or "none"
     asr = [a for x in t.get("sva", []) for a in re.findall(r"^\s*(a_\w+):", (R / x).read_text(), re.M)]
     d = [r for r in de if r["exercise"] == t["id"]]; y = next((r["detail"] for r in res if r["exercise"] == t["id"] and "yosys" in r["check"]), "same block as above" if t.get("nosynth") else "not run")

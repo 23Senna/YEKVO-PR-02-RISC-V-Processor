@@ -1,0 +1,10 @@
+Title: Field sampler, user need
+Revision: A
+Date: 2026-12-20
+Status: approved
+Owner: system engineer
+
+The unit reads a sensor value, adds a correction and stores the result. It works for months without service.
+One wrong instruction word shall not damage the stored results.
+After power-up the unit shall start in a known way.
+Not decided here: how the processor is built.

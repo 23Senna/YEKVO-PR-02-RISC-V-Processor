@@ -1,0 +1,9 @@
+initial begin
+  rst_n = 0;
+  repeat (2) @(posedge clk);
+  expect_eq("first fetch address", imem_addr, 32'h0000_0080);
+  rst_n = 1;
+  load_word(32'h0000_0080, 32'h0030_B023);  // illegal store
+  @(posedge clk);
+  expect_eq("memory write", mem_write, 1'b0);
+end

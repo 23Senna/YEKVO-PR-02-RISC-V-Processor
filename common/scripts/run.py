@@ -36,7 +36,31 @@ def workdir(ch, t, mutant=None):
         p.write_text(s)
     return d
 
+def pycheck(ch, t, mutant=None):
+    """A Python check runs in a copy of the chapter; the rest of the project is linked. Exit code 0 = PASS."""
+    d = Path(tempfile.mkdtemp(prefix="ed_")); t0 = time.time()
+    try:
+        for p in ROOT.iterdir():
+            if p.name not in (ch, "evidence"): os.symlink(p, d / p.name)
+        shutil.copytree(ROOT / ch, d / ch, ignore=shutil.ignore_patterns("__pycache__", "*.ipynb")); (d / "evidence" / ch).mkdir(parents=True)
+        for p in (ROOT / "evidence").iterdir():
+            if p.name != ch: os.symlink(p, d / "evidence" / p.name)
+        if mutant:
+            assert mutant["file"].startswith(ch + "/"), "only copied files may get a defect"
+            p = d / mutant["file"]; s = p.read_text(encoding="utf-8")
+            for old, new in pairs(mutant):
+                n = s.count(old)
+                if n != 1: raise SystemExit(f"{t['id']} mutant {mutant['name']}: pattern found {n} times")
+                s = s.replace(old, new)
+            p.write_text(s, encoding="utf-8")
+        rc, out = sh(t["py"], d)
+        if rc == 0 and not mutant:
+            for f in t.get("keep", []): shutil.copy(d / f, ROOT / f)
+        return dict(verdict="PASS" if rc == 0 else "FAIL", log=out.strip(), cmd=" ".join(t["py"]), sec=time.time() - t0, note=(out.strip().splitlines() or [""])[-1])
+    finally: shutil.rmtree(d, ignore_errors=True)
+
 def simulate(ch, t, tool, mutant=None, keep=None):
+    if t.get("py"): return pycheck(ch, t, mutant)
     d = workdir(ch, t, mutant); t0 = time.time()
     try:
         if tool == "icarus":
@@ -95,7 +119,7 @@ def run_chapter(ch):
     with ThreadPoolExecutor(WORKERS) as ex:
         first = []
         for t in m.TESTS:
-            for tool in t.get("tools", ["icarus", "verilator"]): first.append((t, "simulation, " + tool, ex.submit(simulate, ch, t, tool)))
+            for tool in t.get("tools", ["icarus", "verilator"]): first.append((t, ("check, " if t.get("py") else "simulation, ") + tool, ex.submit(simulate, ch, t, tool)))
             if t.get("synth") and not t.get("nosynth"): first += [(t, "lint, verilator -Wall", ex.submit(lint, ch, t)), (t, "synthesis, yosys", ex.submit(synth, ch, t))]
         for t, k, f in first:
             r = f.result(); note = r.get("note") or (re.search(r"checks=\d+", r["log"]) or [""])[0]
@@ -129,6 +153,7 @@ def run_chapter(ch):
     print(f"{'exercise':<24}{'icarus':<9}{'verilator':<11}{'lint':<7}{'synthesis':<11}defects detected / repaired")
     for t in m.TESTS:
         g = {r[1].split(", ")[1].split()[0] + r[1][:1]: r[2] for r in rows if r[0] == t["id"]}; q = [r[6] == "DETECTED" for r in drows if r[0] == t["id"]]
+        if t.get("py"): print(f"{t['id']:<24}{'python check ' + g.get('pythonc', '-'):<38}{sum(q)}/{len(q)}"); continue
         print(f"{t['id']:<24}{g.get('icaruss', '-'):<9}{g.get('verilators', '-'):<11}{g.get('verilatorl', '-'):<7}{g.get('yosyss', '-'):<11}{sum(q)}/{len(q)}")
     print(f"{ch}: clean {sum(r[2] == 'PASS' for r in rows)}/{len(rows)} PASS | defects detected and repaired {sum(r[6] == 'DETECTED' for r in drows)}/{len(drows)} | {time.time() - t0:.0f} s")
     for r in bad: print("  UNEXPECTED", r)

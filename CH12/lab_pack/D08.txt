@@ -1,0 +1,21 @@
+def step(s, w):
+    """Change s by one instruction and return the observable row. A status other than supported changes nothing."""
+    d = decode(w); n = d["name"]; r = dict(pc=s.pc, instruction=w, status=d["status"], next_pc=s.pc, rd_we=0, rd=0, rd_data=0, mem_read=0, mem_write=0, mem_addr=0, mem_wstrb=0, mem_wdata=0, name=n, decoded=d, taken=None, ea=None)
+    if d["status"] != "supported": return r
+    a, b, imm = s.x[d["rs1"]], s.x[d["rs2"]], d["imm"]; c = CLASS[n]; nxt = u32(s.pc + 4); val = None; r.update(rs1_data=a, rs2_data=b)
+    if c == "OP": val = ALU[n](a, b)
+    elif c == "OP-IMM": val = ALU[{"sltiu": "sltu"}.get(n, n[:-1])](a, u32(imm))
+    elif c == "LUI": val = imm
+    elif c == "AUIPC": val = s.pc + imm
+    elif c == "BRANCH": r["taken"] = TAKEN[n](a, b); nxt = u32(s.pc + imm) if r["taken"] else nxt
+    elif c == "JAL": val = nxt; nxt = u32(s.pc + imm)
+    elif c == "JALR": val = nxt; nxt = u32(a + imm) & ~1
+    else:
+        ea = u32(a + imm); k = SIZE[n]; r["ea"] = ea
+        if ea % k: r["status"] = "access_misaligned"; return r
+        r["mem_addr"] = ea & ~3
+        if c == "LOAD": v = s.load(ea, k); val = v - (1 << 8 * k) if n in ("lb", "lh") and v >> (8 * k - 1) else v; r["mem_read"] = 1
+        else: o = ea % 4; r.update(mem_write=1, mem_wstrb=((1 << k) - 1) << o, mem_wdata=(b & ((1 << 8 * k) - 1)) << 8 * o); s.store(ea, b, k)
+    if nxt % 4: r.update(status="target_misaligned", target=nxt); return r
+    if val is not None and d["rd"]: s.x[d["rd"]] = u32(val); r.update(rd_we=1, rd=d["rd"], rd_data=u32(val))
+    s.pc = r["next_pc"] = nxt; return r

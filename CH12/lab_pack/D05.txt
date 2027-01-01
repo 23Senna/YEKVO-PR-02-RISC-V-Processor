@@ -1,0 +1,13 @@
+Title: Sampler core port table
+Revision: 1.1
+Date: 2026-12-28
+Status: released
+Owner: hardware designer
+
+| Port | Direction | Width | Meaning |
+|---|---|---|---|
+| clk_i, rst_ni | in | 1 | Rising edge; reset active low |
+| imem_addr_o | out | 32 | Fetch address |
+| mem_write_o | out | 1 | Store request |
+| mem_wstrb_o | out | 4 | One strobe for each byte |
+| stop_o | out | 1 | Unhandled instruction |

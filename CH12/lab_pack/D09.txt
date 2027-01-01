@@ -1,0 +1,21 @@
+module sampler_fetch (
+  input  logic        clk_i,
+  input  logic        rst_ni,
+  input  logic        accept_i,
+  input  logic [31:0] next_pc_i,
+  output logic [31:0] imem_addr_o,
+  output logic [3:0]  mem_wstrb_o,
+  output logic [7:0]  debug_toggle_o
+);
+  logic [31:0] pc_q;
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni)       pc_q <= 32'h0000_0080;
+    else if (accept_i) pc_q <= next_pc_i;
+  end
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) debug_toggle_o <= 8'h00;
+    else         debug_toggle_o <= ~debug_toggle_o;
+  end
+  assign imem_addr_o = pc_q;
+  assign mem_wstrb_o = 4'b0000;
+endmodule

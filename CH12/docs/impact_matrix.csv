@@ -1,0 +1,40 @@
+artifact,action,reason
+CH08/rtl/edurv32_wb_select.sv,change,New input for load data; code 3 selects it; illegal_o stays 0
+CH08/rtl/edurv32_datapath_select.sv,change,Passes the new input; the illegal signal changes meaning
+CH08/rtl/edurv32_controlled_slice.sv,change,Port list of the selector
+CH08/rtl/edurv32_single_cycle_datapath.sv,change,Port list of the selector
+CH09/rtl/edurv32_control_unit.sv,change,Loads must produce code 3
+CH09/rtl/edurv32_nonmem_core.sv,change,Port list of the selector
+CH10/rtl/edurv32_mem_core.sv,change,Second load selector removed
+CH11/rtl/edurv32_singlecycle_core.sv,change,Second load selector removed; commit composer loses two inputs
+CH08/sva/select_sva.sv,change,Assertion says code 3 is illegal
+CH09/sva/control_sva.sv,change,Allowed codes
+CH10/sva/core_sva.sv,change,Code 3 assertion
+CH11/sva/core_sva.sv,change,a_code3 must be removed or changed
+CH08/model/datapath_oracle.py,change,Meaning of code 3
+CH08/model/gen_vectors.py,change,Expected results of code 3
+CH08/model/test_datapath_oracle.py,change,Checks code 3
+CH09/model/control_oracle.py,change,Code for loads
+CH09/model/test_control_oracle.py,change,Checks the codes
+CH08/tb/tb_selects.sv,change,Expected results of code 3; new port
+CH08/tests.py,change,Defects that use code 3
+CH09/tests.py,change,Defects that use the codes
+CH10/tests.py,change,Code 3 defect becomes the normal design
+CH11/tests.py,change,Code 3 defect becomes the normal design
+requirements/interfaces/CH08_interfaces.md,change,Frozen selector table
+requirements/interfaces/CH09_interfaces.md,change,Control table
+requirements/hds/HDS-CH08.md,change,Requirement for code 3
+requirements/hds/HDS-CH10.md,change,Code 3 stays reserved
+requirements/hds/HDS-CH11.md,change,"HDS-CORE-008, 009 and 016"
+requirements/adr/ADR-CH10-001.md,change,The decision is reversed
+CH08/sva/slice_sva.sv,retest,Uses the selector
+CH08/tb/tb_datapath.sv,retest,Uses the selector
+CH08/tb/tb_slice.sv,retest,Uses the selector
+CH09/tb/tb_control_unit.sv,retest,Uses the codes
+CH09/tb/tb_core.sv,retest,Uses the codes
+CH08/notebook/NB8-001.py,retest,Shows the codes
+CH08/notebook/NB8-003.py,retest,Shows the codes
+CH09/notebook/NB9-003.py,retest,Shows the codes
+CH10/notebook/NB10-004.py,retest,Uses the code 3 defect
+CH08/predictions.md,review,"Frozen record; a new record is added, the old one is not edited"
+CH11/predictions.md,review,"Frozen record; a new record is added, the old one is not edited"

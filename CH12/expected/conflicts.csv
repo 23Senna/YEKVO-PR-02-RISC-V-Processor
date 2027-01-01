@@ -1,0 +1,17 @@
+claim,source_a,source_b
+reset address,D02.txt,D03.txt
+reset address,D02.txt,D06.txt
+reset address,D02.txt,D09.txt
+reset address,D02.txt,D10.txt
+reset address,D03.txt,D04.txt
+reset address,D03.txt,D15.txt
+reset address,D03.txt,D19.txt
+reset address,D04.txt,D06.txt
+reset address,D04.txt,D09.txt
+reset address,D04.txt,D10.txt
+reset address,D06.txt,D15.txt
+reset address,D06.txt,D19.txt
+reset address,D09.txt,D15.txt
+reset address,D09.txt,D19.txt
+reset address,D10.txt,D15.txt
+reset address,D10.txt,D19.txt
