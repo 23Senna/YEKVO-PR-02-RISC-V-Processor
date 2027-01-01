@@ -16,7 +16,7 @@ o = [f"# {ch} evidence and reusable-IP manifest", "", "Interface revision: 1.0. 
 for t in m.TESTS:
     f = next(x for x in t["src"] if Path(x).stem == t["synth"]); par = ", ".join(re.findall(r"parameter\s+int(?:\s+unsigned)?\s+(\w+\s*=\s*[^,\n)]+)", (R / f).read_text())) or "none"
     asr = [a for x in t.get("sva", []) for a in re.findall(r"^\s*(a_\w+):", (R / x).read_text(), re.M)]
-    d = [r for r in de if r["exercise"] == t["id"]]; y = next((r["detail"] for r in res if r["exercise"] == t["id"] and "yosys" in r["check"]), "not run")
+    d = [r for r in de if r["exercise"] == t["id"]]; y = next((r["detail"] for r in res if r["exercise"] == t["id"] and "yosys" in r["check"]), "same block as above" if t.get("nosynth") else "not run")
     o.append(f"| {t['synth']} | {par.replace('  ', ' ')} | {sha(f)} | {t['id']} | {', '.join(asr) or 'none'} | {sum(r['verdict'] == 'DETECTED' for r in d)} of {len(d)} | {y} |")
 o += ["", "Known limitations: simulation and generic synthesis only. No timing analysis, FPGA or ASIC result.", ""]
 (R / ch / "ip_manifest.md").write_text("\n".join(o), encoding="utf-8", newline="\n"); print(f"{ch} manifest: {len(m.TESTS)} blocks")
