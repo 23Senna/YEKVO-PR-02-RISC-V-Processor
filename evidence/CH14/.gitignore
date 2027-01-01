@@ -1,0 +1,10 @@
+vectors/bulk.txt
+vectors/free.txt
+vectors/free_idle.txt
+trace_bulk_rtl.csv
+stages_bulk_rtl.csv
+trace_free_rtl.csv
+stages_free_rtl.csv
+trace_free_idle_rtl.csv
+stages_free_idle_rtl.csv
+three_cores_rtl.csv

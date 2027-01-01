@@ -1,0 +1,5 @@
+digraph g { rankdir=TB; nodesep=0.35; ranksep=0.3; node [shape=box fontname="Liberation Serif" fontsize=20 margin="0.08,0.05"]; edge [fontname="Liberation Serif" fontsize=17];
+  i [label="addi x5, x2, 7"]; d [label="Decoder"]; rf [label="Register file, immediate"]; i -> d; i -> rf;
+  a1 [label="ID/EX rd = 5" style=bold]; a2 [label="EX/MEM rd = 5" style=bold]; a3 [label="MEM/WB rd = 5" style=bold]; d -> a1 -> a2 -> a3 [label=""];
+  v1 [label="ID/EX 10, 7" style=bold]; alu [label="ALU"]; v2 [label="EX/MEM result = 17" style=bold]; v3 [label="MEM/WB data = 17" style=bold]; rf -> v1 -> alu -> v2 -> v3;
+  s [label="valid and status\nin every stage" style=bold]; d -> s; g [label="Commit gate"]; s -> g; w [label="Register file: x5 = 17, in cycle 5"]; a3 -> w [label="identity"]; v3 -> w [label="value"]; g -> w [label="authority"]; }

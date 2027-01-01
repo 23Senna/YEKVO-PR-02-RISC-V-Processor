@@ -1,0 +1,11 @@
+no,defect,first_checker,program,cycle,stage,field,expected,actual,schedule,bundle,invariant,architecture
+2,ID/EX rd held from the previous token,bundle,golden,3,EX,rd,5,0,none,golden 3 rd,none,golden 5 rd_we
+3,EX/MEM write control from the younger token,architecture,stores,7,WB,rd_we,0,1,none,none,none,stores 7 rd_we
+4,MEM/WB valid one cycle late,schedule,golden,5,WB,valid,1,0,golden 5 valid,none,none,golden 6 pc
+5,Empty WB slot may write,invariant,golden,8,WB,rd_we,0,1,none,none,golden 8 rd_we,none
+6,Store strobe of the next token,architecture,stores,5,WB,mem_wstrb,1,2,none,none,none,stores 5 mem_wstrb
+7,Commit PC of the next token,architecture,golden,5,WB,pc,1000,1004,none,none,none,golden 5 pc
+8,Target status dropped at EX/MEM,bundle,jal_misaligned,8,WB,next_pc,c,12,none,jal_misaligned 8 next_pc,none,jal_misaligned 8 status
+9,MEM/WB rd from the ID/EX register,bundle,golden,5,WB,rd,5,9,none,golden 5 rd,none,golden 5 rd
+10,MEM/WB rd from the decoder,bundle,golden,5,WB,rd,5,c,none,golden 5 rd,none,golden 5 rd
+11,MEM/WB bundle one cycle late,schedule,golden,5,WB,valid,1,0,golden 5 valid,golden 6 pc,none,jal_misaligned 14 pc
