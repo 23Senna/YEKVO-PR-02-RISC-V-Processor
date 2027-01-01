@@ -23,6 +23,17 @@
 | Pipeline dasar tidak disebut hazard-complete | 14.2.4, 14.12.2 | PASS |
 | Klaim tetap dalam dukungan dan pengujian Bab 14 | 14.8.2, 14.8.3, 14.11.3 | PASS |
 
+## Acceptance of BRAMANTIO-D03 (30-day WBS)
+
+| Yang diminta | Bagian atau bukti | Status |
+|---|---|---|
+| Model core | 11.4.3, 13.6.3, 14.6.3, 14.6.4 | PASS |
+| Trace commit | 11.6, 13.9.3, 14.11 | PASS |
+| Pengujian Bab 11 sampai 14 | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
+| manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
+
+Manifest sudah diisi. Statusnya tetap OPEN karena WBS mengizinkan PASS hanya setelah reviewer mengulang pengujian.
+
 ## Open items
 
 | Hal | Diperlukan dari |
@@ -30,5 +41,6 @@
 | Confidence check Bab 11 sampai 14, 55 pernyataan | Peserta |
 | Penerimaan delapan decision record ADR-CH11 sampai ADR-CH14 | Peserta |
 | Pembelaan lisan, 12.9.2 | Peserta |
-| Peninjauan oleh orang kedua | Rekan |
+| Pull request ke repository tim | Peserta |
+| Peninjauan dan pengulangan pengujian oleh orang kedua | Rekan |
 | Ketergantungan antar-instruksi, dan penghapusan instruksi di jalur yang salah | Bab 15 dan 16 |

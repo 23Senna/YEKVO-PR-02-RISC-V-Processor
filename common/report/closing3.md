@@ -23,6 +23,17 @@
 | The basic pipeline is not called hazard-complete | 14.2.4, 14.12.2 | PASS |
 | Claims stay inside the support and tests of Chapter 14 | 14.8.2, 14.8.3, 14.11.3 | PASS |
 
+## Acceptance of BRAMANTIO-D03 (30-day WBS)
+
+| Required | Section or evidence | Status |
+|---|---|---|
+| Core models | 11.4.3, 13.6.3, 14.6.3, 14.6.4 | PASS |
+| Commit traces | 11.6, 13.9.3, 14.11 | PASS |
+| Tests of Chapters 11 to 14 | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
+| manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
+
+The manifest is filled in. It stays OPEN because the WBS allows PASS only after a reviewer has repeated the tests.
+
 ## Open items
 
 | Item | Needed from |
@@ -30,5 +41,6 @@
 | Confidence checks of Chapters 11 to 14, 55 statements | Participant |
 | Acceptance of the eight decision records ADR-CH11 to ADR-CH14 | Participant |
 | Oral defense, 12.9.2 | Participant |
-| Review by a second person | Peer |
+| Pull request to the team repository | Participant |
+| Review and replay of the tests by a second person | Peer |
 | Dependencies between instructions, and removal of wrong-path instructions | Chapters 15 and 16 |

@@ -23,6 +23,17 @@
 | <<The basic pipeline is not called hazard-complete~Pipeline dasar tidak disebut hazard-complete>> | 14.2.4, 14.12.2 | PASS |
 | <<Claims stay inside the support and tests of Chapter 14~Klaim tetap dalam dukungan dan pengujian Bab 14>> | 14.8.2, 14.8.3, 14.11.3 | PASS |
 
+## Acceptance of BRAMANTIO-D03 (30-day WBS)
+
+| <<Required~Yang diminta>> | <<Section or evidence~Bagian atau bukti>> | Status |
+|---|---|---|
+| <<Core models~Model core>> | 11.4.3, 13.6.3, 14.6.3, 14.6.4 | PASS |
+| <<Commit traces~Trace commit>> | 11.6, 13.9.3, 14.11 | PASS |
+| <<Tests of Chapters 11 to 14~Pengujian Bab 11 sampai 14>> | 11.8, 12.9.2, 13.9.2, 14.8 | PASS |
+| manifest.json | evidence/bramantio/day-03/manifest.json | OPEN |
+
+<<The manifest is filled in. It stays OPEN because the WBS allows PASS only after a reviewer has repeated the tests.~Manifest sudah diisi. Statusnya tetap OPEN karena WBS mengizinkan PASS hanya setelah reviewer mengulang pengujian.>>
+
 ## Open items
 
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
@@ -30,5 +41,6 @@
 | <<Confidence checks of Chapters 11 to 14, 55 statements~Confidence check Bab 11 sampai 14, 55 pernyataan>> | <<Participant~Peserta>> |
 | <<Acceptance of the eight decision records ADR-CH11 to ADR-CH14~Penerimaan delapan decision record ADR-CH11 sampai ADR-CH14>> | <<Participant~Peserta>> |
 | <<Oral defense, 12.9.2~Pembelaan lisan, 12.9.2>> | <<Participant~Peserta>> |
-| <<Review by a second person~Peninjauan oleh orang kedua>> | <<Peer~Rekan>> |
+| <<Pull request to the team repository~Pull request ke repository tim>> | <<Participant~Peserta>> |
+| <<Review and replay of the tests by a second person~Peninjauan dan pengulangan pengujian oleh orang kedua>> | <<Peer~Rekan>> |
 | <<Dependencies between instructions, and removal of wrong-path instructions~Ketergantungan antar-instruksi, dan penghapusan instruksi di jalur yang salah>> | <<Chapters 15 and 16~Bab 15 dan 16>> |
