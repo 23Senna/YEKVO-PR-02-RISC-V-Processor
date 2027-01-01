@@ -5,7 +5,7 @@ Usage: python3 common/scripts/run.py CH01 [CH02 ...]     (inside IIC-OSIC-TOOLS)
 Each chapter describes its tests in CHxx/tests.py. Jobs run in parallel, each in its own
 temporary directory, so an injected defect never touches the real source files.
 """
-import csv, hashlib, importlib.util, os, re, shutil, subprocess, sys, tempfile, time
+import atexit, csv, hashlib, importlib.util, os, re, shutil, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,21 +60,34 @@ def pycheck(ch, t, mutant=None):
         return dict(verdict="PASS" if rc == 0 else "FAIL", log=out.strip(), cmd=" ".join(t["py"]), sec=time.time() - t0, note=(out.strip().splitlines() or [""])[-1])
     finally: shutil.rmtree(d, ignore_errors=True)
 
+BUILDS, GUARD = {}, threading.Lock()
+
+def build(cmd, d, files):
+    """Equal command and equal file contents give the same program, so it is built once and then started again for every test."""
+    key = hashlib.sha256("\0".join([*cmd, *(f + "\0" + sha(d / f) for f in files)]).encode()).hexdigest()
+    with GUARD: b = BUILDS.setdefault(key, dict(lock=threading.Lock()))
+    with b["lock"]:
+        if "rc" not in b:
+            b["dir"] = Path(tempfile.mkdtemp(prefix="edb_")); atexit.register(shutil.rmtree, b["dir"], True)
+            for f in files: (b["dir"] / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(d / f, b["dir"] / f)
+            b["rc"], b["out"] = sh(cmd, b["dir"])
+    return b["rc"], b["out"], b["dir"]
+
 def simulate(ch, t, tool, mutant=None, keep=None):
     if t.get("py"): return pycheck(ch, t, mutant)
-    d = workdir(ch, t, mutant); t0 = time.time()
+    d = workdir(ch, t, mutant); t0 = time.time(); files = list(dict.fromkeys(t["src"] + t.get("sva", []) + t["tb"])) + ["tb_common.svh"]
     try:
         if tool == "icarus":
             (d / "f.cmd").write_text("+timescale+1ns/1ps\n" + "\n".join(t["src"] + t["tb"]) + "\n")
             cmd = ["iverilog", "-g2012", "-I.", "-s", t["top"], "-o", "simv", "-c", "f.cmd"]
-            rc, out = sh(cmd, d); run = ["vvp", "simv", "+VCD"]
+            rc, out, b = build(cmd, d, files + ["f.cmd"]); run = ["vvp", "simv"] + (["+VCD"] if keep else []) + t.get("plus", [])   # waveform only when it is saved
         else:
             cmd = ["verilator", "--binary", "--timing", "--assert", "--timescale", "1ns/1ps", "-Wno-fatal", "-Wno-lint",
                    "-Wno-style", "-I.", "--top-module", t["top"], "-o", "simv"] + t["src"] + t.get("sva", []) + t["tb"]
-            rc, out = sh(cmd, d); run = ["./obj_dir/simv"]
+            rc, out, b = build(cmd, d, files); run = ["./obj_dir/simv"] + t.get("plus", [])
             if rc == 0: out = ""
         if rc == 0:
-            rc, o2 = sh(run, d); out += o2; built = True
+            rc, o2 = sh([str(b / x) if x.endswith("simv") else x for x in run], d); out += o2; built = True
         else: built = False
         out = "\n".join(l for l in out.splitlines() if not re.match(r"VCD info|- S i m|- Verilator", l))
         ok = rc == 0 and built and bool(re.search(r"^(RESULT )?PASS", out, re.M)) and not re.search(r"RESULT FAIL|MISMATCH|%Error|^ERROR|FATAL", out, re.M)

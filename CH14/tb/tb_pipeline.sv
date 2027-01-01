@@ -2,10 +2,12 @@
 // schedule = valid bit of every stage in every cycle; bundle = fields that belong to the expected instruction;
 // invariant = no effect from an empty slot; architecture = commits in order against the oracle, without looking at the cycle.
 // An empty slot carries a legal instruction (addi x31,x31,1), so a missing valid check becomes visible.
-module pipe_test #(parameter string SUITE = "directed", parameter int IW = 256, parameter int DW = 256) ();
+// The program file is chosen with +SUITE=name. Memory: 2048 instruction words, 4096 data words.
+module tb_pipeline;
+  localparam int IW = 2048, DW = 4096;
   `include "tb_common.svh"
   logic clk = 0, rst_n = 1, fv = 0, mr, mw, cv, we; logic [4:0] st, rd, sv; logic [3:0] strb; logic [31:0] ia, insn, imem_word, ra, wa, md, rdata, cpc, ci, cn, wb;
-  string name; int fd, fo, fs, ni, nd, nt, nf, nc, a, k, programs = 0, rows = 0, cycles = 0, full = 0, o [0:4]; bit seen [0:3]; logic [31:0] v, start;
+  string SUITE, name; int words; int fd, fo, fs, ni, nd, nt, nf, nc, a, k, programs = 0, rows = 0, cycles = 0, full = 0, o [0:4]; bit seen [0:3]; logic [31:0] v, start;
   logic [31:0] tp [0:1023], tw [0:1023], tn [0:1023], td [0:1023], ta [0:1023], tm [0:1023], xa [0:1023], xb [0:1023], xi [0:1023], xr [0:1023]; logic [4:0] ts [0:1023], trd [0:1023]; logic [3:0] tb [0:1023]; logic twe [0:1023], tmr [0:1023], tmw [0:1023], ka [0:1023], kb [0:1023], ki [0:1023], kr [0:1023];
   logic [31:0] regs [0:31], fin [0:DW-1], rq [$], smra; logic smr; string stage [0:4];
   always #5 clk = ~clk;
@@ -22,11 +24,12 @@ module pipe_test #(parameter string SUITE = "directed", parameter int IW = 256, 
   function automatic string cell_pc(input logic val, input logic [31:0] p); return val ? $sformatf("%h", p) : "-"; endfunction
   initial begin
     stage[0] = "IF"; stage[1] = "ID"; stage[2] = "EX"; stage[3] = "MEM"; stage[4] = "WB"; for (int i = 0; i < 4; i++) seen[i] = 0;
+    if (!$value$plusargs("SUITE=%s", SUITE)) SUITE = "directed"; words = SUITE == "old_far" ? DW : 256;
     fd = $fopen({"vec/", SUITE, ".txt"}, "r"); fo = $fopen({"trace_", SUITE, "_rtl.csv"}, "w"); $fwrite(fo, "program,cycle,pc,instruction,status,next_pc,rd_we,rd,rd_data,mem_read,mem_write,mem_addr,mem_wstrb,mem_wdata\n");
     fs = $fopen({"stages_", SUITE, "_rtl.csv"}, "w"); $fwrite(fs, "program,cycle,IF,ID,EX,MEM,WB\n");
     while ($fscanf(fd, " P %s %d %d %d %d %d %h", name, ni, nd, nt, nf, nc, start) == 7) begin
       programs++; rst_n = 0; fv = 0; k = 0; while (rq.size() > 0) void'(rq.pop_front()); #1; f(0, 0, "pc_after_reset", ia, 0, 0); f(0, 1, "valid_after_reset", 32'(sv), 0, 0);
-      for (int i = 0; i < IW; i++) u_imem.words[i] = 0; for (int i = 0; i < DW; i++) begin u_dmem.words[i] <= 0; fin[i] = 0; end #0;
+      for (int i = 0; i < (words == DW || SUITE == "golden" || SUITE == "campaign" ? IW : 256); i++) u_imem.words[i] = 0; for (int i = 0; i < words; i++) begin u_dmem.words[i] <= 0; fin[i] = 0; end #0;
       for (int i = 0; i < ni; i++) begin void'($fscanf(fd, "%d %h", a, v)); u_imem.words[a] = v; end
       regs[0] = 0; for (int i = 1; i < 32; i++) begin void'($fscanf(fd, "%h", v)); dut.u_regfile.regs_q[i] <= v; regs[i] = v; end
       for (int i = 0; i < nd; i++) begin void'($fscanf(fd, "%d %h", a, v)); u_dmem.words[a] <= v; end
@@ -61,25 +64,13 @@ module pipe_test #(parameter string SUITE = "directed", parameter int IW = 256, 
           k++; rows++;
         end
         $fwrite(fs, "%s,%0d,%s,%s,%s,%s,%s\n", name, c, cell_pc(fv, ia), cell_pc(sv[3], dut.if_id_q.pc), cell_pc(sv[2], dut.id_ex_q.pc), cell_pc(sv[1], dut.ex_mem_q.pc), cell_pc(sv[0], dut.mem_wb_q.pc));
-        @(posedge clk); #1; if (st != 0 || o[4] >= 0) for (int i = 1; i < 32; i++) if (k > 0) f(3, 4, "register_state", dut.u_regfile.regs_q[i], regs[i], c);
+        @(posedge clk); #1; if (st != 0 || o[4] >= 0) if (k > 0) begin checks += 31; for (int i = 1; i < 32; i++) if (dut.u_regfile.regs_q[i] !== regs[i]) f(3, 4, "register_state", dut.u_regfile.regs_q[i], regs[i], c); end
         @(negedge clk);
       end
       fv = 0; f(3, 4, "commit_count", k, nt, nc); f(3, 3, "reads_without_commit", rq.size(), 0, nc);
       for (int i = 0; i < nf; i++) begin void'($fscanf(fd, "%d %h", a, v)); fin[a] = v; end
-      for (int i = 0; i < DW; i++) f(3, 4, "final_memory", u_dmem.words[i], fin[i], nc);
+      checks += words; for (int i = 0; i < words; i++) if (u_dmem.words[i] !== fin[i]) f(3, 4, "final_memory", u_dmem.words[i], fin[i], nc);
     end
     chk(64'(programs > 0 && rows >= programs), 1, "vector file read"); $display("programs=%0d instructions=%0d cycles=%0d cycles_with_five_instructions=%0d", programs, rows, cycles, full); $fclose(fo); $fclose(fs); finish_test();
   end
 endmodule
-module tb_p_golden;    pipe_test #(.SUITE("golden"), .IW(2048)) t (); endmodule
-module tb_p_directed;  pipe_test #(.SUITE("directed")) t (); endmodule
-module tb_p_boundary;  pipe_test #(.SUITE("boundary")) t (); endmodule
-module tb_p_isa;       pipe_test #(.SUITE("isa")) t (); endmodule
-module tb_p_campaign;  pipe_test #(.SUITE("campaign"), .IW(2048)) t (); endmodule
-module tb_p_old;       pipe_test #(.SUITE("old")) t (); endmodule
-module tb_p_old_far;   pipe_test #(.SUITE("old_far"), .IW(2048), .DW(4096)) t (); endmodule
-module tb_p_seeds;     pipe_test #(.SUITE("seeds")) t (); endmodule
-module tb_p_bulk;      pipe_test #(.SUITE("bulk")) t (); endmodule
-module tb_p_free;      pipe_test #(.SUITE("free")) t (); endmodule
-module tb_p_free_idle; pipe_test #(.SUITE("free_idle")) t (); endmodule
-module tb_p_outside;   pipe_test #(.SUITE("outside")) t (); endmodule

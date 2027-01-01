@@ -9,7 +9,7 @@ module tb_pipe_reset;
   assign insn = fv ? imem_word : 32'h001F8F93;
   initial begin
     fr = $fopen("reset_depth_rtl.csv", "w"); $fwrite(fr, "cycles_before_reset,instructions_in_pipeline\n");
-    for (int i = 0; i < 256; i++) begin u_imem.words[i] = i[0] ? 32'h00102023 : 32'h00000093 | (32'(i + 1) << 20) | (32'(i % 31 + 1) << 7); u_dmem.words[i] <= 32'hCAFEF00D; end  // sw x1,0(x0) and addi xN,x0,i+1
+    for (int i = 0; i < 256; i++) begin u_imem.words[i] = i[0] ? 32'h01F02023 : 32'h00000093 | (32'(i + 1) << 20) | (32'(i % 31 + 1) << 7); u_dmem.words[i] <= 32'hCAFEF00D; end  // sw x31,0(x0) and addi xN,x0,i+1
     #2 rst_n = 0; #1 rst_n = 1; repeat (6) @(negedge clk);                                                                          // empty start, also when one reset is missing
     for (int n = 0; n < 10; n++) begin
       rst_n = 0; #1 rst_n = 1; fv = 0; repeat (5) @(negedge clk); dut.u_pc.pc_o <= 0; #1; for (int i = 1; i < 32; i++) dut.u_regfile.regs_q[i] <= 32'h55; u_dmem.words[0] <= 32'hCAFEF00D; #1;

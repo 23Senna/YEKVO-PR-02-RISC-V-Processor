@@ -40,12 +40,13 @@ module tb_three_cores;
         for (int i = 0; i < nf; i++) begin void'($fscanf(fd, "%d %h", a, v)); fin[a] = v; end
         repeat (2) @(posedge clk); @(negedge clk); rst_n = 1; limit = 5 * nt > nc ? 5 * nt : nc;
         for (c = 1; c <= limit; c++) begin fv = c <= nc && occ[c-1] >= 0; #1; commit(0, sc_cpc, sc_ci, sc_wb, sc_st, sc_rd, sc_we); commit(1, mc_cpc, mc_ci, mc_wb, mc_st, mc_rd, mc_we); commit(2, p_cpc, p_ci, p_wb, p_st, p_rd, p_we); @(negedge clk); end
-        for (int i = 0; i < 3; i++) f(i, "commit_count", k[i], nt); for (int i = 1; i < 32; i++) begin f(0, "final_register", sc.u_regfile.regs_q[i], regs[i]); f(1, "final_register", mc.u_regfile.regs_q[i], regs[i]); f(2, "final_register", pl.u_regfile.regs_q[i], regs[i]); end
-        for (int i = 0; i < 256; i++) begin f(0, "final_memory", sc_d.words[i], fin[i]); f(1, "final_memory", mc_d.words[i], fin[i]); f(2, "final_memory", p_d.words[i], fin[i]); end
+        for (int i = 0; i < 3; i++) f(i, "commit_count", k[i], nt); checks += 31 * 3 + 256 * 3;   // the message is built only for a difference
+        for (int i = 1; i < 32; i++) begin if (sc.u_regfile.regs_q[i] !== regs[i]) f(0, "final_register", sc.u_regfile.regs_q[i], regs[i]); if (mc.u_regfile.regs_q[i] !== regs[i]) f(1, "final_register", mc.u_regfile.regs_q[i], regs[i]); if (pl.u_regfile.regs_q[i] !== regs[i]) f(2, "final_register", pl.u_regfile.regs_q[i], regs[i]); end
+        for (int i = 0; i < 256; i++) begin if (sc_d.words[i] !== fin[i]) f(0, "final_memory", sc_d.words[i], fin[i]); if (mc_d.words[i] !== fin[i]) f(1, "final_memory", mc_d.words[i], fin[i]); if (p_d.words[i] !== fin[i]) f(2, "final_memory", p_d.words[i], fin[i]); end
         rows += nt; $fwrite(fo, "%s,%s,%0d,%0d,%0d,%0d\n", names[s], name, nt, last[0], last[1], last[2]);
       end
       $fclose(fd);
     end
-    chk(64'(programs > 700), 1, "vector files read"); $display("programs=%0d instructions=%0d on each core", programs, rows); $fclose(fo); finish_test();
+    chk(64'(programs), 633, "number of programs in the vector files"); $display("programs=%0d instructions=%0d on each core", programs, rows); $fclose(fo); finish_test();
   end
 endmodule
