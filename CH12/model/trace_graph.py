@@ -32,7 +32,7 @@ def paths(edges, start=START, end=END):
 
 def dot(edges):
     style = {"explicit": "solid", "inferred": "dashed", "missing": "dotted"}; q = lambda s: '"' + s.replace(": ", ":\\n", 1) + '"'
-    return "digraph trace {\n  rankdir=LR; nodesep=0.25; ranksep=0.45; node [shape=box, fontname=\"Liberation Serif\", fontsize=12]; edge [fontname=\"Liberation Serif\", fontsize=10];\n" + "".join(f"  {q(e['from'])} -> {q(e['to'])} [style={style[e['kind']]}, label=\"{e['relation']}{'' if e['kind'] == 'explicit' else ' (' + e['kind'] + ')'}\"];\n" for e in edges) + "}\n"
+    return "digraph trace {\n  rankdir=TB; nodesep=0.3; ranksep=0.35; node [shape=box, fontname=\"Liberation Serif\", fontsize=12]; edge [fontname=\"Liberation Serif\", fontsize=10];\n" + "".join(f"  {q(e['from'])} -> {q(e['to'])} [style={style[e['kind']]}, label=\"{e['relation']}{'' if e['kind'] == 'explicit' else ' (' + e['kind'] + ')'}\"];\n" for e in edges) + "}\n"
 
 if __name__ == "__main__":
     here = Path(__file__).resolve().parents[1]; E = load(here / "docs/trace_edges.csv"); bad = verify(E); p = paths(E); miss = [e for e in E if e["kind"] == "missing"]

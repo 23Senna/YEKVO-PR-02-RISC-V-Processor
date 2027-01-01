@@ -1,5 +1,5 @@
 digraph trace {
-  rankdir=LR; nodesep=0.25; ranksep=0.45; node [shape=box, fontname="Liberation Serif", fontsize=12]; edge [fontname="Liberation Serif", fontsize=10];
+  rankdir=TB; nodesep=0.3; ranksep=0.35; node [shape=box, fontname="Liberation Serif", fontsize=12]; edge [fontname="Liberation Serif", fontsize=10];
   "Need:\nstored data stay correct" -> "Requirement:\nHDS-CORE-023" [style=dashed, label="derived into (inferred)"];
   "Requirement:\nHDS-CORE-023" -> "Architecture:\nADR-CH11-001 stop policy" [style=solid, label="allocated to"];
   "Architecture:\nADR-CH11-001 stop policy" -> "HDS row:\nany other status blocks the memory write" [style=solid, label="specified by"];

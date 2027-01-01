@@ -1,0 +1,11 @@
+file,recorded_sha256,repeated_sha256,equal
+results.csv,ceba40290ae268bc,ceba40290ae268bc,yes
+defects.csv,d9259dbab6ee9388,d9259dbab6ee9388,yes
+source_hashes.txt,2226baf7d8c19c93,2226baf7d8c19c93,yes
+trace_boundary_rtl.csv,32d3c7e1504e236f,32d3c7e1504e236f,yes
+trace_bulk_rtl.csv,0fd0647189aff4bf,0fd0647189aff4bf,yes
+trace_campaign_rtl.csv,f58c914cc99dc5a7,f58c914cc99dc5a7,yes
+trace_directed_rtl.csv,6d7f7339f7014b6e,6d7f7339f7014b6e,yes
+trace_seeds_rtl.csv,29af936a16328834,29af936a16328834,yes
+trace_smoke_rtl.csv,4d86ced0db81bffe,4d86ced0db81bffe,yes
+trace_stops_rtl.csv,14fe6f413c030988,14fe6f413c030988,yes

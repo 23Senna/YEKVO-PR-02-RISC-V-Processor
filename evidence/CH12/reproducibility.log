@@ -1,0 +1,24 @@
+host 4849f6d6cc71, revision 1928c42, clean checkout: yes
+$ python3 common/scripts/run.py CH11
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL11-001               PASS     PASS       PASS   PASS       3/3
+RTL11-002               PASS     PASS       PASS   PASS       4/4
+RTL11-003               PASS     PASS       PASS   PASS       1/1
+RTL11-004               PASS     PASS       -      -          2/2
+RTL11-004 Boundary      PASS     PASS       -      -          2/2
+RTL11-004 Stops         PASS     PASS       -      -          2/2
+RTL11-004 Seeds         PASS     PASS       -      -          1/1
+RTL11-004 Random        PASS     PASS       -      -          2/2
+RTL11-005               PASS     PASS       -      -          17/17
+CH11: clean 27/27 PASS | defects detected and repaired 34/34 | 68 s
+OVERALL PASS
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Verilator 5.054 2026-11-01 rev v5.054
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+$ python3 CH12/toolchain/compare_runs.py recorded evidence/CH11
+PASS files compared=10 different=0
+deliberate defect: one cell count changed in the recorded table (expected FAIL), then repaired
+MISMATCH results.csv d7f9e12abb5165ddc914a4ddafe08b8905040fd0df9c64ba57f97ff189b2a6fd ceba40290ae268bc9df9b1b7f06df983109989ae3791f8675209f3f860ee1e34
+FAIL files compared=10 different=1
+PASS files compared=10 different=0
+exit code 0
