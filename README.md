@@ -20,6 +20,8 @@ No other packages are needed.
 | Several chapters | `python3 common/scripts/run.py CH00 CH01 CH02` |
 | Execute a chapter's notebooks | `python3 common/scripts/nb.py CH01` |
 | Record tool versions | `bash common/scripts/versions.sh` |
+| Code coverage of a chapter | `python3 common/scripts/coverage.py CH01` |
+| Check the day manifests | `python3 common/scripts/day_manifest.py --check 1 2 3` |
 
 Expected: every line ends in PASS and the last line is `OVERALL PASS`. Exit code 0 means pass.
 Results are written to `evidence/CHxx/`.

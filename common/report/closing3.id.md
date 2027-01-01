@@ -39,7 +39,6 @@ Manifest sudah diisi. Statusnya tetap OPEN karena WBS mengizinkan PASS hanya set
 | Hal | Diperlukan dari |
 |---|---|
 | Confidence check Bab 11 sampai 14, 55 pernyataan | Peserta |
-| Penerimaan delapan decision record ADR-CH11 sampai ADR-CH14 | Peserta |
 | Pembelaan lisan, 12.9.2 | Peserta |
 | Pull request ke repository tim | Peserta |
 | Peninjauan dan pengulangan pengujian oleh orang kedua | Rekan |

@@ -39,7 +39,6 @@ The manifest is filled in. It stays OPEN because the WBS allows PASS only after 
 | Item | Needed from |
 |---|---|
 | Confidence checks of Chapters 11 to 14, 55 statements | Participant |
-| Acceptance of the eight decision records ADR-CH11 to ADR-CH14 | Participant |
 | Oral defense, 12.9.2 | Participant |
 | Pull request to the team repository | Participant |
 | Review and replay of the tests by a second person | Peer |

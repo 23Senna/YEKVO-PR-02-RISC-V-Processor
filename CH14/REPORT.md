@@ -64,8 +64,8 @@ This is the first estimate of the added state. PC and instruction are in every b
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH14-001 | Hazard-free profile with empty slots from outside; another next PC is written at commit | Proposed |
-| ADR-CH14-002 | Load in MEM, store in WB, data memory with a read port and a write port | Proposed |
+| ADR-CH14-001 | Hazard-free profile with empty slots from outside; another next PC is written at commit | Accepted |
+| ADR-CH14-002 | Load in MEM, store in WB, data memory with a read port and a write port | Accepted |
 
 ## 14.4 The MEM Stage: Memory Behavior with Token Ownership
 
@@ -250,7 +250,7 @@ Deliberate defects: 14.9.1. Root cause of the first one: valid loads without che
 
 **Result: PASS.** 2,000 cycles in which neighboring instructions always have different fields.
 
-Deliberate defects: 14.9.1. Root cause of the first one: the PC of ID/EX comes from the input of IF/ID, not from its output. Repair: every field comes from IF/ID. Use of every field: requirements/interfaces/CH14_interfaces.md.
+Deliberate defects: 14.9.1. Root cause of the first one: the PC of ID/EX comes from the input of IF/ID, not from its output. Repair: every field comes from IF/ID. Use of every field and review notes: requirements/interfaces/CH14_interfaces.md.
 
 ![ID/EX holds instruction 1 with the PC of instruction 4](evidence/CH14/waves/RTL14-002_defect1.png)
 
@@ -280,7 +280,7 @@ Deliberate defects: 14.9.1. Root cause of the first one: the store data of EX/ME
 
 #### ISA14-001: Independent Arithmetic Stream
 
-**Result: PASS.** x20 = 64, x21 = 7, x22 = 80000000, x23 = 12345678, x24 = 0F0F00FF.
+**Result: PASS.** x20 = 64, x21 = 7, x22 = 80000000, x23 = 12345678, x24 = 0F0F00FF. Disassembly of all ISA14 programs: evidence/CH14/isa14_disassembly.txt.
 
 | Word | Instruction | Result | Commit cycle |
 |---|---|---|---|

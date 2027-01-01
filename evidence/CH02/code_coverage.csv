@@ -1,0 +1,6 @@
+rtl_file,line_hit,line_points,toggle_hit,toggle_points,line_not_hit,toggle_not_hit
+CH02/rtl/edurv32_compare.sv,0,0,134,134,-,-
+CH02/rtl/edurv32_decoder.sv,3,3,76,76,-,-
+CH02/rtl/edurv32_field_router.sv,0,0,110,110,-,-
+CH02/rtl/edurv32_mux.sv,4,4,326,326,-,-
+CH02/rtl/edurv32_priority8.sv,10,10,21,24,-,line 3 request_i[7]:1->0; line 4 index_o[2]:1->0; line 5 valid_o:1->0

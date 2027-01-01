@@ -1,0 +1,8 @@
+rtl_file,line_hit,line_points,toggle_hit,toggle_points,line_not_hit,toggle_not_hit
+CH03/rtl/edurv32_counter.sv,4,4,22,22,-,-
+CH03/rtl/edurv32_dff.sv,1,1,6,6,-,-
+CH03/rtl/edurv32_fsm3.sv,14,14,26,26,-,-
+CH03/rtl/edurv32_register.sv,4,4,134,134,-,-
+CH03/rtl/edurv32_sequencer.sv,15,15,32,34,-,line 13 state_d[2]:0->1; line 13 state_d[2]:1->0
+CH03/rtl/edurv32_sync2.sv,3,3,10,10,-,-
+CH03/rtl/edurv32_updown_counter.sv,4,4,16,16,-,-

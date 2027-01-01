@@ -64,8 +64,8 @@ Finding: in book listing 13.3 an invalid state goes to COMMIT with its old data.
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH13-001 | Five phases; every effect happens in COMMIT | Proposed |
-| ADR-CH13-002 | An invalid state is reported as illegal and cannot commit | Proposed |
+| ADR-CH13-001 | Five phases; every effect happens in COMMIT | Accepted |
+| ADR-CH13-002 | An invalid state is reported as illegal and cannot commit | Accepted |
 
 ## 13.5 Hardware Design Specification: Multi-Cycle Core Contract
 

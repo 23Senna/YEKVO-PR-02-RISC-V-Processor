@@ -64,8 +64,8 @@ Temuan: pada listing 13.3 di buku, state yang tidak valid pergi ke COMMIT dengan
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH13-001 | Lima fase; setiap efek terjadi di COMMIT | Proposed |
-| ADR-CH13-002 | State yang tidak valid dilaporkan sebagai illegal dan tidak dapat commit | Proposed |
+| ADR-CH13-001 | Lima fase; setiap efek terjadi di COMMIT | Accepted |
+| ADR-CH13-002 | State yang tidak valid dilaporkan sebagai illegal dan tidak dapat commit | Accepted |
 
 ## 13.5 Hardware Design Specification: Multi-Cycle Core Contract
 

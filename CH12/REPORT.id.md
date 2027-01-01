@@ -24,7 +24,7 @@ Kebutuhan "start in a known way" menjadi lima kebutuhan yang dapat diuji. Lihat 
 
 ### 12.4.2 Document Authority Is Not the Same as Document Detail
 
-Lapisan bawah tidak pernah mengoreksi lapisan atas. Di dalam lapisan 2, perubahan yang disetujui atau revisi yang lebih baru berlaku. Catatan: ADR-CH12-001, Status: Proposed.
+Lapisan bawah tidak pernah mengoreksi lapisan atas. Di dalam lapisan 2, perubahan yang disetujui atau revisi yang lebih baru berlaku. Catatan: ADR-CH12-001, Status: Accepted.
 
 ## 12.6 Traceability Is a Causal Graph, Not a Spreadsheet Ritual
 

@@ -64,8 +64,8 @@ Ini perkiraan awal state tambahan. PC dan instruksi ada di setiap batas. Semua f
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH14-001 | Profil bebas hazard dengan slot kosong dari luar; PC berikutnya yang lain ditulis saat commit | Proposed |
-| ADR-CH14-002 | Load di MEM, store di WB, memori data dengan port baca dan port tulis | Proposed |
+| ADR-CH14-001 | Profil bebas hazard dengan slot kosong dari luar; PC berikutnya yang lain ditulis saat commit | Accepted |
+| ADR-CH14-002 | Load di MEM, store di WB, memori data dengan port baca dan port tulis | Accepted |
 
 ## 14.4 The MEM Stage: Memory Behavior with Token Ownership
 
@@ -250,7 +250,7 @@ Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: valid terisi tanpa mem
 
 **Result: PASS.** 2.000 siklus dengan instruksi bersebelahan yang field-nya selalu berbeda.
 
-Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: PC pada ID/EX berasal dari input IF/ID, bukan dari output-nya. Perbaikan: semua field berasal dari IF/ID. Kegunaan setiap field: requirements/interfaces/CH14_interfaces.md.
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: PC pada ID/EX berasal dari input IF/ID, bukan dari output-nya. Perbaikan: semua field berasal dari IF/ID. Kegunaan setiap field dan catatan peninjauan: requirements/interfaces/CH14_interfaces.md.
 
 ![ID/EX berisi instruksi 1 dengan PC milik instruksi 4](evidence/CH14/waves/RTL14-002_defect1.png)
 
@@ -280,7 +280,7 @@ Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: data store pada EX/MEM
 
 #### ISA14-001: Independent Arithmetic Stream
 
-**Result: PASS.** x20 = 64, x21 = 7, x22 = 80000000, x23 = 12345678, x24 = 0F0F00FF.
+**Result: PASS.** x20 = 64, x21 = 7, x22 = 80000000, x23 = 12345678, x24 = 0F0F00FF. Disassembly semua program ISA14: evidence/CH14/isa14_disassembly.txt.
 
 | Word | Instruksi | Hasil | Siklus commit |
 |---|---|---|---|

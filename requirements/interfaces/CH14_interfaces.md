@@ -50,3 +50,16 @@
 | Five final status bits | | | | x | Commit gate | HDS-PL-025, 034 |
 
 target_misaligned starts in EX/MEM. Every field has a user in a later stage. Two user signals have no field: fetch_valid_i itself becomes valid, and the final status is made in MEM.
+
+## Review notes for RTL14-002
+
+Every field of IF/ID and ID/EX was compared with the stages behind it.
+
+| Question | Finding |
+|---|---|
+| Field without a later user? | None. pc is used in EX and in the commit record. instr is used in ID; after ID it is only kept for the commit record. |
+| Could a field be removed? | instr after ID/EX, if the commit record does not need the instruction word. It is kept, because the trace comparison uses it. |
+| Later user without a field? | None. fetch_valid_i becomes valid, and the final status is made in MEM. |
+| Field from the wrong instruction? | Not in the repaired RTL: 2,000 cycles with different neighbors. The defect "ID/EX takes the PC of the younger token" is detected. |
+
+Review by a second person: OPEN.

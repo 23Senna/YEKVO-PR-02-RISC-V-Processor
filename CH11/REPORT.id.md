@@ -304,9 +304,9 @@ Ini bukan trap: tidak ada penyebab yang disimpan dan tidak ada handler yang berj
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH11-001 | Core berhenti pada status yang tidak ditangani; memori menjawab pada siklus yang sama | Proposed |
-| ADR-CH11-002 | Tidak ada commit saat reset aktif. Listing di buku tidak menahannya. | Proposed |
-| ADR-CH11-003 | Wrapper Bab 10 tidak diubah; bloknya dihubungkan kembali dalam core baru | Proposed |
+| ADR-CH11-001 | Core berhenti pada status yang tidak ditangani; memori menjawab pada siklus yang sama | Accepted |
+| ADR-CH11-002 | Tidak ada commit saat reset aktif. Listing di buku tidak menahannya. | Accepted |
+| ADR-CH11-003 | Wrapper Bab 10 tidak diubah; bloknya dihubungkan kembali dalam core baru | Accepted |
 
 ## 11.10 EduRV-32 Processor Progress
 

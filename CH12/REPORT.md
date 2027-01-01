@@ -24,7 +24,7 @@ The requirement "start in a known way" became five testable requirements. See DO
 
 ### 12.4.2 Document Authority Is Not the Same as Document Detail
 
-A lower layer never corrects a higher one. Inside layer 2 an approved change or a later revision governs. Record: ADR-CH12-001, Status: Proposed.
+A lower layer never corrects a higher one. Inside layer 2 an approved change or a later revision governs. Record: ADR-CH12-001, Status: Accepted.
 
 ## 12.6 Traceability Is a Causal Graph, Not a Spreadsheet Ritual
 

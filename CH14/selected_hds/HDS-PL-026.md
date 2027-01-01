@@ -65,6 +65,17 @@ The book gives x12 in Chapter 14 and x9 in Appendix D. Both are tested. In both 
 
 The observed result is in evidence/CH14/hds_pl_026.csv.
 
+## Tool and revision record
+
+| Item | Value |
+|---|---|
+| Tools | Icarus Verilog 14.0 devel, Verilator 5.054, Python 3.12.3 |
+| Container | hpretl/iic-osic-tools:2026.12 |
+| Revision of the recorded run | 9b13bdc |
+| Revision repeated from a clean copy | 97527ed, evidence/DAY3/clean_reproduction.log |
+| Command | python3 common/scripts/run.py CH14 |
+| Log | evidence/CH14/regression.log, parts HDS14-001: PASS, defect FAIL, repaired PASS |
+
 ## Limits
 
 This shows functional correctness in simulation, inside the hazard-free profile. It does not show clock speed, area, power, test structures, physical sign-off or silicon behavior.

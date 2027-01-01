@@ -304,9 +304,9 @@ This is not a trap: no cause is saved and no handler runs.
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH11-001 | The core stops at an unhandled status; memories answer in the same cycle | Proposed |
-| ADR-CH11-002 | Nothing commits while reset is active. The book listing does not block this. | Proposed |
-| ADR-CH11-003 | The Chapter 10 wrapper is not changed; its blocks are connected again in the new core | Proposed |
+| ADR-CH11-001 | The core stops at an unhandled status; memories answer in the same cycle | Accepted |
+| ADR-CH11-002 | Nothing commits while reset is active. The book listing does not block this. | Accepted |
+| ADR-CH11-003 | The Chapter 10 wrapper is not changed; its blocks are connected again in the new core | Accepted |
 
 ## 11.10 EduRV-32 Processor Progress
 

@@ -39,7 +39,6 @@
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
 | <<Confidence checks of Chapters 11 to 14, 55 statements~Confidence check Bab 11 sampai 14, 55 pernyataan>> | <<Participant~Peserta>> |
-| <<Acceptance of the eight decision records ADR-CH11 to ADR-CH14~Penerimaan delapan decision record ADR-CH11 sampai ADR-CH14>> | <<Participant~Peserta>> |
 | <<Oral defense, 12.9.2~Pembelaan lisan, 12.9.2>> | <<Participant~Peserta>> |
 | <<Pull request to the team repository~Pull request ke repository tim>> | <<Participant~Peserta>> |
 | <<Review and replay of the tests by a second person~Peninjauan dan pengulangan pengujian oleh orang kedua>> | <<Peer~Rekan>> |

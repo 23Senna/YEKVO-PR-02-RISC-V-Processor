@@ -1,0 +1,6 @@
+rtl_file,line_hit,line_points,toggle_hit,toggle_points,line_not_hit,toggle_not_hit
+CH04/rtl/edurv32_addsub.sv,0,0,262,262,-,-
+CH04/rtl/edurv32_alu.sv,12,12,344,346,-,line 4 operation_i[3]:1->0; line 10 illegal_o:1->0
+CH04/rtl/edurv32_full_adder.sv,0,0,10,10,-,-
+CH04/rtl/edurv32_ripple_adder.sv,0,0,68,70,-,line 6 carry_i:1->0; line 10 carry[0]:1->0
+CH04/rtl/edurv32_shift_compare.sv,6,7,199,200,line 14 case,line 4 operation_i[3]:1->0
