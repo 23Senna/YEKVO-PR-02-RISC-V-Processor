@@ -1,0 +1,14 @@
+no,defect,program,instr,phase,field,expected,actual,hds
+1,PC updates in FETCH,A,0,D,pc,0,4,HDS-MC-023; HDS-MC-024
+2,Register write in EXECUTE,A,0,X,rd_we,0,1,HDS-MC-021; HDS-MC-024
+3,Store writes in MEMORY,B,3,M,mem_write,0,1,HDS-MC-022; HDS-MC-026
+4,Instruction register always enabled,A,0,X,instr,500093,ffafff6c,HDS-MC-005; HDS-MC-010
+5,Operand B not captured,A,2,X,b,7,0,HDS-MC-007
+6,EXECUTE result register not enabled,A,0,C,exec,5,0,HDS-MC-015
+7,Load is not classified as memory,B,4,M,phase,3,4,HDS-MC-016; HDS-MC-032
+8,Memory data register captures every cycle,A,0,D,mdr,0,bad0bad0,HDS-MC-018; HDS-MC-032
+9,Branch redirects in EXECUTE,C,2,C,pc,8,4,HDS-MC-023; HDS-MC-036
+10,Deferred instruction advances the PC,ecall,1,C,next_pc,4,8,HDS-MC-026
+11,Controller sends memory class to COMMIT,B,3,M,phase,3,4,HDS-MC-016; HDS-MC-042
+12,Invalid state goes to FETCH without a report,invalid-state test,,C,phase,4,0,HDS-MC-044; HDS-MC-045
+13,Invalid state may still commit (book listing),invalid-state test,,C,status,illegal,supported,HDS-MC-045

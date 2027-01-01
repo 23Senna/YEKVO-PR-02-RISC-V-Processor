@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.35; ranksep=0.45; node [shape=ellipse fontname="Liberation Serif" fontsize=18]; edge [fontname="Liberation Serif" fontsize=15];
+  F [label="FETCH"]; D [label="DECODE"]; X [label="EXECUTE"]; M [label="MEMORY"]; C [label="COMMIT"]; I [label="codes 5 to 7" style=dashed];
+  F -> D; D -> X [label="supported"]; X -> M [label="load, store"]; M -> C [label="complete"]; M -> M [label="wait"]; X -> C [label="other class"]; D -> C [label="deferred, illegal"]; C -> F [label="next instruction"]; I -> C [label="report illegal" style=dashed]; }
