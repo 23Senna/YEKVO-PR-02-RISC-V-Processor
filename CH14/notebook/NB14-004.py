@@ -13,4 +13,4 @@ print(sum(m["prediction"] != "DIFFERENT" for m in M), "of 10 first differences e
 # %%
 for c in ("schedule", "bundle", "invariant", "architecture"): print(f"{c:13} sees {sum(m[c] != 'none' for m in M)} of 10 defects; missed: {[int(m['no']) for m in M if m[c] == 'none']}")
 # %% [markdown]
-# No single checker sees all ten defects. Defects 3, 6 and 7 are seen only by the architecture checker.
+# The architecture checker sees all ten defects, but defects 2, 4, 5 and 11 later than another checker. Only the other checkers show the stage in which the error starts. Defects 3, 6 and 7 are seen only by the architecture checker.

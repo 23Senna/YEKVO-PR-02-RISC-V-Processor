@@ -7,7 +7,7 @@ from programs14 import *
 ev = "../../evidence/CH14/"; rd = lambda n: list(csv.DictReader(open(ev + n))); T, G, TO, GO = rd("trace_isa_rtl.csv"), rd("stages_isa_rtl.csv"), rd("trace_outside_rtl.csv"), rd("stages_outside_rtl.csv"); sel = lambda L, p: [q for q in L if q["program"] == p]; cc = lambda L, p: [int(q["cycle"]) for q in sel(L, p) if q["WB"] != "-"]
 W = {"ISA14-001": [0xB, 0x6B, 0x6DCBA988, 0xF0F0FF00, 0x640, 1, 0x12345000, 0x02040078, 0x0F0F00FF, 0x1024], "ISA14-002": [0x80FF7F01, 0x65, 0xFFFFFF80, 0x63, 0x9ABC, 0x80FF7F65, 0xFFFFFF79, None, 0x9B20]}
 for p, v in W.items():
-    for i, (q, x) in enumerate(zip(sel(T, p), v)): assert (q["rd_we"] == "1" and int(q["rd_data"], 16) == x and int(q["rd"]) == i + 1 - (i > 7)) if x is not None else q["rd_we"] == "0" and q["mem_read"] == "1"; print(p, f"cycle {cc(G, p)[i]:2}", f"{text(int(q['instruction'], 16)):22}", f"x{q['rd']} = {q['rd_data'].upper()}" if x is not None else "x0 stays 0, memory was read")
+    for i, (q, x) in enumerate(zip(sel(T, p), v)): assert (q["rd_we"] == "1" and int(q["rd_data"], 16) == x and int(q["rd"]) == i + 1 - (i > 7 and p == "ISA14-002")) if x is not None else q["rd_we"] == "0" and q["mem_read"] == "1"; print(p, f"cycle {cc(G, p)[i]:2}", f"{text(int(q['instruction'], 16)):22}", f"x{q['rd']} = {q['rd_data'].upper()}" if x is not None else "x0 stays 0, memory was read")
     assert cc(G, p) == list(range(5, 5 + len(v)))
 # %%
 S3 = [(0x80, "0001", 0xD4), (0x80, "0010", 0x4400), (0x84, "0100", 0x880000), (0x88, "0011", 0xBBCC), (0x8C, "1100", 0xC3D40000), (0x90, "1111", 0x11223344), (0x7C, "1111", 0x55667788)]; mem = dict(MEM0)

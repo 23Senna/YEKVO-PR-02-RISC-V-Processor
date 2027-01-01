@@ -16,6 +16,6 @@ print(f"1000 seeds, {n} instructions, {bad} programs with a violation"); assert 
 rows = []
 for name, (src, k) in OUTSIDE.items():
     im = assemble(src); s, r = run(im, 50, State(0, R0, MEM0), 1, max(im) + 4); v = violations(r, list(range(len(r))))[0]; rows.append((name, src.split("\n")[v[1]], text(r[v[2]]["instruction"]), v[0], v[3], v[4], f"Chapter {v[5]}")); print("REJECTED", *rows[-1], sep=" | ")
-with open("../../evidence/CH14/profile_rejections.csv", "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(["program", "older", "younger", "rule", "distance", "needed", "solved_in"]); w.writerows(rows)
+with open("../../evidence/CH14/profile_rejections.csv", "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(["program", "instruction", "next_executed", "rule", "distance", "needed", "solved_in"]); w.writerows(rows)
 # %%
 import subprocess; r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "../model"], capture_output=True, text=True); print(r.stdout.strip().splitlines()[-1].split(" in ")[0]); assert r.returncode == 0
