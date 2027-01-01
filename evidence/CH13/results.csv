@@ -1,0 +1,45 @@
+exercise,check,result,detail
+RTL13-001,"simulation, icarus",PASS,checks=193
+RTL13-001,"simulation, verilator",PASS,checks=193
+RTL13-001,"lint, verilator -Wall",PASS,0 warnings
+RTL13-001,"synthesis, yosys",PASS,"0 latches, 23 cells"
+RTL13-001 Waits,"simulation, icarus",PASS,checks=6001
+RTL13-001 Waits,"simulation, verilator",PASS,checks=6001
+RTL13-002,"simulation, icarus",PASS,checks=7202
+RTL13-002,"simulation, verilator",PASS,checks=7202
+RTL13-002,"lint, verilator -Wall",PASS,0 warnings
+RTL13-002,"synthesis, yosys",PASS,"0 latches, 227 cells"
+RTL13-003,"simulation, icarus",PASS,checks=3602
+RTL13-003,"simulation, verilator",PASS,checks=3602
+RTL13-004,"simulation, icarus",PASS,checks=16
+RTL13-004,"simulation, verilator",PASS,checks=16
+RTL13-004,"lint, verilator -Wall",PASS,0 warnings
+RTL13-004,"synthesis, yosys",PASS,"0 latches, 3 cells"
+RTL13-005,"simulation, icarus",PASS,checks=9177
+RTL13-005,"simulation, verilator",PASS,checks=9177
+RTL13-005,"lint, verilator -Wall",PASS,0 warnings
+RTL13-005,"synthesis, yosys",PASS,"0 latches, 7961 cells"
+RTL13-005 Directed,"simulation, icarus",PASS,checks=3304
+RTL13-005 Directed,"simulation, verilator",PASS,checks=3304
+RTL13-005 Boundary,"simulation, icarus",PASS,checks=7082
+RTL13-005 Boundary,"simulation, verilator",PASS,checks=7082
+RTL13-005 Stops,"simulation, icarus",PASS,checks=8125
+RTL13-005 Stops,"simulation, verilator",PASS,checks=8125
+RTL13-005 Old values,"simulation, icarus",PASS,checks=8125
+RTL13-005 Old values,"simulation, verilator",PASS,checks=8125
+RTL13-005 Seeds,"simulation, icarus",PASS,checks=17103
+RTL13-005 Seeds,"simulation, verilator",PASS,checks=17103
+RTL13-005 Random,"simulation, icarus",PASS,checks=1455970
+RTL13-005 Random,"simulation, verilator",PASS,checks=1455970
+RTL13-005 Reset,"simulation, icarus",PASS,checks=60
+RTL13-005 Reset,"simulation, verilator",PASS,checks=60
+RTL13-005 Invalid,"simulation, icarus",PASS,checks=195
+RTL13-005 Invalid,"simulation, verilator",PASS,checks=195
+NB13-004,"simulation, icarus",PASS,checks=7924
+NB13-004,"simulation, verilator",PASS,checks=7924
+ISA13-001,"simulation, icarus",PASS,checks=18
+ISA13-001,"simulation, verilator",PASS,checks=18
+ISA13 Programs,"simulation, icarus",PASS,checks=3801
+ISA13 Programs,"simulation, verilator",PASS,checks=3801
+RTL13-005,"commit, schedule and coverage, python",PASS,"12916 commits equal to the oracle, 12876 also equal to the single-cycle core, 354 phase sequences, 0 differences, 0 coverage holes"
+RTL13-005,"hidden changes, icarus",PASS,2 defects are hidden without phase checks or without a changing input; 5 predictions correct

@@ -1,0 +1,14 @@
+no,defect,predicted,observed,result,domain,hds
+1,PC updates in FETCH,"A instruction 0, D, pc: 0, 4","A instruction 0, D, pc: 0, 4",equal,architectural effect,HDS-MC-023; HDS-MC-024
+2,Register write in EXECUTE,"A instruction 0, X, rd_we: 0, 1","A instruction 0, X, rd_we: 0, 1",equal,architectural effect,HDS-MC-021; HDS-MC-024
+3,Store writes in MEMORY,"B instruction 3, M, mem_write: 0, 1","B instruction 3, M, mem_write: 0, 1",equal,architectural effect,HDS-MC-022; HDS-MC-026
+4,Instruction register always enabled,"A instruction 0, X, instr: 500093, ffafff6c","A instruction 0, X, instr: 500093, ffafff6c",equal,temporary state,HDS-MC-005; HDS-MC-010
+5,Operand B not captured,"A instruction 2, X, b: 7, 0","A instruction 2, X, b: 7, 0",equal,temporary state,HDS-MC-007
+6,EXECUTE result register not enabled,"A instruction 0, C, exec: 5, 0","A instruction 0, C, exec: 5, 0",equal,temporary state,HDS-MC-015
+7,Load is not classified as memory,"B instruction 4, M, phase: 3, 4","B instruction 4, M, phase: 3, 4",equal,sequencing,HDS-MC-016; HDS-MC-032
+8,Memory data register captures every cycle,"A instruction 0, D, mdr: 0, bad0bad0","A instruction 0, D, mdr: 0, bad0bad0",equal,temporary state,HDS-MC-018; HDS-MC-032
+9,Branch redirects in EXECUTE,"C instruction 2, C, pc: 8, 4","C instruction 2, C, pc: 8, 4",equal,architectural effect,HDS-MC-023; HDS-MC-036
+10,Deferred instruction advances the PC,"ecall instruction 1, C, next_pc: 4, 8","ecall instruction 1, C, next_pc: 4, 8",equal,architectural effect,HDS-MC-026
+11,Controller sends memory class to COMMIT,"B instruction 3, M, phase: 3, 4","B instruction 3, M, phase: 3, 4",equal,sequencing,HDS-MC-016; HDS-MC-042
+12,Invalid state goes to FETCH without a report,"invalid-state test, phase: 4, 0",phase=0 code=5 goes to COMMIT expected=4 actual=0,equal,sequencing,HDS-MC-044; HDS-MC-045
+13,Invalid state may still commit (book listing),"invalid-state test, status: illegal, supported",phase=1 code=5 reported as illegal expected=4 actual=10,equal,architectural effect,HDS-MC-045

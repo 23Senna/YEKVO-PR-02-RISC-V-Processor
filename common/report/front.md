@@ -8,7 +8,7 @@
 | Work packages | PR-D3.11 to PR-D3.14 (30-day WBS: BRAMANTIO-D03) |
 | Date | 1 January 2027 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Chapters in this report | CH11, CH12 |
+| Chapters in this report | CH11, CH12, CH13 |
 
 ## Status
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | PR-D3.11 | 11. Complete Single-Cycle EduRV-32 | 14 of 14 | PASS | 34 of 34 | OPEN |
 | PR-D3.12 | 12. Understanding BIBC for Microprocessor Design | 14 of 14 | PASS | 30 of 30 | OPEN |
-| PR-D3.13 | 13. Multi-Cycle Processor | 0 of 14 | - | - | NOT RUN |
+| PR-D3.13 | 13. Multi-Cycle Processor | 14 of 14 | - | 50 of 50 | OPEN |
 | PR-D3.14 | 14. Five-Stage Pipeline | 0 of 15 | - | - | NOT RUN |
 
 **Day 3 gate: OPEN.** Contracts, predictions, models and RTL were committed before the first run of each chapter. The single-cycle core, the multi-cycle core and the pipeline give the same architectural results for the programs that each of them supports. The pipeline of Chapter 14 does not handle hazards; that is Chapter 15 and 16.

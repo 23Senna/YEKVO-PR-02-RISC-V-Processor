@@ -183,21 +183,21 @@ day,chapter,item,type,status,evidence
 3,CH12,SYS12-005,exercise,PASS,CH12/ and evidence/CH12/
 3,CH12,Processor Documentation Baseline,mini-project,PASS,CH12/ and evidence/CH12/
 3,CH12,Confidence check,confidence,OPEN,CH12/confidence_check.md
-3,CH13,NB13-001,exercise,NOT RUN,
-3,CH13,NB13-002,exercise,NOT RUN,
-3,CH13,NB13-003,exercise,NOT RUN,
-3,CH13,NB13-004,exercise,NOT RUN,
-3,CH13,RTL13-001,exercise,NOT RUN,
-3,CH13,RTL13-002,exercise,NOT RUN,
-3,CH13,RTL13-003,exercise,NOT RUN,
-3,CH13,RTL13-004,exercise,NOT RUN,
-3,CH13,RTL13-005,exercise,NOT RUN,
-3,CH13,ISA13-001,exercise,NOT RUN,
-3,CH13,ISA13-002,exercise,NOT RUN,
-3,CH13,ISA13-003,exercise,NOT RUN,
-3,CH13,ISA13-004,exercise,NOT RUN,
-3,CH13,ISA13-005,exercise,NOT RUN,
-3,CH13,Confidence check,confidence,NOT RUN,
+3,CH13,NB13-001,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,NB13-002,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,NB13-003,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,NB13-004,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,RTL13-001,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,RTL13-002,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,RTL13-003,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,RTL13-004,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,RTL13-005,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,ISA13-001,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,ISA13-002,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,ISA13-003,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,ISA13-004,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,ISA13-005,exercise,PASS,CH13/ and evidence/CH13/
+3,CH13,Confidence check,confidence,OPEN,CH13/confidence_check.md
 3,CH14,NB14-001,exercise,NOT RUN,
 3,CH14,NB14-002,exercise,NOT RUN,
 3,CH14,NB14-003,exercise,NOT RUN,

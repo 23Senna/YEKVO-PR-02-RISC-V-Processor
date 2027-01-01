@@ -1,0 +1,51 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL13-001,Memory class skips MEMORY,PASS,FAIL,PASS,MISMATCH t=126000 next state from=2 inputs=100 expected=3 actual=4,DETECTED
+RTL13-001,Invalid state goes to FETCH without a report,PASS,FAIL,PASS,MISMATCH t=244000 outputs state=5 inputs=000 expected=1 actual=0,DETECTED
+RTL13-001,Early status ignored,PASS,FAIL,PASS,MISMATCH t=66000 next state from=1 inputs=010 expected=4 actual=2,DETECTED
+RTL13-001 Waits,MEMORY does not wait,PASS,FAIL,PASS,"MISMATCH t=421000 state, cycle 40 expected=3 actual=4",DETECTED
+RTL13-001 Waits,MEMORY does not wait (assertion run),PASS,FAIL,PASS,"MISMATCH t=421000 state, cycle 40 expected=3 actual=4",DETECTED
+RTL13-001 Waits,Memory class skips MEMORY (assertion run),PASS,FAIL,PASS,"MISMATCH t=151000 state, cycle 13 expected=3 actual=4",DETECTED
+RTL13-002,Instruction register always enabled,PASS,FAIL,PASS,"MISMATCH t=50000 valid, cycle 3 expected=0 actual=1",DETECTED
+RTL13-002,Operand B not captured,PASS,FAIL,PASS,"MISMATCH t=30000 b_q, cycle 1 expected=21e2bb1a actual=0",DETECTED
+RTL13-002,Instruction register always enabled (assertion run),PASS,FAIL,PASS,"MISMATCH t=50000 valid, cycle 3 expected=0 actual=1",DETECTED
+RTL13-003,EXECUTE register not enabled,PASS,FAIL,PASS,"MISMATCH t=70000 exec_q, cycle 5 expected=5c8b922f actual=0",DETECTED
+RTL13-003,Memory data register captures every cycle,PASS,FAIL,PASS,"MISMATCH t=30000 mdr_q, cycle 1 expected=0 actual=95eb349d",DETECTED
+RTL13-003,Memory data register captures every cycle (assertion run),PASS,FAIL,PASS,"MISMATCH t=30000 mdr_q, cycle 1 expected=0 actual=95eb349d",DETECTED
+RTL13-004,Register write without the COMMIT phase,PASS,FAIL,PASS,"MISMATCH t=65000 commit,accept,rf,store=0110 expected=0 actual=4",DETECTED
+RTL13-004,Store without the COMMIT phase,PASS,FAIL,PASS,"MISMATCH t=55000 commit,accept,rf,store=0101 expected=0 actual=2",DETECTED
+RTL13-004,Rejected instruction commits,PASS,FAIL,PASS,"MISMATCH t=85000 commit,accept,rf,store=1000 expected=0 actual=1",DETECTED
+RTL13-004,Register write without the COMMIT phase (assertion run),PASS,FAIL,PASS,[60000] %Error: gate_sva.sv:3: Assertion failed in tb_gate.dut.u_sva.a_commit_only: 'assert' failed.,DETECTED
+RTL13-004,Store without the COMMIT phase (assertion run),PASS,FAIL,PASS,[50000] %Error: gate_sva.sv:3: Assertion failed in tb_gate.dut.u_sva.a_commit_only: 'assert' failed.,DETECTED
+RTL13-005,Fetch ignores PC bit 12,PASS,FAIL,PASS,MISMATCH t=276000 program=utility instr=0 cycle=3 phase=C field=next_pc expected=1000 actual=0,DETECTED
+RTL13-005 Directed,"Load value taken from the memory port, not from mdr_q",PASS,FAIL,PASS,MISMATCH t=456000 program=B instr=4 cycle=4 phase=C field=rd_data expected=44 actual=ffffffd0,DETECTED
+RTL13-005 Directed,Branch decision not stored,PASS,FAIL,PASS,MISMATCH t=791000 program=C instr=2 cycle=3 phase=C field=cond expected=1 actual=0,DETECTED
+RTL13-005 Boundary,Load to x0 cancels the read,PASS,FAIL,PASS,MISMATCH t=1241000 program=boundary instr=27 cycle=3 phase=M field=mem_read expected=1 actual=0,DETECTED
+RTL13-005 Stops,Misaligned access not reported,PASS,FAIL,PASS,MISMATCH t=1001000 program=misaligned_load instr=1 cycle=4 phase=C field=rd_we expected=0 actual=1,DETECTED
+RTL13-005 Old values,DECODE looks at the old target,PASS,FAIL,PASS,MISMATCH t=41000 program=ecall instr=0 cycle=2 phase=X field=phase expected=2 actual=4,DETECTED
+RTL13-005 Seeds,Branch decision not stored,PASS,FAIL,PASS,MISMATCH t=441000 program=seed_1 instr=9 cycle=3 phase=C field=cond expected=1 actual=0,DETECTED
+RTL13-005 Random,Store also requests a read,PASS,FAIL,PASS,MISMATCH t=261000 program=seed_20270101 instr=5 cycle=3 phase=M field=mem_read expected=0 actual=1,DETECTED
+RTL13-005 Reset,Reset enters COMMIT,PASS,FAIL,PASS,MISMATCH t=61000 phase=0 code=0 start phase expected=0 actual=4,DETECTED
+RTL13-005 Reset,Valid flag survives reset,PASS,FAIL,PASS,MISMATCH t=302000 phase=1 code=0 valid after reset expected=0 actual=1,DETECTED
+RTL13-005 Invalid,Invalid state goes to FETCH without a report,PASS,FAIL,PASS,MISMATCH t=71000 phase=0 code=5 goes to COMMIT expected=4 actual=0,DETECTED
+RTL13-005 Invalid,Invalid state may still commit (book listing),PASS,FAIL,PASS,MISMATCH t=681000 phase=1 code=5 reported as illegal expected=4 actual=10,DETECTED
+NB13-004,PC updates in FETCH,PASS,FAIL,PASS,MISMATCH t=31000 program=A instr=0 cycle=1 phase=D field=pc expected=0 actual=4,DETECTED
+NB13-004,Register write in EXECUTE,PASS,FAIL,PASS,MISMATCH t=41000 program=A instr=0 cycle=2 phase=X field=rd_we expected=0 actual=1,DETECTED
+NB13-004,Store writes in MEMORY,PASS,FAIL,PASS,MISMATCH t=391000 program=B instr=3 cycle=3 phase=M field=mem_write expected=0 actual=1,DETECTED
+NB13-004,Instruction register always enabled,PASS,FAIL,PASS,MISMATCH t=41000 program=A instr=0 cycle=2 phase=X field=instr expected=500093 actual=ffafff6c,DETECTED
+NB13-004,Operand B not captured,PASS,FAIL,PASS,MISMATCH t=121000 program=A instr=2 cycle=2 phase=X field=b expected=7 actual=0,DETECTED
+NB13-004,EXECUTE result register not enabled,PASS,FAIL,PASS,MISMATCH t=51000 program=A instr=0 cycle=3 phase=C field=exec expected=5 actual=0,DETECTED
+NB13-004,Load is not classified as memory,PASS,FAIL,PASS,MISMATCH t=441000 program=B instr=4 cycle=3 phase=M field=phase expected=3 actual=4,DETECTED
+NB13-004,Memory data register captures every cycle,PASS,FAIL,PASS,MISMATCH t=31000 program=A instr=0 cycle=1 phase=D field=mdr expected=0 actual=bad0bad0,DETECTED
+NB13-004,Branch redirects in EXECUTE,PASS,FAIL,PASS,MISMATCH t=791000 program=C instr=2 cycle=3 phase=C field=pc expected=8 actual=4,DETECTED
+NB13-004,Deferred instruction advances the PC,PASS,FAIL,PASS,MISMATCH t=1126000 program=ecall instr=1 cycle=2 phase=C field=next_pc expected=4 actual=8,DETECTED
+NB13-004,Controller sends memory class to COMMIT,PASS,FAIL,PASS,MISMATCH t=391000 program=B instr=3 cycle=3 phase=M field=phase expected=3 actual=4,DETECTED
+NB13-004,PC updates in FETCH (assertion run),PASS,FAIL,PASS,MISMATCH t=31000 program=A instr=0 cycle=1 phase=D field=pc expected=0 actual=4,DETECTED
+NB13-004,Register write in EXECUTE (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 program=A instr=0 cycle=2 phase=X field=rd_we expected=0 actual=1,DETECTED
+NB13-004,Store writes in MEMORY (assertion run),PASS,FAIL,PASS,MISMATCH t=391000 program=B instr=3 cycle=3 phase=M field=mem_write expected=0 actual=1,DETECTED
+NB13-004,Instruction register always enabled (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 program=A instr=0 cycle=2 phase=X field=instr expected=500093 actual=ffafff6c,DETECTED
+NB13-004,Memory data register captures every cycle (assertion run),PASS,FAIL,PASS,MISMATCH t=31000 program=A instr=0 cycle=1 phase=D field=mdr expected=0 actual=bad0bad0,DETECTED
+ISA13-001,Commit in EXECUTE,PASS,FAIL,PASS,MISMATCH t=51000 multi-cycle x3 in cycle 5 expected=3c actual=0,DETECTED
+ISA13 Programs,Store writes in MEMORY,PASS,FAIL,PASS,MISMATCH t=481000 program=ISA13-003 instr=0 cycle=3 phase=M field=mem_write expected=0 actual=1,DETECTED
+ISA13 Programs,Branch redirects in EXECUTE,PASS,FAIL,PASS,MISMATCH t=751000 program=ISA13-004 instr=0 cycle=3 phase=C field=pc expected=0 actual=8,DETECTED
+ISA13 Programs,Deferred instruction advances the PC,PASS,FAIL,PASS,MISMATCH t=886000 program=ISA13-005a instr=0 cycle=2 phase=C field=next_pc expected=0 actual=4,DETECTED
+ISA13 Programs,Register write in MEMORY,PASS,FAIL,PASS,MISMATCH t=111000 program=ISA13-002 instr=0 cycle=3 phase=M field=rd_we expected=0 actual=1,DETECTED

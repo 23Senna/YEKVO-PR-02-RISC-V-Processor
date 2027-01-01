@@ -1,0 +1,9 @@
+suite,commits,oracle,single_cycle_core
+smoke,9,equal,equal
+directed,23,equal,equal
+boundary,56,equal,equal
+stops,49,equal,equal
+isa,20,equal,not in Chapter 11
+campaign,50,equal,equal
+seeds,147,equal,equal
+bulk,12562,equal,equal

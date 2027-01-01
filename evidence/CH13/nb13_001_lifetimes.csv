@@ -1,0 +1,6 @@
+class,instruction,phases,needed,not_needed
+ADD,"add x3,x1,x2",FDXC,instr_pc; a; b; exec; cond,imm; mdr
+LOAD,"lw x5,4(x10)",FDXMC,instr_pc; a; imm; exec; cond; mdr,b
+STORE,"sw x2,4(x10)",FDXMC,instr_pc; a; b; imm; exec; cond,mdr
+BRANCH,"beq x1,x2,.+16",FDXC,instr_pc; a; b; imm; exec; cond,mdr
+JAL,"jal x1,.+16",FDXC,instr_pc; imm; exec; cond,a; b; mdr

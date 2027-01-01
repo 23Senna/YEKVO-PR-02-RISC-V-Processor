@@ -1,0 +1,12 @@
+coverage_point,bins_hit,bins,fewest_hits
+5 controller states,5,5,94
+7 state changes of the zero-wait core,7,7,36
+"Schedules of 3, 4 and 5 cycles",3,3,36
+8 loads and stores by width,8,8,262
+"SB at 4 lanes, SH at 2, SW at 1",7,7,77
+Branch taken and not taken,2,2,780
+JAL and JALR,2,2,353
+5 final status values,5,5,13
+"Load and store, accepted and misaligned",4,4,6
+"Branch, JAL and JALR with a misaligned target",3,3,3
+"Commit effect: register, store, redirect only, PC only, suppressed",5,5,465

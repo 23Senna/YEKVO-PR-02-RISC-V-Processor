@@ -1,0 +1,7 @@
+mix,source,memory_percent,cpi,ratio_020,ratio_023,ratio_030,equal_at
+Program A,counted,0.0,4.00,0.80,0.92,1.20,0.250
+Program B,counted,66.7,4.67,0.93,1.07,1.40,0.214
+Program C,counted,0.0,4.00,0.80,0.92,1.20,0.250
+400 random programs,counted,19.1,4.19,0.84,0.96,1.26,0.239
+"Book example, 30 % memory",assumed,30.0,4.30,0.86,0.99,1.29,0.233
+60 % memory,assumed,60.0,4.60,0.92,1.06,1.38,0.217
