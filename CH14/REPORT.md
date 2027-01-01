@@ -240,9 +240,9 @@ Finding: for this defect the book gives x12 in Chapter 14 and x9 in Appendix D. 
 
 **Result: PASS.** 3,000 random cycles against the reference.
 
-**Answer.**
+Deliberate defects: 14.9.1. Root cause of the first one: valid loads without checking enable, so valid and payload separate. Repair: one enable for both.
 
-Deliberate defects, then repair:
+![valid (vo) changes while en = 0; the payload (po) does not](evidence/CH14/waves/RTL14-001_defect1.png)
 
 ![GTKWave: en = 0 keeps valid and payload together](evidence/CH14/captures/gtkwave_register.png)
 
@@ -250,33 +250,33 @@ Deliberate defects, then repair:
 
 **Result: PASS.** 2,000 cycles in which neighboring instructions always have different fields.
 
-**Answer.**
+Deliberate defects: 14.9.1. Root cause of the first one: the PC of ID/EX comes from the input of IF/ID, not from its output. Repair: every field comes from IF/ID. Use of every field: requirements/interfaces/CH14_interfaces.md.
 
-Deliberate defects, then repair:
+![ID/EX holds instruction 1 with the PC of instruction 4](evidence/CH14/waves/RTL14-002_defect1.png)
 
 #### RTL14-003: EX/MEM and MEM/WB Boundaries
 
 **Result: PASS.** The same 2,000 cycles for EX/MEM and MEM/WB.
 
-**Answer.**
+Deliberate defects: 14.9.1. Root cause of the first one: rd of MEM/WB comes from the instruction behind it. The data is still correct, but it goes to the wrong register. Repair: rd comes from EX/MEM.
 
-Deliberate defects, then repair:
+![MEM/WB holds instruction 1 with the rd of instruction 4](evidence/CH14/waves/RTL14-003_defect1.png)
 
 #### RTL14-004: Controlled WB/COMMIT Gate
 
 **Result: PASS.** All 4,096 combinations. Only a valid instruction without an error status may write.
 
-**Answer.**
+Deliberate defects: 14.9.1. Root cause of the first one: the register write does not check valid. Repair: valid is part of every write enable.
 
-Deliberate defects, then repair:
+![An empty slot writes: output (o) is 2, expected (e) is 0](evidence/CH14/waves/RTL14-004_defect1.png)
 
 #### RTL14-005: Integrated Hazard-Free Five-Stage Slice
 
 **Result: PASS.** Single instructions, short streams, all programs of Chapter 11, and random programs up to 49 instructions. Results: 14.8.2, 14.8.3 and 14.9. Not included: forwarding, stall, flush, memory with wait states.
 
-**Answer.**
+Deliberate defects: 14.9.1. Root cause of the first one: the store data of EX/MEM comes from the instruction behind it. Repair: it comes from ID/EX.
 
-Deliberate defects, then repair:
+![Cycle 4, MEM: store data is 5, expected 7](evidence/CH14/waves/RTL14-005_defect1.png)
 
 #### ISA14-001: Independent Arithmetic Stream
 
@@ -329,7 +329,7 @@ The loaded registers are read 5, 4 and 4 instructions later, so the distance of 
 | 00C52823 | sw x12, 16(x10) | 90 | 1111 | 11223344 | 10 |
 | FED52E23 | sw x13, -4(x10) | 7C | 1111 | 55667788 | 11 |
 
-Deliberate defects, then repair:
+Deliberate defects: 14.9.1.
 
 #### ISA14-004: Profile Violation - Deliberate RAW Dependency
 

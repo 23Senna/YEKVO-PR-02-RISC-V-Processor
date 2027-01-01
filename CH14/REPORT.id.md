@@ -160,7 +160,7 @@ Testbench memberi instruksi legal pada input memori di setiap slot kosong, sehin
 
 ### 14.8.3 Random and Model-Based Hazard-Free Program Comparison
 
-**Result: PASS.** 200 program acak tanpa slot kosong (6,034 instruksi), 100 dengan slot kosong acak (2,843), dan 400 program Bab 11 (12,562). Bersama semua program lain: 21,905 commit sama dengan step model dan 41,568 siklus sama dengan model jadwal, 0 perbedaan.
+**Result: PASS.** 200 program acak tanpa slot kosong (6.034 instruksi), 100 dengan slot kosong acak (2.843), dan 400 program Bab 11 (12.562). Bersama semua program lain: 21.905 commit sama dengan step model dan 41.568 siklus sama dengan model jadwal, 0 perbedaan.
 
 ### 14.8.4 Assertions: Protect the Pipeline Contract Every Cycle
 
@@ -188,7 +188,7 @@ Pipeline memerlukan lebih sedikit siklus daripada core multi-cycle bila instruks
 
 ### 14.10.2 Integration Delta from Chapter 13
 
-Sintesis: tanpa latch, 6,885 cell sebelum pemetaan teknologi. Angka ini bukan luas area.
+Sintesis: tanpa latch, 6.885 cell sebelum pemetaan teknologi. Angka ini bukan luas area.
 
 ## 14.11 Exercise Tracks
 
@@ -210,7 +210,7 @@ Pada siklus 7 ada lima instruksi di dalam pipeline, tetapi hanya tiga yang perta
 
 #### NB14-003: Hazard-Free Program Generator
 
-**Result: PASS.** 1,000 program hasil generator tidak memiliki pelanggaran. Lima program dengan pelanggaran ditolak.
+**Result: PASS.** 1.000 program hasil generator tidak memiliki pelanggaran. Lima program dengan pelanggaran ditolak.
 
 {{csv evidence/CH14/profile_rejections.csv}}
 
@@ -238,45 +238,45 @@ Temuan: untuk cacat ini buku memberi x12 di Bab 14 dan x9 di Appendix D. Hasilny
 
 #### RTL14-001: Valid-Payload Pipeline Register
 
-**Result: PASS.** 3,000 siklus acak dibandingkan dengan referensi.
+**Result: PASS.** 3.000 siklus acak dibandingkan dengan referensi.
 
-**Jawaban.**
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: valid terisi tanpa memeriksa enable, sehingga valid dan payload terpisah. Perbaikan: satu enable untuk keduanya.
 
-Cacat yang disengaja, lalu diperbaiki:
+![valid (vo) berubah saat en = 0; payload (po) tidak](evidence/CH14/waves/RTL14-001_defect1.png)
 
 ![GTKWave: en = 0 mempertahankan valid dan payload bersama-sama](evidence/CH14/captures/gtkwave_register.png)
 
 #### RTL14-002: IF/ID and ID/EX Bundle Boundaries
 
-**Result: PASS.** 2,000 siklus dengan instruksi bersebelahan yang field-nya selalu berbeda.
+**Result: PASS.** 2.000 siklus dengan instruksi bersebelahan yang field-nya selalu berbeda.
 
-**Jawaban.**
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: PC pada ID/EX berasal dari input IF/ID, bukan dari output-nya. Perbaikan: semua field berasal dari IF/ID. Kegunaan setiap field: requirements/interfaces/CH14_interfaces.md.
 
-Cacat yang disengaja, lalu diperbaiki:
+![ID/EX berisi instruksi 1 dengan PC milik instruksi 4](evidence/CH14/waves/RTL14-002_defect1.png)
 
 #### RTL14-003: EX/MEM and MEM/WB Boundaries
 
-**Result: PASS.** 2,000 siklus yang sama untuk EX/MEM dan MEM/WB.
+**Result: PASS.** 2.000 siklus yang sama untuk EX/MEM dan MEM/WB.
 
-**Jawaban.**
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: rd pada MEM/WB berasal dari instruksi di belakangnya. Datanya tetap benar, tetapi masuk ke register yang salah. Perbaikan: rd berasal dari EX/MEM.
 
-Cacat yang disengaja, lalu diperbaiki:
+![MEM/WB berisi instruksi 1 dengan rd milik instruksi 4](evidence/CH14/waves/RTL14-003_defect1.png)
 
 #### RTL14-004: Controlled WB/COMMIT Gate
 
-**Result: PASS.** Semua 4,096 kombinasi. Hanya instruksi valid tanpa status kesalahan yang boleh menulis.
+**Result: PASS.** Semua 4.096 kombinasi. Hanya instruksi valid tanpa status kesalahan yang boleh menulis.
 
-**Jawaban.**
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: penulisan register tidak memeriksa valid. Perbaikan: valid menjadi bagian dari setiap write enable.
 
-Cacat yang disengaja, lalu diperbaiki:
+![Slot kosong menulis: output (o) bernilai 2, seharusnya (e) 0](evidence/CH14/waves/RTL14-004_defect1.png)
 
 #### RTL14-005: Integrated Hazard-Free Five-Stage Slice
 
 **Result: PASS.** Instruksi tunggal, aliran pendek, semua program Bab 11, dan program acak sampai 49 instruksi. Hasil: 14.8.2, 14.8.3, dan 14.9. Tidak termasuk: forwarding, stall, flush, memori dengan wait state.
 
-**Jawaban.**
+Cacat yang disengaja: 14.9.1. Akar masalah cacat pertama: data store pada EX/MEM berasal dari instruksi di belakangnya. Perbaikan: data itu berasal dari ID/EX.
 
-Cacat yang disengaja, lalu diperbaiki:
+![Siklus 4, MEM: data store bernilai 5, seharusnya 7](evidence/CH14/waves/RTL14-005_defect1.png)
 
 #### ISA14-001: Independent Arithmetic Stream
 
@@ -329,7 +329,7 @@ Register hasil load dibaca 5, 4, dan 4 instruksi kemudian, sehingga jarak 4 terp
 | 00C52823 | sw x12, 16(x10) | 90 | 1111 | 11223344 | 10 |
 | FED52E23 | sw x13, -4(x10) | 7C | 1111 | 55667788 | 11 |
 
-Cacat yang disengaja, lalu diperbaiki:
+Cacat yang disengaja: 14.9.1.
 
 #### ISA14-004: Profile Violation - Deliberate RAW Dependency
 

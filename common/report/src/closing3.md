@@ -6,7 +6,7 @@
 |---|---|---|---|
 | PR-D3.11 | <<Core RTL~RTL core>> | 11.3.3, 11.8.3 | PASS |
 | PR-D3.11 | <<Architectural trace~Trace arsitektural>> | 11.6, 11.8.3 | PASS |
-| PR-D3.11 | <<Cumulative regression~Regresi kumulatif>> | <<End of Day 3~Akhir Hari 3>> | NOT RUN |
+| PR-D3.11 | <<Cumulative regression~Regresi kumulatif>> | evidence/DAY3/clean_reproduction.log | PASS |
 | PR-D3.12 | <<Documentation baseline~Baseline dokumentasi>> | 12.8.3 | PASS |
 | PR-D3.12 | <<Requirement-to-waveform matrix~Matriks kebutuhan ke waveform>> | 12.6.2 | PASS |
 | PR-D3.12 | <<First contradiction~Kontradiksi pertama>> | 12.6.1, 12.9.2 | PASS |

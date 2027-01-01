@@ -6,7 +6,7 @@
 |---|---|---|---|
 | PR-D3.11 | Core RTL | 11.3.3, 11.8.3 | PASS |
 | PR-D3.11 | Architectural trace | 11.6, 11.8.3 | PASS |
-| PR-D3.11 | Cumulative regression | End of Day 3 | NOT RUN |
+| PR-D3.11 | Cumulative regression | evidence/DAY3/clean_reproduction.log | PASS |
 | PR-D3.12 | Documentation baseline | 12.8.3 | PASS |
 | PR-D3.12 | Requirement-to-waveform matrix | 12.6.2 | PASS |
 | PR-D3.12 | First contradiction | 12.6.1, 12.9.2 | PASS |

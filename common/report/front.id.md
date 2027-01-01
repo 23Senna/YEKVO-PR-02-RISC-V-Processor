@@ -19,4 +19,4 @@
 | PR-D3.13 | 13. Multi-Cycle Processor | 14 of 14 | - | 50 of 50 | OPEN |
 | PR-D3.14 | 14. Five-Stage Pipeline | 15 of 15 | - | 47 of 47 | OPEN |
 
-**Day 3 gate: OPEN.** Kontrak, prediksi, model, dan RTL di-commit sebelum pengujian pertama setiap bab. Core single-cycle, core multi-cycle, dan pipeline memberikan hasil arsitektural yang sama untuk program yang didukung masing-masing. Pipeline Bab 14 tidak menangani hazard; itu adalah Bab 15 dan 16.
+**Day 3 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Kontrak, prediksi, model, dan RTL di-commit sebelum pengujian pertama setiap bab. Core single-cycle, core multi-cycle, dan pipeline memberikan hasil arsitektural yang sama untuk program yang didukung masing-masing. Pipeline Bab 14 tidak menangani hazard; itu adalah Bab 15 dan 16.

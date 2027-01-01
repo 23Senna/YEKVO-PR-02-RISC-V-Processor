@@ -194,7 +194,12 @@ Cacat yang disengaja, lalu diperbaiki:
 
 Konflik dengan bagian buku 11.4.2:
 
-{{csv evidence/CH12/port_differences.csv|port,value_a,value_b}}
+| Port | Buku | RTL |
+|---|---|---|
+| mem_write_o | out 32 | out 1 |
+| mem_wdata_o | out 4 | out 32 |
+| mem_wstrb_o | out 32 | out 4 |
+| mem_rdata_i | in 1 | in 32 |
 
 Cacat yang disengaja, lalu diperbaiki:
 
