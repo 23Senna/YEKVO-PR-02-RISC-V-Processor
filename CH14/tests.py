@@ -28,7 +28,7 @@ hold = m("Valid updates during hold", "end else if (en_i) begin\n      valid_o  
 young = m("ID/EX takes the PC of the younger token", ".payload_i(id_ex_i)", ".payload_i({if_id_i.pc, id_ex_i[$bits(id_ex_i)-33:0]})", FR); vskip = m("ID/EX valid taken from the fetch slot", ".valid_i(if_id_valid_o)", ".valid_i(fetch_valid_i)", FR)
 swap = m("MEM/WB takes the rd of the younger token", ".payload_i(mem_wb_i)", ".payload_i({mem_wb_i[$bits(mem_wb_i)-1:80], ex_mem_i.rd, mem_wb_i[74:0]})", BK); drop = m("Last status bit dropped at MEM/WB", ".payload_i(mem_wb_i)", ".payload_i({mem_wb_i[$bits(mem_wb_i)-1:1], 1'b0})", BK)
 bad = m("Illegal instruction commits", "valid_i && !illegal_i && ", "valid_i && ", CG); x0 = m("x0 may be written", "rf_write_i && (rd_i != 5'd0)", "rf_write_i", CG); est = m("Empty WB slot may store", "mem_we_o    = commit_ok_o && store_i", "mem_we_o    = !illegal_i && !deferred_i && !access_misaligned_i && !target_misaligned_i && store_i", CG)
-idle = m("Idle fetch slot becomes an instruction", ".fetch_valid_i(fetch_valid_i), .if_id_i", ".fetch_valid_i(1'b1), .if_id_i"); pcearly = m("PC does not wait in an idle slot", "fetch_valid_i ? pc + 32'd4 : pc", "pc + 32'd4"); nored = m("No redirect at commit", "redirect ? mem_wb_q.next_pc : fetch", "1'b0 ? mem_wb_q.next_pc : fetch")
+idle = m("Empty fetch slot becomes an instruction", ".fetch_valid_i(fetch_valid_i), .if_id_i", ".fetch_valid_i(1'b1), .if_id_i"); pcearly = m("PC does not wait in an empty slot", "fetch_valid_i ? pc + 32'd4 : pc", "pc + 32'd4"); nored = m("No redirect at commit", "redirect ? mem_wb_q.next_pc : fetch", "1'b0 ? mem_wb_q.next_pc : fetch")
 early = m("Register write in MEM", [".we_i(rf_we), .waddr_i(mem_wb_q.rd), .wdata_i(mem_wb_q.data)"], [".we_i(ex_mem_valid && rf_write), .waddr_i(ex_mem_q.rd), .wdata_i(final_data)"]); rs2y = m("EX/MEM store data from the younger token", "ex_mem_d.store_data       = id_ex_q.rs2_value;", "ex_mem_d.store_data       = id_ex_d.rs2_value;")
 TESTS = [
  dict(id="RTL14-001", src=[PR], tb=[PK, FR, BK, CG, *BL], sva=[V + "pipe_reg_sva.sv"], top="tb_pipe_reg", synth="edurv32_pipe_reg", waves=["clk", "rst_n", "en", "v", "p", "vo", "po", "ev", "ep"], mutants=[hold, noclear, sva(hold)]),
@@ -38,8 +38,8 @@ TESTS = [
  prog("RTL14-005", "directed", [rs2y], nosynth=False),
  prog("RTL14-005 Boundary", "boundary", [idle, pcearly, sva(idle)]),
  dict(prog("RTL14-005 Reset", "directed", [D1, sva(D1)]), tb=RT, top="tb_pipe_reset", keep=["reset_depth_rtl.csv"]),
- prog("RTL14-005 Chapter 11 programs", "old", [nored]), prog("RTL14-005 Far addresses", "old_far", [nored]), prog("RTL14-005 Seeds", "seeds", [early]), prog("RTL14-005 Random with idle slots", "bulk", [D3]),
- prog("RTL14-005 Hazard-free random", "free", [D10]), prog("RTL14-005 Hazard-free random, idle slots", "free_idle", [D5]),
+ prog("RTL14-005 Chapter 11 programs", "old", [nored]), prog("RTL14-005 Far addresses", "old_far", [nored]), prog("RTL14-005 Seeds", "seeds", [early]), prog("RTL14-005 Random with empty slots", "bulk", [D3]),
+ prog("RTL14-005 Hazard-free random", "free", [D10]), prog("RTL14-005 Hazard-free random, empty slots", "free_idle", [D5]),
  dict(prog("RTL14-005 Three cores", "isa", [D3, m("Multi-cycle core loses operand B", "b_q   <= rs2_value_i", "b_q   <= b_q", "CH13/rtl/edurv32_mc_state.sv")]), src=SRC + [T11.C, *("CH13/rtl/edurv32_" + x + ".sv" for x in ("mc_controller", "mc_state", "mc_commit_gate", "multicycle_core"))], tb=MEMS + ["CH11/tb/edurv32_dmem_model.sv", B + "tb_three_cores.sv"], top="tb_three_cores", keep=["three_cores_rtl.csv"], waves=["clk", "rst_n", "sc_pc", "sc_cv", "mc_phase", "mc_cv", "p_sv", "p_cv", "p_pc"]),
  prog("NB14-004", "campaign", [*CAMPAIGN, *map(sva, (D2, D4, D5, D7, D9))]),
  prog("HDS14-001", "golden", [D9, D10, sva(D9)]),

@@ -164,11 +164,11 @@ def run_chapter(ch):
     for n, h, rs in (("results.csv", ("exercise", "check", "result", "detail"), rows),
                      ("defects.csv", ("exercise", "defect", "before", "with_defect", "repaired", "first_divergence", "verdict"), drows)):
         with open(ev / n, "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(h); w.writerows(rs)
-    print(f"{'exercise':<24}{'icarus':<9}{'verilator':<11}{'lint':<7}{'synthesis':<11}defects detected / repaired")
+    w = max(24, *(len(t["id"]) + 1 for t in m.TESTS)); print(f"{'exercise':<{w}}{'icarus':<9}{'verilator':<11}{'lint':<7}{'synthesis':<11}defects detected / repaired")
     for t in m.TESTS:
         g = {r[1].split(", ")[1].split()[0] + r[1][:1]: r[2] for r in rows if r[0] == t["id"]}; q = [r[6] == "DETECTED" for r in drows if r[0] == t["id"]]
-        if t.get("py"): print(f"{t['id']:<24}{'python check ' + g.get('pythonc', '-'):<38}{sum(q)}/{len(q)}"); continue
-        print(f"{t['id']:<24}{g.get('icaruss', '-'):<9}{g.get('verilators', '-'):<11}{g.get('verilatorl', '-'):<7}{g.get('yosyss', '-'):<11}{sum(q)}/{len(q)}")
+        if t.get("py"): print(f"{t['id']:<{w}}{'python check ' + g.get('pythonc', '-'):<38}{sum(q)}/{len(q)}"); continue
+        print(f"{t['id']:<{w}}{g.get('icaruss', '-'):<9}{g.get('verilators', '-'):<11}{g.get('verilatorl', '-'):<7}{g.get('yosyss', '-'):<11}{sum(q)}/{len(q)}")
     print(f"{ch}: clean {sum(r[2] == 'PASS' for r in rows)}/{len(rows)} PASS | defects detected and repaired {sum(r[6] == 'DETECTED' for r in drows)}/{len(drows)} | {time.time() - t0:.0f} s")
     for r in bad: print("  UNEXPECTED", r)
     return not bad

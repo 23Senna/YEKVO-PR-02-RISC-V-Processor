@@ -9,7 +9,7 @@ print("Architectural trace"); [print(f"  {i}  PC {q['pc']:02X}  {text(q['instruc
 print("Cycle trace"); [print("  " + "".join(f"{x:>5}" for x in r)) for r in [["cycle", *STAGES], *table(occ)]]
 # %%
 with open("../../evidence/CH14/nb14_002_traces.csv", "w", newline="") as f:
-    w = csv.writer(f, lineterminator="\n"); w.writerow(["commit", "instruction", "result", "if_cycle", "commit_cycle"]); w.writerows((i, text(q["instruction"]), f"x{q['rd']} = {q['rd_data']:08X}", p[5][i] + 1, C[i]) for i, q in enumerate(rows))
+    w = csv.writer(f, lineterminator="\n"); w.writerow(["commit", "instruction", "result", "fetch_cycle", "commit_cycle"]); w.writerows((i, text(q["instruction"]), f"x{q['rd']} = {q['rd_data']:08X}", p[5][i] + 1, C[i]) for i, q in enumerate(rows))
 T = list(csv.DictReader(open("../../evidence/CH14/trace_isa_rtl.csv"))); R = [q for q in T if q["program"] == "ISA14-001"]; G = [q for q in csv.DictReader(open("../../evidence/CH14/stages_isa_rtl.csv")) if q["program"] == "ISA14-001"]
 assert [(int(q["pc"], 16), int(q["rd"]), int(q["rd_data"], 16)) for q in R] == [(q["pc"], q["rd"], q["rd_data"]) for q in rows]; print("RTL commits equal to the architectural trace: 10")
 assert [int(q["cycle"]) for q in G if q["WB"] != "-"] == [C[i] for i in range(10)]; print("RTL commit cycles equal to the cycle trace: 10")

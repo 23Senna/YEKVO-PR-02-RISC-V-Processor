@@ -35,7 +35,7 @@ T3 = rd(ev / "three_cores_rtl.csv"); g = {}
 for q in T3:
     n = int(q["instructions"]); rows = S[q["suite"]][q["program"]][4]; mc = sum(len(expected_phases(CLASS.get(r["decoded"]["name"]), r["status"] in ("deferred", "illegal"))) for r in rows)
     if (int(q["single_cycle"]), int(q["multi_cycle"]), int(q["pipeline"])) != (n, mc, S[q["suite"]][q["program"]][5][-1] + 5): bad.append(("cycles", q))
-    key = {"free": "200 hazard-free programs, no idle slots", "bulk": "400 random programs, idle slots added", "seeds": "5 recorded seeds, idle slots added"}.get(q["suite"], q["program"]); v = g.setdefault(key, [0] * 4); [v.__setitem__(i, v[i] + int(q[x])) for i, x in enumerate(("instructions", "single_cycle", "multi_cycle", "pipeline"))]
+    key = {"free": "200 hazard-free programs, no empty slots", "bulk": "400 random programs, empty slots added", "seeds": "5 recorded seeds, empty slots added"}.get(q["suite"], q["program"]); v = g.setdefault(key, [0] * 4); [v.__setitem__(i, v[i] + int(q[x])) for i, x in enumerate(("instructions", "single_cycle", "multi_cycle", "pipeline"))]
 show = ["A", "B", "C", *ISA, "ten", *list(g)[-3:]]; table_csv("three_cores.csv", ("program", "instructions", "single_cycle", "multi_cycle", "pipeline", "pipeline_cpi"), [(x, *g[x], f"{g[x][3] / g[x][0]:.2f}") for x in dict.fromkeys(show) if x != "ten"])
 for q in rd(ev / "reset_depth_rtl.csv"): H["reset", int(q["instructions_in_pipeline"])] += 1
 v = lambda key, L: [H[(key, *x) if isinstance(x, tuple) else (key, x)] for x in L]; CL = ("OP", "OP-IMM", "LUI", "AUIPC", "LOAD", "STORE", "BRANCH", "JAL", "JALR")

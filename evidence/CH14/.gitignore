@@ -8,3 +8,6 @@ stages_free_rtl.csv
 trace_free_idle_rtl.csv
 stages_free_idle_rtl.csv
 three_cores_rtl.csv
+waves/RTL14-005 Three cores_defect1.vcd
+waves/RTL14-005 Random with empty slots_defect1.vcd
+waves/RTL14-005 Hazard-free random*_defect1.vcd
