@@ -4,7 +4,7 @@ module tb_controller;
   logic clk = 0, rst_n = 0; logic [2:0] i = 0, ph, s, n; logic [6:0] o, e; int fd, k;
   edurv32_mc_controller dut (.clk_i(clk), .rst_ni(rst_n), .is_memory_i(i[2]), .early_unhandled_i(i[1]), .mem_complete_i(i[0]), .phase_o(ph), .ir_we_o(o[6]), .operand_we_o(o[5]), .exec_we_o(o[4]), .mem_phase_o(o[3]), .mdr_we_o(o[2]), .commit_o(o[1]), .invalid_state_o(o[0]));
   initial begin
-    #2 chk(64'(ph), 0, "reset state"); rst_n = 1; fd = $fopen("vec/controller.txt", "r");
+    rst_n = 1; #1 rst_n = 0; #1 chk(64'(ph), 0, "reset state"); rst_n = 1; fd = $fopen("vec/controller.txt", "r");
     while ($fscanf(fd, "%d %b %d %b", s, i, n, e) == 4) begin
       dut.state_q <= s; #2; chk(64'(ph), 64'(s), "state set"); chk(64'(o), 64'(e), $sformatf("outputs state=%0d inputs=%b", s, i)); clk = 1; #2; chk(64'(ph), 64'(n), $sformatf("next state from=%0d inputs=%b", s, i)); clk = 0; #2;
     end

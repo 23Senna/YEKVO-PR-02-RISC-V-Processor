@@ -7,6 +7,7 @@ from isa import *
 from step_model import ALU, SCHEMA, STATUS, TAKEN, State, row_text, run, step
 from schedule import *
 sx = lambda v, k: v - (1 << k) if v >> (k - 1) & 1 else v
+OWNER = dict(instr_pc="F", a="D", b="D", imm="D", exec="X", cond="X", mdr="M")   # phase that captures each register
 TEMP = ("valid", "instr", "instr_pc", "a", "b", "imm", "exec", "cond", "mdr")
 
 class PhaseMachine:
@@ -17,7 +18,7 @@ class PhaseMachine:
         """Generator: one dict per clock cycle, with the values that are visible during that cycle. The commit facts are in the last one."""
         s, t = self.s, self.t; w = image.get(s.pc, 0); d = decode(w); n = d["name"]; c = CLASS.get(n); early = d["status"] != "supported"; path = expected_phases(c, early); out = None
         for p in path:
-            if self.lose and p != "F": t[self.lose[0]] = self.lose[1]
+            if self.lose and p in path[path.find(OWNER[self.lose[0]]) + 1:]: t[self.lose[0]] = self.lose[1]
             row = dict(phase=p, pc=s.pc, **t, rd_we=0, mem_read=0, mem_write=0, pc_we=0)
             if p == "M" and c == "LOAD" and t["exec"] % SIZE[n] == 0: row["mem_read"] = 1
             if p == "C": out = self.final(w, d, c, early); row.update(out)
