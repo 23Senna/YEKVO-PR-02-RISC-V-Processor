@@ -5,8 +5,7 @@
  "status": "OPEN",
  "status_reason": "All recorded tests pass. The WBS allows PASS only after a reviewer has repeated them.",
  "source_commits": [
-  "5987754",
-  "67fbcb4"
+  "842d627"
  ],
  "environment": {
   "container": "hpretl/iic-osic-tools:2026.12",
@@ -123,7 +122,7 @@
     "evidence/CH15/notebooks.log": "ac9569d0ba832655810d9ce17df8209e23b32ed58cdbe3b7dfc727839dde1fd9",
     "evidence/CH15/outside_profile.csv": "4b652b17e90c4cb60c78747abc64985e8bc7d97f513dee1a1c269368c1494578",
     "evidence/CH15/performance.csv": "e6576b2652b20a4dc6b56be22fc99a8ed98bf7dc37363d980b1711057895b0bb",
-    "evidence/CH15/regression.log": "ac9e65466a8db57c4e7000f3b8fae3850d19cc782dfe6e07e181749263a69212",
+    "evidence/CH15/regression.log": "647e2e825cad76ba1cf51823cf9763b827867f083972fa3add95c4b73a9e6e4e",
     "evidence/CH15/reset_depth_rtl.csv": "0b2d820c775a495f040c2056c47e8a14bb6e13f871000df65e5edc926ebb2119",
     "evidence/CH15/results.csv": "8690c21b6c307bf9a50d64114aa1ff8ea3e98b88ba211d9ea608c38096cf116d",
     "evidence/CH15/source_hashes.txt": "a600717e55344026b61de3c7dd55256c5703efb222c2918d91c2be794a95c7ef",
@@ -397,7 +396,7 @@
     "evidence/CH17/isa17_disassembly.txt": "4e938109d45e3f518d9a9016d1cb0ffb4f50b9892bd5686123ddba94e0402603",
     "evidence/CH17/notebooks.log": "b65492bbf534acbe779f3e7b71e1ae0b63d9ab3da6e56aea68a8f8a39a5753de",
     "evidence/CH17/performance.csv": "5d66c2e7fcc2dbd0fb2edeecac7b99e6cf3368ea1e3c40662b1e2057d00d14ee",
-    "evidence/CH17/regression.log": "bb85236b1717c0ecc3ae52560e6276628a04506aa7ee8baf7760eb892c3d4ae2",
+    "evidence/CH17/regression.log": "fecbf39ddeea4bece808bde0c6f93c91bcef2d7cab4d47355fb6dd2aa2c53b6d",
     "evidence/CH17/reset_depth_rtl.csv": "9d67055fdc3b1dd005914a1d3c521b090553600b898c8c5b9076ce2918d75931",
     "evidence/CH17/results.csv": "4a7dfedcec13da6984054cc8588517abacaa017083c81e2d48e3db5e328a09bd",
     "evidence/CH17/rtl17_002_state.csv": "030e3ec4a8595c89fac043c3c2d63bc4c5bdf6f7937afcc9b5b5db36e21d15ab",
@@ -499,7 +498,7 @@
     "evidence/CH18/fail18_001_path.csv": "6a6ea1f6790da9b7ff6db088e58e4615f149ec4d6ee26a678db0430693aa62cf",
     "evidence/CH18/fpga18_001_boot.csv": "da46220ff15a810fec8d463d36e2974d44e789ec79fcd059158e3a2980fd8483",
     "evidence/CH18/notebooks.log": "0984092c465e2292fd963a8c34ecf8091c04fbfaf8e0e6d3f6299ef122a37a17",
-    "evidence/CH18/regression.log": "73fc14517e3ee7198a0f2a13406b11bec396153c5a1be19c7f1dd64b3b326a8e",
+    "evidence/CH18/regression.log": "7e2537cb43cc58f6fa3dffa9fd735f1bf622dd88aa18bf1a0e9f36ed326f1ea6",
     "evidence/CH18/requests_boot_rtl.csv": "c7c7736de252cd006e4d07ad72cef3ab1b5bff079208e33686a2d0ffbe236a53",
     "evidence/CH18/requests_campaign_rtl.csv": "eb0622f1887ba0a98dfa0595394937e762ad68588c2d19d52c77fedf61a58be2",
     "evidence/CH18/requests_char_rtl.csv": "1d3c67065204986932b148d1fa457efffba05dee1640015bb2b8aa5a228e4b2a",
@@ -525,7 +524,7 @@
   }
  ],
  "day_artifacts_sha256": {
-  "evidence/DAY4/clean_reproduction.log": "de173881810022ea625d8c35d841d6aca7ab86ce1e9c814aada9be61069e23d1",
+  "evidence/DAY4/clean_reproduction.log": "504bac15f302ebd6f79d4e41fddc2ec84ba25fa6f4d08ea4f008fec088f81841",
   "DAY4_Laporan.docx": "ff43bdfe3e1d0cf53ac6cb2e768e01b48f1e8086545d77760ee94322561dcb34",
   "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
  },
