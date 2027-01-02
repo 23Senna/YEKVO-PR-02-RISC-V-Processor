@@ -276,7 +276,7 @@ Both branches get the new x5 = 0. With the old value 100 both decisions would be
 
 ### 15.11.3 Engineering Confidence Check
 
-OPEN. Answered by the participant: not yet (CH15/confidence_check.md).
+OPEN. Answered by the participant: 4 of 13 Yes, 9 Not yet (CH15/confidence_check.md).
 
 ## 15.12 Chapter 15 Readiness Gate
 

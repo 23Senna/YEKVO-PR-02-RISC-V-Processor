@@ -271,7 +271,7 @@ jal menulis link miliknya x1 = 4, walaupun jal menghapus dua instruksi yang lebi
 
 ## 16.11 Engineering Confidence Check
 
-OPEN. Dijawab oleh peserta: belum (CH16/confidence_check.md).
+OPEN. Dijawab oleh peserta: 4 of 12 Yes, 8 Not yet (CH16/confidence_check.md).
 
 ### 16.11.1 Chapter 16 Readiness Gate
 

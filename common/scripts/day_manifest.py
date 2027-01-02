@@ -8,7 +8,7 @@ R = Path(__file__).resolve().parents[2]
 DATE = {1: "2026-12-30", 2: "2026-12-31", 3: "2027-01-01", 4: "2027-01-02"}
 LIMITS = ["Simulation and generic synthesis only: no timing, FPGA or ASIC result", "No replay by a reviewer yet"]
 MORE = {3: ["The Chapter 14 pipeline has no forwarding, stall or flush; it runs only programs inside the hazard-free profile"]}
-DAY_LIMITS = {4: ["Simulation, synthesis, and one place and route with a timing report (ULX3S). No board was used, no Vivado build of the Arty A7-100T, no ASIC result", "No replay by a reviewer yet"]}
+DAY_LIMITS = {4: ["Simulation, synthesis, and place and route with timing reports for the Arty A7-100T and the ULX3S. No board was used, no ASIC result", "No replay by a reviewer yet"]}
 git = lambda *a: subprocess.run(["git", "-C", str(R), *a], capture_output=True, check=True).stdout
 def make(day):
     chs = [f"CH{n:02d}" for n in DAYS[day]]; tracked = git("ls-files").decode().split("\n")

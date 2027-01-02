@@ -289,7 +289,7 @@ Paket: CH17/docs/package_manifest.csv dengan checksum setiap file. Langkah untuk
 
 ### 17.10.3 Engineering Confidence Check
 
-OPEN. Dijawab oleh peserta: belum (CH17/confidence_check.md).
+OPEN. Dijawab oleh peserta: 4 of 16 Yes, 12 Not yet (CH17/confidence_check.md).
 
 ### 17.10.4 Chapter 17 Processor Integration Gate - P0
 

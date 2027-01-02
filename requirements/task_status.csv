@@ -229,7 +229,7 @@ day,chapter,item,type,status,evidence
 4,CH15,ISA15-003,exercise,PASS,CH15/ and evidence/CH15/
 4,CH15,ISA15-004,exercise,PASS,CH15/ and evidence/CH15/
 4,CH15,ISA15-005,exercise,PASS,CH15/ and evidence/CH15/
-4,CH15,Confidence check,confidence,OPEN,CH15/confidence_check.md
+4,CH15,Confidence check,confidence,"OPEN, 4 of 13 Yes",CH15/confidence_check.md
 4,CH16,NB16-001,exercise,PASS,CH16/ and evidence/CH16/
 4,CH16,NB16-002,exercise,PASS,CH16/ and evidence/CH16/
 4,CH16,NB16-003,exercise,PASS,CH16/ and evidence/CH16/
@@ -245,7 +245,7 @@ day,chapter,item,type,status,evidence
 4,CH16,ISA16-003,exercise,PASS,CH16/ and evidence/CH16/
 4,CH16,ISA16-004,exercise,PASS,CH16/ and evidence/CH16/
 4,CH16,ISA16-005,exercise,PASS,CH16/ and evidence/CH16/
-4,CH16,Confidence check,confidence,OPEN,CH16/confidence_check.md
+4,CH16,Confidence check,confidence,"OPEN, 4 of 12 Yes",CH16/confidence_check.md
 4,CH17,ARCH17-001,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,ARCH17-002,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,ARCH17-003,exercise,PASS,CH17/ and evidence/CH17/
@@ -257,13 +257,13 @@ day,chapter,item,type,status,evidence
 4,CH17,ISA17-001,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,DBG17-001,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,EVID17-001,exercise,OPEN,CH17/ and evidence/CH17/
-4,CH17,Confidence check,confidence,OPEN,CH17/confidence_check.md
+4,CH17,Confidence check,confidence,"OPEN, 4 of 16 Yes",CH17/confidence_check.md
 4,CH18,ARCH18-001,exercise,PASS,CH18/ and evidence/CH18/
 4,CH18,MODEL18-001,exercise,PASS,CH18/ and evidence/CH18/
 4,CH18,RTL18-001,exercise,PASS,CH18/ and evidence/CH18/
 4,CH18,FAIL18-001,exercise,PASS,CH18/ and evidence/CH18/
 4,CH18,FPGA18-001,exercise,PASS,CH18/ and evidence/CH18/
-4,CH18,Confidence check,confidence,OPEN,CH18/confidence_check.md
+4,CH18,Confidence check,confidence,"OPEN, 4 of 11 Yes",CH18/confidence_check.md
 1,,Day 1 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY1/ and DAY1_Laporan.docx
 2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY2/ and DAY2_Laporan.docx
 3,,Day 3 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY3/ and DAY3_Laporan.docx

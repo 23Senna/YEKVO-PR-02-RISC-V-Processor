@@ -60,9 +60,9 @@ Boot program: CH18/sw/boot.s. It tests the RAM with a word, a byte and a half wo
 | Reset | ck_rst | btn0_n |
 | UART | uart_rxd_out | ftdi_rxd |
 | Constraint | CH18/fpga/arty_a7_100t.xdc | CH18/fpga/ulx3s.lpf |
-| Build | Synthesis here. Vivado script prepared, not run | Complete build here |
+| Build | Vivado 2025.2.1 | Yosys and nextpnr |
 
-The Arty A7-100T is the board of the WBS. The ULX3S is used because the free tools can build a complete bitstream for it.
+The Arty A7-100T is the board of the WBS. The ULX3S was added because the free tools can build it completely.
 
 ## 18.9 From Model to Physical Board: Build an Evidence Ladder
 
@@ -120,11 +120,17 @@ Root-cause note: CH18/docs/root_cause.md. All defects:
 
 {{csv evidence/CH18/fpga/resources.csv}}
 
+ULX3S, nextpnr:
+
 {{csv evidence/CH18/fpga/timing.csv}}
+
+Arty A7-100T, Vivado:
+
+{{csv evidence/CH18/fpga/arty_vivado.csv}}
 
 ![Screenshot: FPGA18-001](evidence/CH18/captures/fpga.png)
 
-Reports and hashes: evidence/CH18/fpga. Two builds give the same bitstream.
+Reports and hashes: evidence/CH18/fpga. Two ULX3S builds give the same bitstream. The routed Arty netlist also sends the text (21 of 21 checks).
 
 The number of flip-flops was predicted too high (1,694 to 1,726, found 453 and 451). The tools put the register file into LUT memory and remove pipeline fields that only the tests read.
 
@@ -132,12 +138,12 @@ The number of flip-flops was predicted too high (1,694 to 1,726, found 453 and 4
 
 {{csv CH18/docs/p1_package.csv}}
 
-P1 is OPEN. No board was used, and the Arty design was not placed and routed. Claims that are not made:
+P1 is OPEN, because no board was used. Claims that are not made:
 
 {{csv CH18/docs/open_claims.csv}}
 
 ## 18.12 What Is Now Proven - and Why Chapter 19 Is Necessary
 
-Proven: the SoC runs its boot program in simulation, also as a synthesized netlist, and a bitstream can be built for the ULX3S at 25 MHz. Not proven: anything on a real board. Next: events from outside the program (Chapter 19).
+Proven: the SoC runs its boot program in simulation, also as a synthesized netlist, and bitstreams can be built for both boards at 25 MHz. Not proven: anything on a real board. Next: events from outside the program (Chapter 19).
 
-Confidence check: OPEN. Answered by the participant: not yet (CH18/confidence_check.md).
+Confidence check: OPEN, 4 of 11 Yes, 7 Not yet (CH18/confidence_check.md).

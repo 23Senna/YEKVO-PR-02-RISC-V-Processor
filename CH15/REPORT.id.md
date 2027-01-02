@@ -276,7 +276,7 @@ Kedua branch mendapat x5 baru = 0. Dengan nilai lama 100, kedua keputusan akan s
 
 ### 15.11.3 Engineering Confidence Check
 
-OPEN. Dijawab oleh peserta: belum (CH15/confidence_check.md).
+OPEN. Dijawab oleh peserta: 4 of 13 Yes, 9 Not yet (CH15/confidence_check.md).
 
 ## 15.12 Chapter 15 Readiness Gate
 

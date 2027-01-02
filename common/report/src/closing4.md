@@ -12,10 +12,10 @@
 | PR-D4.17 | <<Connection matrix, HDS-PI-001 to 050, golden program~Matriks sambungan, HDS-PI-001 sampai 050, program golden>> | 17.3, 17.9.3 | PASS |
 | PR-D4.17 | <<P0 evidence package~Paket bukti P0>> | 17.10 | PASS |
 | PR-D4.18 | <<Integration tests, UART decode mutation~Pengujian integrasi, mutasi decode UART>> | 18.10.1 | PASS |
-| PR-D4.18 | <<Synthesis, timing, bitstream~Sintesis, timing, bitstream>> | 18.10.1 | <<PASS for ULX3S; Arty: synthesis only~PASS untuk ULX3S; Arty: hanya sintesis>> |
+| PR-D4.18 | <<Synthesis, timing, bitstream~Sintesis, timing, bitstream>> | 18.10.1 | PASS |
 | PR-D4.18 | <<Board evidence~Bukti board>> | 18.11 | OPEN |
 | <<All~Semua>> | <<Exercise tracks, 45 of 46 (EVID17-001 needs a second person)~Exercise track, 45 dari 46 (EVID17-001 memerlukan orang kedua)>> | <<Chapters 15 to 18~Bab 15 sampai 18>> | OPEN |
-| <<All~Semua>> | Confidence checks | 15.11.3, 16.11, 17.10.3, 18.12 | OPEN |
+| <<All~Semua>> | <<Confidence checks, 16 of 52 Yes~Confidence check, 16 of 52 Yes>> | 15.11.3, 16.11, 17.10.3, 18.12 | OPEN |
 
 ## P0 - Processor Integration
 
@@ -32,7 +32,7 @@
 | <<Group~Kelompok>> | <<Evidence~Bukti>> | Status |
 |---|---|---|
 | <<SoC contracts~Kontrak SoC>> | 18.3, 18.4, 18.6, 18.10.1 | PASS |
-| <<FPGA implementation~Implementasi FPGA>> | 18.8, 18.10.1 | <<PASS for ULX3S; OPEN for Arty A7-100T~PASS untuk ULX3S; OPEN untuk Arty A7-100T>> |
+| <<FPGA implementation~Implementasi FPGA>> | 18.8, 18.10.1 | PASS |
 | <<Physical observation~Observasi fisik>> | 18.11 | OPEN |
 
 <<P1 stays OPEN because no board was used. All conditions: final/P0_ledger.csv and final/P1_ledger.csv.~P1 tetap OPEN karena tidak ada board yang dipakai. Semua syarat: final/P0_ledger.csv dan final/P1_ledger.csv.>>
@@ -62,7 +62,7 @@
 |---|---|
 | <<Confidence checks, Chapters 15 to 18~Confidence check, Bab 15 sampai 18>> | <<Participant~Peserta>> |
 | <<Exam G1~Ujian G1>> | <<Participant, mentor~Peserta, mentor>> |
-| <<Board, and the Vivado build for the Arty A7-100T~Board, dan build Vivado untuk Arty A7-100T>> | <<Participant, team~Peserta, tim>> |
+| <<FPGA board, Arty A7-100T~Board FPGA, Arty A7-100T>> | <<Participant, team~Peserta, tim>> |
 | <<Pull request to the team repository~Pull request ke repository tim>> | <<Participant~Peserta>> |
 | <<Review and replay of the tests by a second person~Peninjauan dan pengulangan pengujian oleh orang kedua>> | <<Peer~Rekan>> |
 | <<Events from outside the program, traps and interrupts~Peristiwa dari luar program, trap, dan interrupt>> | <<Chapter 19~Bab 19>> |

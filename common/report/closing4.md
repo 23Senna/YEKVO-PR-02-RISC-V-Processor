@@ -12,10 +12,10 @@
 | PR-D4.17 | Connection matrix, HDS-PI-001 to 050, golden program | 17.3, 17.9.3 | PASS |
 | PR-D4.17 | P0 evidence package | 17.10 | PASS |
 | PR-D4.18 | Integration tests, UART decode mutation | 18.10.1 | PASS |
-| PR-D4.18 | Synthesis, timing, bitstream | 18.10.1 | PASS for ULX3S; Arty: synthesis only |
+| PR-D4.18 | Synthesis, timing, bitstream | 18.10.1 | PASS |
 | PR-D4.18 | Board evidence | 18.11 | OPEN |
 | All | Exercise tracks, 45 of 46 (EVID17-001 needs a second person) | Chapters 15 to 18 | OPEN |
-| All | Confidence checks | 15.11.3, 16.11, 17.10.3, 18.12 | OPEN |
+| All | Confidence checks, 16 of 52 Yes | 15.11.3, 16.11, 17.10.3, 18.12 | OPEN |
 
 ## P0 - Processor Integration
 
@@ -32,7 +32,7 @@
 | Group | Evidence | Status |
 |---|---|---|
 | SoC contracts | 18.3, 18.4, 18.6, 18.10.1 | PASS |
-| FPGA implementation | 18.8, 18.10.1 | PASS for ULX3S; OPEN for Arty A7-100T |
+| FPGA implementation | 18.8, 18.10.1 | PASS |
 | Physical observation | 18.11 | OPEN |
 
 P1 stays OPEN because no board was used. All conditions: final/P0_ledger.csv and final/P1_ledger.csv.
@@ -62,7 +62,7 @@ The manifest stays OPEN until a reviewer has repeated the tests.
 |---|---|
 | Confidence checks, Chapters 15 to 18 | Participant |
 | Exam G1 | Participant, mentor |
-| Board, and the Vivado build for the Arty A7-100T | Participant, team |
+| FPGA board, Arty A7-100T | Participant, team |
 | Pull request to the team repository | Participant |
 | Review and replay of the tests by a second person | Peer |
 | Events from outside the program, traps and interrupts | Chapter 19 |

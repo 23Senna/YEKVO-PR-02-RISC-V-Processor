@@ -1473,5 +1473,18 @@
  "Later chapters": "Bab-bab berikutnya",
  "A second person reproduced the package": "Orang kedua telah mereproduksi paket",
  "Not done": "Belum dilakukan",
- "Name; date; output": "Nama; tanggal; output"
+ "Name; date; output": "Nama; tanggal; output",
+ "Both designs are placed and routed and reach 25 MHz in the tool model": "Kedua desain telah melalui place and route dan mencapai 25 MHz dalam model alat",
+ "evidence/CH18/fpga/timing.csv; arty_vivado.csv": "evidence/CH18/fpga/timing.csv; arty_vivado.csv",
+ "Input and output timing; a real board": "Timing input dan output; board nyata",
+ "None. Bitstream files exist for both boards; they were never loaded": "Tidak ada. File bitstream untuk kedua board tersedia; belum pernah dimuat",
+ "clk25": "clk25",
+ "Margin, setup and hold": "Margin, setup dan hold",
+ "24.83 ns and 0.031 ns": "24.83 ns dan 0.031 ns",
+ "LUT, logic and memory": "LUT, logika dan memori",
+ "1070 and 172": "1070 dan 172",
+ "Nets with routing errors": "Net dengan kesalahan routing",
+ "DRC and methodology violations": "Pelanggaran DRC dan methodology",
+ "0 and 0": "0 dan 0",
+ "evidence/CH18/fpga/arty_a7_100t_top.bit; ulx3s_top.bit": "evidence/CH18/fpga/arty_a7_100t_top.bit; ulx3s_top.bit"
 }

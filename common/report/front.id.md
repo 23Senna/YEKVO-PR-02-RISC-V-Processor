@@ -14,9 +14,9 @@
 
 | WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |
 |---|---|---|---|---|---|
-| PR-D4.15 | 15. Data Hazards, Stalls, and Forwarding | 15 of 15 | - | 58 of 58 | OPEN |
-| PR-D4.16 | 16. Control Hazards, Redirect, Kill, and Precise Commit | 15 of 15 | - | 62 of 62 | OPEN |
-| PR-D4.17 | 17. From Verified Blocks to a Complete Processor Core | 10 of 11 | - | 54 of 54 | OPEN |
-| PR-D4.18 | 18. From Processor Core to FPGA-Executable SoC | 5 of 5 | - | 57 of 57 | OPEN |
+| PR-D4.15 | 15. Data Hazards, Stalls, and Forwarding | 15 of 15 | - | 58 of 58 | OPEN, 4 of 13 Yes |
+| PR-D4.16 | 16. Control Hazards, Redirect, Kill, and Precise Commit | 15 of 15 | - | 62 of 62 | OPEN, 4 of 12 Yes |
+| PR-D4.17 | 17. From Verified Blocks to a Complete Processor Core | 10 of 11 | - | 54 of 54 | OPEN, 4 of 16 Yes |
+| PR-D4.18 | 18. From Processor Core to FPGA-Executable SoC | 5 of 5 | - | 57 of 57 | OPEN, 4 of 11 Yes |
 
 **Day 4 gate: OPEN.** Kontrak, prediksi, model, dan RTL di-commit sebelum pengujian pertama setiap bab.

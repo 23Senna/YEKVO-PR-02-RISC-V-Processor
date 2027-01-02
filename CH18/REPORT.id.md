@@ -60,9 +60,9 @@ Program boot: CH18/sw/boot.s. Program menguji RAM dengan word, byte, dan half wo
 | Reset | ck_rst | btn0_n |
 | UART | uart_rxd_out | ftdi_rxd |
 | Constraint | CH18/fpga/arty_a7_100t.xdc | CH18/fpga/ulx3s.lpf |
-| Build | Sintesis di sini. Skrip Vivado disiapkan, belum dijalankan | Build lengkap di sini |
+| Build | Vivado 2025.2.1 | Yosys dan nextpnr |
 
-Arty A7-100T adalah board di WBS. ULX3S dipakai karena alat gratis dapat membuat bitstream lengkap untuknya.
+Arty A7-100T adalah board di WBS. ULX3S ditambahkan karena alat gratis dapat membuatnya secara lengkap.
 
 ## 18.9 From Model to Physical Board: Build an Evidence Ladder
 
@@ -120,11 +120,17 @@ Catatan akar masalah: CH18/docs/root_cause.md. Semua cacat:
 
 {{csv evidence/CH18/fpga/resources.csv}}
 
+ULX3S, nextpnr:
+
 {{csv evidence/CH18/fpga/timing.csv}}
+
+Arty A7-100T, Vivado:
+
+{{csv evidence/CH18/fpga/arty_vivado.csv}}
 
 ![Screenshot: FPGA18-001](evidence/CH18/captures/fpga.png)
 
-Laporan dan hash: evidence/CH18/fpga. Dua build menghasilkan bitstream yang sama.
+Laporan dan hash: evidence/CH18/fpga. Dua build ULX3S menghasilkan bitstream yang sama. Netlist Arty setelah routing juga mengirim teks (21 dari 21 pemeriksaan).
 
 Jumlah flip-flop diprediksi terlalu tinggi (1.694 sampai 1.726, ditemukan 453 dan 451). Alat menempatkan register file di memori LUT dan menghapus field pipeline yang hanya dibaca pengujian.
 
@@ -132,12 +138,12 @@ Jumlah flip-flop diprediksi terlalu tinggi (1.694 sampai 1.726, ditemukan 453 da
 
 {{csv CH18/docs/p1_package.csv}}
 
-P1 OPEN: tanpa board, dan tanpa place and route untuk Arty. Klaim yang tidak dibuat:
+P1 OPEN, karena tidak ada board yang dipakai. Klaim yang tidak dibuat:
 
 {{csv CH18/docs/open_claims.csv}}
 
 ## 18.12 What Is Now Proven - and Why Chapter 19 Is Necessary
 
-Terbukti: SoC menjalankan program boot dalam simulasi, juga sebagai netlist, dan bitstream ULX3S dapat dibuat pada 25 MHz. Belum terbukti: apa pun pada board nyata. Berikutnya: peristiwa dari luar program (Bab 19).
+Terbukti: SoC menjalankan program boot dalam simulasi, juga sebagai netlist, dan bitstream untuk kedua board dapat dibuat pada 25 MHz. Belum terbukti: apa pun pada board nyata. Berikutnya: peristiwa dari luar program (Bab 19).
 
-Confidence check: OPEN. Dijawab oleh peserta: belum (CH18/confidence_check.md).
+Confidence check: OPEN, 4 of 11 Yes, 7 Not yet (CH18/confidence_check.md).

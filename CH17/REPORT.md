@@ -289,7 +289,7 @@ Package: CH17/docs/package_manifest.csv with the checksum of every file. Steps f
 
 ### 17.10.3 Engineering Confidence Check
 
-OPEN. Answered by the participant: not yet (CH17/confidence_check.md).
+OPEN. Answered by the participant: 4 of 16 Yes, 12 Not yet (CH17/confidence_check.md).
 
 ### 17.10.4 Chapter 17 Processor Integration Gate - P0
 
