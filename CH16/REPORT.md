@@ -26,8 +26,8 @@ HDS-PL-038 of Chapter 14 and HDS-DH-040 of Chapter 15 are now solved. No rule fo
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH16-001 | The branch decides in EX; two younger instructions are removed; no prediction | Proposed |
-| ADR-CH16-002 | An unhandled instruction stops the program from MEM. This is not a trap. | Proposed |
+| ADR-CH16-001 | The branch decides in EX; two younger instructions are removed; no prediction | Accepted |
+| ADR-CH16-002 | An unhandled instruction stops the program from MEM. This is not a trap. | Accepted |
 
 ### 16.2.3 Hardware Design Specification: HDS-CH-001-050
 

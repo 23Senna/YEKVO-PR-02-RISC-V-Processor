@@ -26,8 +26,8 @@ HDS-PL-038 dari Bab 14 dan HDS-DH-040 dari Bab 15 kini diselesaikan. Tidak ada l
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH16-001 | Branch memutuskan di EX; dua instruksi yang lebih muda dihapus; tanpa prediksi | Proposed |
-| ADR-CH16-002 | Instruksi yang tidak ditangani menghentikan program dari MEM. Ini bukan trap. | Proposed |
+| ADR-CH16-001 | Branch memutuskan di EX; dua instruksi yang lebih muda dihapus; tanpa prediksi | Accepted |
+| ADR-CH16-002 | Instruksi yang tidak ditangani menghentikan program dari MEM. Ini bukan trap. | Accepted |
 
 ### 16.2.3 Hardware Design Specification: HDS-CH-001-050
 

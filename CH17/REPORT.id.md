@@ -97,8 +97,8 @@ Dibekukan sebagai revisi 1.0: requirements/interfaces/CH17_interfaces.md.
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH17-001 | Satu port data. Store menulis di MEM, bukan di WB. | Proposed |
-| ADR-CH17-002 | Top level hanya berisi blok dan kabel. Core melakukan fetch pada setiap siklus. | Proposed |
+| ADR-CH17-001 | Satu port data. Store menulis di MEM, bukan di WB. | Accepted |
+| ADR-CH17-002 | Top level hanya berisi blok dan kabel. Core melakukan fetch pada setiap siklus. | Accepted |
 
 ### 17.4.4 The Full Integrated Processor Schematic
 

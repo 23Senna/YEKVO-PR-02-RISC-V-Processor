@@ -30,8 +30,8 @@ File ini adalah satu-satunya sumber. Package RTL, file assembler, dan linker scr
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH18-001 | Decode alamat penuh. Permintaan tanpa pemilik tidak berefek, membaca 0, dan menyalakan flag. | Proposed |
-| ADR-CH18-002 | Dua top board, 25 MHz, memori dari LUT. | Proposed |
+| ADR-CH18-001 | Decode alamat penuh. Permintaan tanpa pemilik tidak berefek, membaca 0, dan menyalakan flag. | Accepted |
+| ADR-CH18-002 | Dua top board, 25 MHz, memori dari LUT. | Accepted |
 
 ## 18.5 Reset, Boot ROM, and the First Instruction
 

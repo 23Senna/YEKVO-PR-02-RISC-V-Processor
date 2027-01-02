@@ -33,8 +33,8 @@ HDS-PL-037 dari Bab 14 kini diselesaikan. Register boleh dibaca langsung setelah
 
 | Catatan | Keputusan | Status |
 |---|---|---|
-| ADR-CH15-001 | Forwarding ke EX, WB ke ID, satu stall untuk load-use | Proposed |
-| ADR-CH15-002 | Byte store diberikan ke load berikutnya | Proposed |
+| ADR-CH15-001 | Forwarding ke EX, WB ke ID, satu stall untuk load-use | Accepted |
+| ADR-CH15-002 | Byte store diberikan ke load berikutnya | Accepted |
 
 ## 15.3 From Technical Specification to the Chapter 15 HDS-DH Family
 

@@ -30,8 +30,8 @@ This file is the only source. The RTL package, the assembler file and the linker
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH18-001 | Full address decoding. A request without owner has no effect, reads 0 and sets a flag. | Proposed |
-| ADR-CH18-002 | Two board tops, 25 MHz, memories made of LUTs. | Proposed |
+| ADR-CH18-001 | Full address decoding. A request without owner has no effect, reads 0 and sets a flag. | Accepted |
+| ADR-CH18-002 | Two board tops, 25 MHz, memories made of LUTs. | Accepted |
 
 ## 18.5 Reset, Boot ROM, and the First Instruction
 

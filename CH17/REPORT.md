@@ -97,8 +97,8 @@ Frozen as revision 1.0: requirements/interfaces/CH17_interfaces.md.
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH17-001 | One data port. The store writes in MEM, not in WB. | Proposed |
-| ADR-CH17-002 | The top level contains only blocks and wires. The core fetches in every cycle. | Proposed |
+| ADR-CH17-001 | One data port. The store writes in MEM, not in WB. | Accepted |
+| ADR-CH17-002 | The top level contains only blocks and wires. The core fetches in every cycle. | Accepted |
 
 ### 17.4.4 The Full Integrated Processor Schematic
 

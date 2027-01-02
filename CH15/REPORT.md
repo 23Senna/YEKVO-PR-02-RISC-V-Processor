@@ -33,8 +33,8 @@ HDS-PL-037 of Chapter 14 is now solved. A register may be read directly after it
 
 | Record | Decision | Status |
 |---|---|---|
-| ADR-CH15-001 | Forwarding into EX, WB to ID, one stall for load-use | Proposed |
-| ADR-CH15-002 | Store bytes are given to the next load | Proposed |
+| ADR-CH15-001 | Forwarding into EX, WB to ID, one stall for load-use | Accepted |
+| ADR-CH15-002 | Store bytes are given to the next load | Accepted |
 
 ## 15.3 From Technical Specification to the Chapter 15 HDS-DH Family
 
