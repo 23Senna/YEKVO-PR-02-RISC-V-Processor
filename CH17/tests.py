@@ -14,7 +14,7 @@ D2 = d("Forwarding selects A and B exchanged", ".fwd_a_i(fwd_a), .fwd_b_i(fwd_b)
 D3 = d("Removal of IF/ID not connected", ".kill_id_i(kill_id)", ".kill_id_i(1'b0)")
 D4 = d("Stall has priority over stop and redirect", [".redirect_i(redirect), .target_i(redirect_target), .stop_i(stop)", ".kill_if_i(kill_if), .kill_id_i(kill_id)"], [".redirect_i(redirect && !stall), .target_i(redirect_target), .stop_i(stop && !stall)", ".kill_if_i(kill_if && !stall), .kill_id_i(kill_id && !stall)"])
 D5 = d("Store data taken before forwarding", "  edurv32_pipe_reg #(.W($bits(ex_mem_d))) u_ex_mem (.clk_i(clk_i), .rst_ni(rst_ni), .en_i(1'b1), .valid_i(ex_mem_valid_d), .payload_i(ex_mem_d)", "  edurv32_pipe_pkg::ex_mem_t ex_mem_w;\n  always_comb begin ex_mem_w = ex_mem_d; ex_mem_w.store_data = id_ex_q.rs2_value; end\n  edurv32_pipe_reg #(.W($bits(ex_mem_d))) u_ex_mem (.clk_i(clk_i), .rst_ni(rst_ni), .en_i(1'b1), .valid_i(ex_mem_valid_d), .payload_i(ex_mem_w)")
-D6 = d("Byte enable one cycle late", ".dmem_be_o(dmem_be_o),\n    .accept_o(mem_accept), .mem_wb_o(mem_wb_d)\n  );", ".dmem_be_o(be_now),\n    .accept_o(mem_accept), .mem_wb_o(mem_wb_d)\n  );\n  logic [3:0] be_now;\n  always_ff @(posedge clk_i or negedge rst_ni) if (!rst_ni) dmem_be_o <= 4'd0; else dmem_be_o <= be_now;")
+D6 = d("Byte enable one cycle late", ["  // Memory\n", ".dmem_be_o(dmem_be_o),\n    .accept_o"], ["  logic [3:0] be_now;\n  always_ff @(posedge clk_i or negedge rst_ni) if (!rst_ni) dmem_be_o <= 4'd0; else dmem_be_o <= be_now;\n  // Memory\n", ".dmem_be_o(be_now),\n    .accept_o"])
 D7 = d("Load value goes to the rd of ID/EX", "  edurv32_pipe_reg #(.W($bits(mem_wb_d))) u_mem_wb (.clk_i(clk_i), .rst_ni(rst_ni), .en_i(1'b1), .valid_i(ex_mem_valid), .payload_i(mem_wb_d)", "  edurv32_pipe_pkg::mem_wb_t mem_wb_w;\n  always_comb begin mem_wb_w = mem_wb_d; if (ex_mem_q.is_load) mem_wb_w.rd = id_ex_q.rd; end\n  edurv32_pipe_reg #(.W($bits(mem_wb_d))) u_mem_wb (.clk_i(clk_i), .rst_ni(rst_ni), .en_i(1'b1), .valid_i(ex_mem_valid), .payload_i(mem_wb_w)")
 D8 = d("Memory request without the valid bit", [".dmem_req_o(dmem_req_o), .dmem_we_o(dmem_we_o)", ".mem_wb_o(mem_wb_d)\n  );"], [".dmem_req_o(), .dmem_we_o()", ".mem_wb_o(mem_wb_d)\n  );\n  assign dmem_req_o = ex_mem_q.is_load || ex_mem_q.is_store;\n  assign dmem_we_o = ex_mem_q.is_store;"])
 D9 = d("Commit trace shows the write before the permission", "commit_rd_we_o     = rf_we;", "commit_rd_we_o     = mem_wb_q.rf_write;")
@@ -30,10 +30,10 @@ TESTS = [
  prog("RTL17-001 Directed", "directed", [D7, D10]),
  prog("RTL17-002", "cases", [D4, D3, sva(D4)]),
  prog("RTL17-002 Boundary", "boundary", [D4, D11]),
- prog("RTL17-003", "chain", [D6, D5, sva(D6), sva(D5), sva(D8)]),
+ prog("RTL17-003", "chain", [D6, D5, sva(D6), sva(D5)]),
  prog("RTL17-003 Chapter 15 stores", "old_store", [D5]),
  prog("RTL17-004", "chain", [D1, D9, sva(D1), sva(D9), sva(D7)]),
- prog("RTL17-001 Chapter 16 branches", "owners", [D8]), prog("RTL17-001 Random branches", "flow", [D1, D10]), prog("RTL17-001 Random mixed", "mixed", [D6]), prog("RTL17-001 Chapter 16 programs", "isa", [D3]), prog("RTL17-001 Chapter 15 programs", "old15", [D2]), prog("RTL17-001 Chapter 15 random", "dense", [D7]),
+ prog("RTL17-001 Chapter 16 branches", "owners", [D8, sva(D8)]), prog("RTL17-001 Random branches", "flow", [D1, D10]), prog("RTL17-001 Random mixed", "mixed", [D6]), prog("RTL17-001 Chapter 16 programs", "isa", [D3]), prog("RTL17-001 Chapter 15 programs", "old15", [D2]), prog("RTL17-001 Chapter 15 random", "dense", [D7]),
  prog("RTL17-001 Chapter 14 programs", "old14", [D9]), prog("RTL17-001 Chapter 11 random", "bulk", [D5]), prog("RTL17-001 Far addresses", "old_far", [D6]),
  prog("DBG17-001", "campaign", [*CAMPAIGN, *map(sva, (D2, D3, D10, D11))]),
  prog("ISA17-001", "golden", [D1, D2, sva(D1)]),
