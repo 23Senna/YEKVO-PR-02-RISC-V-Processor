@@ -1,0 +1,7 @@
+program,pc,instruction,forbidden_effect
+ISA16-001,04,"addi x6,x0,99",x6 = 63
+ISA16-001,08,"addi x8,x0,88",x8 = 58
+ISA16-003,04,"sw x11,0(x10)",store A1B2C3D4 at 80
+ISA16-003,08,"sb x12,5(x10)",store 00004400 at 84
+ISA16-004,04,"addi x6,x0,99",x6 = 63
+ISA16-004,08,"addi x8,x0,88",x8 = 58

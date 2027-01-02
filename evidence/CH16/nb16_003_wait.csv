@@ -1,0 +1,11 @@
+cycle,IF,ID,EX,MEM,WB,event
+1,lw,-,-,-,-,
+2,beq,lw,-,-,-,
+3,addi (wrong),beq,lw,-,-,stall
+4,addi (wrong),beq,-,lw,-,
+5,addi (wrong),addi (wrong),beq,-,lw,redirect
+6,addi,-,-,beq,-,
+7,-,addi,-,-,beq,
+8,-,-,addi,-,-,
+9,-,-,-,addi,-,
+10,-,-,-,-,addi,

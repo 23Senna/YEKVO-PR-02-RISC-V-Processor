@@ -1,0 +1,17 @@
+program,pc,instruction,path,effect
+ISA16-001,00,"beq x0,x0,.+12",accepted,PC = C
+ISA16-001,04,"addi x6,x0,99",rejected,none
+ISA16-001,08,"addi x8,x0,88",rejected,none
+ISA16-001,0C,"addi x7,x0,7",accepted,x7 = 7
+ISA16-002,00,"bne x0,x0,.+12",accepted,none
+ISA16-002,04,"addi x6,x0,99",accepted,x6 = 63
+ISA16-002,08,"addi x8,x0,88",accepted,x8 = 58
+ISA16-002,0C,"addi x7,x0,7",accepted,x7 = 7
+ISA16-003,00,"beq x0,x0,.+12",accepted,PC = C
+ISA16-003,04,"sw x11,0(x10)",rejected,none
+ISA16-003,08,"sb x12,5(x10)",rejected,none
+ISA16-003,0C,"lw x6,0(x10)",accepted,x6 = 80FF7F01
+ISA16-004,00,"jal x1,.+12",accepted,"x1 = 4, PC = C"
+ISA16-004,04,"addi x6,x0,99",rejected,none
+ISA16-004,08,"addi x8,x0,88",rejected,none
+ISA16-004,0C,"addi x7,x1,3",accepted,x7 = 7

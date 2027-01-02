@@ -1,0 +1,63 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL16-001,Redirect from an empty slot,PASS,FAIL,PASS,MISMATCH t=641000 valid=0 permitted=1 older_stop=0 candidate=1 redirect expected=0 actual=1,DETECTED
+RTL16-001,Redirect although an older instruction stops,PASS,FAIL,PASS,MISMATCH t=1921000 valid=1 permitted=1 older_stop=1 candidate=1 redirect expected=0 actual=1,DETECTED
+RTL16-001,Permission not checked,PASS,FAIL,PASS,MISMATCH t=1153000 valid=1 permitted=0 older_stop=0 candidate=1 redirect expected=0 actual=1,DETECTED
+RTL16-001,Decision not checked,PASS,FAIL,PASS,MISMATCH t=1537000 valid=1 permitted=1 older_stop=0 candidate=0 redirect expected=0 actual=1,DETECTED
+RTL16-002,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,"MISMATCH t=51000 occupied IF,ID,EX,MEM,WB=01100 redirect,stop=10 removed expected=8 actual=0",DETECTED
+RTL16-002,Instruction in IF not removed by a redirect,PASS,FAIL,PASS,"MISMATCH t=87000 occupied IF,ID,EX,MEM,WB=10100 redirect,stop=10 removed expected=10 actual=0",DETECTED
+RTL16-002,Instruction in EX not removed by a stop,PASS,FAIL,PASS,"MISMATCH t=23000 occupied IF,ID,EX,MEM,WB=00110 redirect,stop=01 removed expected=4 actual=0",DETECTED
+RTL16-002,Owner of the redirect is removed too,PASS,FAIL,PASS,"MISMATCH t=15000 occupied IF,ID,EX,MEM,WB=00100 redirect,stop=10 removed expected=0 actual=4",DETECTED
+RTL16-003,PC does not take the target,PASS,FAIL,PASS,"MISMATCH t=65000 fetch,ID,EX=000 stall=0 redirect=1 stop=0 next PC expected=b2cec9bc actual=933d55f0",DETECTED
+RTL16-003,Stall has priority over removal,PASS,FAIL,PASS,"MISMATCH t=161000 fetch,ID,EX=000 stall=1 redirect=0 stop=1 write IF/ID, next valid of ID,EX,MEM expected=8 actual=0",DETECTED
+RTL16-003,Redirect has priority over a stop,PASS,FAIL,PASS,"MISMATCH t=97000 fetch,ID,EX=000 stall=0 redirect=1 stop=1 next PC expected=ebdc5e4 actual=2023178c",DETECTED
+RTL16-003,Stall has priority over a redirect for the PC,PASS,FAIL,PASS,"MISMATCH t=193000 fetch,ID,EX=000 stall=1 redirect=1 stop=0 next PC expected=58c8ee7c actual=808f20c4",DETECTED
+RTL16-003,Removed instruction still goes to EX,PASS,FAIL,PASS,"MISMATCH t=545000 fetch,ID,EX=010 stall=0 redirect=0 stop=1 write IF/ID, next valid of ID,EX,MEM expected=8 actual=a",DETECTED
+RTL16-003 Cases,Stall has priority over removal,PASS,FAIL,PASS,MISMATCH t=521000 checker=schedule program=stop_in_stall cycle=5 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL16-003 Cases,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=261000 checker=control program=redirect_only cycle=3 stage=EX field=kill expected=3 actual=1,DETECTED
+RTL16-003 Cases,Stall has priority over removal (assertion run),PASS,FAIL,PASS,MISMATCH t=521000 checker=schedule program=stop_in_stall cycle=5 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL16-004,Removed instruction writes the register file,PASS,FAIL,PASS,MISMATCH t=81000 checker=invariant program=beq_t_rf cycle=7 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL16-004,Removed store writes memory,PASS,FAIL,PASS,MISMATCH t=211000 checker=invariant program=beq_t_store cycle=7 stage=WB field=mem_write expected=0 actual=1,DETECTED
+RTL16-004,Removed instruction writes the register file (assertion run),PASS,FAIL,PASS,MISMATCH t=81000 checker=invariant program=beq_t_rf cycle=7 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL16-004,Removed store writes memory (assertion run),PASS,FAIL,PASS,MISMATCH t=211000 checker=invariant program=beq_t_store cycle=7 stage=WB field=mem_write expected=0 actual=1,DETECTED
+RTL16-004,Instruction in ID not removed by a redirect (assertion run),PASS,FAIL,PASS,MISMATCH t=51000 checker=control program=beq_t_rf cycle=4 stage=EX field=kill expected=3 actual=1,DETECTED
+RTL16-005,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=81000 checker=control program=flow_0 cycle=7 stage=EX field=kill expected=3 actual=1,DETECTED
+RTL16-005,PC does not take the target,PASS,FAIL,PASS,MISMATCH t=91000 checker=schedule program=flow_0 cycle=8 stage=IF field=fetch_pc expected=18 actual=1c,DETECTED
+RTL16-005,Target of another instruction (assertion run),PASS,FAIL,PASS,MISMATCH t=81000 checker=control program=flow_0 cycle=7 stage=EX field=target expected=18 actual=10,DETECTED
+RTL16-005 Boundary,Instruction in EX not removed by a stop,PASS,FAIL,PASS,MISMATCH t=2381000 checker=control program=stop_illegal_rf cycle=5 stage=EX field=kill expected=7 actual=3,DETECTED
+RTL16-005 Boundary,Misaligned target also redirects,PASS,FAIL,PASS,MISMATCH t=6621000 checker=control program=stop_target_rf cycle=4 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Boundary,Redirect from an empty slot (assertion run),PASS,FAIL,PASS,MISMATCH t=411000 checker=control program=chain cycle=5 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Boundary,Owner of the redirect is removed too (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=target_next cycle=3 stage=EX field=kill expected=3 actual=7,DETECTED
+RTL16-005 Reset,Reset does not clear ID/EX valid,PASS,FAIL,PASS,MISMATCH t=483000 depth=2 valid bits after reset expected=0 actual=4,DETECTED
+RTL16-005 Reset,Reset does not clear ID/EX valid (assertion run),PASS,FAIL,PASS,MISMATCH t=483000 depth=2 valid bits after reset expected=0 actual=4,DETECTED
+"RTL16-005 Flow, empty slots",Instruction in IF not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=561000 checker=control program=gaps_0 cycle=55 stage=EX field=kill expected=3 actual=2,DETECTED
+"RTL16-005 Flow, empty slots",Not-taken branch also redirects,PASS,FAIL,PASS,MISMATCH t=141000 checker=control program=gaps_0 cycle=13 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Chapter 15 programs,Not-taken branch also redirects,PASS,FAIL,PASS,MISMATCH t=1991000 checker=control program=boundary_branch_load cycle=5 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Chapter 15 stores,Address source not forwarded,PASS,FAIL,PASS,MISMATCH t=81000 checker=bundle program=sb0_lb0_1 cycle=7 stage=MEM field=result expected=ffffffd5 actual=1,DETECTED
+RTL16-005 Chapter 15 random,Owner of the redirect is removed too,PASS,FAIL,PASS,MISMATCH t=201000 checker=control program=dense_0 cycle=19 stage=EX field=kill expected=3 actual=7,DETECTED
+RTL16-005 Chapter 14 programs,Instruction in IF not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=3291000 checker=control program=boundary_x0 cycle=6 stage=EX field=kill expected=3 actual=2,DETECTED
+RTL16-005 Chapter 11 random,PC does not take the target,PASS,FAIL,PASS,MISMATCH t=61000 checker=schedule program=seed_20270101 cycle=5 stage=IF field=fetch_pc expected=8 actual=10,DETECTED
+RTL16-005 Far addresses,Owner of the redirect is removed too,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=utility cycle=3 stage=EX field=kill expected=3 actual=7,DETECTED
+RTL16-005 Defects,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=1,DETECTED
+RTL16-005 Defects,Instruction in IF not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=2,DETECTED
+RTL16-005 Defects,PC does not take the target,PASS,FAIL,PASS,MISMATCH t=491000 checker=schedule program=distance_4 cycle=4 stage=IF field=fetch_pc expected=10 actual=c,DETECTED
+RTL16-005 Defects,Not-taken branch also redirects,PASS,FAIL,PASS,MISMATCH t=151000 checker=control program=not_taken cycle=3 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Defects,Redirect from an empty slot,PASS,FAIL,PASS,MISMATCH t=741000 checker=control program=wrong_branch cycle=5 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Defects,Target of another instruction,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=target expected=c actual=4,DETECTED
+RTL16-005 Defects,Stall has priority over removal,PASS,FAIL,PASS,MISMATCH t=881000 checker=schedule program=stop_wait cycle=6 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL16-005 Defects,Redirect although an older instruction stops,PASS,FAIL,PASS,MISMATCH t=1041000 checker=control program=stop_jump cycle=5 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Defects,Instruction in EX not removed by a stop,PASS,FAIL,PASS,MISMATCH t=871000 checker=control program=stop_wait cycle=5 stage=EX field=kill expected=7 actual=3,DETECTED
+RTL16-005 Defects,Removed instruction writes the register file,PASS,FAIL,PASS,MISMATCH t=71000 checker=invariant program=golden cycle=6 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL16-005 Defects,Removed store writes memory,PASS,FAIL,PASS,MISMATCH t=291000 checker=invariant program=store cycle=6 stage=WB field=mem_write expected=0 actual=1,DETECTED
+RTL16-005 Defects,Owner of the redirect is removed too,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=7,DETECTED
+RTL16-005 Defects,Instruction in IF not removed by a redirect (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=2,DETECTED
+RTL16-005 Defects,Not-taken branch also redirects (assertion run),PASS,FAIL,PASS,MISMATCH t=151000 checker=control program=not_taken cycle=3 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Defects,Stall has priority over removal (assertion run),PASS,FAIL,PASS,MISMATCH t=881000 checker=schedule program=stop_wait cycle=6 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL16-005 Defects,Redirect although an older instruction stops (assertion run),PASS,FAIL,PASS,MISMATCH t=1041000 checker=control program=stop_jump cycle=5 stage=EX field=redirect expected=0 actual=1,DETECTED
+RTL16-005 Defects,Instruction in EX not removed by a stop (assertion run),PASS,FAIL,PASS,MISMATCH t=871000 checker=control program=stop_wait cycle=5 stage=EX field=kill expected=7 actual=3,DETECTED
+HDS16-001,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=1,DETECTED
+HDS16-001,Removed instruction writes the register file,PASS,FAIL,PASS,MISMATCH t=71000 checker=invariant program=golden cycle=6 stage=WB field=rd_we expected=0 actual=1,DETECTED
+HDS16-001,Instruction in ID not removed by a redirect (assertion run),PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=golden cycle=3 stage=EX field=kill expected=3 actual=1,DETECTED
+ISA16 Programs,Instruction in ID not removed by a redirect,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=ISA16-001 cycle=3 stage=EX field=kill expected=3 actual=1,DETECTED
+ISA16 Programs,Not-taken branch also redirects,PASS,FAIL,PASS,MISMATCH t=151000 checker=control program=ISA16-002 cycle=3 stage=EX field=redirect expected=0 actual=1,DETECTED
+ISA16 Programs,Removed store writes memory,PASS,FAIL,PASS,MISMATCH t=291000 checker=invariant program=ISA16-003 cycle=6 stage=WB field=mem_write expected=0 actual=1,DETECTED
+ISA16 Programs,Owner of the redirect is removed too,PASS,FAIL,PASS,MISMATCH t=41000 checker=control program=ISA16-001 cycle=3 stage=EX field=kill expected=3 actual=7,DETECTED

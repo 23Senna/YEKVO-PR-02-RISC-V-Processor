@@ -13,9 +13,9 @@ module tb_kill;
 endmodule
 module tb_flow_next;
   `include "tb_common.svh"
-  logic [5:0] f = 0; logic [31:0] pc = 0, t = 0, own = 0, n, en; logic [3:0] o, e; logic ki, kd, kx; int fd, k = 0;
+  logic [5:0] f = 0; logic [31:0] pc = 0, t = 0, own = 0, n, en; logic [3:0] o; logic e3, e2, e1, e0; wire [3:0] e = {e3, e2, e1, e0}; logic ki, kd, kx; int fd, k = 0;
   edurv32_kill_gen u_kill (.redirect_i(f[1]), .stop_i(f[0]), .kill_if_o(ki), .kill_id_o(kd), .kill_ex_o(kx));
   edurv32_flow_next dut (.pc_i(pc), .fetch_valid_i(f[5]), .if_id_valid_i(f[4]), .id_ex_valid_i(f[3]), .stall_i(f[2]), .redirect_i(f[1]), .target_i(t), .stop_i(f[0]), .stop_pc_i(own), .kill_if_i(ki), .kill_id_i(kd), .kill_ex_i(kx),
     .next_pc_o(n), .if_id_en_o(o[3]), .if_id_valid_o(o[2]), .id_ex_valid_o(o[1]), .ex_mem_valid_o(o[0]));
-  initial begin fd = $fopen("vec/next.txt", "r"); while ($fscanf(fd, "%b %h %h %h %h %b %b %b %b", f, pc, t, own, en, e[3], e[2], e[1], e[0]) == 9) begin #1; k++; chk(64'(n), 64'(en), $sformatf("fetch,ID,EX=%b stall=%b redirect=%b stop=%b next PC", f[5:3], f[2], f[1], f[0])); chk(64'(o), 64'(e), $sformatf("fetch,ID,EX=%b stall=%b redirect=%b stop=%b write IF/ID, next valid of ID,EX,MEM", f[5:3], f[2], f[1], f[0])); #1; end chk(64'(k), 64'd1024, "vector file read"); finish_test(); end
+  initial begin fd = $fopen("vec/next.txt", "r"); while ($fscanf(fd, "%b %h %h %h %h %b %b %b %b", f, pc, t, own, en, e3, e2, e1, e0) == 9) begin #1; k++; chk(64'(n), 64'(en), $sformatf("fetch,ID,EX=%b stall=%b redirect=%b stop=%b next PC", f[5:3], f[2], f[1], f[0])); chk(64'(o), 64'(e), $sformatf("fetch,ID,EX=%b stall=%b redirect=%b stop=%b write IF/ID, next valid of ID,EX,MEM", f[5:3], f[2], f[1], f[0])); #1; end chk(64'(k), 64'd1024, "vector file read"); finish_test(); end
 endmodule

@@ -1,0 +1,15 @@
+coverage_point,bins_hit,bins,fewest_hits
+"Redirect by each of 6 branches, JAL and JALR",8,8,268
+Each of 6 branches not taken,6,6,382
+"Removed instructions in one redirect: 0, 1, 2",3,3,281
+"Removed: register write, store, branch, jump, unhandled",5,5,792
+Redirect after forwarding from EX/MEM and MEM/WB,2,2,555
+Redirect after a load-use stall,1,1,293
+Target forward and backward,2,2,1455
+Target is the next word,1,1,1209
+"Older instruction, and older store, in MEM at the redirect",2,2,612
+Empty EX slot without redirect,1,1,31677
+Stop by each of 4 statuses,4,4,30
+Stop together with a stall,1,1,23
+Stop with a jump or branch in EX,1,1,21
+Reset without and with a redirect or stop,2,2,3

@@ -1,0 +1,85 @@
+=== HDS16-001 | PASS
+1 Meaning: x6 = 666, x7 = 7, x8 = 888; x6 and x8 keep their old values
+2 Authority model: redirect in cycle 3, removed ['0x8', '0x4']
+3 RTL: cycle 3 redirect 1, kill 011; commits at ['0', 'c'], x7 = 7
+4 Correct RTL | x6 = 666, x8 = 888, x7 = 7 | PASS
+4 Instruction in ID not removed by a redirect | golden, cycle 3, EX, kill: expected 3, actual 1 | FAIL
+4 Removed instruction writes the register file | golden, cycle 6, WB, rd_we: expected 0, actual 1 | FAIL
+4 Repaired RTL | x6 = 666, x8 = 888, x7 = 7 | PASS
+
+=== ISA16 | PASS
+ISA16-001   commits [5, 8]  stall -  redirect [3]   next 0000000C; x7 = 00000007
+ISA16-002   commits [5, 6, 7, 8]  stall -  redirect -   next 00000004; x6 = 00000063; x8 = 00000058; x7 = 00000007
+ISA16-003   commits [5, 8]  stall -  redirect [3]   next 0000000C; x6 = 80FF7F01
+ISA16-004   commits [5, 8]  stall -  redirect [3]   x1 = 00000004; x7 = 00000007
+ISA16-005a  commits [5, 6, 9]  stall -  redirect [4]   x5 = 00000000; next 00000010; x7 = 00000007
+ISA16-005b  commits [5, 7, 10]  stall [3]  redirect [5]   x5 = 00000000; next 00000010; x7 = 00000007
+16 commits equal to the values written by hand
+80: before 80FF7F01, after 80FF7F01, with the wrong store A1B2C3D4
+84: before 9ABC80DE, after 9ABC80DE, with the wrong store 9ABC44DE
+
+=== NB16-001 | PASS
+ISA16-001 PC trace: 0 C
+   00  beq x0,x0,.+12     accepted  PC = C
+   04  addi x6,x0,99      rejected  none
+   08  addi x8,x0,88      rejected  none
+   0C  addi x7,x0,7       accepted  x7 = 7
+ISA16-002 PC trace: 0 4 8 C
+   00  bne x0,x0,.+12     accepted  none
+   04  addi x6,x0,99      accepted  x6 = 63
+   08  addi x8,x0,88      accepted  x8 = 58
+   0C  addi x7,x0,7       accepted  x7 = 7
+ISA16-003 PC trace: 0 C
+   00  beq x0,x0,.+12     accepted  PC = C
+   04  sw x11,0(x10)      rejected  none
+   08  sb x12,5(x10)      rejected  none
+   0C  lw x6,0(x10)       accepted  x6 = 80FF7F01
+ISA16-004 PC trace: 0 C
+   00  jal x1,.+12        accepted  x1 = 4, PC = C
+   04  addi x6,x0,99      rejected  none
+   08  addi x8,x0,88      rejected  none
+   0C  addi x7,x1,3       accepted  x7 = 7
+ISA16-001 | 04 | addi x6,x0,99 | x6 = 63
+ISA16-001 | 08 | addi x8,x0,88 | x8 = 58
+ISA16-003 | 04 | sw x11,0(x10) | store A1B2C3D4 at 80
+ISA16-003 | 08 | sb x12,5(x10) | store 00004400 at 84
+ISA16-004 | 04 | addi x6,x0,99 | x6 = 63
+ISA16-004 | 08 | addi x8,x0,88 | x8 = 58
+4 programs equal to the values written by hand
+
+=== NB16-002 | PASS
+ 1 T1  -   -   -   -   
+ 2 T2  T1  -   -   -   
+ 3 T3  T2  T1  -   -   redirect by T1, removed T3 T2
+ 4 T4  -   -   T1  -   
+ 5 -   T4  -   -   T1  
+ 6 -   -   T4  -   -   
+ 7 -   -   -   T4  -   
+ 8 -   -   -   -   T4  
+T1 | beq x0,x0,.+12 | accepted | - | yes
+T2 | addi x6,x0,99 | rejected | ID | no
+T3 | addi x8,x0,88 | rejected | IF | no
+T4 | addi x7,x0,7 | accepted | - | yes
+735 programs, 3361 redirects and stops, 5898 removed instructions:
+1 the owner goes on
+2 a removed instruction is gone after the clock edge
+3 MEM and WB are never removed
+4 every accepted instruction commits once and in order
+
+=== NB16-003 | PASS
+ 1 lw            -             -             -             -                          
+ 2 beq           lw            -             -             -                          
+ 3 addi (wrong)  beq           lw            -             -             stall        
+ 4 addi (wrong)  beq           -             lw            -                          
+ 5 addi (wrong)  addi (wrong)  beq           -             lw            redirect     
+ 6 addi          -             -             beq           -                          
+ 7 -             addi          -             -             beq                        
+ 8 -             -             addi          -             -                          
+ 9 -             -             -             addi          -                          
+10 -             -             -             -             addi                       
+86300 cycles: stall with redirect 0, stall with stop 23
+addi x15,x0,3; .word 0x0252c2b3; lw x5,0(x10); add x6,x5,x5; addi x8,x0,1
+first difference:   cycle 6, ID, valid: expected 0, actual 1
+first wrong commit: cycle 9, WB, pc: expected 4, actual 12
+correct: ok - - - ok in cycle 6 (IF ID EX MEM WB)
+[32m[32m[1m17 passed[0m[32m

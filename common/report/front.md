@@ -8,14 +8,14 @@
 | Work packages | PR-D4.15 to PR-D4.18 (30-day WBS: BRAMANTIO-D04) |
 | Date | 2 January 2027 |
 | Tools | IIC-OSIC-TOOLS 2026.12: Icarus Verilog 14.0 devel, Verilator 5.054, Yosys 0.71, RISC-V GCC 16.1.0, Python 3.12.3 |
-| Chapters in this report | CH15 |
+| Chapters in this report | CH15, CH16 |
 
 ## Status
 
 | WBS | Chapter | Exercises passed | Mini-project | Defects detected and repaired | Confidence check |
 |---|---|---|---|---|---|
 | PR-D4.15 | 15. Data Hazards, Stalls, and Forwarding | 15 of 15 | - | 58 of 58 | OPEN |
-| PR-D4.16 | 16. Control Hazards, Redirect, Kill, and Precise Commit | 0 of 15 | - | - | NOT RUN |
+| PR-D4.16 | 16. Control Hazards, Redirect, Kill, and Precise Commit | 15 of 15 | - | 62 of 62 | OPEN |
 | PR-D4.17 | 17. From Verified Blocks to a Complete Processor Core | 0 of 11 | - | - | NOT RUN |
 | PR-D4.18 | 18. From Processor Core to FPGA-Executable SoC | 0 of 5 | - | - | NOT RUN |
 

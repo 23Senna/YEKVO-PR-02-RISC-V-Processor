@@ -1,0 +1,27 @@
+program,fetch,instruction,path,removed_in,commit,effect
+ISA16-001,1,"beq x0,x0,.+12",accepted,-,yes,next 0000000C
+ISA16-001,2,"addi x6,x0,99",rejected,ID,no,-
+ISA16-001,3,"addi x8,x0,88",rejected,IF,no,-
+ISA16-001,4,"addi x7,x0,7",accepted,-,yes,x7 = 00000007
+ISA16-002,1,"bne x0,x0,.+12",accepted,-,yes,-
+ISA16-002,2,"addi x6,x0,99",accepted,-,yes,x6 = 00000063
+ISA16-002,3,"addi x8,x0,88",accepted,-,yes,x8 = 00000058
+ISA16-002,4,"addi x7,x0,7",accepted,-,yes,x7 = 00000007
+ISA16-003,1,"beq x0,x0,.+12",accepted,-,yes,next 0000000C
+ISA16-003,2,"sw x11,0(x10)",rejected,ID,no,-
+ISA16-003,3,"sb x12,5(x10)",rejected,IF,no,-
+ISA16-003,4,"lw x6,0(x10)",accepted,-,yes,x6 = 80FF7F01
+ISA16-004,1,"jal x1,.+12",accepted,-,yes,x1 = 00000004
+ISA16-004,2,"addi x6,x0,99",rejected,ID,no,-
+ISA16-004,3,"addi x8,x0,88",rejected,IF,no,-
+ISA16-004,4,"addi x7,x1,3",accepted,-,yes,x7 = 00000007
+ISA16-005a,1,"addi x5,x0,0",accepted,-,yes,x5 = 00000000
+ISA16-005a,2,"beq x5,x0,.+12",accepted,-,yes,next 00000010
+ISA16-005a,3,"addi x6,x0,99",rejected,ID,no,-
+ISA16-005a,4,"addi x8,x0,88",rejected,IF,no,-
+ISA16-005a,5,"addi x7,x0,7",accepted,-,yes,x7 = 00000007
+ISA16-005b,1,"lw x5,16(x10)",accepted,-,yes,x5 = 00000000
+ISA16-005b,2,"beq x5,x0,.+12",accepted,-,yes,next 00000010
+ISA16-005b,3,"addi x6,x0,99",rejected,ID,no,-
+ISA16-005b,4,"addi x8,x0,88",rejected,IF,no,-
+ISA16-005b,5,"addi x7,x0,7",accepted,-,yes,x7 = 00000007

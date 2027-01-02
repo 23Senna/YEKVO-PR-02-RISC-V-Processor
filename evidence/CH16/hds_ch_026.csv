@@ -1,0 +1,5 @@
+rtl,observation,result
+Correct RTL,"x6 = 666, x8 = 888, x7 = 7",PASS
+Instruction in ID not removed by a redirect,"golden, cycle 3, EX, kill: expected 3, actual 1",FAIL
+Removed instruction writes the register file,"golden, cycle 6, WB, rd_we: expected 0, actual 1",FAIL
+Repaired RTL,"x6 = 666, x8 = 888, x7 = 7",PASS

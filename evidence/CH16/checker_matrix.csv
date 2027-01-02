@@ -1,0 +1,13 @@
+no,defect,first_difference,control,schedule,source,bundle,invariant,architecture,prediction
+1,Instruction in ID not removed by a redirect,"control golden cycle 3 EX kill: 3, 1",golden 3 kill,golden 4 valid,none,store 8 data,none,golden 6 pc,equal
+2,Instruction in IF not removed by a redirect,"control golden cycle 3 EX kill: 3, 2",golden 3 kill,golden 4 valid,none,none,none,golden 7 pc,equal
+3,PC does not take the target,"schedule distance_4 cycle 4 IF fetch_pc: 10, c",none,distance_4 4 fetch_pc,none,distance_4 5 pc,none,distance_4 8 pc,equal
+4,Not-taken branch also redirects,"control not_taken cycle 3 EX redirect: 0, 1",not_taken 3 redirect,not_taken 4 valid,none,not_taken 5 pc,none,not_taken 9 commit_count,equal
+5,Redirect from an empty slot,"control wrong_branch cycle 5 EX redirect: 0, 1",wrong_branch 5 redirect,wrong_branch 6 valid,none,none,none,wrong_branch 10 pc,equal
+6,Target of another instruction,"control golden cycle 3 EX target: c, 4",golden 3 target,golden 4 fetch_pc,jal 5 wb_rs1,golden 5 pc,none,golden 8 pc,equal
+7,Stall has priority over removal,"schedule stop_wait cycle 6 ID valid: 0, 1",none,stop_wait 6 valid,none,none,none,stop_wait 9 pc,equal
+8,Redirect although an older instruction stops,"control stop_jump cycle 5 EX redirect: 0, 1",stop_jump 5 redirect,none,none,none,none,none,equal
+9,Instruction in EX not removed by a stop,"control stop_wait cycle 5 EX kill: 7, 3",stop_wait 5 kill,stop_wait 6 valid,none,none,none,stop_wait 7 pc,equal
+10,Removed instruction writes the register file,"invariant golden cycle 6 WB rd_we: 0, 1",none,none,none,none,golden 6 rd_we,golden 7 register_state,"first equal, another checker differs"
+11,Removed store writes memory,"invariant store cycle 6 WB mem_write: 0, 1",none,none,none,store 8 data,store 6 mem_write,store 8 rd_data,equal
+12,Owner of the redirect is removed too,"control golden cycle 3 EX kill: 3, 7",golden 3 kill,golden 4 valid,jal 5 wb_rs1,jal 6 rs1,none,golden 8 pc,equal

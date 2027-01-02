@@ -1,0 +1,5 @@
+programs,instructions,cycles_chapter_15,cycles_chapter_16,cpi_chapter_16,load_use_stalls,redirects,removed
+ISA16 programs,16,61,51,3.19,1,5,10
+Random branch programs,13591,24897,20293,1.49,498,2302,4604
+Random programs of Chapter 11,12562,21039,18257,1.45,33,2031,5262
+Dependent random programs of Chapter 15,11465,14858,15570,1.36,321,1148,2296
