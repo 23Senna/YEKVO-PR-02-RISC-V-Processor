@@ -23,6 +23,7 @@ No other packages are needed.
 | Code coverage of a chapter | `python3 common/scripts/coverage.py CH01` |
 | Check the day manifests | `python3 common/scripts/day_manifest.py --check 1 2 3 4` |
 | FPGA build, then simulation of the netlists | `bash CH18/fpga/build.sh`, `bash CH18/fpga/gate.sh` |
+| Pack large wave files after a run (GTKWave opens .vcd.gz) | `bash common/scripts/pack_waves.sh CH15 CH16 CH17 CH18` |
 | Check the release files | `python3 common/scripts/release.py --check` |
 
 Expected: every line ends in PASS and the last line is `OVERALL PASS`. Exit code 0 means pass.

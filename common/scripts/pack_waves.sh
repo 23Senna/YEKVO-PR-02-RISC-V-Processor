@@ -1,0 +1,3 @@
+#!/bin/bash
+# Pack wave files over 20 MB as .vcd.gz without loss (GitHub refuses files over 100 MB). GTKWave opens .vcd.gz directly. Usage: pack_waves.sh CH15 ...
+for c in "$@"; do find evidence/$c/waves -name "*.vcd" -size +20000k -print0 | xargs -0 -r -P 4 -n 1 gzip -9 -n -f; done
