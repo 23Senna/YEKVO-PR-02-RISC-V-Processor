@@ -1,0 +1,3 @@
+program,correct,this_core,solved_in
+taken_branch,"x6, x7, x8 keep their values","x6 = 1, x7 = 2, x8 = 3",Chapter 16
+after_ecall,stop at the ecall,the next instruction also commits,Chapter 16

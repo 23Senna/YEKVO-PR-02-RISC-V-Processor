@@ -1,0 +1,47 @@
+exercise,check,result,detail
+RTL15-001,"simulation, icarus",PASS,checks=16641
+RTL15-001,"simulation, verilator",PASS,checks=16641
+RTL15-001,"lint, verilator -Wall",PASS,0 warnings
+RTL15-001,"synthesis, yosys",PASS,"0 latches, 25 cells"
+RTL15-002,"simulation, icarus",PASS,checks=30721
+RTL15-002,"simulation, verilator",PASS,checks=30721
+RTL15-002,"lint, verilator -Wall",PASS,0 warnings
+RTL15-002,"synthesis, yosys",PASS,"0 latches, 76 cells"
+RTL15-003,"simulation, icarus",PASS,checks=4001
+RTL15-003,"simulation, verilator",PASS,checks=4001
+RTL15-003,"lint, verilator -Wall",PASS,0 warnings
+RTL15-003,"synthesis, yosys",PASS,"0 latches, 44 cells"
+RTL15-004,"simulation, icarus",PASS,checks=8001
+RTL15-004,"simulation, verilator",PASS,checks=8001
+RTL15-004,"lint, verilator -Wall",PASS,0 warnings
+RTL15-004,"synthesis, yosys",PASS,"0 latches, 180 cells"
+RTL15-004 Stores,"simulation, icarus",PASS,checks=110798
+RTL15-004 Stores,"simulation, verilator",PASS,checks=110798
+RTL15-005,"simulation, icarus",PASS,checks=373611
+RTL15-005,"simulation, verilator",PASS,checks=373611
+RTL15-005,"lint, verilator -Wall",PASS,0 warnings
+RTL15-005,"synthesis, yosys",PASS,"0 latches, 9120 cells"
+RTL15-005 Boundary,"simulation, icarus",PASS,checks=15211
+RTL15-005 Boundary,"simulation, verilator",PASS,checks=15211
+RTL15-005 Reset,"simulation, icarus",PASS,checks=471
+RTL15-005 Reset,"simulation, verilator",PASS,checks=471
+RTL15-005 Dependent random,"simulation, icarus",PASS,checks=975271
+RTL15-005 Dependent random,"simulation, verilator",PASS,checks=975271
+"RTL15-005 Dependent random, empty slots","simulation, icarus",PASS,checks=461477
+"RTL15-005 Dependent random, empty slots","simulation, verilator",PASS,checks=461477
+RTL15-005 Chapter 14 programs,"simulation, icarus",PASS,checks=541447
+RTL15-005 Chapter 14 programs,"simulation, verilator",PASS,checks=541447
+RTL15-005 Chapter 11 random,"simulation, icarus",PASS,checks=1126130
+RTL15-005 Chapter 11 random,"simulation, verilator",PASS,checks=1126130
+RTL15-005 Far addresses,"simulation, icarus",PASS,checks=4541
+RTL15-005 Far addresses,"simulation, verilator",PASS,checks=4541
+RTL15-005 Defects,"simulation, icarus",PASS,checks=4374
+RTL15-005 Defects,"simulation, verilator",PASS,checks=4374
+HDS15-001,"simulation, icarus",PASS,checks=963
+HDS15-001,"simulation, verilator",PASS,checks=963
+ISA15 Programs,"simulation, icarus",PASS,checks=3203
+ISA15 Programs,"simulation, verilator",PASS,checks=3203
+ISA15 Control hazards,"simulation, icarus",PASS,checks=1295
+ISA15 Control hazards,"simulation, verilator",PASS,checks=1295
+RTL15-005,"schedule, sources and coverage, python",PASS,"38537 commits equal to the oracle, 63580 cycles equal in stages, stalls and sources, 656 stalls, 0 differences, 0 coverage holes"
+RTL15-005 Defects,"first difference of each checker, icarus",PASS,11 of 11 first differences equal to the prediction; 11 of 11 also in every other checker

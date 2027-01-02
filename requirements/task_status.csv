@@ -214,22 +214,22 @@ day,chapter,item,type,status,evidence
 3,CH14,ISA14-004,exercise,PASS,CH14/ and evidence/CH14/
 3,CH14,ISA14-005,exercise,PASS,CH14/ and evidence/CH14/
 3,CH14,Confidence check,confidence,"OPEN, 7 of 17 Yes",CH14/confidence_check.md
-4,CH15,NB15-001,exercise,NOT RUN,
-4,CH15,NB15-002,exercise,NOT RUN,
-4,CH15,NB15-003,exercise,NOT RUN,
-4,CH15,NB15-004,exercise,NOT RUN,
-4,CH15,HDS15-001,exercise,NOT RUN,
-4,CH15,RTL15-001,exercise,NOT RUN,
-4,CH15,RTL15-002,exercise,NOT RUN,
-4,CH15,RTL15-003,exercise,NOT RUN,
-4,CH15,RTL15-004,exercise,NOT RUN,
-4,CH15,RTL15-005,exercise,NOT RUN,
-4,CH15,ISA15-001,exercise,NOT RUN,
-4,CH15,ISA15-002,exercise,NOT RUN,
-4,CH15,ISA15-003,exercise,NOT RUN,
-4,CH15,ISA15-004,exercise,NOT RUN,
-4,CH15,ISA15-005,exercise,NOT RUN,
-4,CH15,Confidence check,confidence,NOT RUN,
+4,CH15,NB15-001,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,NB15-002,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,NB15-003,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,NB15-004,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,HDS15-001,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,RTL15-001,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,RTL15-002,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,RTL15-003,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,RTL15-004,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,RTL15-005,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,ISA15-001,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,ISA15-002,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,ISA15-003,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,ISA15-004,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,ISA15-005,exercise,PASS,CH15/ and evidence/CH15/
+4,CH15,Confidence check,confidence,OPEN,CH15/confidence_check.md
 4,CH16,NB16-001,exercise,NOT RUN,
 4,CH16,NB16-002,exercise,NOT RUN,
 4,CH16,NB16-003,exercise,NOT RUN,
@@ -267,5 +267,6 @@ day,chapter,item,type,status,evidence
 1,,Day 1 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY1/ and DAY1_Laporan.docx
 2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY2/ and DAY2_Laporan.docx
 3,,Day 3 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY3/ and DAY3_Laporan.docx
+4,,Day 4 gate,gate,OPEN,evidence/DAY4/ and DAY4_Laporan.docx
 4,,P0 - Processor Integration,gate,OPEN,
 4,,P1 - FPGA SoC Integration,gate,OPEN,

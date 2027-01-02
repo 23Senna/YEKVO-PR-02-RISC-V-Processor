@@ -72,3 +72,7 @@ HDS-PL-037 (RAW dependency on an unfinished result) is solved by HDS-DH-001 to 0
 Done: register dependencies and store-to-load dependencies of the 37 instructions, with zero-wait memory.
 
 Not done: redirect and flush (Chapter 16), wait states, traps, CSR, timing closure, FPGA, ASIC.
+
+## Changes after the first run
+
+Only test files were changed: one assertion used a form that Verilator does not support, and three defects were moved to programs that can show them (two writers of one register; defects that the program profile hides are tested in the block test). The RTL was not changed.

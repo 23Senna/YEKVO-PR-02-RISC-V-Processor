@@ -12,7 +12,7 @@ module edurv32_hazard_core_sva (input logic clk_i, rst_ni, fetch_valid_i, dmem_r
   a_fwd_a_default:           assert property (@(posedge clk_i) id_ex_valid && fwd_a_o == 2'b00 |-> !young(ex_use_rs1, ex_rs1) && !old(ex_use_rs1, ex_rs1));
   a_fwd_b_default:           assert property (@(posedge clk_i) id_ex_valid && fwd_b_o == 2'b00 |-> !young(ex_use_rs2, ex_rs2) && !old(ex_use_rs2, ex_rs2));
   // stall
-  a_stall_cause:             assert property (@(posedge clk_i) stall_o |-> if_id_valid && id_ex_valid && id_ex_q.is_load && id_ex_q.rd != 0 && id_ex_q.rd inside {if_id_q.instr[19:15], if_id_q.instr[24:20]});
+  a_stall_cause:             assert property (@(posedge clk_i) stall_o |-> if_id_valid && id_ex_valid && id_ex_q.is_load && id_ex_q.rd != 0 && (id_ex_q.rd == if_id_q.instr[19:15] || id_ex_q.rd == if_id_q.instr[24:20]));
   a_stall_holds_ifid:        assert property (@(posedge clk_i) stall_o && !redirect |=> $stable(if_id_valid) && $stable(if_id_q) && $stable(pc));
   a_stall_injects_bubble:    assert property (@(posedge clk_i) stall_o |=> !id_ex_valid);
   a_stall_one_cycle:         assert property (@(posedge clk_i) stall_o |=> !stall_o);

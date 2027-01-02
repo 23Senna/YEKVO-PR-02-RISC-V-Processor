@@ -782,7 +782,7 @@ section,14.12.3,Bridge to Chapter 15: When Independent Instructions Stop Being I
 section,14.12.4,"Acronyms, Abbreviations, and Symbols - Quick Reference",14.12.4
 chapter,15,"Data Hazards, Stalls, and Forwarding",15
 section,15.1,Opening Engineering Question: Which Value Does the Consumer Actually Own?,15.1
-section,15.1.1,BIBC Step 1: Need - Execute Dependent Code Without Waiting for Register,15.1.1
+section,15.1.1,BIBC Step 1: Need - Execute Dependent Code Without Waiting for Register Writeback,15.1.1
 section,15.1.2,BIBC Steps 2-3: Stimulus and Observation - A RAW Producer/Consumer Pair,15.1.2
 section,15.1.3,BIBC Step 4: Signature - Newest Correct Value or an Explicit Wait,15.1.3
 section,15.2,"BIBC Step 5: Functional Hypothesis - Dependency, Availability, and Priority",15.2
@@ -797,6 +797,7 @@ section,15.4,Selected HDS Architecture Realization View - HDS-DH-026,15.4
 section,15.4.1,Forwarding Architecture for EX Operands,15.4.1
 section,15.4.2,Load-Use Hazard: When Forwarding Is Too Early,15.4.2
 section,15.4.3,Store Address and Store Data Are Separate Dependency Problems,15.4.3
+section,15.5,"x0, Unused Source Fields, and False Hazards",15.5
 section,15.5.1,"Youngest-Producer Priority: Why ""Nearest Mux"" Is Not the Rule",15.5.1
 section,15.5.2,Independent Architectural Oracle: Do Not Add Forwarding to ISA Truth,15.5.2
 section,15.5.3,Independent Availability and Schedule Model,15.5.3
@@ -914,7 +915,7 @@ section,17.2.2,View 2 - Pipeline State and Token Movement,17.2.2
 section,17.2.3,"View 3 - Control Overlay: Decode, Hazard, Stall, Redirect, and Kill",17.2.3
 section,17.2.4,View 4 - Commit and Architectural Authority,17.2.4
 section,17.3,The Interface Connection Matrix - The Most Important Integration Artifact,17.3
-section,17.3.1,"Classify Every Connection: Data, Control, Status/Authority, State Transfer,",17.3.1
+section,17.3.1,"Classify Every Connection: Data, Control, Status/Authority, State Transfer, Observation",17.3.1
 section,17.3.2,Architecture Levels for Processor Integration,17.3.2
 section,17.3.3,From Existing HDS Families to the Chapter 17 HDS-PI Family,17.3.3
 section,17.3.4,Hardware Design Specification: HDS-PI-001-050,17.3.4
@@ -965,3 +966,23 @@ section,17.10.2,Processor Inventory and Capability Delta,17.10.2
 section,17.10.3,Engineering Confidence Check,17.10.3
 section,17.10.4,Chapter 17 Processor Integration Gate - P0,17.10.4
 section,17.11,Bridge to Chapter 18 - FPGA: A World of Models,17.11
+section,17.11.1,"Acronyms, Abbreviations, and Symbols - Quick Reference",17.11.1
+chapter,18,From Processor Core to FPGA-Executable SoC,18
+section,18.1,Opening Engineering Question: When Does a Processor Become a Usable Machine?,18.1
+section,18.2,Read the Processor Boundary Before Adding Peripherals,18.2
+section,18.3,Derive the Smallest Useful SoC,18.3
+section,18.4,Turn Addresses into Ownership,18.4
+section,18.5,"Reset, Boot ROM, and the First Instruction",18.5
+section,18.6,Writable State and Byte-Accurate Memory Effects,18.6
+section,18.7,MMIO and UART: Turn an Internal Store into an Observable Effect,18.7
+section,18.8,"Clock, Reset, FPGA Top, and Board Constraints",18.8
+section,18.9,From Model to Physical Board: Build an Evidence Ladder,18.9
+section,18.10,"Intentional Failure, First Divergence, and Student Exercise Tracks",18.10
+section,18.10.1,Exercise Tracks - Predict Before You Run,18.10.1
+task,ARCH18-001,Minimum-SoC Responsibility Map,18.10.1
+task,MODEL18-001,Address-Ownership Oracle,18.10.1
+task,RTL18-001,Byte-Enable Memory Effect,18.10.1
+task,FAIL18-001,Wrong UART Decode,18.10.1
+task,FPGA18-001,Evidence Promotion,18.10.1
+section,18.11,P1 FPGA SoC Integration Gate and Release Package,18.11
+section,18.12,What Is Now Proven - and Why Chapter 19 Is Necessary,18.12

@@ -1,0 +1,5 @@
+rtl,observation,result
+Correct RTL,"x6 = 14 and, with two writers, x6 = 2",PASS
+EX/MEM forwarding of rs1 disabled,"golden, cycle 4, EX, fwd_a: expected 2, actual 0, x6 = 97",FAIL
+MEM/WB has priority over EX/MEM,"priority, cycle 5, EX, fwd_a: expected 2, actual 1",FAIL
+Repaired RTL,x6 = 14 and x6 = 2,PASS

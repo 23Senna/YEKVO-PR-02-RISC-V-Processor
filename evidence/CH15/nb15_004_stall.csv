@@ -1,0 +1,9 @@
+cycle,IF,ID,EX,MEM,WB,stall
+1,lw,-,-,-,-,
+2,addi,lw,-,-,-,
+3,add,addi,lw,-,-,yes
+4,add,addi,-,lw,-,
+5,-,add,addi,-,lw,
+6,-,-,add,addi,-,
+7,-,-,-,add,addi,
+8,-,-,-,-,add,

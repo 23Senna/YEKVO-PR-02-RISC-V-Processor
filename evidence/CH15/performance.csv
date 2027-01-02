@@ -1,0 +1,5 @@
+programs,instructions,cycles_chapter_14,cycles_chapter_15,cpi_chapter_15,load_use_stalls
+Producer and reader matrix,3102,5940,5269,1.70,55
+Dependent random programs,11465,19069,14858,1.30,321
+Random programs of Chapter 11,12562,25820,21039,1.67,33
+ISA15 programs,22,80,47,2.14,1

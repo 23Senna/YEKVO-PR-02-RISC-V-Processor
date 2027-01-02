@@ -1,0 +1,36 @@
+# initial registers: x1=FFFFFFFF x2=F1446BEA x3=A6EB8C9E x4=076CE2EF x5=C6A53877 x6=A6233255 x7=00000001 x8=00000120 x9=00000310 x10=92EDCF45 x11=00000001 x12=2E9C82B1 x13=C4069545 x14=C30D8B76 x15=238642EA x16=71E0C07E x17=00000000 x18=015C33B2 x19=00000001 x20=2A759159 x21=4A0FE75D x22=32EA6928 x23=AD864C44 x24=2E81D66D x25=B0CDE917 x26=80000000 x27=00000100 x28=00000300 x29=00000000 x30=D1412584 x31=00DDB74D
+# initial memory: 0=308 4=32C 8=33C C=314 10=33C 14=104 18=300 1C=330
+add x5,x3,x1
+lb x2,31(x9)
+auipc x3,0xc68de
+lw x3,4(x9)
+sll x3,x3,x5
+auipc x3,0x4e613
+srli x3,x1,10
+bge x0,x1,.+8
+addi x1,x0,-1
+sra x3,x3,x4
+sw x2,4(x9)
+auipc x5,0xf325f
+andi x4,x5,-826
+sll x5,x1,x4
+lbu x3,35(x8)
+lh x5,62(x8)
+srai x5,x1,23
+xor x3,x5,x4
+lw x3,40(x9)
+sh x2,34(x9)
+lui x3,0x590ef
+lui x4,0x599c8
+lw x8,8(x0)
+slli x1,x5,10
+sh x3,34(x8)
+xori x2,x2,-570
+sb x2,17(x8)
+auipc x1,0x6a5d8
+lhu x1,26(x9)
+bge x5,x0,.+8
+addi x9,x27,36
+lw x3,16(x9)
+lh x4,20(x27)
+lhu x2,10(x8)

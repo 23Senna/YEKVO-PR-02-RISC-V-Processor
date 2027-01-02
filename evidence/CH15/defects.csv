@@ -1,0 +1,59 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL15-001,x0 accepted as producer,PASS,FAIL,PASS,MISMATCH t=17345000 use=1 valid=1 permitted=1 write=1 rs=0 rd=0 match expected=0 actual=1,DETECTED
+RTL15-001,Unused rs field taken as source,PASS,FAIL,PASS,MISMATCH t=1475000 use=0 valid=1 permitted=1 write=1 rs=1 rd=1 match expected=0 actual=1,DETECTED
+RTL15-001,Producer in an empty slot accepted,PASS,FAIL,PASS,MISMATCH t=17603000 use=1 valid=0 permitted=1 write=1 rs=1 rd=1 match expected=0 actual=1,DETECTED
+RTL15-001,Suppressed producer accepted,PASS,FAIL,PASS,MISMATCH t=17731000 use=1 valid=1 permitted=0 write=1 rs=1 rd=1 match expected=0 actual=1,DETECTED
+RTL15-001,LUI treated as a reader of rs1,PASS,FAIL,PASS,"MISMATCH t=223000 opcode=0110111 supported=1 use_rs1,use_rs2 expected=0 actual=2",DETECTED
+RTL15-002,MEM/WB has priority over EX/MEM,PASS,FAIL,PASS,MISMATCH t=19117000 rs1=0 rs2=2 EX/MEM rd=2 flags=1110 MEM/WB rd=2 flags=111 select expected=0 actual=1,DETECTED
+RTL15-002,EX/MEM forwarding of rs1 disabled,PASS,FAIL,PASS,MISMATCH t=19189000 rs1=31 rs2=0 EX/MEM rd=31 flags=1110 MEM/WB rd=31 flags=111 select expected=0 actual=4,DETECTED
+RTL15-002,Load forwarded from EX/MEM before its data exists,PASS,FAIL,PASS,MISMATCH t=17939000 rs1=1 rs2=31 EX/MEM rd=31 flags=1110 MEM/WB rd=31 flags=000 select expected=0 actual=2,DETECTED
+RTL15-002,Operand mux inputs exchanged,PASS,FAIL,PASS,"MISMATCH t=1125000 operand A, rs1=30 expected=f3a46266 actual=70166773",DETECTED
+RTL15-003,Load-use stall disabled,PASS,FAIL,PASS,"MISMATCH t=5763000 flags=10111 rs1=0 rs2=1 load rd=1 stall,pc_en,if_id_en,id_ex_valid expected=8 actual=7",DETECTED
+RTL15-003,IF/ID not held during a stall,PASS,FAIL,PASS,"MISMATCH t=5763000 flags=10111 rs1=0 rs2=1 load rd=1 stall,pc_en,if_id_en,id_ex_valid expected=8 actual=a",DETECTED
+RTL15-003,No empty slot during a stall,PASS,FAIL,PASS,"MISMATCH t=5763000 flags=10111 rs1=0 rs2=1 load rd=1 stall,pc_en,if_id_en,id_ex_valid expected=8 actual=9",DETECTED
+RTL15-003,Stall does not look at rs2,PASS,FAIL,PASS,"MISMATCH t=5763000 flags=10111 rs1=0 rs2=1 load rd=1 stall,pc_en,if_id_en,id_ex_valid expected=8 actual=7",DETECTED
+RTL15-003,PC moves during a stall,PASS,FAIL,PASS,"MISMATCH t=5763000 flags=10111 rs1=0 rs2=1 load rd=1 stall,pc_en,if_id_en,id_ex_valid expected=8 actual=c",DETECTED
+RTL15-004,Store bytes not given to the next load,PASS,FAIL,PASS,MISMATCH t=1000 strobe=0001 word for the load expected=34585f6a actual=34585f9b,DETECTED
+RTL15-004,"Store gives the whole word, not its bytes",PASS,FAIL,PASS,MISMATCH t=1000 strobe=0001 word for the load expected=34585f6a actual=9434116a,DETECTED
+RTL15-004,Store given to a load of another word,PASS,FAIL,PASS,MISMATCH t=3000 read=1 write=1 load=165cc079 store=1e5cc079 hit expected=0 actual=1,DETECTED
+RTL15-004 Stores,Store data not forwarded,PASS,FAIL,PASS,MISMATCH t=21181000 checker=bundle program=pointer_store_load cycle=5 stage=MEM field=store_data expected=84 actual=0,DETECTED
+RTL15-004 Stores,"Store gives the whole word, not its bytes",PASS,FAIL,PASS,MISMATCH t=301000 checker=bundle program=sb0_lb1_1 cycle=6 stage=EX field=rs1 expected=7f actual=0,DETECTED
+RTL15-004 Stores,Address source not forwarded,PASS,FAIL,PASS,MISMATCH t=81000 checker=bundle program=sb0_lb0_1 cycle=7 stage=MEM field=result expected=ffffffd5 actual=1,DETECTED
+RTL15-005,Branch and JALR operand not forwarded,PASS,FAIL,PASS,MISMATCH t=4401000 checker=bundle program=add_branch_rs1_1 cycle=7 stage=WB field=next_pc expected=10 actual=c,DETECTED
+RTL15-005,Address source not forwarded,PASS,FAIL,PASS,MISMATCH t=71000 checker=bundle program=add_rs1_1 cycle=6 stage=MEM field=result expected=dc actual=19c,DETECTED
+RTL15-005,EX/MEM forwarding of rs1 disabled (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=source program=add_rs1_1 cycle=5 stage=EX field=fwd_a expected=2 actual=0,DETECTED
+RTL15-005 Boundary,PC moves during a stall,PASS,FAIL,PASS,MISMATCH t=1101000 checker=schedule program=chain_load cycle=4 stage=IF field=fetch_pc expected=8 actual=c,DETECTED
+RTL15-005 Boundary,x0 accepted as producer (assertion run),PASS,FAIL,PASS,MISMATCH t=51000 checker=source program=x0_alu cycle=4 stage=EX field=fwd_a expected=0 actual=2,DETECTED
+RTL15-005 Boundary,Unused rs field taken as source (assertion run),PASS,FAIL,PASS,MISMATCH t=311000 checker=source program=unused_rs2 cycle=3 stage=ID field=stall expected=0 actual=1,DETECTED
+RTL15-005 Reset,Reset does not clear ID/EX valid,PASS,FAIL,PASS,MISMATCH t=483000 depth=2 valid bits after reset expected=0 actual=4,DETECTED
+RTL15-005 Reset,Reset does not clear ID/EX valid (assertion run),PASS,FAIL,PASS,MISMATCH t=483000 depth=2 valid bits after reset expected=0 actual=4,DETECTED
+RTL15-005 Dependent random,MEM/WB has priority over EX/MEM,PASS,FAIL,PASS,MISMATCH t=5681000 checker=source program=dense_13 cycle=40 stage=EX field=fwd_b expected=2 actual=1,DETECTED
+RTL15-005 Dependent random,Stall does not look at rs2,PASS,FAIL,PASS,MISMATCH t=1041000 checker=source program=dense_2 cycle=26 stage=ID field=stall expected=1 actual=0,DETECTED
+"RTL15-005 Dependent random, empty slots",Producer in an empty slot accepted,PASS,FAIL,PASS,MISMATCH t=151000 checker=source program=idle_0 cycle=14 stage=EX field=fwd_a expected=1 actual=2,DETECTED
+"RTL15-005 Dependent random, empty slots",Write-back value not given to ID,PASS,FAIL,PASS,MISMATCH t=141000 checker=source program=idle_0 cycle=13 stage=ID field=wb_rs2 expected=1 actual=0,DETECTED
+RTL15-005 Chapter 14 programs,Load-use stall disabled,PASS,FAIL,PASS,MISMATCH t=5581000 checker=source program=old_limits cycle=6 stage=ID field=stall expected=1 actual=0,DETECTED
+RTL15-005 Chapter 11 random,Write-back value not given to ID,PASS,FAIL,PASS,MISMATCH t=221000 checker=source program=seed_20270101 cycle=21 stage=ID field=wb_rs1 expected=1 actual=0,DETECTED
+RTL15-005 Far addresses,Address source not forwarded,PASS,FAIL,PASS,MISMATCH t=121000 checker=bundle program=utility cycle=11 stage=EX field=rs2 expected=e7 actual=1,DETECTED
+RTL15-005 Defects,EX/MEM forwarding of rs1 disabled,PASS,FAIL,PASS,MISMATCH t=51000 checker=source program=golden cycle=4 stage=EX field=fwd_a expected=2 actual=0,DETECTED
+RTL15-005 Defects,MEM/WB has priority over EX/MEM,PASS,FAIL,PASS,MISMATCH t=151000 checker=source program=priority cycle=5 stage=EX field=fwd_a expected=2 actual=1,DETECTED
+RTL15-005 Defects,Load-use stall disabled,PASS,FAIL,PASS,MISMATCH t=231000 checker=source program=load_use cycle=3 stage=ID field=stall expected=1 actual=0,DETECTED
+RTL15-005 Defects,IF/ID not held during a stall,PASS,FAIL,PASS,MISMATCH t=241000 checker=bundle program=load_use cycle=4 stage=ID field=pc expected=4 actual=8,DETECTED
+RTL15-005 Defects,No empty slot during a stall,PASS,FAIL,PASS,MISMATCH t=241000 checker=schedule program=load_use cycle=4 stage=EX field=valid expected=0 actual=1,DETECTED
+RTL15-005 Defects,x0 accepted as producer,PASS,FAIL,PASS,MISMATCH t=351000 checker=source program=x0 cycle=4 stage=EX field=fwd_a expected=0 actual=2,DETECTED
+RTL15-005 Defects,Unused rs field taken as source,PASS,FAIL,PASS,MISMATCH t=431000 checker=source program=unused cycle=3 stage=ID field=stall expected=0 actual=1,DETECTED
+RTL15-005 Defects,Producer in an empty slot accepted,PASS,FAIL,PASS,MISMATCH t=541000 checker=source program=empty cycle=5 stage=EX field=fwd_a expected=0 actual=2,DETECTED
+RTL15-005 Defects,Store data not forwarded,PASS,FAIL,PASS,MISMATCH t=651000 checker=bundle program=store cycle=5 stage=MEM field=store_data expected=11 actual=64,DETECTED
+RTL15-005 Defects,Store bytes not given to the next load,PASS,FAIL,PASS,MISMATCH t=701000 checker=bundle program=store cycle=10 stage=WB field=data expected=9a110011 actual=9abc0011,DETECTED
+RTL15-005 Defects,Write-back value not given to ID,PASS,FAIL,PASS,MISMATCH t=251000 checker=source program=load_use cycle=5 stage=ID field=wb_rs1 expected=1 actual=0,DETECTED
+RTL15-005 Defects,MEM/WB has priority over EX/MEM (assertion run),PASS,FAIL,PASS,MISMATCH t=151000 checker=source program=priority cycle=5 stage=EX field=fwd_a expected=2 actual=1,DETECTED
+RTL15-005 Defects,Load-use stall disabled (assertion run),PASS,FAIL,PASS,MISMATCH t=231000 checker=source program=load_use cycle=3 stage=ID field=stall expected=1 actual=0,DETECTED
+RTL15-005 Defects,IF/ID not held during a stall (assertion run),PASS,FAIL,PASS,MISMATCH t=241000 checker=bundle program=load_use cycle=4 stage=ID field=pc expected=4 actual=8,DETECTED
+RTL15-005 Defects,No empty slot during a stall (assertion run),PASS,FAIL,PASS,MISMATCH t=241000 checker=schedule program=load_use cycle=4 stage=EX field=valid expected=0 actual=1,DETECTED
+RTL15-005 Defects,Producer in an empty slot accepted (assertion run),PASS,FAIL,PASS,MISMATCH t=541000 checker=source program=empty cycle=5 stage=EX field=fwd_a expected=0 actual=2,DETECTED
+HDS15-001,EX/MEM forwarding of rs1 disabled,PASS,FAIL,PASS,MISMATCH t=51000 checker=source program=golden cycle=4 stage=EX field=fwd_a expected=2 actual=0,DETECTED
+HDS15-001,MEM/WB has priority over EX/MEM,PASS,FAIL,PASS,MISMATCH t=151000 checker=source program=priority cycle=5 stage=EX field=fwd_a expected=2 actual=1,DETECTED
+HDS15-001,EX/MEM forwarding of rs1 disabled (assertion run),PASS,FAIL,PASS,MISMATCH t=51000 checker=source program=golden cycle=4 stage=EX field=fwd_a expected=2 actual=0,DETECTED
+ISA15 Programs,EX/MEM forwarding of rs1 disabled,PASS,FAIL,PASS,MISMATCH t=51000 checker=source program=ISA15-001 cycle=4 stage=EX field=fwd_a expected=2 actual=0,DETECTED
+ISA15 Programs,Load-use stall disabled,PASS,FAIL,PASS,MISMATCH t=261000 checker=source program=ISA15-003 cycle=3 stage=ID field=stall expected=1 actual=0,DETECTED
+ISA15 Programs,Store data not forwarded,PASS,FAIL,PASS,MISMATCH t=391000 checker=bundle program=ISA15-004 cycle=5 stage=MEM field=store_data expected=11 actual=64,DETECTED
+ISA15 Programs,Branch and JALR operand not forwarded,PASS,FAIL,PASS,MISMATCH t=541000 checker=bundle program=ISA15-005 cycle=6 stage=WB field=next_pc expected=8 actual=c,DETECTED

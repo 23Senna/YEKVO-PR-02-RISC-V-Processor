@@ -65,6 +65,8 @@ The ALU is correct in both cases. The first error is the choice of the operand. 
 | Container | hpretl/iic-osic-tools:2026.12 |
 | Command | python3 common/scripts/run.py CH15 |
 | Log | evidence/CH15/regression.log, parts HDS15-001 |
+| First run | 2 January 2027, after commit b8e7bb0 (contracts, predictions, RTL, tests) |
+| Results | 46 of 46 clean checks PASS; 58 of 58 defects detected and repaired; 11 of 11 first differences as predicted |
 
 ## Limits
 

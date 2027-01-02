@@ -1,0 +1,12 @@
+no,defect,first_difference,schedule,source,bundle,architecture,prediction
+1,EX/MEM forwarding of rs1 disabled,"source golden cycle 4 EX fwd_a: 2, 0",none,golden 4 fwd_a,golden 4 rs1,golden 6 rd_data,equal
+2,MEM/WB has priority over EX/MEM,"source priority cycle 5 EX fwd_a: 2, 1",none,priority 5 fwd_a,priority 5 rs1,priority 7 rd_data,equal
+3,Load-use stall disabled,"source load_use cycle 3 ID stall: 1, 0",load_use 4 valid,load_use 3 stall,load_use 4 pc,load_use 6 rd_data,equal
+4,IF/ID not held during a stall,"bundle load_use cycle 4 ID pc: 4, 8",none,load_use 6 fwd_b,load_use 4 pc,load_use 7 pc,equal
+5,No empty slot during a stall,"schedule load_use cycle 4 EX valid: 0, 1",load_use 4 valid,none,none,load_use 6 rd_data,equal
+6,x0 accepted as producer,"source x0 cycle 4 EX fwd_a: 0, 2",none,x0 4 fwd_a,x0 5 result,x0 6 rd_data,equal
+7,Unused rs field taken as source,"source unused cycle 3 ID stall: 0, 1",unused 4 valid,unused 3 stall,none,none,equal
+8,Producer in an empty slot accepted,"source empty cycle 5 EX fwd_a: 0, 2",none,empty 5 fwd_a,empty 5 rs1,empty 7 rd_data,equal
+9,Store data not forwarded,"bundle store cycle 5 MEM store_data: 11, 64",none,none,store 5 store_data,store 6 mem_wdata,equal
+10,Store bytes not given to the next load,"bundle store cycle 10 WB data: 9a110011, 9abc0011",none,none,store 10 data,store 10 rd_data,equal
+11,Write-back value not given to ID,"source load_use cycle 5 ID wb_rs1: 1, 0",none,load_use 5 wb_rs1,load_use 6 rs1,load_use 8 rd_data,equal

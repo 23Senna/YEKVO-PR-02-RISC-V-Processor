@@ -1,0 +1,12 @@
+producer,distance_1,distance_2,distance_3,distance_4
+add,EX/MEM,MEM/WB,WB to ID,RF
+addi,EX/MEM,MEM/WB,WB to ID,RF
+lui,EX/MEM,MEM/WB,WB to ID,RF
+auipc,EX/MEM,MEM/WB,WB to ID,RF
+jal,EX/MEM,MEM/WB,WB to ID,RF
+jalr,EX/MEM,MEM/WB,WB to ID,RF
+lw,"MEM/WB, 1 stall",MEM/WB,WB to ID,RF
+lh,"MEM/WB, 1 stall",MEM/WB,WB to ID,RF
+lhu,"MEM/WB, 1 stall",MEM/WB,WB to ID,RF
+lb,"MEM/WB, 1 stall",MEM/WB,WB to ID,RF
+lbu,"MEM/WB, 1 stall",MEM/WB,WB to ID,RF
