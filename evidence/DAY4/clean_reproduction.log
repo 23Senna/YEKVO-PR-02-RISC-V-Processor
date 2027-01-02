@@ -1,0 +1,425 @@
+Clean reproduction of Day 4 and cumulative regression of Chapters 00 to 18: six new containers, each cloned the committed files into a new directory
+
+host 13fe28453dc3, revision 67fbcb4, directory /tmp/tmp.inIBA2hZ11/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+CH00 AND gate           PASS     PASS       PASS   PASS       1/1
+CH00 model check        PASS     PASS       PASS   PASS       1/1
+CH00: clean 8/8 PASS | defects detected and repaired 2/2 | 33 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL01-001               PASS     PASS       PASS   PASS       1/1
+RTL01-002               PASS     PASS       PASS   PASS       1/1
+RTL01-003               PASS     PASS       PASS   PASS       5/5
+Bitfield Inspector      PASS     PASS       PASS   PASS       1/1
+CH01: clean 16/16 PASS | defects detected and repaired 8/8 | 12 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL02-001               PASS     PASS       PASS   PASS       2/2
+RTL02-002               PASS     PASS       PASS   PASS       2/2
+RTL02-003               PASS     PASS       PASS   PASS       1/1
+RTL02-004               PASS     PASS       PASS   PASS       1/1
+Field Router            PASS     PASS       PASS   PASS       2/2
+CH02: clean 20/20 PASS | defects detected and repaired 8/8 | 7 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL3-001                PASS     PASS       PASS   PASS       2/2
+RTL3-002                PASS     PASS       PASS   PASS       2/2
+RTL3-003                PASS     PASS       PASS   PASS       2/2
+RTL3-004                PASS     PASS       PASS   PASS       2/2
+RTL3-005                PASS     PASS       PASS   PASS       2/2
+RTL3-006                PASS     PASS       PASS   PASS       2/2
+Control Sequencer       PASS     PASS       PASS   PASS       4/4
+CH03: clean 28/28 PASS | defects detected and repaired 16/16 | 10 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL4-001                PASS     PASS       PASS   PASS       1/1
+RTL4-002                PASS     PASS       PASS   PASS       1/1
+RTL4-003                PASS     PASS       PASS   PASS       2/2
+RTL4-004                PASS     PASS       PASS   PASS       2/2
+RTL4-005 ALU            PASS     PASS       PASS   PASS       8/8
+CH04: clean 20/20 PASS | defects detected and repaired 14/14 | 10 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL5-001                PASS     PASS       PASS   PASS       2/2
+RTL5-002                PASS     PASS       PASS   PASS       1/1
+RTL5-003                PASS     PASS       PASS   PASS       2/2
+RTL5-004                PASS     PASS       PASS   PASS       6/6
+RTL5-005 Slice          PASS     PASS       PASS   PASS       3/3
+CH05: clean 20/20 PASS | defects detected and repaired 14/14 | 8 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL6-001                PASS     PASS       PASS   PASS       2/2
+RTL6-002                PASS     PASS       PASS   PASS       4/4
+RTL6-003                PASS     PASS       PASS   PASS       3/3
+RTL6-004                PASS     PASS       PASS   PASS       2/2
+RTL6-005 Slice          PASS     PASS       PASS   PASS       2/2
+CH06: clean 20/20 PASS | defects detected and repaired 13/13 | 7 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL7-001                PASS     PASS       PASS   PASS       3/3
+RTL7-002                PASS     PASS       PASS   PASS       2/2
+RTL7-003                PASS     PASS       PASS   PASS       7/7
+RTL7-004                PASS     PASS       PASS   PASS       4/4
+RTL7-005                PASS     PASS       PASS   PASS       8/8
+CH07: clean 20/20 PASS | defects detected and repaired 24/24 | 8 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+ISA01 PASS
+NB01-001 PASS
+NB01-002 PASS
+ISA02 PASS
+NB02-001 PASS
+NB02-002 PASS
+NB02-003 PASS
+ISA3 PASS
+NB3-001 PASS
+NB3-002 PASS
+NB3-003 PASS
+NB3-004 PASS
+NB3-005 PASS
+NB3-006 PASS
+ISA4 PASS
+NB4-001 PASS
+NB4-002 PASS
+NB4-003 PASS
+NB4-004 PASS
+ISA5 PASS
+NB5-001 PASS
+NB5-002 PASS
+NB5-003 PASS
+NB5-004 PASS
+ISA6 PASS
+NB6-001 PASS
+NB6-002 PASS
+NB6-003 PASS
+NB6-004 PASS
+ISA7 PASS
+NB7-001 PASS
+NB7-002 PASS
+NB7-003 PASS
+NB7-004 PASS
+reproduction exit code 0
+
+host edb908230fbf, revision 67fbcb4, directory /tmp/tmp.0CgdFVbAGv/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL8-001                PASS     PASS       PASS   PASS       2/2
+RTL8-002                PASS     PASS       PASS   PASS       2/2
+RTL8-003                PASS     PASS       PASS   PASS       2/2
+RTL8-004                PASS     PASS       PASS   PASS       5/5
+RTL8-005                PASS     PASS       PASS   PASS       11/11
+CH08: clean 20/20 PASS | defects detected and repaired 22/22 | 84 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL9-001                PASS     PASS       PASS   PASS       9/9
+RTL9-002                PASS     PASS       PASS   PASS       3/3
+RTL9-003                PASS     PASS       PASS   PASS       4/4
+RTL9-004                PASS     PASS       PASS   PASS       4/4
+RTL9-005                PASS     PASS       PASS   PASS       6/6
+RTL9-005 Program        PASS     PASS       PASS   PASS       4/4
+CH09: clean 24/24 PASS | defects detected and repaired 30/30 | 83 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL10-001               PASS     PASS       PASS   PASS       3/3
+RTL10-002               PASS     PASS       PASS   PASS       4/4
+RTL10-003               PASS     PASS       PASS   PASS       5/5
+RTL10-004               PASS     PASS       PASS   PASS       5/5
+RTL10-005               PASS     PASS       PASS   PASS       7/7
+RTL10-005 Matrix        PASS     PASS       PASS   PASS       3/3
+RTL10-005 Chapter 9     PASS     PASS       PASS   PASS       1/1
+RTL10-005 Program       PASS     PASS       PASS   PASS       3/3
+CH10: clean 32/32 PASS | defects detected and repaired 31/31 | 50 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL11-001               PASS     PASS       PASS   PASS       3/3
+RTL11-002               PASS     PASS       PASS   PASS       4/4
+RTL11-003               PASS     PASS       PASS   PASS       1/1
+RTL11-004               PASS     PASS       -      -          2/2
+RTL11-004 Boundary      PASS     PASS       -      -          2/2
+RTL11-004 Stops         PASS     PASS       -      -          2/2
+RTL11-004 Seeds         PASS     PASS       -      -          1/1
+RTL11-004 Random        PASS     PASS       -      -          2/2
+RTL11-005               PASS     PASS       -      -          17/17
+CH11: clean 27/27 PASS | defects detected and repaired 34/34 | 83 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+ISA8 PASS
+NB8-001 PASS
+NB8-002 PASS
+NB8-003 PASS
+NB8-004 PASS
+ISA9 PASS
+NB9-001 PASS
+NB9-002 PASS
+NB9-003 PASS
+NB9-004 PASS
+ISA10 PASS
+NB10-001 PASS
+NB10-002 PASS
+NB10-003 PASS
+NB10-004 PASS
+ISA11 PASS
+NB11-001 PASS
+NB11-002 PASS
+NB11-003 PASS
+NB11-004 PASS
+reproduction exit code 0
+
+host 4003ea858e6f, revision 67fbcb4, directory /tmp/tmp.KIGESXWefH/pr02
+clean checkout: yes
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+NB12-001                python check PASS                     3/3
+NB12-002                python check PASS                     2/2
+NB12-003                python check PASS                     2/2
+NB12-004                python check PASS                     3/3
+DOC12-001               python check PASS                     1/1
+DOC12-002               python check PASS                     1/1
+DOC12-003               python check PASS                     1/1
+DOC12-003 Ports         python check PASS                     1/1
+DOC12-004               python check PASS                     1/1
+DOC12-005               python check PASS                     2/2
+DOC12-005 Request       python check PASS                     1/1
+SYS12-001               PASS     PASS       -      -          3/3
+SYS12-001 Matrix        python check PASS                     2/2
+SYS12-002               python check PASS                     1/1
+SYS12-004               python check PASS                     1/1
+SYS12-005               python check PASS                     2/2
+SYS12-005 Plan          python check PASS                     1/1
+CH12 Mini-project       python check PASS                     2/2
+CH12: clean 19/19 PASS | defects detected and repaired 30/30 | 27 s
+exercise                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL13-001               PASS     PASS       PASS   PASS       3/3
+RTL13-001 Waits         PASS     PASS       -      -          3/3
+RTL13-002               PASS     PASS       PASS   PASS       3/3
+RTL13-003               PASS     PASS       -      -          3/3
+RTL13-004               PASS     PASS       PASS   PASS       5/5
+RTL13-005               PASS     PASS       PASS   PASS       1/1
+RTL13-005 Directed      PASS     PASS       -      -          2/2
+RTL13-005 Boundary      PASS     PASS       -      -          1/1
+RTL13-005 Stops         PASS     PASS       -      -          1/1
+RTL13-005 Old values    PASS     PASS       -      -          1/1
+RTL13-005 Seeds         PASS     PASS       -      -          1/1
+RTL13-005 Random        PASS     PASS       -      -          1/1
+RTL13-005 Reset         PASS     PASS       -      -          2/2
+RTL13-005 Invalid       PASS     PASS       -      -          2/2
+NB13-004                PASS     PASS       -      -          16/16
+ISA13-001               PASS     PASS       -      -          1/1
+ISA13 Programs          PASS     PASS       -      -          4/4
+CH13: clean 44/44 PASS | defects detected and repaired 50/50 | 128 s
+exercise                                  icarus   verilator  lint   synthesis  defects detected / repaired
+RTL14-001                                 PASS     PASS       PASS   PASS       3/3
+RTL14-002                                 PASS     PASS       PASS   PASS       2/2
+RTL14-003                                 PASS     PASS       PASS   PASS       2/2
+RTL14-004                                 PASS     PASS       PASS   PASS       6/6
+RTL14-005                                 PASS     PASS       PASS   PASS       1/1
+RTL14-005 Boundary                        PASS     PASS       -      -          3/3
+RTL14-005 Reset                           PASS     PASS       -      -          2/2
+RTL14-005 Chapter 11 programs             PASS     PASS       -      -          1/1
+RTL14-005 Far addresses                   PASS     PASS       -      -          1/1
+RTL14-005 Seeds                           PASS     PASS       -      -          1/1
+RTL14-005 Random with empty slots         PASS     PASS       -      -          1/1
+RTL14-005 Hazard-free random              PASS     PASS       -      -          1/1
+RTL14-005 Hazard-free random, empty slots PASS     PASS       -      -          1/1
+RTL14-005 Three cores                     PASS     PASS       -      -          2/2
+NB14-004                                  PASS     PASS       -      -          15/15
+HDS14-001                                 PASS     PASS       -      -          3/3
+ISA14 Programs                            PASS     PASS       -      -          2/2
+ISA14 Outside the profile                 PASS     PASS       -      -          0/0
+CH14: clean 48/48 PASS | defects detected and repaired 47/47 | 190 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+NB12-001 PASS
+NB12-002 PASS
+NB12-003 PASS
+NB12-004 PASS
+ISA13 PASS
+NB13-001 PASS
+NB13-002 PASS
+NB13-003 PASS
+NB13-004 PASS
+HDS14-001 PASS
+ISA14 PASS
+NB14-001 PASS
+NB14-002 PASS
+NB14-003 PASS
+NB14-004 PASS
+reproduction exit code 0
+
+host 08876cb16dd7, revision 5987754, directory /tmp/tmp.ocDgEsPMjb/pr02
+clean checkout: yes
+exercise                                icarus   verilator  lint   synthesis  defects detected / repaired
+RTL15-001                               PASS     PASS       PASS   PASS       5/5
+RTL15-002                               PASS     PASS       PASS   PASS       4/4
+RTL15-003                               PASS     PASS       PASS   PASS       5/5
+RTL15-004                               PASS     PASS       PASS   PASS       3/3
+RTL15-004 Stores                        PASS     PASS       -      -          3/3
+RTL15-005                               PASS     PASS       PASS   PASS       3/3
+RTL15-005 Boundary                      PASS     PASS       -      -          3/3
+RTL15-005 Reset                         PASS     PASS       -      -          2/2
+RTL15-005 Dependent random              PASS     PASS       -      -          2/2
+RTL15-005 Dependent random, empty slots PASS     PASS       -      -          2/2
+RTL15-005 Chapter 14 programs           PASS     PASS       -      -          1/1
+RTL15-005 Chapter 11 random             PASS     PASS       -      -          1/1
+RTL15-005 Far addresses                 PASS     PASS       -      -          1/1
+RTL15-005 Defects                       PASS     PASS       -      -          16/16
+HDS15-001                               PASS     PASS       -      -          3/3
+ISA15 Programs                          PASS     PASS       -      -          4/4
+ISA15 Control hazards                   PASS     PASS       -      -          0/0
+CH15: clean 46/46 PASS | defects detected and repaired 58/58 | 487 s
+exercise                      icarus   verilator  lint   synthesis  defects detected / repaired
+RTL16-001                     PASS     PASS       PASS   PASS       4/4
+RTL16-002                     PASS     PASS       PASS   PASS       4/4
+RTL16-003                     PASS     PASS       PASS   PASS       5/5
+RTL16-003 Cases               PASS     PASS       -      -          3/3
+RTL16-004                     PASS     PASS       -      -          5/5
+RTL16-005                     PASS     PASS       PASS   PASS       3/3
+RTL16-005 Boundary            PASS     PASS       -      -          4/4
+RTL16-005 Reset               PASS     PASS       -      -          2/2
+RTL16-005 Flow, empty slots   PASS     PASS       -      -          2/2
+RTL16-005 Chapter 15 programs PASS     PASS       -      -          1/1
+RTL16-005 Chapter 15 stores   PASS     PASS       -      -          1/1
+RTL16-005 Chapter 15 random   PASS     PASS       -      -          1/1
+RTL16-005 Chapter 14 programs PASS     PASS       -      -          1/1
+RTL16-005 Chapter 11 random   PASS     PASS       -      -          1/1
+RTL16-005 Far addresses       PASS     PASS       -      -          1/1
+RTL16-005 Defects             PASS     PASS       -      -          17/17
+HDS16-001                     PASS     PASS       -      -          3/3
+ISA16 Programs                PASS     PASS       -      -          4/4
+CH16: clean 46/46 PASS | defects detected and repaired 62/62 | 311 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+HDS15-001 PASS
+ISA15 PASS
+NB15-001 PASS
+NB15-002 PASS
+NB15-003 PASS
+NB15-004 PASS
+HDS16-001 PASS
+ISA16 PASS
+NB16-001 PASS
+NB16-002 PASS
+NB16-003 PASS
+reproduction exit code 0
+
+host fa9f48945f82, revision 5987754, directory /tmp/tmp.bWebW5vZgM/pr02
+clean checkout: yes
+exercise                      icarus   verilator  lint   synthesis  defects detected / repaired
+RTL17-001                     python check PASS                     5/5
+RTL17-001 Reset               PASS     PASS       PASS   PASS       3/3
+RTL17-001 Directed            PASS     PASS       -      -          2/2
+RTL17-002                     PASS     PASS       -      -          3/3
+RTL17-002 Boundary            PASS     PASS       -      -          2/2
+RTL17-003                     PASS     PASS       -      -          4/4
+RTL17-003 Chapter 15 stores   PASS     PASS       -      -          1/1
+RTL17-004                     PASS     PASS       -      -          5/5
+RTL17-001 Chapter 16 branches PASS     PASS       -      -          2/2
+RTL17-001 Random branches     PASS     PASS       -      -          2/2
+RTL17-001 Random mixed        PASS     PASS       -      -          1/1
+RTL17-001 Chapter 16 programs PASS     PASS       -      -          1/1
+RTL17-001 Chapter 15 programs PASS     PASS       -      -          1/1
+RTL17-001 Chapter 15 random   PASS     PASS       -      -          1/1
+RTL17-001 Chapter 14 programs PASS     PASS       -      -          1/1
+RTL17-001 Chapter 11 random   PASS     PASS       -      -          1/1
+RTL17-001 Far addresses       PASS     PASS       -      -          1/1
+DBG17-001                     PASS     PASS       -      -          15/15
+ISA17-001                     PASS     PASS       -      -          3/3
+CH17: clean 41/41 PASS | defects detected and repaired 54/54 | 531 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+DBG17-001 PASS
+ISA17-001 PASS
+reproduction exit code 0
+
+host 560f7783fad6, revision 5987754, directory /tmp/tmp.gsUStzBfZy/pr02
+clean checkout: yes
+exercise                               icarus   verilator  lint   synthesis  defects detected / repaired
+MODEL18-001                            python check PASS                     2/2
+MODEL18-001 Decoder                    PASS     PASS       PASS   PASS       6/6
+RTL18-001                              PASS     PASS       PASS   PASS       6/6
+RTL18-001 Core and RAM                 PASS     PASS       -      -          3/3
+FAIL18-001 UART                        PASS     PASS       PASS   PASS       6/6
+FAIL18-001                             PASS     PASS       PASS   PASS       5/5
+FAIL18-001 UART programs               PASS     PASS       -      -          5/5
+FAIL18-001 Address regions             PASS     PASS       -      -          4/4
+FAIL18-001 Defects                     PASS     PASS       -      -          10/10
+RTL18-001 Chapter 17 programs          PASS     PASS       -      -          1/1
+RTL18-001 Random programs              PASS     PASS       -      -          1/1
+FPGA18-001 Boot program                PASS     PASS       -      -          2/2
+FPGA18-001 Boot program, board divisor PASS     PASS       -      -          1/1
+FPGA18-001 Arty A7-100T top            PASS     PASS       PASS   -          4/4
+FPGA18-001 ULX3S top                   PASS     PASS       PASS   -          1/1
+CH18: clean 41/41 PASS | defects detected and repaired 57/57 | 456 s
+OVERALL PASS
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+FAIL18-001 PASS
+MODEL18-001 PASS
+reproduction exit code 0
