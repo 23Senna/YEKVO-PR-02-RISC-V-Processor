@@ -8,7 +8,7 @@ A branch decides late. The instructions behind it are already in the pipeline. W
 
 ### 16.1.2 BIBC Steps 2-3: Stimulus and Observation
 
-Predicted and committed before the run.  beq x0, x0, +12. Start values: x6 = 666, x8 = 888 (hexadecimal).
+Predicted and committed before the run. beq x0, x0, +12. Start values: x6 = 666, x8 = 888 (hexadecimal).
 
 {{csv evidence/CH16/nb16_001_authority.csv|pc,instruction,path,effect|program=ISA16-001}}
 
@@ -185,7 +185,7 @@ Defect: the stall wins over the removal. The waiting instruction stays in ID aft
 
 ![Screenshot: HDS16-001](evidence/CH16/captures/hds16_001.png)
 
-Meaning, owners, flow and three failure signatures: CH16/selected_hds/HDS-CH-026.md.
+Meaning, owners, flow, three failure signatures and the comparison with the chapter: CH16/selected_hds/HDS-CH-026.md.
 
 #### IP16-001: Build the L4 Redirect and Wrong-Path Authority Control IP
 

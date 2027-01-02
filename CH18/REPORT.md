@@ -82,7 +82,7 @@ Table and own drawing: 18.3. Every request has an owner, and every block has a r
 
 #### MODEL18-001: Address-Ownership Oracle
 
-Predicted and committed before the run.  100003FF is RAM, 10000400 has no owner, 2000000F is UART, 20000010 has no owner.
+Predicted and committed before the run. 100003FF is RAM, 10000400 has no owner, 2000000F is UART, 20000010 has no owner.
 
 ![Screenshot: MODEL18-001](evidence/CH18/captures/model18_001.png)
 
@@ -90,7 +90,7 @@ Predicted and committed before the run.  100003FF is RAM, 10000400 has no owner,
 
 #### RTL18-001: Byte-Enable Memory Effect
 
-Predicted and committed before the run.  RAM word 80FF7F01, data 11223344.
+Predicted and committed before the run. RAM word 80FF7F01, data 11223344.
 
 {{csv evidence/CH18/rtl18_001_words.csv}}
 
@@ -104,7 +104,7 @@ The first run found a weak test: a load without owner that returned the RAM word
 
 #### FAIL18-001: Wrong UART Decode
 
-Predicted and committed before the run.  The decoder sends the UART address to the RAM. First difference in cycle 5 at the ownership.
+Predicted and committed before the run. The decoder sends the UART address to the RAM. First difference in cycle 5 at the ownership.
 
 ![Screenshot: FAIL18-001](evidence/CH18/captures/fail18_001.png)
 
@@ -138,6 +138,6 @@ P1 is OPEN. No board was used, and the Arty design was not placed and routed. Cl
 
 ## 18.12 What Is Now Proven - and Why Chapter 19 Is Necessary
 
-Proven: the SoC runs its boot program in simulation, also as a synthesized netlist, and a bitstream can be built for the ULX3S at 25 MHz. Not proven: anything on a real board. The next question is how an event outside the program can take control (Chapter 19).
+Proven: the SoC runs its boot program in simulation, also as a synthesized netlist, and a bitstream can be built for the ULX3S at 25 MHz. Not proven: anything on a real board. Next: events from outside the program (Chapter 19).
 
 Confidence check: OPEN. Answered by the participant: not yet (CH18/confidence_check.md).

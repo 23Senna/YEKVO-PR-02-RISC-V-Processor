@@ -1285,6 +1285,7 @@
  "commit value": "nilai commit",
  "register written": "register yang ditulis",
  "value written": "nilai yang ditulis",
+ "Why": "Alasan",
  "Why this block is needed": "Mengapa blok ini diperlukan",
  "Instruction fetch": "Fetch instruksi",
  "edurv32_boot_rom": "edurv32_boot_rom",

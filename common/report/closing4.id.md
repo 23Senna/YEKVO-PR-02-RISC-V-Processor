@@ -35,7 +35,7 @@
 | Implementasi FPGA | 18.8, 18.10.1 | PASS untuk ULX3S; OPEN untuk Arty A7-100T |
 | Observasi fisik | 18.11 | OPEN |
 
-P1 tetap OPEN karena tidak ada board yang dipakai.
+P1 tetap OPEN karena tidak ada board yang dipakai. Semua syarat: final/P0_ledger.csv dan final/P1_ledger.csv.
 
 ## Gate Day 4
 

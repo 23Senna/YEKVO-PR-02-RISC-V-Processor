@@ -35,7 +35,7 @@
 | <<FPGA implementation~Implementasi FPGA>> | 18.8, 18.10.1 | <<PASS for ULX3S; OPEN for Arty A7-100T~PASS untuk ULX3S; OPEN untuk Arty A7-100T>> |
 | <<Physical observation~Observasi fisik>> | 18.11 | OPEN |
 
-<<P1 stays OPEN because no board was used.~P1 tetap OPEN karena tidak ada board yang dipakai.>>
+<<P1 stays OPEN because no board was used. All conditions: final/P0_ledger.csv and final/P1_ledger.csv.~P1 tetap OPEN karena tidak ada board yang dipakai. Semua syarat: final/P0_ledger.csv dan final/P1_ledger.csv.>>
 
 ## Gate Day 4
 

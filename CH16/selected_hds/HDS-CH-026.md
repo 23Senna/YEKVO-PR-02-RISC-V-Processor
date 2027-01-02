@@ -56,6 +56,15 @@ beq decides that the two following instructions do not belong to the program. Th
 
 The observed result is in evidence/CH16/hds_ch_026.csv.
 
+## Comparison with the chapter
+
+| Point | This file | Figure 16.2 and 16.3 of the chapter |
+|---|---|---|
+| Owners | Decision, target, age, authority, effect | Redirect owner, younger work, authority control, effect owners. Same parts, other names |
+| Removal | Valid bit in the pipeline registers, checked again at each effect | Valid bits, acceptance or effect enables are all allowed |
+| Failures | Missing removal, write without the valid bit, wrong target | Also names false removal: an instruction is removed without a redirect |
+| Result of the comparison | False removal was not in the three predictions. It is tested in ISA16-002 and in the defect list | - |
+
 ## Limits
 
 Functional simulation with zero-wait memory. No claim about prediction, traps, interrupts, clock speed, area, test structures, physical sign-off or silicon.

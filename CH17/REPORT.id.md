@@ -16,7 +16,7 @@ Tabel lengkap dengan input, output, dan kebutuhan turunan: CH17/docs/inventory.c
 
 ### 17.1.3 BIBC Step 4: Signature - An Ordered Architectural Commit Trace
 
-Diprediksi dan di-commit sebelum pengujian.  Program golden, register dan memori dimulai dari 0.
+Diprediksi dan di-commit sebelum pengujian. Program golden, register dan memori dimulai dari 0.
 
 {{csv evidence/CH17/isa17_001_commits.csv|commit,pc,instruction,effect}}
 

@@ -4,7 +4,7 @@
 
 ### 15.1.2 BIBC Steps 2-3: Stimulus and Observation - A RAW Producer/Consumer Pair
 
-Diprediksi dan di-commit sebelum pengujian.  Dua instruksi: instruksi kedua memerlukan hasil instruksi pertama. Nilai awal (desimal): x2 = 10, x3 = 7, x4 = 3, x5 lama = 100.
+Diprediksi dan di-commit sebelum pengujian. Dua instruksi: instruksi kedua memerlukan hasil instruksi pertama. Nilai awal (desimal): x2 = 10, x3 = 7, x4 = 3, x5 lama = 100.
 
 | Instruksi | Memerlukan | Hasil benar | Dengan x5 lama |
 |---|---|---|---|
@@ -233,7 +233,7 @@ Cacat yang disengaja: 15.8.1. Akar masalah cacat pertama: unit branch mendapat n
 
 #### ISA15-001: Back-to-Back ALU Dependency
 
-Tabel menunjukkan kelima program: asal setiap operand, hasil, dan siklus commit. Semua nilai ditulis dengan tangan sebelum run. "-" berarti register file atau tidak dibaca.
+Tabel menunjukkan kelima program: asal setiap operand, hasil, dan siklus commit. Semua nilai ditulis dengan tangan sebelum run. "-" berarti register file atau tidak dibaca. Disassembly: evidence/CH15/isa15_disassembly.txt.
 
 {{csv evidence/CH15/isa15_sources.csv}}
 

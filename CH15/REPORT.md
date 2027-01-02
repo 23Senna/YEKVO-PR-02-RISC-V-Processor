@@ -4,7 +4,7 @@
 
 ### 15.1.2 BIBC Steps 2-3: Stimulus and Observation - A RAW Producer/Consumer Pair
 
-Predicted and committed before the run.  Two instructions: the second one needs the result of the first one. Start values (decimal): x2 = 10, x3 = 7, x4 = 3, old x5 = 100.
+Predicted and committed before the run. Two instructions: the second one needs the result of the first one. Start values (decimal): x2 = 10, x3 = 7, x4 = 3, old x5 = 100.
 
 | Instruction | Needs | Correct result | With the old x5 |
 |---|---|---|---|
@@ -233,7 +233,7 @@ Deliberate defects: 15.8.1. Root cause of the first one: the branch unit gets th
 
 #### ISA15-001: Back-to-Back ALU Dependency
 
-The table shows all five programs: where each operand came from, the result and the commit cycle. All values were written by hand before the run. "-" means register file or not read.
+The table shows all five programs: where each operand came from, the result and the commit cycle. All values were written by hand before the run. "-" means register file or not read. Disassembly: evidence/CH15/isa15_disassembly.txt.
 
 {{csv evidence/CH15/isa15_sources.csv}}
 

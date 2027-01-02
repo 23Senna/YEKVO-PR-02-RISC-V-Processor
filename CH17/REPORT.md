@@ -16,7 +16,7 @@ The full table with inputs, outputs and inherited requirements: CH17/docs/invent
 
 ### 17.1.3 BIBC Step 4: Signature - An Ordered Architectural Commit Trace
 
-Predicted and committed before the run.  Golden program, registers and memory start with 0.
+Predicted and committed before the run. Golden program, registers and memory start with 0.
 
 {{csv evidence/CH17/isa17_001_commits.csv|commit,pc,instruction,effect}}
 

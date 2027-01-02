@@ -82,7 +82,7 @@ Tabel dan gambar sendiri: 18.3. Setiap permintaan memiliki pemilik, dan setiap b
 
 #### MODEL18-001: Address-Ownership Oracle
 
-Diprediksi dan di-commit sebelum pengujian.  100003FF adalah RAM, 10000400 tanpa pemilik, 2000000F adalah UART, 20000010 tanpa pemilik.
+Diprediksi dan di-commit sebelum pengujian. 100003FF adalah RAM, 10000400 tanpa pemilik, 2000000F adalah UART, 20000010 tanpa pemilik.
 
 ![Screenshot: MODEL18-001](evidence/CH18/captures/model18_001.png)
 
@@ -90,7 +90,7 @@ Diprediksi dan di-commit sebelum pengujian.  100003FF adalah RAM, 10000400 tanpa
 
 #### RTL18-001: Byte-Enable Memory Effect
 
-Diprediksi dan di-commit sebelum pengujian.  Word RAM 80FF7F01, data 11223344.
+Diprediksi dan di-commit sebelum pengujian. Word RAM 80FF7F01, data 11223344.
 
 {{csv evidence/CH18/rtl18_001_words.csv}}
 
@@ -104,7 +104,7 @@ Run pertama menemukan pengujian yang lemah: load tanpa pemilik yang mengembalika
 
 #### FAIL18-001: Wrong UART Decode
 
-Diprediksi dan di-commit sebelum pengujian.  Decoder mengirim alamat UART ke RAM. Perbedaan pertama pada siklus 5 di kepemilikan.
+Diprediksi dan di-commit sebelum pengujian. Decoder mengirim alamat UART ke RAM. Perbedaan pertama pada siklus 5 di kepemilikan.
 
 ![Screenshot: FAIL18-001](evidence/CH18/captures/fail18_001.png)
 
@@ -132,12 +132,12 @@ Jumlah flip-flop diprediksi terlalu tinggi (1.694 sampai 1.726, ditemukan 453 da
 
 {{csv CH18/docs/p1_package.csv}}
 
-P1 OPEN. Tidak ada board yang dipakai, dan desain Arty belum melalui place and route. Klaim yang tidak dibuat:
+P1 OPEN: tanpa board, dan tanpa place and route untuk Arty. Klaim yang tidak dibuat:
 
 {{csv CH18/docs/open_claims.csv}}
 
 ## 18.12 What Is Now Proven - and Why Chapter 19 Is Necessary
 
-Terbukti: SoC menjalankan program boot dalam simulasi, juga sebagai netlist hasil sintesis, dan bitstream dapat dibuat untuk ULX3S pada 25 MHz. Belum terbukti: apa pun pada board nyata. Pertanyaan berikutnya adalah bagaimana peristiwa di luar program dapat mengambil kendali (Bab 19).
+Terbukti: SoC menjalankan program boot dalam simulasi, juga sebagai netlist, dan bitstream ULX3S dapat dibuat pada 25 MHz. Belum terbukti: apa pun pada board nyata. Berikutnya: peristiwa dari luar program (Bab 19).
 
 Confidence check: OPEN. Dijawab oleh peserta: belum (CH18/confidence_check.md).

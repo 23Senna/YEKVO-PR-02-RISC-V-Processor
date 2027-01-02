@@ -8,7 +8,7 @@ Branch memutuskan belakangan. Instruksi di belakangnya sudah berada di pipeline.
 
 ### 16.1.2 BIBC Steps 2-3: Stimulus and Observation
 
-Diprediksi dan di-commit sebelum pengujian.  beq x0, x0, +12. Nilai awal: x6 = 666, x8 = 888 (heksadesimal).
+Diprediksi dan di-commit sebelum pengujian. beq x0, x0, +12. Nilai awal: x6 = 666, x8 = 888 (heksadesimal).
 
 {{csv evidence/CH16/nb16_001_authority.csv|pc,instruction,path,effect|program=ISA16-001}}
 
@@ -185,7 +185,7 @@ Cacat: stall menang atas penghapusan. Instruksi yang menunggu tetap di ID setela
 
 ![Screenshot: HDS16-001](evidence/CH16/captures/hds16_001.png)
 
-Makna, pemilik, alur, dan tiga ciri kegagalan: CH16/selected_hds/HDS-CH-026.md.
+Makna, pemilik, alur, tiga tanda kegagalan, dan perbandingan dengan bab: CH16/selected_hds/HDS-CH-026.md.
 
 #### IP16-001: Build the L4 Redirect and Wrong-Path Authority Control IP
 
