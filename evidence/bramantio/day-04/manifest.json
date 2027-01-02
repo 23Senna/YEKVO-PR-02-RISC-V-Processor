@@ -104,7 +104,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 4 of 13 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -248,7 +248,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 4 of 12 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -379,7 +379,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 4 of 16 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -485,7 +485,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 4 of 11 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -525,14 +525,15 @@
  ],
  "day_artifacts_sha256": {
   "evidence/DAY4/clean_reproduction.log": "504bac15f302ebd6f79d4e41fddc2ec84ba25fa6f4d08ea4f008fec088f81841",
-  "DAY4_Laporan.docx": "0e9d4df3ba4598c9990f35e81ecd2552003332b2ce612b2b12dc58ae5ab7c7f1",
+  "DAY4_Laporan.docx": "463acd8635ef9a92275fac4a5865c71457120e1c265552d531da561276b3644e",
+  "my_work/day4_hand_predictions.md": "58aac1265c1d79436a554ec322512916cccef01a6f7a9b008cc448a5c2d2fecd",
   "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
  },
  "limits": [
-  "Simulation, synthesis, and one place and route with a timing report (ULX3S). No board was used, no Vivado build of the Arty A7-100T, no ASIC result",
+  "Simulation, synthesis, and place and route with timing reports for the Arty A7-100T and the ULX3S. No board was used, no ASIC result",
   "No replay by a reviewer yet"
  ],
- "ai_provenance": "OPEN: no record for this day yet",
+ "ai_provenance": "ai_review/day4.md",
  "reviewer": null,
  "replay_by_reviewer": "NOT RUN"
 }
