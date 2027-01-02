@@ -17,3 +17,7 @@
 | 12 | Single-cycle core, unchanged | Requirement, document and waveform links | - |
 | 13 | All blocks, unchanged | Phase controller, temporary registers, multi-cycle core | Overlap |
 | 14 | All blocks, unchanged | Four pipeline registers, commit gate, five-stage core for independent instructions | Forwarding, stall, flush |
+| 15 | Five-stage core of Chapter 14 | Hazard detection, forwarding, load-use stall | Removal of wrong-path instructions |
+| 16 | Hazard core, unchanged blocks | Redirect, kill, final permission for effects | One complete core with its own fetch |
+| 17 | All blocks, unchanged | Integrated core with a checked connection matrix, one memory port (P0) | Memories, output, board |
+| 18 | Chapter 17 core, unchanged | Boot ROM, RAM, UART, address decoder, two board tops (P1 OPEN) | Board evidence, traps, interrupts |

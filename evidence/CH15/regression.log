@@ -1,10 +1,10 @@
 # CH15 regression
-source revision: b8e7bb0 with uncommitted changes
+source revision: 2c444c3
 command: python3 common/scripts/run.py CH15
 Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
 Verilator 5.054 2026-11-01 rev v5.054
 Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
-seed: 20270102
+seed: 20270101
 clean checks: 46, defects: 58, unexpected results: 0
 
 $ python3 CH15/model/gen_vectors.py
@@ -13,7 +13,7 @@ seed 20270101: 256 source-use, 16384 comparator, 10240 forwarding, 4000 stall, 4
 
 $ python3 -m pytest -q -p no:cacheprovider CH15/model
 .............                                                            [100%]
-13 passed in 5.93s
+13 passed in 4.23s
 [exit 0]
 
 $ python3 CH15/toolchain/isa_check.py
@@ -48,7 +48,7 @@ RESULT PASS checks=16641
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_hazard_compare CH15/rtl/edurv32_source_use.sv CH15/rtl/edurv32_hazard_compare.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.046 MB sources in 4 modules, into 0.018 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.010 s (elab=0.000, cvt=0.003, bld=0.000); cpu 0.010 s on 1 threads; allocated 23.449 MB
+- Verilator: Walltime 0.060 s (elab=0.006, cvt=0.027, bld=0.000); cpu 0.059 s on 1 threads; allocated 23.270 MB
 
 === RTL15-001 | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH15/rtl/edurv32_source_use.sv CH15/rtl/edurv32_hazard_compare.sv; hierarchy -check -top edurv32_hazard_compare; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
@@ -85,7 +85,7 @@ RESULT PASS checks=30721
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_forward_select CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_forward_select.sv CH15/rtl/edurv32_operand_mux.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.063 MB sources in 5 modules, into 0.030 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.017 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.017 s on 1 threads; allocated 23.418 MB
+- Verilator: Walltime 0.019 s (elab=0.007, cvt=0.005, bld=0.000); cpu 0.019 s on 1 threads; allocated 23.320 MB
 
 === RTL15-002 | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_forward_select.sv CH15/rtl/edurv32_operand_mux.sv; hierarchy -check -top edurv32_forward_select; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
@@ -124,7 +124,7 @@ RESULT PASS checks=4001
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_stall_control CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_stall_control.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.046 MB sources in 4 modules, into 0.020 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.016 s (elab=0.001, cvt=0.007, bld=0.000); cpu 0.016 s on 1 threads; allocated 23.414 MB
+- Verilator: Walltime 0.016 s (elab=0.001, cvt=0.004, bld=0.000); cpu 0.016 s on 1 threads; allocated 23.258 MB
 
 === RTL15-003 | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_stall_control.sv; hierarchy -check -top edurv32_stall_control; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
@@ -164,7 +164,7 @@ RESULT PASS checks=8001
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_store_forward CH15/rtl/edurv32_store_forward.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.031 MB sources in 3 modules, into 0.026 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.013 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.013 s on 1 threads; allocated 23.316 MB
+- Verilator: Walltime 0.012 s (elab=0.001, cvt=0.005, bld=0.000); cpu 0.012 s on 1 threads; allocated 23.277 MB
 
 === RTL15-004 | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH15/rtl/edurv32_store_forward.sv; hierarchy -check -top edurv32_store_forward; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"
@@ -284,7 +284,7 @@ RESULT PASS checks=373611
 $ verilator --lint-only -Wall -Wno-DECLFILENAME --timescale 1ns/1ps --top-module edurv32_hazard_core CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH07/rtl/edurv32_pc.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH09/rtl/edurv32_control_unit.sv CH10/rtl/edurv32_mem_decode.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH11/rtl/edurv32_commit_compose.sv CH14/rtl/edurv32_pipe_pkg.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pipe_back.sv CH14/rtl/edurv32_pipe_commit_gate.sv CH15/rtl/edurv32_source_use.sv CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_forward_select.sv CH15/rtl/edurv32_operand_mux.sv CH15/rtl/edurv32_stall_control.sv CH15/rtl/edurv32_store_forward.sv CH15/rtl/edurv32_hazard_core.sv
 - V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev v5.054
 - Verilator: Built from 0.955 MB sources in 32 modules, into 0.177 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.098 s (elab=0.018, cvt=0.054, bld=0.000); cpu 0.098 s on 1 threads; allocated 28.609 MB
+- Verilator: Walltime 0.073 s (elab=0.009, cvt=0.039, bld=0.000); cpu 0.073 s on 1 threads; allocated 28.613 MB
 
 === RTL15-005 | synthesis, yosys | PASS
 $ yosys -p "read_verilog -sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH07/rtl/edurv32_pc.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH09/rtl/edurv32_control_unit.sv CH10/rtl/edurv32_mem_decode.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH11/rtl/edurv32_commit_compose.sv CH14/rtl/edurv32_pipe_pkg.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pipe_back.sv CH14/rtl/edurv32_pipe_commit_gate.sv CH15/rtl/edurv32_source_use.sv CH15/rtl/edurv32_hazard_compare.sv CH15/rtl/edurv32_forward_select.sv CH15/rtl/edurv32_operand_mux.sv CH15/rtl/edurv32_stall_control.sv CH15/rtl/edurv32_store_forward.sv CH15/rtl/edurv32_hazard_core.sv; hierarchy -check -top edurv32_hazard_core; proc; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; flatten; synth -run begin:check; check -assert; tee -o stat.txt stat"

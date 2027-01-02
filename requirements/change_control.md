@@ -22,3 +22,32 @@ A frozen interface changes only with a decision record, a reason, updated models
 | All | Regression script: result table, saved traces, source revision in the log, defects with several edits, zero cells reported as 0 | Better records; pass and fail rules did not change | a10735f, 652a413, b64b8c1, f412a84, 46e5009 |
 
 No design or testbench needed a correction to pass a test.
+
+## Days 2 and 3
+
+| Interface | Frozen in | Used unchanged by | Changes after freeze |
+|---|---|---|---|
+| PC, branch compare, control flow | Chapter 7 | Chapters 8 to 18 | None |
+| Operand and write-back selectors | Chapter 8 | Chapters 9 to 18 | None |
+| Control unit | Chapter 9 | Chapters 10 to 18 | None |
+| Memory decode, load and store units | Chapter 10 | Chapters 11 to 18 | None |
+| Status and commit logic | Chapter 11 | Chapters 13 to 18 | None |
+| Pipeline registers and bundles | Chapter 14 | Chapters 15 to 18 | None |
+
+## Day 4
+
+| Interface | Frozen in | Used unchanged by | Changes after freeze |
+|---|---|---|---|
+| Core boundary revision 1.0 | Chapter 17 | Chapter 18 | None |
+| Memory map and UART registers | Chapter 18 | - | None |
+
+| Chapter | Change | Reason | Revision |
+|---|---|---|---|
+| 17 | One memory port, store in MEM instead of WB (ADR-CH17-001) | A real memory has one data port | 25c2f49 |
+| 17 | Two defect definitions in the test list corrected | One did not compile, one used programs that cannot show it | 2d3544f |
+| 18 | Package values used through local names | Yosys does not read an import inside a module | 50952e9 |
+| 18 | RAM contents of the address test changed | The first run did not detect one defect, because the words were 0 | 50952e9 |
+| 18 | RAM assertion is off during reset; board test starts after the first clock edge | The test loads the RAM during reset; flip-flops are unknown in simulation before the first edge | 50952e9 |
+| All | run.py: a test may ask for lint without synthesis | The board tops are synthesized by CH18/fpga/build.sh | 50952e9 |
+
+No function of the RTL needed a correction to pass a test.

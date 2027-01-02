@@ -1,0 +1,12 @@
+no,claim,status,reason or evidence
+1,"The EduRV-32 core executes the 37 supported RV32I instructions as the models do, for all tested programs",PASS,evidence/CH17
+2,"The SoC sends its text in simulation, as RTL and as synthesized netlist",PASS,evidence/CH18
+3,The ULX3S design is placed and routed and reaches 25 MHz in the timing model of the tool,PASS,evidence/CH18/fpga
+4,The SoC works on a real board,NOT RUN,No board
+5,The Arty A7-100T design meets timing,NOT RUN,Vivado is not installed
+6,A second person has reviewed and repeated the tests,OPEN,Needs a second person
+7,The participant has passed exam G1,OPEN,Needs the mentor
+8,Confidence checks of Chapters 15 to 18,OPEN,Needs the participant
+9,"FENCE, ECALL and EBREAK are executed",Not claimed,Deferred in the profile
+10,"Wait states, traps, interrupts, privilege, prediction, clock crossing",Not claimed,Not part of Chapters 0 to 18
+11,"RV32IMAC, ASIC timing, DFT, layout, GDSII, silicon",Not claimed,Not part of Chapters 0 to 18

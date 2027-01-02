@@ -21,7 +21,9 @@ No other packages are needed.
 | Execute a chapter's notebooks | `python3 common/scripts/nb.py CH01` |
 | Record tool versions | `bash common/scripts/versions.sh` |
 | Code coverage of a chapter | `python3 common/scripts/coverage.py CH01` |
-| Check the day manifests | `python3 common/scripts/day_manifest.py --check 1 2 3` |
+| Check the day manifests | `python3 common/scripts/day_manifest.py --check 1 2 3 4` |
+| FPGA build, then simulation of the netlists | `bash CH18/fpga/build.sh`, `bash CH18/fpga/gate.sh` |
+| Check the release files | `python3 common/scripts/release.py --check` |
 
 Expected: every line ends in PASS and the last line is `OVERALL PASS`. Exit code 0 means pass.
 Results are written to `evidence/CHxx/`.

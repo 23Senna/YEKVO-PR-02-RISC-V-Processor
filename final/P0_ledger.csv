@@ -1,0 +1,22 @@
+no,condition,evidence,status
+1,Responsibility inventory without a missing owner,CH17/docs/inventory.csv; CH17/docs/issue_log.md,PASS
+2,HDS-PI-001 to 050 traceable,requirements/hds/HDS-CH17.md,PASS
+3,HDS-PI-026 architecture realization,CH17/selected_hds/HDS-PI-026.md,PASS
+4,"Core boundary, non-responsibilities and interfaces frozen",requirements/interfaces/CH17_interfaces.md,PASS
+5,Connection matrix complete,CH17/docs/connection_matrix.csv; evidence/CH17/connection_check.csv,PASS
+6,"Datapath, state, control, authority and full schematic",CH17/docs; evidence/CH17/captures,PASS
+7,State ownership and priority documented,CH17/docs/priority_matrix.md,PASS
+8,"Structural hierarchy, lint and elaboration clean",evidence/CH17/results.csv,PASS
+9,"No double driver, no open input",evidence/CH17/connection_check.csv,PASS
+10,"Forwarding, memory and commit of the same instruction",evidence/CH17/rtl17_003_store.csv; rtl17_004_commit.csv,PASS
+11,Reset to first commit,evidence/CH17/reset_depth_rtl.csv,PASS
+12,Architectural oracle,evidence/CH17/results.csv; evidence/CH17/regression.log,PASS
+13,Schedule model,evidence/CH17/results.csv; evidence/CH17/regression.log,PASS
+14,Golden program,evidence/CH17/isa17_001_commits.csv; isa17_001_cycles.csv,PASS
+15,Assertions and integration coverage,CH17/sva/core17_sva.sv; evidence/CH17/integration_coverage.csv,PASS
+16,"Mutations: wrong stage, swapped signal, missing kill, wrong priority, memory permission, reset",evidence/CH17/defects.csv; checker_matrix.csv,PASS
+17,First-divergence diagnosis,evidence/CH17/dbg17_001.csv,PASS
+18,Repair and regression of Chapters 14 to 17,evidence/DAY4/clean_reproduction.log,PASS
+19,Provenance of all parts,CH17/docs/package_manifest.csv; evidence/CH17/regression.log,PASS
+20,Excluded claims written down,CH17 report 17.10.4; final/claims.csv,PASS
+21,Review by a second person,CH17/docs/review_checklist.md,OPEN

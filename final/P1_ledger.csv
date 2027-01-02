@@ -1,0 +1,13 @@
+no,condition,evidence,status
+1,Chapter 17 core unchanged,CH18/tests.py uses CH17/rtl; CH17/docs/package_manifest.csv,PASS
+2,Minimum SoC contracts controlled,CH18/config; requirements/interfaces/CH18_interfaces.md; requirements/hds/HDS-CH18.md,PASS
+3,Independent expected behaviour,CH18/model; CH18/predictions.md,PASS
+4,"ROM, RAM, UART integration and byte-accurate test",evidence/CH18/results.csv; soc_coverage.csv; rtl18_001_words.csv,PASS
+5,FPGA top and constraints,CH18/fpga,PASS
+6,"Synthesis and resources, ULX3S and Arty A7-100T",evidence/CH18/fpga/resources.csv,PASS
+7,"Implementation and timing, ULX3S",evidence/CH18/fpga/timing.csv; ulx3s_nextpnr.log,PASS
+8,"Implementation and timing, Arty A7-100T",CH18/fpga/arty_a7_100t.tcl prepared; Vivado is not installed,NOT RUN
+9,"Bitstream and hashes, ULX3S",evidence/CH18/fpga/ulx3s_top.bit; hashes.csv,PASS
+10,Physical board gives the expected text,none,NOT RUN
+11,Wrong UART decode detected and repaired,evidence/CH18/fail18_001.csv; CH18/docs/root_cause.md; evidence/CH18/defects.csv,PASS
+12,Open claims recorded,CH18/docs/open_claims.csv; final/claims.csv,PASS
