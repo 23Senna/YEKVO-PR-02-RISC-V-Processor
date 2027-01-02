@@ -104,7 +104,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 8 of 14 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -225,7 +225,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 5 of 10 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -334,7 +334,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 6 of 14 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -464,7 +464,7 @@
     {
      "item": "Confidence check",
      "type": "confidence",
-     "status": "OPEN"
+     "status": "OPEN, 7 of 17 Yes"
     }
    ],
    "artifacts_sha256": {
@@ -515,7 +515,8 @@
  ],
  "day_artifacts_sha256": {
   "evidence/DAY3/clean_reproduction.log": "f3a085dad00e553c3d0a9408a9ae4097f148b511a202f8b516659486627b10d1",
-  "DAY3_Laporan.docx": "5f88c8753cadc73bb929060b228a11a1ecd918cc7f47649079d24ba08e8bb253",
+  "DAY3_Laporan.docx": "c0d531706f6e7c63b77d34a5c7910872470562dd3042584fc8938960bc6e1da6",
+  "my_work/day3_hand_predictions.md": "a532251d8066d47c53e11adc1ce3b4e7e139a282eb782986df26ba4c842005b8",
   "evidence/CH00/tool_versions.txt": "2cefea64365797dfe940abc23d7c9341a54e7a728653b107cdfc08c3bec212d1"
  },
  "limits": [
@@ -523,7 +524,7 @@
   "Simulation and generic synthesis only: no timing, FPGA or ASIC result",
   "No replay by a reviewer yet"
  ],
- "ai_provenance": "OPEN: no record for this day yet",
+ "ai_provenance": "ai_review/day3.md",
  "reviewer": null,
  "replay_by_reviewer": "NOT RUN"
 }
