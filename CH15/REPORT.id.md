@@ -153,7 +153,7 @@ Sintesis: tanpa latch, 9.120 cell sebelum pemetaan teknologi (Bab 14: 6.885). An
 
 ## 15.10 Tool and Reproducibility Record
 
-Revisi, perintah, seed 20270102, dan versi alat: evidence/CH15/regression.log. Program: evidence/CH15/programs.
+Revisi, perintah, seed 20270101, dan versi alat: evidence/CH15/regression.log. Program: evidence/CH15/programs.
 
 ### 15.10.1 Exercise Tracks
 

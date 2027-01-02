@@ -1,0 +1,12 @@
+no,defect,connection,requirement,first_checker,program,cycle,stage,field,expected,actual,control,schedule,source,bundle,request,invariant,architecture
+1,Commit rd from EX/MEM,C36,"HDS-PI-026, 027",architecture,golden,5,WB,rd,2,3,golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 7 rs2,none,none,golden 5 rd
+2,Forwarding selects A and B exchanged,C17,HDS-PI-022,bundle,golden,5,EX,rs1,a,7,golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 5 rs1,golden 12 addr,none,golden 8 rd_data
+3,Removal of IF/ID not connected,C24,"HDS-PI-024, 028",schedule,golden,8,EX,valid,0,1,none,golden 8 valid,golden 10 wb_rs2,wrong_store 8 data,wrong_store 5 req,none,golden 10 pc
+4,Stall has priority over stop and redirect,C22,"HDS-PI-012, 028",schedule,stop_wait,6,ID,valid,0,1,stop_wait 9 stop,stop_wait 6 valid,stop_wait 9 stall,stop_wait 7 pc,none,none,stop_wait 9 pc
+5,Store data taken before forwarding,C20,HDS-PI-025,bundle,golden,12,MEM,store_data,c,0,none,none,none,golden 12 store_data,golden 12 wdata,none,golden 13 mem_wdata
+6,Byte enable one cycle late,C31,"HDS-PI-025, 026",request,golden,12,MEM,be,f,0,none,none,none,store_chain 9 data,golden 12 be,none,golden 14 final_memory
+7,Load value goes to the rd of ID/EX,C33,HDS-PI-033,bundle,store_chain,9,WB,rd,6,0,none,none,commit_mix 7 fwd_a,store_chain 9 rd,none,none,store_chain 9 rd_we
+8,Memory request without the valid bit,C27,"HDS-PI-032, 034",request,wrong_store,5,MEM,req,0,1,none,none,none,none,wrong_store 5 req,wrong_store 5 request,none
+9,Commit trace shows the write before the permission,C39,"HDS-PI-037, 038",invariant,golden,10,WB,rd_we,0,1,none,none,none,none,none,golden 10 rd_we,none
+10,EX/MEM forwarding carries the MEM/WB value,C18,HDS-PI-023,bundle,golden,5,EX,rs2,7,a,golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 5 rs2,golden 12 wdata,none,golden 7 rd_data
+11,IF/ID takes the next PC,C02,"HDS-PI-007, 031",bundle,golden,2,ID,pc,0,4,golden 7 owner_pc,golden 8 fetch_pc,golden 11 fwd_b,golden 2 pc,golden 11 req,none,golden 5 pc

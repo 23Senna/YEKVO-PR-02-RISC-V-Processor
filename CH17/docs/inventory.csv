@@ -1,0 +1,20 @@
+responsibility,owner,kind,state,inputs,outputs,inherited_HDS,boundary
+PC,u_pc,state,PC,Next PC,PC,"HDS-CF, HDS-PL",inside
+Next PC and next valid bits,u_state_next,combinational,-,"PC, valid bits, stall, redirect, stop, kill","Next PC, write enable, next valid bits",HDS-CH-031 to 035,inside
+Instruction/PC pair,u_if_id,state,"PC, instruction, valid",Fetch,IF/ID,HDS-PL,inside
+"Instruction meaning, immediate",u_decode,combinational,-,"IF/ID, operand values","Control fields, rs1, rs2, rd","HDS-ID, HDS-RF",inside
+Registers x0 to x31,u_regfile,state,31 registers,"rs1, rs2; write from commit",Operand values,HDS-RF,inside
+Operand in ID while WB writes,"u_id_rs1, u_id_rs2",combinational,-,"Stored value, WB value, select",Operand value,HDS-DH,inside
+Decoded instruction,u_id_ex,state,"Decode bundle, rs1, rs2, use, valid",Decode,ID/EX,HDS-PL,inside
+Fresh operand and stall,u_hazard,combinational,-,"Reader in ID and EX, producers in EX, MEM, WB","Stall, selects",HDS-DH,inside
+"Arithmetic, address, decision, target",u_execute,combinational,-,"ID/EX, selects, producer values","EX/MEM bundle, taken, permitted, target","HDS-ALU, HDS-CF",inside
+Executed instruction,u_ex_mem,state,"Result, store data, status, valid",Execute,EX/MEM,HDS-PL,inside
+"Redirect, stop, removal",u_redirect,combinational,-,"Decision, valid bits, final status","Redirect, target, stop, kill",HDS-CH,inside
+"Memory request, load value",u_memory,combinational,-,"EX/MEM, loaded word","Request, final value and status",HDS-MI,inside
+Finished instruction,u_mem_wb,state,"Value, rd, status, store record, valid",Memory,MEM/WB,HDS-PL,inside
+Permission for effects,u_commit,combinational,-,MEM/WB,"Register write, commit status","HDS-SC, HDS-PL",inside
+Commit record,Ports commit_*,observation,-,"Commit, MEM/WB",Trace,"HDS-PI-037, 038","inside, no function"
+Instructions,Instruction memory,state,Program,Address,Word,HDS-PI-031,outside
+Data,Data memory,state,Bytes,Request,Word,HDS-PI-032,outside
+Clock and board reset,Environment,-,-,-,"clk_i, rst_ni",Chapter 18,outside
+"Peripherals, bus, caches, traps, test structures",none,-,-,-,-,not claimed,outside

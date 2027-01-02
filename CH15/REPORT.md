@@ -153,7 +153,7 @@ Synthesis: no latches, 9,120 cells before technology mapping (Chapter 14: 6,885)
 
 ## 15.10 Tool and Reproducibility Record
 
-Revision, commands, seed 20270102 and tool versions: evidence/CH15/regression.log. Programs: evidence/CH15/programs.
+Revision, commands, seed 20270101 and tool versions: evidence/CH15/regression.log. Programs: evidence/CH15/programs.
 
 ### 15.10.1 Exercise Tracks
 
