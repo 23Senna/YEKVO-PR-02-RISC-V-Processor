@@ -1,0 +1,5 @@
+digraph g { rankdir=TB; nodesep=0.35; ranksep=0.35; node [shape=box fontname="Liberation Serif" fontsize=20 margin="0.08,0.05"]; edge [fontname="Liberation Serif" fontsize=17];
+  r [label="Reader in EX\nsub x6, x5, x4: rs1 = 5, used"]; y [label="EX/MEM: add x5\nrd = 5, valid, ready, 17"]; o [label="MEM/WB\n(older producer)"]; d [label="ID/EX value\nold x5 = 100"];
+  c1 [label="Compare" style=bold]; c2 [label="Compare" style=bold]; r -> c1; r -> c2; y -> c1; o -> c2; s [label="Select: youngest first" style=bold]; c1 -> s [label="match"]; c2 -> s [label="no match"];
+  m [label="Operand mux" style=bold]; s -> m [label="10"]; y -> m [label="17"]; o -> m; d -> m; a [label="ALU: 17 - 3 = 14"]; m -> a;
+  i [label="Reader in ID"]; l [label="Load in EX"]; t [label="Stall control" style=bold]; i -> t; l -> t; h [label="Hold PC and IF/ID,\nempty slot into ID/EX"]; t -> h [label="value not ready"]; }
