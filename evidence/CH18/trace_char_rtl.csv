@@ -1,0 +1,6 @@
+program,cycle,pc,instruction,status,next_pc,rd_we,rd,rd_data
+one_char,5,00000000,05500293,supported,00000004,1,5,00000055
+one_char,6,00000004,005d0023,supported,00000008,0,0,00000000
+one_char,7,00000008,00052303,supported,0000000c,1,6,80ff7f01
+one_char,8,0000000c,004d2383,supported,00000010,1,7,00000001
+one_char,9,00000010,00000000,illegal,00000010,0,0,00000000

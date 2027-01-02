@@ -1,4 +1,4 @@
-digraph { rankdir=LR; nodesep=0.35; ranksep=0.7; node [shape=box, fontname="Times New Roman", fontsize=14]; edge [fontname="Times New Roman", fontsize=12];
- subgraph cluster_b { label="Board top"; fontname="Times New Roman"; pin [label="Clock, button"]; rs [label="Reset synchronizer"]; out [label="Serial pin, LEDs"];
+digraph { rankdir=LR; nodesep=0.35; ranksep=0.7; node [shape=box, fontname="Liberation Serif", fontsize=14]; edge [fontname="Liberation Serif", fontsize=12];
+ subgraph cluster_b { label="Board top"; fontname="Liberation Serif"; pin [label="Clock, button"]; rs [label="Reset synchronizer"]; out [label="Serial pin, LEDs"];
   subgraph cluster_s { label="edurv32_soc"; core [label="Chapter 17 core\n(unchanged)", penwidth=2]; rom [label="Boot ROM\n00000000"]; dec [label="Address decoder"]; ram [label="RAM\n10000000"]; uart [label="UART transmitter\n20000000"]; flag [label="Flag: no owner"]; } }
  pin -> rs; rs -> core [label="reset"]; core -> rom [label="fetch", dir=both]; core -> dec [label="data request"]; dec -> ram [label="select"]; dec -> uart [label="select"]; dec -> flag; ram -> core [label="word", style=dashed, constraint=false]; uart -> out [label="TX"]; flag -> out; }

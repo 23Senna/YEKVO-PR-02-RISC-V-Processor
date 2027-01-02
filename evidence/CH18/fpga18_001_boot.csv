@@ -1,0 +1,7 @@
+event,cycle,value
+First fetch,1,00000000
+First commit,5,00000000
+First store to the RAM,8,10000000
+First byte to the UART,38,00000045
+Last byte to the UART,566,0000000A
+Text,-,EduRV-32 OK

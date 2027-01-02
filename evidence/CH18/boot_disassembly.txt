@@ -1,0 +1,44 @@
+00000000 <_start>:
+   0:	10000537          	lui	x10,0x10000
+   4:	200005b7          	lui	x11,0x20000
+   8:	11223637          	lui	x12,0x11223
+   c:	34460613          	addi	x12,x12,836 # 11223344 <RAM_BASE+0x1223344>
+  10:	00c52023          	sw	x12,0(x10) # 10000000 <RAM_BASE>
+  14:	0aa00693          	addi	x13,x0,170
+  18:	00d500a3          	sb	x13,1(x10)
+  1c:	00005737          	lui	x14,0x5
+  20:	56670713          	addi	x14,x14,1382 # 5566 <RAM_SIZE+0x5166>
+  24:	00e51123          	sh	x14,2(x10)
+  28:	00052783          	lw	x15,0(x10)
+  2c:	5566b837          	lui	x16,0x5566b
+  30:	a4480813          	addi	x16,x16,-1468 # 5566aa44 <UART_BASE+0x3566aa44>
+  34:	527568b7          	lui	x17,0x52756
+  38:	44588893          	addi	x17,x17,1093 # 52756445 <UART_BASE+0x32756445>
+  3c:	01152823          	sw	x17,16(x10)
+  40:	323338b7          	lui	x17,0x32333
+  44:	d5688893          	addi	x17,x17,-682 # 32332d56 <UART_BASE+0x12332d56>
+  48:	01152a23          	sw	x17,20(x10)
+  4c:	0a4b58b7          	lui	x17,0xa4b5
+  50:	f2088893          	addi	x17,x17,-224 # a4b4f20 <RAM_SIZE+0xa4b4b20>
+  54:	01078663          	beq	x15,x16,60 <store_end>
+  58:	0a4f58b7          	lui	x17,0xa4f5
+  5c:	e2088893          	addi	x17,x17,-480 # a4f4e20 <RAM_SIZE+0xa4f4a20>
+00000060 <store_end>:
+  60:	01152c23          	sw	x17,24(x10)
+  64:	00052e23          	sw	x0,28(x10)
+  68:	01050413          	addi	x8,x10,16
+0000006c <next>:
+  6c:	00044483          	lbu	x9,0(x8)
+  70:	00048e63          	beq	x9,x0,8c <done>
+00000074 <wait>:
+  74:	0045a283          	lw	x5,4(x11) # 20000004 <UART_BASE+0x4>
+  78:	0012f293          	andi	x5,x5,1
+  7c:	fe029ce3          	bne	x5,x0,74 <wait>
+  80:	00958023          	sb	x9,0(x11)
+  84:	00140413          	addi	x8,x8,1
+  88:	fe5ff06f          	jal	x0,6c <next>
+0000008c <done>:
+  8c:	0000006f          	jal	x0,8c <done>
+
+boot.s    sha256 805a616004254c2996db844b0ab8fd489911cd26c997db8db336653d41d95983
+boot.hex  sha256 cfa51a34a9a45638690d5e31bf262b89d1ded23d77138e0e06f810118c49d112

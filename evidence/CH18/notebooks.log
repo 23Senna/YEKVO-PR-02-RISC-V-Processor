@@ -1,0 +1,48 @@
+=== FAIL18-001 | PASS
+Correct: no difference
+MISMATCH t=61 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1
+MISMATCH t=61 checker=target program=one_char cycle=5 field=uart_accept expected=1 actual=0
+MISMATCH t=71 checker=external program=one_char cycle=6 field=tx expected=0 actual=1
+MISMATCH t=91 checker=architecture program=one_char cycle=8 field=rd_data expected=1 actual=0
+Commit and request origin | pc | 00000004 | 00000004 | equal
+Commit and request origin | cycle | 5 | 5 | equal
+Data transaction | address | 20000000 | 20000000 | equal
+Data transaction | byte_enable | 0001 | 0001 | equal
+Data transaction | write_data | 00000055 | 00000055 | equal
+Ownership | sel_ram | 0 | 1 | different
+Ownership | sel_uart | 1 | 0 | different
+Ownership | unmapped | 0 | 0 | equal
+Target state | uart_accept | 1 | 0 | different
+Target state | ram_word_after | 00000000 | 00000055 | different
+- assign hit_ram  = addr_i[31:RAM_BITS]  == RAM_BASE[31:RAM_BITS] || addr_i[31:UART_BITS] == UART_BASE[31:UART_BITS];
++ assign hit_ram  = addr_i[31:RAM_BITS]  == RAM_BASE[31:RAM_BITS];
+- assign hit_uart = 1'b0;
++ assign hit_uart = addr_i[31:UART_BITS] == UART_BASE[31:UART_BITS];
+MODEL18-001 Decoder: UART address selects the RAM: DETECTED, repaired PASS
+FAIL18-001: UART address selects the RAM: DETECTED, repaired PASS
+FAIL18-001: UART address selects the RAM (assertion run): DETECTED, repaired PASS
+FAIL18-001 Defects: UART address selects the RAM: DETECTED, repaired PASS
+FPGA18-001 Arty A7-100T top: UART address selects the RAM: DETECTED, repaired PASS
+
+=== MODEL18-001 | PASS
+problems: none
+gap 00000400 to 0FFFFFFF
+gap 10000400 to 1FFFFFFF
+gap 20000010 to FFFFFFFF
+100003FF RAM
+10000400 none
+2000000F UART
+20000010 none
+A0000000 none
+['RAM overlaps UART at 20000000']
+4756 cases
+simulation, icarus PASS
+simulation, verilator PASS
+lint, verilator -Wall PASS
+synthesis, yosys PASS
+UART address selects the RAM: DETECTED
+UART range moved to 30000000: DETECTED
+UART address selects RAM and UART: DETECTED
+RAM range twice as large: DETECTED
+Address bit 31 not decoded: DETECTED
+Request signal not decoded: DETECTED

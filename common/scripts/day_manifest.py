@@ -8,6 +8,7 @@ R = Path(__file__).resolve().parents[2]
 DATE = {1: "2026-12-30", 2: "2026-12-31", 3: "2027-01-01", 4: "2027-01-02"}
 LIMITS = ["Simulation and generic synthesis only: no timing, FPGA or ASIC result", "No replay by a reviewer yet"]
 MORE = {3: ["The Chapter 14 pipeline has no forwarding, stall or flush; it runs only programs inside the hazard-free profile"]}
+DAY_LIMITS = {4: ["Simulation, synthesis, and one place and route with a timing report (ULX3S). No board was used, no Vivado build of the Arty A7-100T, no ASIC result", "No replay by a reviewer yet"]}
 git = lambda *a: subprocess.run(["git", "-C", str(R), *a], capture_output=True, check=True).stdout
 def make(day):
     chs = [f"CH{n:02d}" for n in DAYS[day]]; tracked = git("ls-files").decode().split("\n")
@@ -28,7 +29,7 @@ def make(day):
     return dict(id=f"BRAMANTIO-D{day:02d}", participant="PR-02 Bramantio", date=DATE[day], status="OPEN", status_reason="All recorded tests pass. The WBS allows PASS only after a reviewer has repeated them.",
         source_commits=sorted(set(re.findall(r"^host \w+, revision (\w+)", text, re.M))), environment=dict(container="hpretl/iic-osic-tools:2026.12", tool_versions="evidence/CH00/tool_versions.txt"),
         replay='docker run --rm -v "<PR-02>:/src:ro" hpretl/iic-osic-tools:2026.12 --skip bash /src/common/scripts/clean_repro.sh ' + " ".join(chs),
-        chapters=chapters, day_artifacts_sha256={f: sha(f) for f in extra}, limits=MORE.get(day, []) + LIMITS, ai_provenance=rec if rec in tracked else "OPEN: no record for this day yet", reviewer=None, replay_by_reviewer="NOT RUN")
+        chapters=chapters, day_artifacts_sha256={f: sha(f) for f in extra}, limits=MORE.get(day, []) + DAY_LIMITS.get(day, LIMITS), ai_provenance=rec if rec in tracked else "OPEN: no record for this day yet", reviewer=None, replay_by_reviewer="NOT RUN")
 if __name__ == "__main__":
     chk = "--check" in sys.argv; bad = 0
     for d in map(int, [a for a in sys.argv[1:] if a != "--check"]):

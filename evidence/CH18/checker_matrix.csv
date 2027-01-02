@@ -1,0 +1,11 @@
+no,defect,first_difference,fetch,request,ownership,target,external,architecture,prediction
+1,UART address selects the RAM,"ownership one_char cycle 5 sel_ram: 0, 1",none,two_bytes 11 req,one_char 5 sel_ram,one_char 5 uart_accept,one_char 6 tx,one_char 8 rd_data,equal
+2,UART range moved to 30000000,"ownership one_char cycle 5 sel_uart: 1, 0",none,two_bytes 11 req,one_char 5 sel_uart,one_char 5 uart_accept,one_char 6 tx,one_char 8 rd_data,equal
+3,UART address selects RAM and UART,"ownership one_char cycle 5 sel_ram: 0, 1",none,two_bytes 11 req,one_char 5 sel_ram,one_char 5 ram_word,two_bytes 18 stopped_flag,one_char 8 rd_data,equal
+4,RAM range twice as large,"ownership RAM_after cycle 4 sel_ram: 0, 1",none,none,RAM_after 4 sel_ram,RAM_after 4 ram_word,RAM_after 5 unmapped_flag,RAM_after 6 rd_data,equal
+5,Address bit 31 not decoded,"ownership RAM_bit_31 cycle 4 sel_ram: 0, 1",none,none,RAM_bit_31 4 sel_ram,RAM_bit_31 4 ram_word,RAM_bit_31 5 unmapped_flag,RAM_bit_31 6 rd_data,equal
+6,RAM writes the whole word,"target sb_1 cycle 4 ram_word: 80ff4401, 4400",none,none,none,sb_1 4 ram_word,none,sb_1 6 rd_data,equal
+7,UART takes byte 1 of the word,"target one_char cycle 5 uart_byte: 55, 0",none,none,none,one_char 5 uart_byte,one_char 10 tx,none,equal
+8,UART ignores the byte enable,"target other_lanes cycle 4 uart_accept: 0, 1",none,none,none,other_lanes 4 uart_accept,other_lanes 5 tx,other_lanes 9 rd_data,equal
+9,UART sends bit 7 first,"external one_char cycle 10 tx: 1, 0",none,none,none,none,one_char 10 tx,none,equal
+10,Instruction address shifted by one word,"fetch one_char cycle 1 instruction: 5500293, 5d0023",one_char 1 instruction,one_char 4 req,one_char 4 sel_uart,one_char 4 uart_accept,one_char 5 tx,one_char 5 instruction,equal

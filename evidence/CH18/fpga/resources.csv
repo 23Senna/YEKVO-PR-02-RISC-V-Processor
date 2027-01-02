@@ -1,0 +1,6 @@
+resource,arty_xc7a100t,available_arty,ulx3s_lfe5u_25f,available_ulx3s
+"LUT, logic",1366,63400,4034,24288
+"LUT, memory",176,19000,640 (in the row above),-
+Flip-flops,453,126800,451,24288
+Block RAM,0,135,0,56
+Latches,0,-,0,-

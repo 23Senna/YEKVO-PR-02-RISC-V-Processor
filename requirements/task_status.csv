@@ -256,14 +256,14 @@ day,chapter,item,type,status,evidence
 4,CH17,RTL17-004,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,ISA17-001,exercise,PASS,CH17/ and evidence/CH17/
 4,CH17,DBG17-001,exercise,PASS,CH17/ and evidence/CH17/
-4,CH17,EVID17-001,exercise,PASS,CH17/ and evidence/CH17/
+4,CH17,EVID17-001,exercise,OPEN,CH17/ and evidence/CH17/
 4,CH17,Confidence check,confidence,OPEN,CH17/confidence_check.md
-4,CH18,ARCH18-001,exercise,NOT RUN,
-4,CH18,MODEL18-001,exercise,NOT RUN,
-4,CH18,RTL18-001,exercise,NOT RUN,
-4,CH18,FAIL18-001,exercise,NOT RUN,
-4,CH18,FPGA18-001,exercise,NOT RUN,
-4,CH18,Confidence check,confidence,NOT RUN,
+4,CH18,ARCH18-001,exercise,PASS,CH18/ and evidence/CH18/
+4,CH18,MODEL18-001,exercise,PASS,CH18/ and evidence/CH18/
+4,CH18,RTL18-001,exercise,PASS,CH18/ and evidence/CH18/
+4,CH18,FAIL18-001,exercise,PASS,CH18/ and evidence/CH18/
+4,CH18,FPGA18-001,exercise,PASS,CH18/ and evidence/CH18/
+4,CH18,Confidence check,confidence,OPEN,CH18/confidence_check.md
 1,,Day 1 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY1/ and DAY1_Laporan.docx
 2,,Day 2 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY2/ and DAY2_Laporan.docx
 3,,Day 3 gate,gate,"TESTS PASS, PARTICIPANT CHECK OPEN",evidence/DAY3/ and DAY3_Laporan.docx

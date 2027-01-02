@@ -1,0 +1,58 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+MODEL18-001,RAM overlaps the UART,PASS,FAIL,PASS,MISMATCH RAM overlaps UART at 20000000,DETECTED
+MODEL18-001,RAM address changed in one file only,PASS,FAIL,PASS,MISMATCH RAM: RTL package differs from the ledger,DETECTED
+MODEL18-001 Decoder,UART address selects the RAM,PASS,FAIL,PASS,"MISMATCH t=145000 address=20000000 request=1 RAM,UART,none expected=2 actual=4",DETECTED
+MODEL18-001 Decoder,UART range moved to 30000000,PASS,FAIL,PASS,"MISMATCH t=145000 address=20000000 request=1 RAM,UART,none expected=2 actual=1",DETECTED
+MODEL18-001 Decoder,UART address selects RAM and UART,PASS,FAIL,PASS,"MISMATCH t=145000 address=20000000 request=1 RAM,UART,none expected=2 actual=6",DETECTED
+MODEL18-001 Decoder,RAM range twice as large,PASS,FAIL,PASS,"MISMATCH t=181000 address=10000400 request=1 RAM,UART,none expected=1 actual=4",DETECTED
+MODEL18-001 Decoder,Address bit 31 not decoded,PASS,FAIL,PASS,"MISMATCH t=301000 address=90000000 request=1 RAM,UART,none expected=1 actual=4",DETECTED
+MODEL18-001 Decoder,Request signal not decoded,PASS,FAIL,PASS,"MISMATCH t=147000 address=20000000 request=0 RAM,UART,none expected=0 actual=2",DETECTED
+RTL18-001,RAM writes the whole word,PASS,FAIL,PASS,MISMATCH t=16000 select=1 write=1 be=0000 before=0b50e9cc data=fd0fa54a after expected=b50e9cc actual=fd0fa54a,DETECTED
+RTL18-001,Byte enables 0 and 3 exchanged,PASS,FAIL,PASS,MISMATCH t=36000 select=1 write=1 be=0001 before=0b50e9cc data=eb4ecbfb after expected=b50e9fb actual=eb50e9cc,DETECTED
+RTL18-001,RAM write without select,PASS,FAIL,PASS,MISMATCH t=346000 select=0 write=1 be=1111 before=3e32b769 data=52553241 after expected=3e32b769 actual=52553241,DETECTED
+RTL18-001,RAM write ignores the write signal,PASS,FAIL,PASS,MISMATCH t=356000 select=1 write=0 be=1111 before=3e32b769 data=0958e1aa after expected=3e32b769 actual=958e1aa,DETECTED
+RTL18-001,RAM writes the whole word (assertion run),PASS,FAIL,PASS,MISMATCH t=16000 select=1 write=1 be=0000 before=0b50e9cc data=fd0fa54a after expected=b50e9cc actual=fd0fa54a,DETECTED
+RTL18-001,Byte enables 0 and 3 exchanged (assertion run),PASS,FAIL,PASS,MISMATCH t=36000 select=1 write=1 be=0001 before=0b50e9cc data=eb4ecbfb after expected=b50e9fb actual=eb50e9cc,DETECTED
+RTL18-001 Core and RAM,RAM writes the whole word,PASS,FAIL,PASS,MISMATCH t=56000 checker=target program=sb_0 cycle=4 field=ram_word expected=80ff7f44 actual=44,DETECTED
+RTL18-001 Core and RAM,Byte enables 0 and 3 exchanged,PASS,FAIL,PASS,MISMATCH t=56000 checker=target program=sb_0 cycle=4 field=ram_word expected=80ff7f44 actual=ff7f01,DETECTED
+RTL18-001 Core and RAM,RAM writes the whole word (assertion run),PASS,FAIL,PASS,MISMATCH t=56000 checker=target program=sb_0 cycle=4 field=ram_word expected=80ff7f44 actual=44,DETECTED
+FAIL18-001 UART,UART sends bit 7 first,PASS,FAIL,PASS,MISMATCH t=281000 DIV=2 frame byte=01 bit=1 tx expected=1 actual=0,DETECTED
+FAIL18-001 UART,Bit one clock cycle too long,PASS,FAIL,PASS,MISMATCH t=221000 DIV=2 frame byte=00 bit=9 tx expected=1 actual=0,DETECTED
+FAIL18-001 UART,Stop bit missing,PASS,FAIL,PASS,MISMATCH t=221000 DIV=2 STATUS busy expected=1 actual=0,DETECTED
+FAIL18-001 UART,Write while busy is accepted,PASS,FAIL,PASS,MISMATCH t=54661000 DIV=2 write while busy: accepted expected=0 actual=1,DETECTED
+FAIL18-001 UART,UART ignores the byte enable,PASS,FAIL,PASS,MISMATCH t=54882000 DIV=2 byte enable 0 is 0: accepted expected=0 actual=1,DETECTED
+FAIL18-001 UART,Reset does not release the line,PASS,FAIL,PASS,MISMATCH t=21000 DIV=217 reset: tx expected=1 actual=0,DETECTED
+FAIL18-001,UART address selects the RAM,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001,UART range moved to 30000000,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_uart expected=1 actual=0,DETECTED
+FAIL18-001,UART address selects RAM and UART,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001,UART address selects the RAM (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001,UART address selects RAM and UART (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 UART programs,UART takes byte 1 of the word,PASS,FAIL,PASS,MISMATCH t=631000 checker=target program=byte_FF cycle=5 field=uart_byte expected=ff actual=0,DETECTED
+FAIL18-001 UART programs,UART ignores the byte enable,PASS,FAIL,PASS,MISMATCH t=6161000 checker=target program=other_lanes cycle=4 field=uart_accept expected=0 actual=1,DETECTED
+FAIL18-001 UART programs,Write while busy is accepted,PASS,FAIL,PASS,MISMATCH t=4551000 checker=target program=write_while_busy cycle=7 field=uart_accept expected=0 actual=1,DETECTED
+FAIL18-001 UART programs,STATUS shows free instead of busy,PASS,FAIL,PASS,MISMATCH t=81000 checker=architecture program=byte_00 cycle=7 field=rd_data expected=1 actual=0,DETECTED
+FAIL18-001 UART programs,UART ignores the byte enable (assertion run),PASS,FAIL,PASS,MISMATCH t=6161000 checker=target program=other_lanes cycle=4 field=uart_accept expected=0 actual=1,DETECTED
+FAIL18-001 Address regions,RAM range twice as large,PASS,FAIL,PASS,MISMATCH t=1511000 checker=ownership program=RAM_after cycle=4 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Address regions,Address bit 31 not decoded,PASS,FAIL,PASS,MISMATCH t=1831000 checker=ownership program=RAM_bit_31 cycle=4 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Address regions,Unmapped load returns the RAM word,PASS,FAIL,PASS,MISMATCH t=71000 checker=architecture program=ROM_first cycle=6 field=rd_data expected=0 actual=c0de0000,DETECTED
+FAIL18-001 Address regions,RAM range twice as large (assertion run),PASS,FAIL,PASS,MISMATCH t=1511000 checker=ownership program=RAM_after cycle=4 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Defects,UART address selects the RAM,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Defects,UART range moved to 30000000,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_uart expected=1 actual=0,DETECTED
+FAIL18-001 Defects,UART address selects RAM and UART,PASS,FAIL,PASS,MISMATCH t=61000 checker=ownership program=one_char cycle=5 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Defects,RAM range twice as large,PASS,FAIL,PASS,MISMATCH t=561000 checker=ownership program=RAM_after cycle=4 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Defects,Address bit 31 not decoded,PASS,FAIL,PASS,MISMATCH t=721000 checker=ownership program=RAM_bit_31 cycle=4 field=sel_ram expected=0 actual=1,DETECTED
+FAIL18-001 Defects,RAM writes the whole word,PASS,FAIL,PASS,MISMATCH t=1046000 checker=target program=sb_1 cycle=4 field=ram_word expected=80ff4401 actual=4400,DETECTED
+FAIL18-001 Defects,UART takes byte 1 of the word,PASS,FAIL,PASS,MISMATCH t=61000 checker=target program=one_char cycle=5 field=uart_byte expected=55 actual=0,DETECTED
+FAIL18-001 Defects,UART ignores the byte enable,PASS,FAIL,PASS,MISMATCH t=2201000 checker=target program=other_lanes cycle=4 field=uart_accept expected=0 actual=1,DETECTED
+FAIL18-001 Defects,UART sends bit 7 first,PASS,FAIL,PASS,MISMATCH t=111000 checker=external program=one_char cycle=10 field=tx expected=1 actual=0,DETECTED
+FAIL18-001 Defects,Instruction address shifted by one word,PASS,FAIL,PASS,MISMATCH t=21000 checker=fetch program=one_char cycle=1 field=instruction expected=5500293 actual=5d0023,DETECTED
+RTL18-001 Chapter 17 programs,RAM write without select,PASS,FAIL,PASS,MISMATCH t=136000 checker=target program=golden_golden cycle=12 field=ram_word expected=0 actual=c,DETECTED
+RTL18-001 Random programs,Byte enables 0 and 3 exchanged,PASS,FAIL,PASS,MISMATCH t=156000 checker=target program=mixed_0 cycle=14 field=ram_word expected=f25f0000 actual=5f0000,DETECTED
+FPGA18-001 Boot program,Instruction address shifted by one word,PASS,FAIL,PASS,MISMATCH t=21000 checker=fetch program=boot cycle=1 field=instruction expected=10000537 actual=200005b7,DETECTED
+FPGA18-001 Boot program,UART range moved to 30000000,PASS,FAIL,PASS,MISMATCH t=351000 checker=ownership program=boot cycle=34 field=sel_uart expected=1 actual=0,DETECTED
+"FPGA18-001 Boot program, board divisor",Bit one clock cycle too long,PASS,FAIL,PASS,MISMATCH t=2571000 checker=external program=boot_real cycle=256 field=tx expected=1 actual=0,DETECTED
+FPGA18-001 Arty A7-100T top,Clock divided by 2 instead of 4,PASS,FAIL,PASS,MISMATCH t=30000 in reset after the first clock edge expected=0 actual=1,DETECTED
+FPGA18-001 Arty A7-100T top,Reset button polarity wrong,PASS,FAIL,PASS,MISMATCH t=1030000 running without the button expected=1 actual=0,DETECTED
+FPGA18-001 Arty A7-100T top,LED 0 and 1 exchanged,PASS,FAIL,PASS,MISMATCH t=1030000 running without the button expected=1 actual=0,DETECTED
+FPGA18-001 Arty A7-100T top,UART address selects the RAM,PASS,FAIL,PASS,MISMATCH t=1701131000 characters expected=c actual=0,DETECTED
+FPGA18-001 ULX3S top,Reset button polarity wrong,PASS,FAIL,PASS,MISMATCH t=1030000 running without the button expected=1 actual=0,DETECTED

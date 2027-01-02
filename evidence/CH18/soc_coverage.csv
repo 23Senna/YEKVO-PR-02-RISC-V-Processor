@@ -1,0 +1,9 @@
+coverage_point,bins_hit,bins,fewest_hits
+"Load and store for RAM, UART and no owner",6,6,48
+"RAM byte enables 1, 2, 4, 8, 3, C, F",7,7,80
+"First and last word of each region, word before and after",11,11,4
+"UART byte accepted, write while busy, two bytes in a row",3,3,1
+STATUS read as busy and as free,2,2,29
+Fetch outside the boot ROM,1,1,3
+Stop by an unsupported instruction,1,1,663
+"Defects by first checker: external, fetch, ownership, target",4,4,1

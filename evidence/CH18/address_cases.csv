@@ -1,0 +1,114 @@
+address,case,region,data_owner
+00000000,"region edge, inside",ROM,none
+00000001,"region edge, inside",ROM,none
+00000003,"region edge, inside",ROM,none
+000003FC,"region edge, inside",ROM,none
+000003FF,"region edge, inside",ROM,none
+FFFFFFFC,"region edge, outside",none,none
+FFFFFFFF,"region edge, outside",none,none
+00000400,"region edge, outside",none,none
+00000403,"region edge, outside",none,none
+00000002,one address bit changed,ROM,none
+00000004,one address bit changed,ROM,none
+00000008,one address bit changed,ROM,none
+00000010,one address bit changed,ROM,none
+00000020,one address bit changed,ROM,none
+00000040,one address bit changed,ROM,none
+00000080,one address bit changed,ROM,none
+00000100,one address bit changed,ROM,none
+00000200,one address bit changed,ROM,none
+00000800,one address bit changed,none,none
+00001000,one address bit changed,none,none
+00002000,one address bit changed,none,none
+00004000,one address bit changed,none,none
+00008000,one address bit changed,none,none
+00010000,one address bit changed,none,none
+00020000,one address bit changed,none,none
+00040000,one address bit changed,none,none
+00080000,one address bit changed,none,none
+00100000,one address bit changed,none,none
+00200000,one address bit changed,none,none
+00400000,one address bit changed,none,none
+00800000,one address bit changed,none,none
+01000000,one address bit changed,none,none
+02000000,one address bit changed,none,none
+04000000,one address bit changed,none,none
+08000000,one address bit changed,none,none
+10000000,one address bit changed,RAM,RAM
+20000000,one address bit changed,UART,UART
+40000000,one address bit changed,none,none
+80000000,one address bit changed,none,none
+10000001,"region edge, inside",RAM,RAM
+10000003,"region edge, inside",RAM,RAM
+100003FC,"region edge, inside",RAM,RAM
+100003FF,"region edge, inside",RAM,RAM
+0FFFFFFC,"region edge, outside",none,none
+0FFFFFFF,"region edge, outside",none,none
+10000400,"region edge, outside",none,none
+10000403,"region edge, outside",none,none
+10000002,one address bit changed,RAM,RAM
+10000004,one address bit changed,RAM,RAM
+10000008,one address bit changed,RAM,RAM
+10000010,one address bit changed,RAM,RAM
+10000020,one address bit changed,RAM,RAM
+10000040,one address bit changed,RAM,RAM
+10000080,one address bit changed,RAM,RAM
+10000100,one address bit changed,RAM,RAM
+10000200,one address bit changed,RAM,RAM
+10000800,one address bit changed,none,none
+10001000,one address bit changed,none,none
+10002000,one address bit changed,none,none
+10004000,one address bit changed,none,none
+10008000,one address bit changed,none,none
+10010000,one address bit changed,none,none
+10020000,one address bit changed,none,none
+10040000,one address bit changed,none,none
+10080000,one address bit changed,none,none
+10100000,one address bit changed,none,none
+10200000,one address bit changed,none,none
+10400000,one address bit changed,none,none
+10800000,one address bit changed,none,none
+11000000,one address bit changed,none,none
+12000000,one address bit changed,none,none
+14000000,one address bit changed,none,none
+18000000,one address bit changed,none,none
+30000000,one address bit changed,none,none
+50000000,one address bit changed,none,none
+90000000,one address bit changed,none,none
+20000001,"region edge, inside",UART,UART
+20000003,"region edge, inside",UART,UART
+2000000C,"region edge, inside",UART,UART
+2000000F,"region edge, inside",UART,UART
+1FFFFFFC,"region edge, outside",none,none
+1FFFFFFF,"region edge, outside",none,none
+20000010,"region edge, outside",none,none
+20000013,"region edge, outside",none,none
+20000002,one address bit changed,UART,UART
+20000004,one address bit changed,UART,UART
+20000008,one address bit changed,UART,UART
+20000020,one address bit changed,none,none
+20000040,one address bit changed,none,none
+20000080,one address bit changed,none,none
+20000100,one address bit changed,none,none
+20000200,one address bit changed,none,none
+20000400,one address bit changed,none,none
+20000800,one address bit changed,none,none
+20001000,one address bit changed,none,none
+20002000,one address bit changed,none,none
+20004000,one address bit changed,none,none
+20008000,one address bit changed,none,none
+20010000,one address bit changed,none,none
+20020000,one address bit changed,none,none
+20040000,one address bit changed,none,none
+20080000,one address bit changed,none,none
+20100000,one address bit changed,none,none
+20200000,one address bit changed,none,none
+20400000,one address bit changed,none,none
+20800000,one address bit changed,none,none
+21000000,one address bit changed,none,none
+22000000,one address bit changed,none,none
+24000000,one address bit changed,none,none
+28000000,one address bit changed,none,none
+60000000,one address bit changed,none,none
+A0000000,one address bit changed,none,none
+7FFFFFFC,far address,none,none

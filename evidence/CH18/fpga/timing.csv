@@ -1,0 +1,7 @@
+item,value
+Clock,clk_25mhz
+Required,"25.00 MHz, 40.00 ns"
+Reached,"56.97 MHz, 17.55 ns"
+Margin,22.45 ns
+"Longest path, logic and wires",6.08 ns and 11.47 ns
+Result,met

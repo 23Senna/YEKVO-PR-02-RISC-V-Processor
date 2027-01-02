@@ -1,0 +1,6 @@
+step,signal,cycle,value
+Commit and request origin,"PC, instruction",5,"00000004, sb x5,0(x26)"
+Data transaction,"address, byte enable, data",5,"20000000, 0001, 00000055"
+Ownership,"RAM, UART, no owner",5,"0, 1, 0"
+Target state,"byte accepted, RAM word",5,"1, unchanged"
+External effect,TX line,6 to 45,0101010101

@@ -1,0 +1,402 @@
+Info: constraining clock net 'clk_25mhz' to 25.00 MHz
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      4004/24288    16%
+Info:         logic LUTs:   2850/24288    11%
+Info:         carry LUTs:    194/24288     0%
+Info:           RAM LUTs:    640/ 3036    21%
+Info:          RAMW LUTs:    320/ 6072     5%
+Info:      Total DFFs:       451/24288     1%
+Info: Packing IOs..
+Info: pin 'led[2]$tr_io' constrained to Bel 'X0/Y17/PIOA'.
+Info: pin 'led[1]$tr_io' constrained to Bel 'X0/Y14/PIOD'.
+Info: pin 'led[0]$tr_io' constrained to Bel 'X0/Y14/PIOC'.
+Info: pin 'ftdi_rxd$tr_io' constrained to Bel 'X0/Y35/PIOC'.
+Info: pin 'clk_25mhz$tr_io' constrained to Bel 'X0/Y26/PIOA'.
+Info: pin 'btn0_n$tr_io' constrained to Bel 'X6/Y0/PIOB'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     178 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk_25mhz$TRELLIS_IO_IN to global network
+Info: Checksum: 0x99edd83f
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       6/    197     3%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:       0/     56     0%
+Info: 	          MULT18X18D:       0/     28     0%
+Info: 	              ALU54B:       0/     14     0%
+Info: 	             EHXPLLL:       0/      2     0%
+Info: 	             EXTREFB:       0/      1     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    128     0%
+Info: 	            SIOLOGIC:       0/     69     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/      8     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	                 GND:       1/      1   100%
+Info: 	          TRELLIS_FF:     451/  24288     1%
+Info: 	                 VCC:       1/      1   100%
+Info: 	        TRELLIS_COMB:    4034/  24288    16%
+Info: 	        TRELLIS_RAMW:     160/   3036     5%
+Info: Placed 8 cells based on constraints.
+Info: Running main analytical placer, max placement attempts per cell = 2707464.
+Info: HeAP Placer Time: 38.43s
+Info:   of which solving equations: 35.48s
+Info:   of which spreading cells: 0.47s
+Info:   of which strict legalisation: 0.20s
+Info: Running simulated annealing placer for refinement.
+Info: SA placement time 17.80s
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 46.49 MHz (PASS at 25.00 MHz)
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 2.58 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 2.92 ns
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 23 endpoint(s)
+Info:          + represents [1,23) endpoint(s)
+Info: [ 18491,  19517) |*+
+Info: [ 19517,  20543) |**+
+Info: [ 20543,  21569) |***+
+Info: [ 21569,  22595) |+
+Info: [ 22595,  23621) |+
+Info: [ 23621,  24647) | 
+Info: [ 24647,  25673) |****+
+Info: [ 25673,  26699) |**************+
+Info: [ 26699,  27725) |****+
+Info: [ 27725,  28751) |***+
+Info: [ 28751,  29777) |*******+
+Info: [ 29777,  30803) |***********************************+
+Info: [ 30803,  31829) |************************************************************ 
+Info: [ 31829,  32855) |************+
+Info: [ 32855,  33881) |***+
+Info: [ 33881,  34907) |*********+
+Info: [ 34907,  35933) |********+
+Info: [ 35933,  36959) |***************+
+Info: [ 36959,  37985) |************+
+Info: [ 37985,  39011) |*******+
+Info: Checksum: 0x79c25875
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk_25mhz$TRELLIS_IO_IN using global 8
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 18009 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      105        894 |  105   894 |     17131|       0.70       0.70|
+Info:       2000 |      255       1744 |  150   850 |     16305|       0.36       1.06|
+Info:       3000 |      428       2571 |  173   827 |     15543|       0.37       1.43|
+Info:       4000 |      602       3397 |  174   826 |     14806|       0.28       1.71|
+Info:       5000 |      775       4224 |  173   827 |     14054|       0.34       2.05|
+Info:       6000 |      976       5023 |  201   799 |     13285|       0.38       2.42|
+Info:       7000 |     1182       5817 |  206   794 |     12539|       0.37       2.79|
+Info:       8000 |     1430       6569 |  248   752 |     11848|       0.36       3.15|
+Info:       9000 |     1656       7343 |  226   774 |     11247|       0.44       3.59|
+Info:      10000 |     1850       8149 |  194   806 |     10553|       0.36       3.96|
+Info:      11000 |     2132       8867 |  282   718 |      9938|       0.34       4.30|
+Info:      12000 |     2411       9588 |  279   721 |      9269|       0.37       4.66|
+Info:      13000 |     2733      10266 |  322   678 |      8681|       0.36       5.02|
+Info:      14000 |     3105      10894 |  372   628 |      8152|       0.34       5.37|
+Info:      15000 |     3507      11492 |  402   598 |      7628|       0.39       5.75|
+Info:      16000 |     3848      12097 |  341   605 |      7279|       0.31       6.06|
+Info:      17000 |     4209      12704 |  361   607 |      6741|       0.31       6.38|
+Info:      18000 |     4446      13432 |  237   728 |      6158|       0.32       6.70|
+Info:      19000 |     4780      14001 |  334   569 |      5553|       0.30       7.00|
+Info:      20000 |     5172      14494 |  392   493 |      5035|       0.31       7.31|
+Info:      21000 |     5511      15033 |  339   539 |      4562|       0.48       7.79|
+Info:      22000 |     5840      15610 |  329   577 |      3908|       0.35       8.14|
+Info:      23000 |     5961      16450 |  121   840 |      3060|       0.27       8.41|
+Info:      24000 |     6003      17386 |   42   936 |      2104|       0.11       8.53|
+Info:      25000 |     6089      18262 |   86   876 |      1193|       0.15       8.68|
+Info:      26000 |     6186      19113 |   97   851 |       296|       0.25       8.92|
+Info:      26466 |     6266      19403 |   80   290 |         0|       0.21       9.14|
+Info: Routing complete.
+Info: Router1 time 9.14s
+Info: Checksum: 0xb4de5e67
+Info: Critical path report for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q.Q
+Info:    routing  1.28  1.80 Net u_soc.u_ram.words.0.13_DO_2_LUT4_D_Z_LUT4_D_Z[0] (16,9) -> (11,7)
+Info:                          Sink u_soc.u_ram.words.0.78_DO_PFUMX_Z_C0_LUT4_D_A_LUT4_C.D
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.04 Source u_soc.u_ram.words.0.78_DO_PFUMX_Z_C0_LUT4_D_A_LUT4_C.F
+Info:    routing  0.73  2.77 Net u_soc.u_ram.words.0.78_DO_PFUMX_Z_C0_LUT4_D_A_LUT4_C_Z[4] (11,7) -> (12,6)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  3.02 Source u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  3.02 Net u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q_L6MUX21_Z_D1 (12,6) -> (12,6)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  3.26 Source u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.54  4.81 Net u_soc.u_core.u_regfile.regs_q.1.2_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_PFUMX_Z_C0_LUT4_D_Z_TRELLIS_FF_Q_DI_LUT4_D_C_LUT4_C_Z_TRELLIS_FF_DI_Q[3] (12,6) -> (17,10)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_Z_LUT4_Z_B_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D0_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  5.06 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_Z_LUT4_Z_B_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D0_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  5.06 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_Z_LUT4_Z_B_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D0_D1 (17,10) -> (17,10)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_Z_LUT4_Z_B_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D0_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  5.30 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_B_Z_LUT4_Z_B_LUT4_C_Z_LUT4_D_Z_PFUMX_ALUT_Z_L6MUX21_D0_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.02  6.32 Net u_soc.u_core.u_regfile.regs_q.0.0_DO_1_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q[6] (17,10) -> (15,7)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_B1_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  6.58 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_B1_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  2.00  8.57 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_B1[2] (15,7) -> (25,22)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_C_LUT4_D_Z_LUT4_Z_2.D
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  8.81 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_C_LUT4_D_Z_LUT4_Z_2.F
+Info:    routing  1.49  10.30 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_C_LUT4_D_Z[1] (25,22) -> (18,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.B
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.45  10.74 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.74 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (18,19) -> (18,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  10.81 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  10.81 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (18,19) -> (18,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  10.81 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.81 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (18,19) -> (18,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  10.89 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  10.89 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (18,19) -> (18,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  10.89 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.89 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (18,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  10.96 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  10.96 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  10.96 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.96 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.03 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.03 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.03 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.03 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.10 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.10 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.10 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.10 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.17 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.17 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (19,19) -> (19,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.17 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.17 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (19,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.24 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.24 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.24 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.24 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.31 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.31 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.31 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.31 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.38 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.38 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.38 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.38 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.45 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.45 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (20,19) -> (20,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.45 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.45 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (20,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.52 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.52 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.52 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.52 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.60 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.60 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.60 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.60 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.67 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.67 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.67 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.67 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT_CIN (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  11.74 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  11.74 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (21,19) -> (21,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  11.74 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  11.74 Net $nextpnr_CCU2C_11$CIN (21,19) -> (22,19)
+Info:                          Sink $nextpnr_CCU2C_11$CCU2_COMB0.FCI
+Info:      logic  0.44  12.18 Source $nextpnr_CCU2C_11$CCU2_COMB0.F
+Info:    routing  0.83  13.01 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT_B0[2] (22,19) -> (22,19)
+Info:                          Sink $nextpnr_CCU2C_11$CCU2_COMB1.A
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH04/rtl/edurv32_alu.sv:48.36-48.45
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.45  13.46 Source $nextpnr_CCU2C_11$CCU2_COMB1.FCO
+Info:    routing  0.00  13.46 Net $nextpnr_CCU2C_11$COUT (22,19) -> (22,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  13.53 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  13.53 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT$CCU2_FCI_INT (22,19) -> (22,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  13.53 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  13.53 Net $nextpnr_CCU2C_12$CIN (22,19) -> (22,19)
+Info:                          Sink $nextpnr_CCU2C_12$CCU2_COMB0.FCI
+Info:      logic  0.44  13.97 Source $nextpnr_CCU2C_12$CCU2_COMB0.F
+Info:    routing  0.43  14.40 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_C[2] (22,19) -> (22,19)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3.D
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  14.63 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3.F
+Info:    routing  0.72  15.35 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z[4] (22,19) -> (23,18)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_C_LUT4_Z_1_D_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_D_Z_LUT4_Z_1_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D_1_Z_PFUMX_Z_2_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  15.61 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_C_LUT4_Z_1_D_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_D_Z_LUT4_Z_1_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D_1_Z_PFUMX_Z_2_BLUT_LUT4_Z.OFX
+Info:    routing  0.69  16.30 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_CCU2C_S0_A0_LUT4_D_1_Z_LUT4_Z_3_C_LUT4_Z_1_D_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_LUT4_D_Z_LUT4_Z_1_C_LUT4_C_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D_1_Z[4] (23,18) -> (22,17)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  16.56 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  16.56 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1 (22,17) -> (22,17)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /foss/tools/yosys/bin/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  16.80 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.75  17.55 Net u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1_DI (22,17) -> (17,17)
+Info:                          Sink u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1.M
+Info:      setup  0.00  17.55 Source u_soc.u_core.u_regfile.regs_q.1.7_DO_2_LUT4_B_Z_LUT4_C_Z_TRELLIS_FF_DI_Q_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z_B_CCU2C_B1_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_D_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_DI_Q_LUT4_C_A_LUT4_B_Z_LUT4_D_Z_PFUMX_ALUT_Z_TRELLIS_FF_Q_1.M
+Info: 6.08 ns logic, 11.47 ns routing
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source btn0_n$tr_io.O
+Info:    routing  1.14  1.14 Net btn0_n$TRELLIS_IO_IN (6,0) -> (5,2)
+Info:                          Sink btn0_n_LUT4_D.D
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH18/rtl/edurv32_reset_sync.sv:4.16-4.26
+Info:      logic  0.24  1.38 Source btn0_n_LUT4_D.F
+Info:    routing  0.58  1.96 Net btn0_n_LUT4_D_Z (5,2) -> (2,2)
+Info:                          Sink led_TRELLIS_FF_Q_1_DI_TRELLIS_FF_Q.LSR
+Info:      setup  0.42  2.38 Source led_TRELLIS_FF_Q_1_DI_TRELLIS_FF_Q.LSR
+Info: 0.66 ns logic, 1.72 ns routing
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source led_TRELLIS_FF_Q.Q
+Info:    routing  2.05  2.58 Net led[1]$TRELLIS_IO_OUT (9,9) -> (0,14)
+Info:                          Sink led[1]$tr_io.I
+Info:                          Defined in:
+Info:                               /foss/designs/Task/WBS-4-day/PR-02/CH18/fpga/ulx3s_top.sv:6.22-6.25
+Info: 0.52 ns logic, 2.05 ns routing
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 56.97 MHz (PASS at 25.00 MHz)
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 2.38 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 2.58 ns
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 20 endpoint(s)
+Info:          + represents [1,20) endpoint(s)
+Info: [ 22446,  23277) |*+
+Info: [ 23277,  24108) |****+
+Info: [ 24108,  24939) |***+
+Info: [ 24939,  25770) |+
+Info: [ 25770,  26601) | 
+Info: [ 26601,  27432) |*+
+Info: [ 27432,  28263) |***********+
+Info: [ 28263,  29094) |*************+
+Info: [ 29094,  29925) |***+
+Info: [ 29925,  30756) |***+
+Info: [ 30756,  31587) |*************+
+Info: [ 31587,  32418) |*************+
+Info: [ 32418,  33249) |************************************************************ 
+Info: [ 33249,  34080) |******************************************+
+Info: [ 34080,  34911) |*****+
+Info: [ 34911,  35742) |**+
+Info: [ 35742,  36573) |****************+
+Info: [ 36573,  37404) |***************+
+Info: [ 37404,  38235) |*******************+
+Info: [ 38235,  39066) |*******+
+Info: Program finished normally.

@@ -1,0 +1,33 @@
+
+48. Printing statistics.
+
+=== arty_a7_100t_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1689 wires
+     4272 wire bits
+       41 public wires
+       75 public wire bits
+        4 ports
+        6 port bits
+     1976 cells
+       55   $scopeinfo
+        2   BUFG
+       47   CARRY4
+      442   FDCE
+        9   FDPE
+        2   FDRE
+        2   IBUF
+        9   INV
+      180   LUT2
+      197   LUT3
+      313   LUT4
+      426   LUT5
+      241   LUT6
+        2   MUXF7
+        1   MUXF8
+        4   OBUF
+       32   RAM256X1S
+       12   RAM32M
+

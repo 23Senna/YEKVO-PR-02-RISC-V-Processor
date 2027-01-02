@@ -1,0 +1,42 @@
+exercise,check,result,detail
+MODEL18-001,"check, python",PASS,"3 regions, 0 overlaps, 3 gaps, RTL = software = ledger"
+MODEL18-001 Decoder,"simulation, icarus",PASS,checks=4757
+MODEL18-001 Decoder,"simulation, verilator",PASS,checks=4757
+MODEL18-001 Decoder,"lint, verilator -Wall",PASS,0 warnings
+MODEL18-001 Decoder,"synthesis, yosys",PASS,"0 latches, 35 cells"
+RTL18-001,"simulation, icarus",PASS,checks=6073
+RTL18-001,"simulation, verilator",PASS,checks=6073
+RTL18-001,"lint, verilator -Wall",PASS,0 warnings
+RTL18-001,"synthesis, yosys",PASS,"0 latches, 17693 cells"
+RTL18-001 Core and RAM,"simulation, icarus",PASS,checks=7234
+RTL18-001 Core and RAM,"simulation, verilator",PASS,checks=7234
+FAIL18-001 UART,"simulation, icarus",PASS,checks=73840
+FAIL18-001 UART,"simulation, verilator",PASS,checks=73840
+FAIL18-001 UART,"lint, verilator -Wall",PASS,0 warnings
+FAIL18-001 UART,"synthesis, yosys",PASS,"0 latches, 91 cells"
+FAIL18-001,"simulation, icarus",PASS,checks=1239
+FAIL18-001,"simulation, verilator",PASS,checks=1239
+FAIL18-001,"lint, verilator -Wall",PASS,0 warnings
+FAIL18-001,"synthesis, yosys",PASS,"0 latches, 65 cells"
+FAIL18-001 UART programs,"simulation, icarus",PASS,checks=18554
+FAIL18-001 UART programs,"simulation, verilator",PASS,checks=18554
+FAIL18-001 Address regions,"simulation, icarus",PASS,checks=17716
+FAIL18-001 Address regions,"simulation, verilator",PASS,checks=17716
+FAIL18-001 Defects,"simulation, icarus",PASS,checks=7598
+FAIL18-001 Defects,"simulation, verilator",PASS,checks=7598
+RTL18-001 Chapter 17 programs,"simulation, icarus",PASS,checks=279181
+RTL18-001 Chapter 17 programs,"simulation, verilator",PASS,checks=279181
+RTL18-001 Random programs,"simulation, icarus",PASS,checks=355306
+RTL18-001 Random programs,"simulation, verilator",PASS,checks=355306
+FPGA18-001 Boot program,"simulation, icarus",PASS,checks=11902
+FPGA18-001 Boot program,"simulation, verilator",PASS,checks=11902
+"FPGA18-001 Boot program, board divisor","simulation, icarus",PASS,checks=473047
+"FPGA18-001 Boot program, board divisor","simulation, verilator",PASS,checks=473047
+FPGA18-001 Arty A7-100T top,"simulation, icarus",PASS,checks=21
+FPGA18-001 Arty A7-100T top,"simulation, verilator",PASS,checks=21
+FPGA18-001 Arty A7-100T top,"lint, verilator -Wall",PASS,0 warnings
+FPGA18-001 ULX3S top,"simulation, icarus",PASS,checks=21
+FPGA18-001 ULX3S top,"simulation, verilator",PASS,checks=21
+FPGA18-001 ULX3S top,"lint, verilator -Wall",PASS,0 warnings
+FAIL18-001 Defects,"first difference of each defect, icarus",PASS,10 of 10 first differences equal to the prediction
+RTL18-001 SoC suites,"commits, requests and coverage, python",PASS,"10327 commits and 3153 requests equal to the models, 30 UART bytes, 0 differences, 0 coverage holes"
