@@ -43,11 +43,30 @@ No design or testbench needed a correction to pass a test.
 
 | Chapter | Change | Reason | Revision |
 |---|---|---|---|
-| 17 | One memory port, store in MEM instead of WB (ADR-CH17-001) | A real memory has one data port | 25c2f49 |
-| 17 | Two defect definitions in the test list corrected | One did not compile, one used programs that cannot show it | 2d3544f |
-| 18 | Package values used through local names | Yosys does not read an import inside a module | 50952e9 |
-| 18 | RAM contents of the address test changed | The first run did not detect one defect, because the words were 0 | 50952e9 |
-| 18 | RAM assertion is off during reset; board test starts after the first clock edge | The test loads the RAM during reset; flip-flops are unknown in simulation before the first edge | 50952e9 |
-| All | run.py: a test may ask for lint without synthesis | The board tops are synthesized by CH18/fpga/build.sh | 50952e9 |
+| 17 | One memory port, store in MEM instead of WB (ADR-CH17-001) | A real memory has one data port | 107c96b |
+| 17 | Two defect definitions in the test list corrected | One did not compile, one used programs that cannot show it | 4dec006 |
+| 18 | Package values used through local names | Yosys does not read an import inside a module | a224fe9 |
+| 18 | RAM contents of the address test changed | The first run did not detect one defect, because the words were 0 | a224fe9 |
+| 18 | RAM assertion is off during reset; board test starts after the first clock edge | The test loads the RAM during reset; flip-flops are unknown in simulation before the first edge | a224fe9 |
+| All | run.py: a test may ask for lint without synthesis | The board tops are synthesized by CH18/fpga/build.sh | a224fe9 |
 
 No function of the RTL needed a correction to pass a test.
+
+### Commit numbers of 2 January 2027
+
+GitHub refuses files over 100 MB. Before the first push of Day 4, the commits from Chapter 16 on were written again with the large wave files packed as .vcd.gz. Nothing else in the commits changed. Dates and messages are the original ones. The commit numbers in this file and in the regression logs of Chapters 15, 17 and 18 were corrected.
+
+| Number at the time of the run | Number now |
+|---|---|
+| 7efac28 | 7fe640d |
+| 25c2f49 | 107c96b |
+| 2d3544f | 4dec006 |
+| 623c859 | 967c8dd |
+| 2b3a4aa | 311f17d |
+| 50952e9 | a224fe9 |
+| 2c444c3 | c771b28 |
+| 5987754 | 5e5e158 |
+| 67fbcb4 | 61b6664 |
+| 847a189 | d8d0300 |
+| 0cddb7a | 19679e5 |
+| 0a5e7e2 | f984058 |

@@ -1,5 +1,5 @@
 # CH15 regression
-source revision: 2c444c3
+source revision: c771b28
 command: python3 common/scripts/run.py CH15
 Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
 Verilator 5.054 2026-11-01 rev v5.054
