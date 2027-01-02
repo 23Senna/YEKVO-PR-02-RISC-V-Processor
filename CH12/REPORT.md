@@ -350,7 +350,7 @@ Deliberate defects, then repair:
 | Change impact | DOC12-005 | PASS |
 | Reproducibility | SYS12-003 | PASS |
 | Written defense | SYS12-002, SYS12-004 | PASS |
-| Participant's own answers | CH12/confidence_check.md | OPEN |
+| Participant's own answers | CH12/confidence_check.md: 5 of 10 Yes, 5 Not yet | OPEN |
 
 ## 12.10 Bridge to Chapter 13: Change Timing Without Losing Meaning
 

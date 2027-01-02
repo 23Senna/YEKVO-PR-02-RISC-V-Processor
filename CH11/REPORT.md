@@ -316,4 +316,4 @@ This is not a trap: no cause is saved and no handler runs.
 
 ### 11.10.2 Engineering Confidence Check
 
-OPEN. To be answered by the participant (CH11/confidence_check.md).
+OPEN. Answered by the participant: 8 of 14 Yes, 6 Not yet (CH11/confidence_check.md).

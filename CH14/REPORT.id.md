@@ -368,7 +368,7 @@ Instruksi 04, 08, 0C, dan 10 berada di jalur yang salah dan tetap commit. Bab 16
 
 ### 14.12.1 Engineering Confidence Check
 
-OPEN. Harus dijawab oleh peserta (CH14/confidence_check.md).
+OPEN. Dijawab oleh peserta: 7 of 17 Yes, 10 Not yet (CH14/confidence_check.md).
 
 ### 14.12.2 Chapter 14 Readiness Gate
 

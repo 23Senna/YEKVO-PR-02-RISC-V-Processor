@@ -316,4 +316,4 @@ Ini bukan trap: tidak ada penyebab yang disimpan dan tidak ada handler yang berj
 
 ### 11.10.2 Engineering Confidence Check
 
-OPEN. Harus dijawab oleh peserta (CH11/confidence_check.md).
+OPEN. Dijawab oleh peserta: 8 of 14 Yes, 6 Not yet (CH11/confidence_check.md).

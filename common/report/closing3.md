@@ -13,7 +13,7 @@
 | PR-D3.13 | Multi-cycle RTL, state and commit trace, two-oracle comparison | 13.3.1, 13.6.3, 13.9.3 | PASS |
 | PR-D3.14 | Pipeline RTL, stage diagram, schedule and commit oracle | 14.3.1, 14.6.3, 14.6.4, 14.8.3 | PASS |
 | All | Exercise tracks, 57 of 57, and mini-projects, 2 of 2 | Chapters 11 to 14 | PASS |
-| All | Confidence checks, 55 statements | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
+| All | Confidence checks, 26 of 55 Yes | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
 
 ## Gate Day 3
 
@@ -38,7 +38,7 @@ The manifest stays OPEN until a reviewer has repeated the tests.
 
 | Item | Needed from |
 |---|---|
-| Confidence checks of Chapters 11 to 14, 55 statements | Participant |
+| 29 confidence statements still Not yet, Chapters 11 to 14 | Participant |
 | Oral defense, 12.9.2 | Participant |
 | Pull request to the team repository | Participant |
 | Review and replay of the tests by a second person | Peer |

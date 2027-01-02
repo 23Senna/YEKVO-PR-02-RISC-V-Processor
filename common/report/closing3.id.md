@@ -13,7 +13,7 @@
 | PR-D3.13 | RTL multi-cycle, trace state dan commit, perbandingan dua oracle | 13.3.1, 13.6.3, 13.9.3 | PASS |
 | PR-D3.14 | RTL pipeline, diagram stage, oracle jadwal dan commit | 14.3.1, 14.6.3, 14.6.4, 14.8.3 | PASS |
 | Semua | Exercise track, 57 dari 57, dan mini-project, 2 dari 2 | Bab 11 sampai 14 | PASS |
-| Semua | Confidence check, 55 pernyataan | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
+| Semua | Confidence check, 26 of 55 Yes | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
 
 ## Gate Day 3
 
@@ -38,7 +38,7 @@ Manifest tetap OPEN sampai reviewer mengulang pengujian.
 
 | Hal | Diperlukan dari |
 |---|---|
-| Confidence check Bab 11 sampai 14, 55 pernyataan | Peserta |
+| 29 pernyataan confidence masih Not yet, Bab 11 sampai 14 | Peserta |
 | Pembelaan lisan, 12.9.2 | Peserta |
 | Pull request ke repository tim | Peserta |
 | Peninjauan dan pengulangan pengujian oleh orang kedua | Rekan |

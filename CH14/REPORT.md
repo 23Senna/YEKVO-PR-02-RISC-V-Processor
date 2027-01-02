@@ -368,7 +368,7 @@ The instructions 04, 08, 0C and 10 are on the wrong path and still commit. Chapt
 
 ### 14.12.1 Engineering Confidence Check
 
-OPEN. To be answered by the participant (CH14/confidence_check.md).
+OPEN. Answered by the participant: 7 of 17 Yes, 10 Not yet (CH14/confidence_check.md).
 
 ### 14.12.2 Chapter 14 Readiness Gate
 

@@ -14,9 +14,9 @@
 
 | WBS | Bab | Latihan lulus | Mini-project | Cacat ditemukan dan diperbaiki | Confidence check |
 |---|---|---|---|---|---|
-| PR-D3.11 | 11. Complete Single-Cycle EduRV-32 | 14 of 14 | PASS | 34 of 34 | OPEN |
-| PR-D3.12 | 12. Understanding BIBC for Microprocessor Design | 14 of 14 | PASS | 30 of 30 | OPEN |
-| PR-D3.13 | 13. Multi-Cycle Processor | 14 of 14 | - | 50 of 50 | OPEN |
-| PR-D3.14 | 14. Five-Stage Pipeline | 15 of 15 | - | 47 of 47 | OPEN |
+| PR-D3.11 | 11. Complete Single-Cycle EduRV-32 | 14 of 14 | PASS | 34 of 34 | OPEN, 8 of 14 Yes |
+| PR-D3.12 | 12. Understanding BIBC for Microprocessor Design | 14 of 14 | PASS | 30 of 30 | OPEN, 5 of 10 Yes |
+| PR-D3.13 | 13. Multi-Cycle Processor | 14 of 14 | - | 50 of 50 | OPEN, 6 of 14 Yes |
+| PR-D3.14 | 14. Five-Stage Pipeline | 15 of 15 | - | 47 of 47 | OPEN, 7 of 17 Yes |
 
 **Day 3 gate: TESTS PASS, PARTICIPANT CHECK OPEN.** Kontrak, prediksi, model, dan RTL di-commit sebelum pengujian pertama setiap bab. Core single-cycle, core multi-cycle, dan pipeline memberikan hasil arsitektural yang sama untuk program yang didukung masing-masing. Pipeline Bab 14 tidak menangani hazard; itu adalah Bab 15 dan 16.

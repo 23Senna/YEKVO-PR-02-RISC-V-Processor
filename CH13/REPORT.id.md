@@ -306,4 +306,4 @@ Cacat yang disengaja, lalu diperbaiki:
 
 ### 13.10.4 Engineering Confidence Check
 
-OPEN. Harus dijawab oleh peserta (CH13/confidence_check.md).
+OPEN. Dijawab oleh peserta: 6 of 14 Yes, 8 Not yet (CH13/confidence_check.md).

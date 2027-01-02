@@ -13,7 +13,7 @@
 | PR-D3.13 | <<Multi-cycle RTL, state and commit trace, two-oracle comparison~RTL multi-cycle, trace state dan commit, perbandingan dua oracle>> | 13.3.1, 13.6.3, 13.9.3 | PASS |
 | PR-D3.14 | <<Pipeline RTL, stage diagram, schedule and commit oracle~RTL pipeline, diagram stage, oracle jadwal dan commit>> | 14.3.1, 14.6.3, 14.6.4, 14.8.3 | PASS |
 | <<All~Semua>> | <<Exercise tracks, 57 of 57, and mini-projects, 2 of 2~Exercise track, 57 dari 57, dan mini-project, 2 dari 2>> | <<Chapters 11 to 14~Bab 11 sampai 14>> | PASS |
-| <<All~Semua>> | <<Confidence checks, 55 statements~Confidence check, 55 pernyataan>> | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
+| <<All~Semua>> | <<Confidence checks, 26 of 55 Yes~Confidence check, 26 of 55 Yes>> | 11.10.2, 12.9.3, 13.10.4, 14.12.1 | OPEN |
 
 ## Gate Day 3
 
@@ -38,7 +38,7 @@
 
 | <<Item~Hal>> | <<Needed from~Diperlukan dari>> |
 |---|---|
-| <<Confidence checks of Chapters 11 to 14, 55 statements~Confidence check Bab 11 sampai 14, 55 pernyataan>> | <<Participant~Peserta>> |
+| <<29 confidence statements still Not yet, Chapters 11 to 14~29 pernyataan confidence masih Not yet, Bab 11 sampai 14>> | <<Participant~Peserta>> |
 | <<Oral defense, 12.9.2~Pembelaan lisan, 12.9.2>> | <<Participant~Peserta>> |
 | <<Pull request to the team repository~Pull request ke repository tim>> | <<Participant~Peserta>> |
 | <<Review and replay of the tests by a second person~Peninjauan dan pengulangan pengujian oleh orang kedua>> | <<Peer~Rekan>> |

@@ -350,7 +350,7 @@ Cacat yang disengaja, lalu diperbaiki:
 | Dampak perubahan | DOC12-005 | PASS |
 | Reproduksibilitas | SYS12-003 | PASS |
 | Pembelaan tertulis | SYS12-002, SYS12-004 | PASS |
-| Jawaban peserta sendiri | CH12/confidence_check.md | OPEN |
+| Jawaban peserta sendiri | CH12/confidence_check.md: 5 of 10 Yes, 5 Not yet | OPEN |
 
 ## 12.10 Bridge to Chapter 13: Change Timing Without Losing Meaning
 
