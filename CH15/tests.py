@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 _s = importlib.util.spec_from_file_location("t14", Path(__file__).resolve().parents[1] / "CH14/tests.py"); T14 = importlib.util.module_from_spec(_s); _s.loader.exec_module(T14); T11, m, sva = T14.T11, T14.m, T14.sva
-SEED = 20270102
+SEED = 20270101
 PRE = [["python3", "CH15/model/gen_vectors.py"], ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider", "CH15/model"], ["python3", "CH15/toolchain/isa_check.py"]]
 POST = [("RTL15-005", "schedule, sources and coverage, python", ["python3", "CH15/toolchain/trace_check.py"]), ("RTL15-005 Defects", "first difference of each checker, icarus", ["python3", "CH15/toolchain/checkers.py"])]
 R, B, V = "CH15/rtl/edurv32_", "CH15/tb/", "CH15/sva/"; SU, HC, FS, OM, SC, SF, C = (R + x + ".sv" for x in ("source_use", "hazard_compare", "forward_select", "operand_mux", "stall_control", "store_forward", "hazard_core"))

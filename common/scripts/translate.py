@@ -10,7 +10,7 @@ for l in sys.stdin:
     if not l.startswith("NOT TRANSLATED: "): continue
     k = l.rstrip("\r\n")[16:]; b = k.replace(" (assertion run)", "")
     if k in T: D[k] = T[k]
-    elif b in T: D[k] = T[b] + " (run assertion)"
+    elif b in T: D[k] = T[b] + " (uji assertion)"
     elif code.match(k): D[k] = k
     elif k not in D: left.append(k)
 json.dump(D, open(p, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1); print("still missing:", *sorted(set(left)), sep="\n  ") if left else print("all translated")

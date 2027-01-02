@@ -1,0 +1,3 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.45; node [shape=box fontname="Liberation Serif" fontsize=20 margin="0.08,0.05"]; edge [fontname="Liberation Serif" fontsize=17];
+  o [label="beq in EX\nvalid, permitted, taken"]; q [label="Redirect\nowner 0, target C" style=bold]; p [label="PC = C"]; a [label="Younger than EX:\nID and IF" style=bold]; v1 [label="addi x6: valid = 0"]; v2 [label="addi x8: valid = 0"];
+  r [label="No register write"]; s [label="No store"]; t [label="No redirect"]; n [label="addi x7 is fetched\nand commits"]; o -> q; q -> p -> n; q -> a; a -> v1; a -> v2; v1 -> r; v1 -> s; v1 -> t; v2 -> r; v2 -> s; v2 -> t; }

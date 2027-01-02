@@ -1,0 +1,13 @@
+no,defect,class,first_checker,program,cycle,stage,field,expected,actual,control,schedule,source,bundle,invariant,architecture
+1,Instruction in ID not removed by a redirect,age and removal,control,golden,3,EX,kill,3,1,golden 3 kill,golden 4 valid,none,store 8 data,none,golden 6 pc
+2,Instruction in IF not removed by a redirect,age and removal,control,golden,3,EX,kill,3,2,golden 3 kill,golden 4 valid,none,none,none,golden 7 pc
+3,PC does not take the target,target and state update,schedule,distance_4,4,IF,fetch_pc,10,c,none,distance_4 4 fetch_pc,none,distance_4 5 pc,none,distance_4 8 pc
+4,Not-taken branch also redirects,decision,control,not_taken,3,EX,redirect,0,1,not_taken 3 redirect,not_taken 4 valid,none,not_taken 5 pc,none,not_taken 9 commit_count
+5,Redirect from an empty slot,qualification,control,wrong_branch,5,EX,redirect,0,1,wrong_branch 5 redirect,wrong_branch 6 valid,none,none,none,wrong_branch 10 pc
+6,Target of another instruction,target,control,golden,3,EX,target,c,4,golden 3 target,golden 4 fetch_pc,jal 5 wb_rs1,golden 5 pc,none,golden 8 pc
+7,Stall has priority over removal,state update priority,schedule,stop_wait,6,ID,valid,0,1,none,stop_wait 6 valid,none,none,none,stop_wait 9 pc
+8,Redirect although an older instruction stops,qualification,control,stop_jump,5,EX,redirect,0,1,stop_jump 5 redirect,none,none,none,none,none
+9,Instruction in EX not removed by a stop,age and removal,control,stop_wait,5,EX,kill,7,3,stop_wait 5 kill,stop_wait 6 valid,none,none,none,stop_wait 7 pc
+10,Removed instruction writes the register file,side effect,invariant,golden,6,WB,rd_we,0,1,none,none,none,none,golden 6 rd_we,golden 8 register_state
+11,Removed store writes memory,side effect,invariant,store,6,WB,mem_write,0,1,none,none,none,store 8 data,store 6 mem_write,store 8 rd_data
+12,Owner of the redirect is removed too,age and removal,control,golden,3,EX,kill,3,7,golden 3 kill,golden 4 valid,jal 5 wb_rs1,jal 6 rs1,none,golden 8 pc

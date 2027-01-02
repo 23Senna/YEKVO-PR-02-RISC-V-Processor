@@ -1,0 +1,5 @@
+digraph g { rankdir=TB; nodesep=0.35; ranksep=0.35; node [shape=box fontname="Liberation Serif" fontsize=20 margin="0.08,0.05"]; edge [fontname="Liberation Serif" fontsize=17];
+  f [label="Next PC and valid bits\n(stop, redirect, stall, fetch)" style=bold]; pc [label="PC"]; i [label="IF/ID"]; d [label="ID"]; x [label="ID/EX"]; e [label="EX: operand muxes,\ncompare, target"]; m [label="EX/MEM"]; s [label="MEM: final status"]; w [label="MEM/WB"]; c [label="WB: commit gate"];
+  q [label="Redirect qualifier" style=bold]; k [label="Kill generator" style=bold]; st [label="Stall control\n(Chapter 15)"];
+  pc -> i -> d -> x -> e -> m -> s -> w -> c; e -> q [label="taken, target"]; q -> k [label="redirect"]; s -> k [label="stop"]; s -> q [label="older stop"]; k -> f [label="kill IF, ID, EX"]; q -> f [label="target"]; d -> st; st -> f [label="stall"];
+  f -> pc; f -> i [label="valid"]; f -> x [label="valid"]; f -> m [label="valid"]; }

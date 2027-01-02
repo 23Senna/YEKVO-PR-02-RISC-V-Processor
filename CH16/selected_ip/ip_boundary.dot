@@ -1,0 +1,4 @@
+digraph g { rankdir=LR; nodesep=0.3; ranksep=0.5; compound=true; node [shape=box fontname="Liberation Serif" fontsize=20 margin="0.08,0.05"]; edge [fontname="Liberation Serif" fontsize=17]; fontname="Liberation Serif"; fontsize=20;
+  ex [label="EX: decision,\nPC, target"]; me [label="MEM: unhandled,\nPC"]; st [label="Stall request"]; fr [label="Valid bits, PC"];
+  subgraph cluster_ip { label="Redirect and Wrong-Path Authority Control"; q [label="Redirect qualifier"]; y [label="Younger authority\nresolver"]; n [label="Next-PC selector"]; k [label="Removal and\nacceptance"]; o [label="Observation binder"]; }
+  pc [label="PC register"]; pr [label="Pipeline registers"]; tr [label="Trace"]; ex -> q; me -> y; me -> q; me -> n; st -> n; st -> k; fr -> k; fr -> n; q -> y; q -> n; y -> k; n -> pc; k -> pr; q -> o; y -> o; o -> tr; }
