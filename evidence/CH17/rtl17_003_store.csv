@@ -1,0 +1,7 @@
+instruction,boundary,cycle,address,data,byte_enable,write
+"sb x5,1(x9)","EX, after forwarding",5,00000083,000000AB,-,-
+"sb x5,1(x9)",EX/MEM,6,00000083,000000AB,-,-
+"sb x5,1(x9)",memory port,6,00000080,AB000000,1000,1
+"sw x5,2(x9)","EX, after forwarding",6,00000084,000000AB,-,-
+"sw x5,2(x9)",EX/MEM,7,00000084,000000AB,-,-
+"sw x5,2(x9)",memory port,7,00000084,000000AB,1111,1

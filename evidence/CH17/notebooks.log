@@ -1,0 +1,46 @@
+=== DBG17-001 | PASS
+Correct: no difference
+Defect:  MISMATCH t=61 checker=architecture program=golden cycle=5 stage=WB field=rd expected=2 actual=3
+cycle 5 | Producer | MEM/WB rd | 2 | 2 | equal
+cycle 5 | Producer | MEM/WB value | a | a | equal
+cycle 5 | Producer | MEM/WB PC | 0 | 0 | equal
+cycle 5 | Wrong source | EX/MEM rd | 3 | 3 | equal
+cycle 5 | Consumer input | commit rd | 2 | 3 | first difference
+cycle 5 | Consumer input | commit value | a | a | equal
+cycle 5 | Effect | register written | 2 | 3 | first difference
+cycle 5 | Effect | value written | a | a | equal
+RTL17-001: Commit rd from EX/MEM: DETECTED, repaired PASS
+RTL17-004: Commit rd from EX/MEM: DETECTED, repaired PASS
+RTL17-004: Commit rd from EX/MEM (assertion run): DETECTED, repaired PASS
+RTL17-001 Random branches: Commit rd from EX/MEM: DETECTED, repaired PASS
+DBG17-001: Commit rd from EX/MEM: DETECTED, repaired PASS
+ISA17-001: Commit rd from EX/MEM: DETECTED, repaired PASS
+ISA17-001: Commit rd from EX/MEM (assertion run): DETECTED, repaired PASS
+- .rd_i(ex_mem_q.rd)
++ .rd_i(mem_wb_q.rd)
+
+=== ISA17-001 | PASS
+Predicted: x5 = 17, x6 = 10, x7 = 12, x8 = 0, memory[0] = 12
+Oracle:    x5 = 17, x6 = 10, x7 = 12, x8 = 0, memory[0] = 12
+ 1 addi x2,x0,10  -              -              -              -              
+ 2 addi x3,x0,7   addi x2,x0,10  -              -              -              
+ 3 add x5,x2,x3   addi x3,x0,7   addi x2,x0,10  -              -              
+ 4 sub x6,x5,x3   add x5,x2,x3   addi x3,x0,7   addi x2,x0,10  -              
+ 5 beq x6,x2,.+12 sub x6,x5,x3   add x5,x2,x3   addi x3,x0,7   addi x2,x0,10  A from MEM/WB, B from EX/MEM
+ 6 addi x7,x0,99  beq x6,x2,.+12 sub x6,x5,x3   add x5,x2,x3   addi x3,x0,7   A from EX/MEM, B from MEM/WB
+ 7 addi x8,x0,88  addi x7,x0,99  beq x6,x2,.+12 sub x6,x5,x3   add x5,x2,x3   redirect, A from EX/MEM
+ 8 addi x7,x0,12  -              -              beq x6,x2,.+12 sub x6,x5,x3   
+ 9 sw x7,0(x0)    addi x7,x0,12  -              -              beq x6,x2,.+12 
+10 word 0         sw x7,0(x0)    addi x7,x0,12  -              -              
+11 word 0         word 0         sw x7,0(x0)    addi x7,x0,12  -              B from EX/MEM
+12 word 0         word 0         word 0         sw x7,0(x0)    addi x7,x0,12  
+13 word 0         word 0         word 0         word 0         sw x7,0(x0)    stop
+14 word 0         -              -              -              word 0         
+1  00  addi x2,x0,10    x2 = 10            equal
+2  04  addi x3,x0,7     x3 = 7             equal
+3  08  add x5,x2,x3     x5 = 17            equal
+4  0C  sub x6,x5,x3     x6 = 10            equal
+5  10  beq x6,x2,.+12   next PC 1C         equal
+6  1C  addi x7,x0,12    x7 = 12            equal
+7  20  sw x7,0(x0)      memory[0] = 12     equal
+8  24  word 0           stop, illegal      equal

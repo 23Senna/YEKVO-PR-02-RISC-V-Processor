@@ -1,0 +1,9 @@
+pc,instruction,status,mem_wb,commit_trace,register_file,rd_in_ex_mem
+00,"addi x1,x0,1",supported,"x1, 00000001","x1, 00000001","x1, 00000001",x2
+04,"addi x2,x0,2",supported,"x2, 00000002","x2, 00000002","x2, 00000002",x3
+08,"lw x3,0(x10)",supported,"x3, 80FF7F01","x3, 80FF7F01","x3, 80FF7F01",x4
+0C,"add x4,x3,x2",supported,"x4, 80FF7F03","x4, 80FF7F03","x4, 80FF7F03",x5
+10,"jal x5,.+8",supported,"x5, 00000014","x5, 00000014","x5, 00000014",x6
+18,"lui x7,0x12345",supported,"x7, 12345000","x7, 12345000","x7, 12345000",x8
+1C,"auipc x8,0x1",supported,"x8, 0000101C","x8, 0000101C","x8, 0000101C",x0
+20,word 0,illegal,-,-,no write,x0

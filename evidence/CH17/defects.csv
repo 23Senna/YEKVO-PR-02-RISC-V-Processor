@@ -1,0 +1,55 @@
+exercise,defect,before,with_defect,repaired,first_divergence,verdict
+RTL17-001,Forwarding selects A and B exchanged,PASS,FAIL,PASS,MISMATCH first connection C17: u_hazard.fwd_a_o > u_execute.fwd_a_i,DETECTED
+RTL17-001,Removal of IF/ID not connected,PASS,FAIL,PASS,MISMATCH first connection C24: u_redirect.kill_id_o > u_state_next.kill_id_i,DETECTED
+RTL17-001,Commit rd from EX/MEM,PASS,FAIL,PASS,MISMATCH first connection C36: u_mem_wb.payload_o > u_commit.rd_i,DETECTED
+RTL17-001,Reset not connected to MEM/WB,PASS,FAIL,PASS,MISMATCH first connection C40: rst_ni > u_mem_wb.rst_ni,DETECTED
+RTL17-001,Loaded word not connected,PASS,FAIL,PASS,MISMATCH first connection C32: dmem_rdata_i > u_memory.dmem_rdata_i,DETECTED
+RTL17-001 Reset,Reset not connected to MEM/WB,PASS,FAIL,PASS,MISMATCH t=85000 depth=1 valid bits in reset expected=0 actual=1,DETECTED
+RTL17-001 Reset,Reset not connected to ID/EX,PASS,FAIL,PASS,MISMATCH t=85000 depth=1 valid bits in reset expected=0 actual=4,DETECTED
+RTL17-001 Reset,Reset not connected to MEM/WB (assertion run),PASS,FAIL,PASS,MISMATCH t=85000 depth=1 valid bits in reset expected=0 actual=1,DETECTED
+RTL17-001 Directed,Load value goes to the rd of ID/EX,PASS,FAIL,PASS,MISMATCH t=561000 checker=source program=load_use cycle=5 stage=EX field=fwd_a expected=1 actual=0,DETECTED
+RTL17-001 Directed,EX/MEM forwarding carries the MEM/WB value,PASS,FAIL,PASS,MISMATCH t=251000 checker=bundle program=from_ex_mem cycle=4 stage=EX field=rs1 expected=11 actual=0,DETECTED
+RTL17-002,Stall has priority over stop and redirect,PASS,FAIL,PASS,MISMATCH t=521000 checker=schedule program=stop_in_stall cycle=5 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL17-002,Removal of IF/ID not connected,PASS,FAIL,PASS,MISMATCH t=101000 checker=schedule program=normal cycle=9 stage=EX field=valid expected=0 actual=1,DETECTED
+RTL17-002,Stall has priority over stop and redirect (assertion run),PASS,FAIL,PASS,MISMATCH t=521000 checker=schedule program=stop_in_stall cycle=5 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL17-002 Boundary,Stall has priority over stop and redirect,PASS,FAIL,PASS,MISMATCH t=2791000 checker=schedule program=stop_illegal_wait cycle=6 stage=ID field=valid expected=0 actual=1,DETECTED
+RTL17-002 Boundary,IF/ID takes the next PC,PASS,FAIL,PASS,MISMATCH t=31000 checker=bundle program=target_next cycle=2 stage=ID field=pc expected=0 actual=4,DETECTED
+RTL17-003,Byte enable one cycle late,PASS,FAIL,PASS,MISMATCH t=71000 checker=request program=store_chain cycle=6 stage=MEM field=be expected=8 actual=0,DETECTED
+RTL17-003,Store data taken before forwarding,PASS,FAIL,PASS,MISMATCH t=71000 checker=bundle program=store_chain cycle=6 stage=MEM field=store_data expected=ab actual=64,DETECTED
+RTL17-003,Byte enable one cycle late (assertion run),PASS,FAIL,PASS,MISMATCH t=71000 checker=request program=store_chain cycle=6 stage=MEM field=be expected=8 actual=0,DETECTED
+RTL17-003,Store data taken before forwarding (assertion run),PASS,FAIL,PASS,MISMATCH t=71000 checker=bundle program=store_chain cycle=6 stage=MEM field=store_data expected=ab actual=64,DETECTED
+RTL17-003 Chapter 15 stores,Store data taken before forwarding,PASS,FAIL,PASS,MISMATCH t=21181000 checker=bundle program=pointer_store_load cycle=5 stage=MEM field=store_data expected=84 actual=0,DETECTED
+RTL17-004,Commit rd from EX/MEM,PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=store_chain cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+RTL17-004,Commit trace shows the write before the permission,PASS,FAIL,PASS,MISMATCH t=211000 checker=invariant program=commit_mix cycle=8 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL17-004,Commit rd from EX/MEM (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=store_chain cycle=5 stage=WB field=rd expected=5 actual=9,DETECTED
+RTL17-004,Commit trace shows the write before the permission (assertion run),PASS,FAIL,PASS,MISMATCH t=211000 checker=invariant program=commit_mix cycle=8 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL17-004,Load value goes to the rd of ID/EX (assertion run),PASS,FAIL,PASS,MISMATCH t=101000 checker=bundle program=store_chain cycle=9 stage=WB field=rd expected=6 actual=0,DETECTED
+RTL17-001 Chapter 16 branches,Memory request without the valid bit,PASS,FAIL,PASS,MISMATCH t=201000 checker=request program=beq_t_store cycle=6 stage=MEM field=req expected=0 actual=1,DETECTED
+RTL17-001 Chapter 16 branches,Memory request without the valid bit (assertion run),PASS,FAIL,PASS,MISMATCH t=201000 checker=request program=beq_t_store cycle=6 stage=MEM field=req expected=0 actual=1,DETECTED
+RTL17-001 Random branches,Commit rd from EX/MEM,PASS,FAIL,PASS,MISMATCH t=71000 checker=architecture program=flow_0 cycle=6 stage=WB field=rd expected=2 actual=8,DETECTED
+RTL17-001 Random branches,EX/MEM forwarding carries the MEM/WB value,PASS,FAIL,PASS,MISMATCH t=211000 checker=bundle program=flow_0 cycle=20 stage=EX field=rs1 expected=2 actual=32c,DETECTED
+RTL17-001 Random mixed,Byte enable one cycle late,PASS,FAIL,PASS,MISMATCH t=61000 checker=request program=mixed_0 cycle=5 stage=MEM field=be expected=4 actual=0,DETECTED
+RTL17-001 Chapter 16 programs,Removal of IF/ID not connected,PASS,FAIL,PASS,MISMATCH t=51000 checker=schedule program=ISA16-001 cycle=4 stage=EX field=valid expected=0 actual=1,DETECTED
+RTL17-001 Chapter 15 programs,Forwarding selects A and B exchanged,PASS,FAIL,PASS,MISMATCH t=51000 checker=bundle program=golden_golden cycle=4 stage=EX field=rs1 expected=11 actual=64,DETECTED
+RTL17-001 Chapter 15 random,Load value goes to the rd of ID/EX,PASS,FAIL,PASS,MISMATCH t=81000 checker=source program=dense_0 cycle=7 stage=EX field=fwd_b expected=1 actual=0,DETECTED
+RTL17-001 Chapter 14 programs,Commit trace shows the write before the permission,PASS,FAIL,PASS,MISMATCH t=3461000 checker=architecture program=boundary_x0 cycle=5 stage=WB field=rd_we expected=0 actual=1,DETECTED
+RTL17-001 Chapter 11 random,Store data taken before forwarding,PASS,FAIL,PASS,MISMATCH t=8151000 checker=bundle program=seed_20270115 cycle=36 stage=MEM field=store_data expected=0 actual=cd62fa7f,DETECTED
+RTL17-001 Far addresses,Byte enable one cycle late,PASS,FAIL,PASS,MISMATCH t=111000 checker=request program=utility cycle=10 stage=MEM field=be expected=f actual=0,DETECTED
+DBG17-001,Commit rd from EX/MEM,PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=golden cycle=5 stage=WB field=rd expected=2 actual=3,DETECTED
+DBG17-001,Forwarding selects A and B exchanged,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=EX field=rs1 expected=a actual=7,DETECTED
+DBG17-001,Removal of IF/ID not connected,PASS,FAIL,PASS,MISMATCH t=91000 checker=schedule program=golden cycle=8 stage=EX field=valid expected=0 actual=1,DETECTED
+DBG17-001,Stall has priority over stop and redirect,PASS,FAIL,PASS,MISMATCH t=631000 checker=schedule program=stop_wait cycle=6 stage=ID field=valid expected=0 actual=1,DETECTED
+DBG17-001,Store data taken before forwarding,PASS,FAIL,PASS,MISMATCH t=131000 checker=bundle program=golden cycle=12 stage=MEM field=store_data expected=c actual=0,DETECTED
+DBG17-001,Byte enable one cycle late,PASS,FAIL,PASS,MISMATCH t=131000 checker=request program=golden cycle=12 stage=MEM field=be expected=f actual=0,DETECTED
+DBG17-001,Load value goes to the rd of ID/EX,PASS,FAIL,PASS,MISMATCH t=261000 checker=bundle program=store_chain cycle=9 stage=WB field=rd expected=6 actual=0,DETECTED
+DBG17-001,Memory request without the valid bit,PASS,FAIL,PASS,MISMATCH t=511000 checker=request program=wrong_store cycle=5 stage=MEM field=req expected=0 actual=1,DETECTED
+DBG17-001,Commit trace shows the write before the permission,PASS,FAIL,PASS,MISMATCH t=111000 checker=invariant program=golden cycle=10 stage=WB field=rd_we expected=0 actual=1,DETECTED
+DBG17-001,EX/MEM forwarding carries the MEM/WB value,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=EX field=rs2 expected=7 actual=a,DETECTED
+DBG17-001,IF/ID takes the next PC,PASS,FAIL,PASS,MISMATCH t=31000 checker=bundle program=golden cycle=2 stage=ID field=pc expected=0 actual=4,DETECTED
+DBG17-001,Forwarding selects A and B exchanged (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=EX field=rs1 expected=a actual=7,DETECTED
+DBG17-001,Removal of IF/ID not connected (assertion run),PASS,FAIL,PASS,MISMATCH t=91000 checker=schedule program=golden cycle=8 stage=EX field=valid expected=0 actual=1,DETECTED
+DBG17-001,EX/MEM forwarding carries the MEM/WB value (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=EX field=rs2 expected=7 actual=a,DETECTED
+DBG17-001,IF/ID takes the next PC (assertion run),PASS,FAIL,PASS,MISMATCH t=31000 checker=bundle program=golden cycle=2 stage=ID field=pc expected=0 actual=4,DETECTED
+ISA17-001,Commit rd from EX/MEM,PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=golden cycle=5 stage=WB field=rd expected=2 actual=3,DETECTED
+ISA17-001,Forwarding selects A and B exchanged,PASS,FAIL,PASS,MISMATCH t=61000 checker=bundle program=golden cycle=5 stage=EX field=rs1 expected=a actual=7,DETECTED
+ISA17-001,Commit rd from EX/MEM (assertion run),PASS,FAIL,PASS,MISMATCH t=61000 checker=architecture program=golden cycle=5 stage=WB field=rd expected=2 actual=3,DETECTED

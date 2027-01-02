@@ -1,0 +1,9 @@
+commit,pc,instruction,effect,expected
+1,00,"addi x2,x0,10",x2 = 10,equal
+2,04,"addi x3,x0,7",x3 = 7,equal
+3,08,"add x5,x2,x3",x5 = 17,equal
+4,0C,"sub x6,x5,x3",x6 = 10,equal
+5,10,"beq x6,x2,.+12",next PC 1C,equal
+6,1C,"addi x7,x0,12",x7 = 12,equal
+7,20,"sw x7,0(x0)",memory[0] = 12,equal
+8,24,word 0,"stop, illegal",equal

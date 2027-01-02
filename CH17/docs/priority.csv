@@ -1,0 +1,6 @@
+priority,condition,PC,IF/ID,ID/EX,EX/MEM
+1,Reset,0,empty,empty,empty
+2,Stop in MEM,its own PC,empty,empty,empty
+3,Redirect in EX,target,empty,empty,the branch itself
+4,Stall,hold,hold,empty,load
+5,Normal,PC + 4,new,from ID,from EX

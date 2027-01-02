@@ -1,0 +1,9 @@
+side,signal,correct,defect,comparison
+Producer,MEM/WB rd,2,2,equal
+Producer,MEM/WB value,a,a,equal
+Producer,MEM/WB PC,0,0,equal
+Wrong source,EX/MEM rd,3,3,equal
+Consumer input,commit rd,2,3,first difference
+Consumer input,commit value,a,a,equal
+Effect,register written,2,3,first difference
+Effect,value written,a,a,equal

@@ -1,0 +1,12 @@
+no,defect,connection,first_difference,control,schedule,source,bundle,request,invariant,architecture,prediction
+1,Commit rd from EX/MEM,C36,"architecture golden cycle 5 WB rd: 2, 3",golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 7 rs2,none,none,golden 5 rd,equal
+2,Forwarding selects A and B exchanged,C17,"bundle golden cycle 5 EX rs1: a, 7",golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 5 rs1,golden 12 addr,none,golden 8 rd_data,equal
+3,Removal of IF/ID not connected,C24,"schedule golden cycle 8 EX valid: 0, 1",none,golden 8 valid,golden 10 wb_rs2,wrong_store 8 data,wrong_store 5 req,none,golden 10 pc,equal
+4,Stall has priority over stop and redirect,C22,"schedule stop_wait cycle 6 ID valid: 0, 1",stop_wait 9 stop,stop_wait 6 valid,stop_wait 9 stall,stop_wait 7 pc,none,none,stop_wait 9 pc,equal
+5,Store data taken before forwarding,C20,"bundle golden cycle 12 MEM store_data: c, 0",none,none,none,golden 12 store_data,golden 12 wdata,none,golden 13 mem_wdata,equal
+6,Byte enable one cycle late,C31,"request golden cycle 12 MEM be: f, 0",none,none,none,store_chain 9 data,golden 12 be,none,golden 14 final_memory,equal
+7,Load value goes to the rd of ID/EX,C33,"bundle store_chain cycle 9 WB rd: 6, 0",none,none,commit_mix 7 fwd_a,store_chain 9 rd,none,none,store_chain 9 rd_we,equal
+8,Memory request without the valid bit,C27,"request wrong_store cycle 5 MEM req: 0, 1",none,none,none,none,wrong_store 5 req,wrong_store 5 request,none,equal
+9,Commit trace shows the write before the permission,C39,"invariant golden cycle 10 WB rd_we: 0, 1",none,none,none,none,none,golden 10 rd_we,none,equal
+10,EX/MEM forwarding carries the MEM/WB value,C18,"bundle golden cycle 5 EX rs2: 7, a",golden 7 redirect,golden 8 valid,golden 10 wb_rs2,golden 5 rs2,golden 12 wdata,none,golden 7 rd_data,equal
+11,IF/ID takes the next PC,C02,"bundle golden cycle 2 ID pc: 0, 4",golden 7 owner_pc,golden 8 fetch_pc,golden 11 fwd_b,golden 2 pc,golden 11 req,none,golden 5 pc,equal

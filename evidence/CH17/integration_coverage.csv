@@ -1,0 +1,15 @@
+coverage_point,bins_hit,bins,fewest_hits
+"Reset, first fetch, first commit with 0 to 4 old instructions in the pipeline",5,5,1
+"Operand A and B from register file, EX/MEM, MEM/WB",6,6,912
+rs1 and rs2 in ID from WB,2,2,805
+Load-use stall,1,1,1408
+Stall together with a stop; stall followed by its redirect,2,2,31
+Redirect removes a register write,1,1,9255
+Redirect removes a store,1,1,1931
+Load and store sizes,8,8,1483
+"Byte enables 1, 2, 4, 8, 3, C, F",7,7,492
+Load directly after a store,1,1,1190
+Empty slot in MEM and in WB,2,2,17052
+Commit of each of 9 instruction classes,9,9,1147
+Stop by each of 4 statuses,4,4,41
+"Connection defects by first checker: architecture, bundle, invariant, request, schedule",5,5,1

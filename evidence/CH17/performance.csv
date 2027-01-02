@@ -1,0 +1,8 @@
+programs,instructions,cycles,cpi,forwarded_operands,stalls,redirects,removed,memory_requests
+Golden program,8,14,1.75,6,0,1,5,1
+Directed programs,60,122,2.03,13,2,4,47,14
+ISA16 programs,22,57,2.59,3,1,5,28,2
+Random branch programs,13991,20693,1.48,3062,498,2302,5804,3955
+Dependent random programs of Chapter 15,11865,16082,1.36,2384,321,1148,3496,4528
+Random programs of Chapter 11,12962,19857,1.53,1999,33,2031,6462,2329
+Random mixed programs of Chapter 17,7426,10876,1.46,1701,260,1195,2990,2085

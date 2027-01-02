@@ -1,0 +1,42 @@
+exercise,check,result,detail
+RTL17-001,"check, python",PASS,"42 matrix rows, 115 wires, 15 blocks, 0 differences"
+RTL17-001 Reset,"simulation, icarus",PASS,checks=5072
+RTL17-001 Reset,"simulation, verilator",PASS,checks=5072
+RTL17-001 Reset,"lint, verilator -Wall",PASS,0 warnings
+RTL17-001 Reset,"synthesis, yosys",PASS,"0 latches, 9033 cells"
+RTL17-001 Directed,"simulation, icarus",PASS,checks=9134
+RTL17-001 Directed,"simulation, verilator",PASS,checks=9134
+RTL17-002,"simulation, icarus",PASS,checks=3349
+RTL17-002,"simulation, verilator",PASS,checks=3349
+RTL17-002 Boundary,"simulation, icarus",PASS,checks=41853
+RTL17-002 Boundary,"simulation, verilator",PASS,checks=41853
+RTL17-003,"simulation, icarus",PASS,checks=1808
+RTL17-003,"simulation, verilator",PASS,checks=1808
+RTL17-003 Chapter 15 stores,"simulation, icarus",PASS,checks=129794
+RTL17-003 Chapter 15 stores,"simulation, verilator",PASS,checks=129794
+RTL17-004,"simulation, icarus",PASS,checks=1808
+RTL17-004,"simulation, verilator",PASS,checks=1808
+RTL17-001 Chapter 16 branches,"simulation, icarus",PASS,checks=90561
+RTL17-001 Chapter 16 branches,"simulation, verilator",PASS,checks=90561
+RTL17-001 Random branches,"simulation, icarus",PASS,checks=1316069
+RTL17-001 Random branches,"simulation, verilator",PASS,checks=1316069
+RTL17-001 Random mixed,"simulation, icarus",PASS,checks=693346
+RTL17-001 Random mixed,"simulation, verilator",PASS,checks=693346
+RTL17-001 Chapter 16 programs,"simulation, icarus",PASS,checks=3891
+RTL17-001 Chapter 16 programs,"simulation, verilator",PASS,checks=3891
+RTL17-001 Chapter 15 programs,"simulation, icarus",PASS,checks=470695
+RTL17-001 Chapter 15 programs,"simulation, verilator",PASS,checks=470695
+RTL17-001 Chapter 15 random,"simulation, icarus",PASS,checks=1104771
+RTL17-001 Chapter 15 random,"simulation, verilator",PASS,checks=1104771
+RTL17-001 Chapter 14 programs,"simulation, icarus",PASS,checks=611139
+RTL17-001 Chapter 14 programs,"simulation, verilator",PASS,checks=611139
+RTL17-001 Chapter 11 random,"simulation, icarus",PASS,checks=1239143
+RTL17-001 Chapter 11 random,"simulation, verilator",PASS,checks=1239143
+RTL17-001 Far addresses,"simulation, icarus",PASS,checks=4618
+RTL17-001 Far addresses,"simulation, verilator",PASS,checks=4618
+DBG17-001,"simulation, icarus",PASS,checks=4937
+DBG17-001,"simulation, verilator",PASS,checks=4937
+ISA17-001,"simulation, icarus",PASS,checks=990
+ISA17-001,"simulation, verilator",PASS,checks=990
+DBG17-001,"first difference of each checker, icarus",PASS,11 of 11 first differences equal to the prediction; 11 of 11 also in every other checker
+RTL17-001 Program suites,"schedule, requests and coverage, python",PASS,"58601 commits equal to the oracle, 85873 cycles equal in stages, control and requests, 1408 stalls, 6999 redirects, 3114 stops, 23340 removed, 15424 memory requests, 0 differences, 0 coverage holes"

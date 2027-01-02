@@ -1,0 +1,15 @@
+cycle,IF,ID,EX,MEM,WB,event
+1,"addi x2,x0,10",-,-,-,-,
+2,"addi x3,x0,7","addi x2,x0,10",-,-,-,
+3,"add x5,x2,x3","addi x3,x0,7","addi x2,x0,10",-,-,
+4,"sub x6,x5,x3","add x5,x2,x3","addi x3,x0,7","addi x2,x0,10",-,
+5,"beq x6,x2,.+12","sub x6,x5,x3","add x5,x2,x3","addi x3,x0,7","addi x2,x0,10","A from MEM/WB, B from EX/MEM"
+6,"addi x7,x0,99","beq x6,x2,.+12","sub x6,x5,x3","add x5,x2,x3","addi x3,x0,7","A from EX/MEM, B from MEM/WB"
+7,"addi x8,x0,88","addi x7,x0,99","beq x6,x2,.+12","sub x6,x5,x3","add x5,x2,x3","redirect, A from EX/MEM"
+8,"addi x7,x0,12",-,-,"beq x6,x2,.+12","sub x6,x5,x3",
+9,"sw x7,0(x0)","addi x7,x0,12",-,-,"beq x6,x2,.+12",
+10,word 0,"sw x7,0(x0)","addi x7,x0,12",-,-,
+11,word 0,word 0,"sw x7,0(x0)","addi x7,x0,12",-,B from EX/MEM
+12,word 0,word 0,word 0,"sw x7,0(x0)","addi x7,x0,12",
+13,word 0,word 0,word 0,word 0,"sw x7,0(x0)",stop
+14,word 0,-,-,-,word 0,

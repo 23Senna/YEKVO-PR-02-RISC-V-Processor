@@ -1,0 +1,15 @@
+00000000 <_start>:
+   0:	00a00113          	addi	x2,x0,10
+   4:	00700193          	addi	x3,x0,7
+   8:	003102b3          	add	x5,x2,x3
+   c:	40328333          	sub	x6,x5,x3
+  10:	00230663          	beq	x6,x2,1c <target>
+  14:	06300393          	addi	x7,x0,99
+  18:	05800413          	addi	x8,x0,88
+0000001c <target>:
+  1c:	00c00393          	addi	x7,x0,12
+  20:	00702023          	sw	x7,0(x0) # 0 <_start>
+
+golden.s    sha256 0a8ed8410e4f9b207880264be6f35767b03ba5f461797ba56e2b93a89b916e30
+golden.bin  sha256 4af860512b8b1c857a8439b383e3e3e1da4f007cdf128c67112b55aecf45fe26
+golden.hex  sha256 2505378a7847ddacb34489c33bbba4b5aed5d410ff02b525c8aac411bd07e8c4
