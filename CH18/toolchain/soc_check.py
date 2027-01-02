@@ -16,7 +16,9 @@ for k, D in S.items():
     for q in rd(f"requests_{k}_rtl.csv"): Q.setdefault(q["program"], []).append(q)
     for x, e in D.items():
         rows, u, s = run_soc(*e); nc += len(rows); ref += [dict(zip(SCHEMA, map(str, row_text(x, i, q)))) for i, q in enumerate(rows)]; mem = {a + i: w >> 8 * i & 255 for a, w in e[2].items() for i in range(4)}; last = rows[-1]["cycle"]
+        got = [q for q in rtl if q["program"] == x]; bad += [(k, x, "commit cycle")] * ([int(q["cycle"]) for q in got] != [q["cycle"] + 1 for q in rows]); [q.update(cycle=str(i)) for i, q in enumerate(got)]
         H["fetch outside"] += any(region(q["pc"]) != "ROM" for q in rows); H["stop"] += rows[-1]["status"] != "supported"; H["ignored"] += u.ignored; H["frame"] += len(u.frames); H["back to back"] += sum(b[0] - a[0] <= 10 * e[3] + 20 for a, b in zip(u.frames, u.frames[1:]))
+        want = [(q["cycle"], q["pc"], int(q["mem_write"]), q["mem_addr"] & ~3, q["mem_wstrb"], q["mem_wdata"] if q["mem_write"] else 0) for q in rows if q["mem_read"] or q["mem_write"]]; have = [(int(q["cycle"]), int(q["pc"], 16), int(q["write"]), int(q["address"], 16) & ~3, int(q["byte_enable"], 2), int(q["write_data"], 16) if q["write"] == "1" else 0) for q in Q.get(x, [])]; bad += [(k, x, "request list", w, h) for w, h in zip(want, have) if w != h] + [(k, x, "number of requests", len(want), len(have))] * (len(want) != len(have))
         for q in Q.get(x, []):
             a, be, w = int(q["address"], 16), q["byte_enable"], q["write"] == "1"; o = data_owner(a); g = lambda: sum(mem.get((a & ~3) + i, 0) << 8 * i for i in range(4)); nr += 1; lane = [i for i in range(4) if be[3 - i] == "1"]
             if (q["sel_ram"], q["sel_uart"], q["unmapped"]) != tuple(str(int(z)) for z in (o == "RAM", o == "UART", o is None)): bad.append((k, x, "owner", q))
@@ -31,7 +33,7 @@ for k, D in S.items():
                 if o is None and not w and int(q["read_data"], 16): bad.append((k, x, "value without owner", q))
             H["owner", o, w] += 1; H["accept"] += q["uart_accept"] == "1"; H["status", q["read_data"][-1]] += o == "UART" and not w and a & 15 == 4
             for z in near(a & ~3): H["edge", z] += 1
-    d = compare(ref, rtl); bad += [(k, d)] * (d is not None)
+    F = list(rtl[0]); bad += [(k, "commit", a, b) for a, b in zip(ref, rtl) if any(a[f] != b[f] for f in F)] + [(k, "number of commits")] * (len(ref) != len(rtl))          # memory fields are compared in the request list
 print(*map(str, bad[:3]), sep="\n"); M = rd("checker_matrix.csv")
 for q in M: H["seen", q["first_difference"].split()[0]] += 1
 v = lambda a, L: [H[a, x] for x in L]

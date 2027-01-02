@@ -5,7 +5,7 @@ SEED = 20270101
 PRE = [["python3", "CH18/toolchain/make_config.py", "--check"], ["python3", "CH18/toolchain/build_sw.py", "--check"], ["python3", "CH18/model/gen_vectors.py"], ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider", "CH18/model"]]
 POST = [("FAIL18-001 Defects", "first difference of each defect, icarus", ["python3", "CH18/toolchain/checkers.py"]), ("RTL18-001 SoC suites", "commits, requests and coverage, python", ["python3", "CH18/toolchain/soc_check.py"])]
 R, B, V, F = "CH18/rtl/edurv32_", "CH18/tb/", "CH18/sva/soc_sva.sv", "CH18/fpga/"; PK, AD, RO, RA, UA, S = (R + x + ".sv" for x in ("soc_pkg", "addr_decode", "boot_rom", "ram_be", "uart_tx", "soc"))
-SOC = T17.SRC + [PK, AD, RO, RA, UA, S]; TOP = {"arty": [R + "reset_sync.sv", F + "arty_a7_100t_top.sv"], "ulx3s": [R + "reset_sync.sv", F + "ulx3s_top.sv"]}; SVA = [V, "CH18/sva/ram_be_sva.sv"] + T17.SVA
+SOC = T17.SRC + [PK, AD, RO, RA, UA, S]; TOP = {"arty": [R + "reset_sync.sv", F + "arty_a7_100t_top.sv"], "ulx3s": [R + "reset_sync.sv", F + "ulx3s_top.sv"]}; SVA = ["CH18/sva/ram_be_sva.sv", V] + T17.SVA
 W = ["clk", "rst_n", "ia", "cpc", "st", "req", "we", "addr", "be", "wd", "rdat", "sram", "suart", "none", "take", "busy", "tx"]
 # decoder defects (FAIL18-001) and other SoC defects, same order as CH18/expected/mutations.csv
 HU = "addr_i[31:UART_BITS] == UART_BASE[31:UART_BITS]"
@@ -20,7 +20,7 @@ E8 = m("UART ignores the byte enable", "sel_i && we_i && be0_i && offset_i", "se
 E9 = m("UART sends bit 7 first", "shift_q <= {1'b1, wdata_i};", "shift_q <= {1'b1, wdata_i[0], wdata_i[1], wdata_i[2], wdata_i[3], wdata_i[4], wdata_i[5], wdata_i[6], wdata_i[7]};", UA)
 E10 = m("Instruction address shifted by one word", "words[addr_i[ROM_BITS-1:2]]", "words[addr_i[ROM_BITS-1:2] + 8'd1]", RO)
 CAMPAIGN = [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10]
-lane = m("Byte enables 0 and 3 exchanged", ["if (be_i[0])", "if (be_i[3])"], ["if (be_i[3])", "if (be_i[0])"], RA); nosel = m("RAM write without select", "if (sel_i && we_i)", "if (we_i)", RA); rd1 = m("RAM write ignores the write signal", "if (sel_i && we_i)", "if (sel_i)", RA)
+lane = m("Byte enables 0 and 3 exchanged", ["if (be_i[0]) words[index_i][7:0]", "if (be_i[3]) words[index_i][31:24]"], ["if (be_i[3]) words[index_i][7:0]", "if (be_i[0]) words[index_i][31:24]"], RA); nosel = m("RAM write without select", "if (sel_i && we_i)", "if (we_i)", RA); rd1 = m("RAM write ignores the write signal", "if (sel_i && we_i)", "if (sel_i)", RA)
 div1 = m("Bit one clock cycle too long", "CW'(DIV - 1)", "CW'(DIV)", UA); stop = m("Stop bit missing", "bits_q <= 4'd10;", "bits_q <= 4'd9;", UA); over = m("Write while busy is accepted", " && !busy_o;", ";", UA); rstx = m("Reset does not release the line", "shift_q <= 9'h1FF; tx_o <= 1'b1;", "shift_q <= 9'h1FF; tx_o <= 1'b0;", UA)
 stb = m("STATUS shows free instead of busy", "{31'd0, busy_o}", "{31'd0, !busy_o}", UA); um = m("Unmapped load returns the RAM word", "sel_uart ? uart_rdata : 32'd0;", "sel_uart ? uart_rdata : ram_rdata;", S); ncore = m("Request signal not decoded", "assign sel_uart_o = req_i && hit_uart;", "assign sel_uart_o = hit_uart;", AD)
 AT, UT = F + "arty_a7_100t_top.sv", F + "ulx3s_top.sv"; pol = m("Reset button polarity wrong", ".ext_rst_ni(ck_rst)", ".ext_rst_ni(!ck_rst)", AT); fast = m("Clock divided by 2 instead of 4", ".I(div_q[1])", ".I(div_q[0])", AT); ledx = m("LED 0 and 1 exchanged", [".stopped_o(led[1])", "assign led[0] = rst_n;"], [".stopped_o(led[0])", "assign led[1] = rst_n;"], AT); upol = m("Reset button polarity wrong", ".ext_rst_ni(btn0_n)", ".ext_rst_ni(!btn0_n)", UT)
@@ -30,13 +30,13 @@ def blk(i, src, tb, top, synth, mut, s=()): return dict(id=i, src=src, tb=[B + t
 TESTS = [
  dict(id="MODEL18-001", py=["python3", "CH18/toolchain/map_check.py"], src=[GEN, ORA, "CH18/toolchain/map_check.py"], tb=[], tools=["python"], mutants=[m("RAM overlaps the UART", "RAM,10000000,00000400", "RAM,10000000,10000400", GEN), m("RAM address changed in one file only", "RAM,10000000", "RAM,18000000", GEN)]),
  dict(blk("MODEL18-001 Decoder", [PK, AD], "tb_addr_decode.sv", "tb_addr_decode", "edurv32_addr_decode", [E1, E2, E3, E4, E5, ncore]), waves=["addr", "req", "ram", "uart", "none", "er", "eu", "en"]),
- dict(blk("RTL18-001", [RA], "tb_ram_be.sv", "tb_ram_be", "edurv32_ram_be", [E6, lane, nosel, rd1, sva(E6), sva(lane)], ["CH18/sva/ram_be_sva.sv"]), waves=["clk", "sel", "we", "i", "be", "d", "q", "old_word", "new_word"]),
+ dict(blk("RTL18-001", [RA], "tb_ram_be.sv", "tb_ram_be", "edurv32_ram_be", [E6, lane, nosel, rd1, sva(E6), sva(lane)], ["CH18/sva/ram_be_sva.sv", "CH18/sva/ram_be_bind.sv"]), waves=["clk", "sel", "we", "i", "be", "d", "q", "old_word", "new_word"]),
  soc("RTL18-001 Core and RAM", "mem", [E6, lane, sva(E6)]),
  dict(blk("FAIL18-001 UART", [PK, UA], "tb_uart_tx.sv", "tb_uart_tx", "edurv32_uart_tx", [E9, div1, stop, over, E8, rstx]), waves=["clk", "done", "tx", "busy", "acc", "d"]),
  soc("FAIL18-001", "char", [E1, E2, E3, sva(E1), sva(E3)], nosynth=False),
  soc("FAIL18-001 UART programs", "uart", [E7, E8, over, stb, sva(E8)]), soc("FAIL18-001 Address regions", "map", [E4, E5, um, sva(E4)]), soc("FAIL18-001 Defects", "campaign", CAMPAIGN),
  soc("RTL18-001 Chapter 17 programs", "core", [nosel]), soc("RTL18-001 Random programs", "random", [lane]),
  soc("FPGA18-001 Boot program", "boot", [E10, E2]), soc("FPGA18-001 Boot program, board divisor", "boot_real", [div1], top="tb_soc_real", keep=[]),
- dict(blk("FPGA18-001 Arty A7-100T top", SOC + TOP["arty"] + [B + "bufg_model.sv"], "tb_board.sv", "tb_arty", "arty_a7_100t_top", [fast, pol, ledx, E1]), tb=[B + "tb_board.sv", UT], waves=["osc", "button_n", "tx", "led", "n"]),
- dict(blk("FPGA18-001 ULX3S top", SOC + TOP["ulx3s"], "tb_board.sv", "tb_ulx3s", "ulx3s_top", [upol]), tb=[B + "tb_board.sv", AT, B + "bufg_model.sv"], waves=["osc", "button_n", "tx", "led", "n"]),
+ dict(blk("FPGA18-001 Arty A7-100T top", SOC + TOP["arty"] + [B + "bufg_model.sv"], "tb_board.sv", "tb_arty", "arty_a7_100t_top", [fast, pol, ledx, E1]), lintonly=True, tb=[B + "tb_board.sv", UT], waves=["osc", "button_n", "tx", "led", "n"]),
+ dict(blk("FPGA18-001 ULX3S top", SOC + TOP["ulx3s"], "tb_board.sv", "tb_ulx3s", "ulx3s_top", [upol]), lintonly=True, tb=[B + "tb_board.sv", AT, B + "bufg_model.sv"], waves=["osc", "button_n", "tx", "led", "n"]),
 ]

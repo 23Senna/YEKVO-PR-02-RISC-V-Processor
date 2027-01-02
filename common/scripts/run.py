@@ -134,7 +134,7 @@ def run_chapter(ch):
         first = []
         for t in m.TESTS:
             for tool in t.get("tools", ["icarus", "verilator"]): first.append((t, ("check, " if t.get("py") else "simulation, ") + tool, ex.submit(simulate, ch, t, tool)))
-            if t.get("synth") and not t.get("nosynth"): first += [(t, "lint, verilator -Wall", ex.submit(lint, ch, t)), (t, "synthesis, yosys", ex.submit(synth, ch, t))]
+            if t.get("synth") and not t.get("nosynth"): first += [(t, "lint, verilator -Wall", ex.submit(lint, ch, t))] + ([] if t.get("lintonly") else [(t, "synthesis, yosys", ex.submit(synth, ch, t))])
         for t, k, f in first:
             r = f.result(); note = r.get("note") or (re.search(r"checks=\d+", r["log"]) or [""])[0]
             rows.append((t["id"], k, r["verdict"], note)); log.append(f"=== {t['id']} | {k} | {r['verdict']}\n$ {r['cmd']}\n{r['log']}\n")

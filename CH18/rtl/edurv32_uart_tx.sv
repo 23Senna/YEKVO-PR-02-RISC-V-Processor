@@ -13,7 +13,8 @@ module edurv32_uart_tx #(parameter int DIV = edurv32_soc_pkg::UART_DIV) (
   output logic        busy_o,
   output logic        tx_o
 );
-  import edurv32_soc_pkg::*;
+  localparam logic [31:0] UART_TXDATA = edurv32_soc_pkg::UART_TXDATA;
+  localparam logic [31:0] UART_STATUS = edurv32_soc_pkg::UART_STATUS;
   localparam int CW = $clog2(DIV + 1);
   logic [CW-1:0] count_q;
   logic [3:0]    bits_q;       // bits still to finish, 0 = free

@@ -9,14 +9,13 @@ module edurv32_soc #(
   output logic stopped_o,     // stays 1 after an instruction that the core does not support
   output logic unmapped_o     // stays 1 after a data request without an owner
 );
-  import edurv32_soc_pkg::*;
+  localparam int RAM_BITS = edurv32_soc_pkg::RAM_BITS;
   logic [31:0] imem_addr, imem_rdata, dmem_addr, dmem_wdata, dmem_rdata, ram_rdata, uart_rdata;
-  logic [4:0]  commit_status;
   logic [3:0]  dmem_be;
   logic        dmem_req, dmem_we, sel_ram, sel_uart, unmapped;
   /* verilator lint_off UNUSEDSIGNAL */   // observation only
   logic        commit_valid, commit_rd_we, commit_store, uart_accept, uart_busy;
-  logic [4:0]  commit_rd_addr;
+  logic [4:0]  commit_rd_addr, commit_status;
   logic [3:0]  commit_mem_be;
   logic [31:0] commit_pc, commit_insn, commit_next_pc, commit_rd_data, commit_mem_addr, commit_mem_wdata;
   /* verilator lint_on UNUSEDSIGNAL */

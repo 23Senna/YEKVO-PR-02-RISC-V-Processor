@@ -17,11 +17,12 @@ def uart_programs():
     T["two_bytes"] = P(f"addi x6,x0,0x41\nsb x6,0(x26)\n{WAIT}\naddi x6,x0,0x42\nsb x6,0(x26)\n{WAIT}"); T["write_while_busy"] = P(f"addi x6,x0,0x41\naddi x7,x0,0x42\nsb x6,0(x26)\nsb x7,0(x26)\nlbu x8,4(x26)\n{WAIT}\nlw x9,4(x26)")
     T["word_and_half"] = P(f"sw x12,0(x26)\n{WAIT}\nsh x13,0(x26)\n{WAIT}"); T["other_lanes"] = P("sb x12,1(x26)\nsb x12,2(x26)\nsb x12,3(x26)\nsh x12,2(x26)\nlw x6,4(x26)\nlw x7,0(x26)"); T["status_is_read_only"] = P("sw x11,4(x26)\nsw x11,8(x26)\nsw x11,12(x26)\nlw x6,4(x26)\nlw x7,8(x26)\nlw x8,12(x26)")
     T["status_bytes"] = P("addi x6,x0,0x41\nsb x6,0(x26)\nlbu x7,4(x26)\nlbu x8,5(x26)\nlhu x9,4(x26)\nlhu x1,6(x26)\nlb x2,4(x26)"); return T
+M_MAP = {**M18, **{RAM + i: 0xC0DE0000 + i for i in (0, 4, 8, 12, 16, 0x3F8, 0x3FC)}}             # RAM words that share the low address bits with the tested addresses
 def map_programs():
     """First, last and neighbour words of every region, a far alias of each region, and the boot ROM as data."""
     A = {}
     for n, b, s in MAP: A.update({f"{n}_first": b, f"{n}_last": b + s - 4, f"{n}_after": b + s, **({f"{n}_before": b - 4} if b else {}), f"{n}_bit_31": b ^ 1 << 31, f"{n}_bit_29": b ^ 1 << 29 if n != "RAM" else b ^ 1 << 30})
-    A["top"] = 0xFFFFFFFC; T = {n: P("sw x11,0(x24)\nlw x6,0(x24)\nsb x12,2(x24)\nlhu x7,2(x24)\nlw x8,0(x25)\nlw x9,0x3fc(x25)\nlw x1,0x80(x25)", {**R18, 24: a}) for n, a in A.items()}
+    A["top"] = 0xFFFFFFFC; T = {n: P("sw x11,0(x24)\nlw x6,0(x24)\nsb x12,2(x24)\nlhu x7,2(x24)\nlw x8,0(x25)\nlw x9,0x3fc(x25)\nlw x1,0x80(x25)", {**R18, 24: a}, M_MAP) for n, a in A.items()}
     T["fetch_after_rom"] = P("addi x5,x0,0x400\njalr x1,0(x5)\naddi x6,x0,1"); T["fetch_from_ram"] = P("sw x12,0(x25)\njalr x1,0(x25)\naddi x6,x0,1"); T["fetch_last_word"] = P(assemble("addi x5,x0,0x3fc\njalr x1,0(x5)\n.org 0x3fc\naddi x6,x0,7")); return T
 def suites18():
     O = suites17(); fit = lambda e: max(e[0]) < SIZE_["ROM"] and e[3] == 0 and e[5] < 250; re = lambda e: P(e[0], rebase({**R18, **e[1]} if len(e[1]) > 5 else e[1]), {a + RAM: w for a, w in e[2].items() if a < SIZE_["RAM"]})

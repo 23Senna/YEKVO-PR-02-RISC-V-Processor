@@ -1,0 +1,9 @@
+no,claim that is not made,why,needed to close it
+1,The SoC works on a real board,No board was used,Board; photo or log of the terminal; bitstream hash
+2,The Arty A7-100T design meets timing,Vivado is not installed,Run CH18/fpga/arty_a7_100t.tcl and keep the reports
+3,The pins are right on the real board,Only compared with the files of the makers,Board test of button; LEDs and serial line
+4,The programs cover all possible behaviour,Tests are samples,More tests or formal proof
+5,Programs larger than 1 KB run,ROM and RAM have 1 KB each,Larger memories with a new fetch contract
+6,The SoC can receive characters or react to events,No receiver and no interrupt,Chapter 19
+7,ASIC timing; test structures; silicon,Not part of this chapter,Later chapters
+8,A second person reproduced the package,Not done,Name; date; output

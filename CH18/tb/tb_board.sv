@@ -17,9 +17,9 @@ module board_test #(parameter int HALF_NS = 5, parameter bit ARTY = 1) ();
   else      begin : g_u ulx3s_top `ROM dut (.clk_25mhz(osc), .btn0_n(button_n), .ftdi_rxd(tx), .led(led)); end
   serial_terminal u_term (.tx(tx), .clear(clear), .count(n), .framing(framing));
   initial begin
-    $readmemh("vec/message.txt", msg); #1; chk(64'(led[0]), 0, "in reset after configuration"); chk(64'(tx), 1, "line idle in reset"); #1000; chk(64'(led[0]), 1, "running without the button");
+    $readmemh("vec/message.txt", msg); #30; chk(64'(led[0]), 0, "in reset after the first clock edge"); chk(64'(tx), 1, "line idle in reset"); #1000; chk(64'(led[0]), 1, "running without the button");
     #300000; button_n = 0; #100; chk(64'(led[0]), 0, "button: reset at once"); chk(64'(tx), 1, "button: line idle"); #200000; chk(64'(tx), 1, "line stays idle while pressed"); clear = 1; #1 clear = 0; button_n = 1;
-    #1200000; chk(64'(n), 12, "characters"); chk(64'(framing), 0, "framing errors"); s = ""; for (int i = 0; i < 12; i++) begin chk(64'(u_term.text[i]), 64'(msg[i]), $sformatf("character %0d", i)); if (i < 11) s = {s, $sformatf("%c", u_term.text[i])}; end
+    #1200000; chk(64'(n), 12, "characters"); chk(64'(framing), 0, "framing errors"); s = ""; for (int i = 0; i < 12; i++) begin chk(64'(u_term.text[i]), 64'(msg[i]), $sformatf("character %0d", i)); if (i < 11) s = {s, u_term.text[i] >= 8'h20 && u_term.text[i] < 8'h7F ? $sformatf("%c", u_term.text[i]) : "?"}; end
     chk(64'(led), 3'b001, "LEDs: running, not stopped, no lost request"); $display("terminal: %s", s); finish_test();
   end
 endmodule

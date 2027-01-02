@@ -26,5 +26,5 @@ def test_request_without_owner_has_no_effect():
         for q in rows:
             if q["owner"] and q["owner"][0] is None and q["mem_read"]: assert q["rd_data"] == 0
 def test_expected_file_is_current():
-    import predict_defects as p
-    L = [tuple(q.values()) for q in csv.DictReader(open(Path(__file__).resolve().parents[1] / "expected/mutations.csv"))]; assert L == [(str(i), *map(str, o)) for i, o in enumerate(p.out, 1)]
+    import importlib.util as u; q = u.spec_from_file_location("p18", Path(__file__).with_name("predict_defects.py")); p = u.module_from_spec(q); q.loader.exec_module(p)          # Chapter 17 has a file with the same name
+    L = [tuple(x.values()) for x in csv.DictReader(open(Path(__file__).resolve().parents[1] / "expected/mutations.csv"))]; assert L == [(str(i), *map(str, o)) for i, o in enumerate(p.out, 1)]

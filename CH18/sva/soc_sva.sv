@@ -13,3 +13,4 @@ module edurv32_soc_sva (input logic clk_i, rst_ni, dmem_req, dmem_we, sel_ram, s
   a_fetch_out:     assert property (@(posedge clk_i) imem_addr > 32'h3FF |-> imem_rdata == 32'd0);
 endmodule
 bind edurv32_soc edurv32_soc_sva u_soc_sva (.*);
+bind edurv32_soc edurv32_ram_be_sva u_ram_lanes (.clk_i(clk_i), .rst_ni(rst_ni), .sel_i(sel_ram), .we_i(dmem_we), .index_i(dmem_addr[9:2]), .be_i(dmem_be), .wdata_i(dmem_wdata), .rdata_o(ram_rdata));
