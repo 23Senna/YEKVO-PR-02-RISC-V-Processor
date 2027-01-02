@@ -1,0 +1,11 @@
+no,defect,first_checker,program,cycle,field,expected,actual
+1,UART address selects the RAM,ownership,one_char,5,sel_ram,0,1
+2,UART range moved to 30000000,ownership,one_char,5,sel_uart,1,0
+3,UART address selects RAM and UART,ownership,one_char,5,sel_ram,0,1
+4,RAM range twice as large,ownership,RAM_after,4,sel_ram,0,1
+5,Address bit 31 not decoded,ownership,RAM_bit_31,4,sel_ram,0,1
+6,RAM writes the whole word,target,sb_1,4,ram_word,80ff4401,4400
+7,UART takes byte 1 of the word,target,one_char,5,uart_byte,55,0
+8,UART ignores the byte enable,target,other_lanes,4,uart_accept,0,1
+9,UART sends bit 7 first,external,one_char,10,tx,1,0
+10,Instruction address shifted by one word,fetch,one_char,1,instruction,5500293,5d0023

@@ -1,0 +1,4 @@
+region,base,size,owner,access,response
+ROM,00000000,00000400,Boot ROM,instruction fetch of a word; no data access,instruction in the same cycle
+RAM,10000000,00000400,RAM,load and store of byte half word and word,word in the same cycle; write at the clock edge
+UART,20000000,00000010,UART,store to TXDATA (offset 0); load of STATUS (offset 4),STATUS bit 0 = busy; all other offsets read 0

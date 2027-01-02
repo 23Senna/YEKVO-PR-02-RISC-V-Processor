@@ -7,6 +7,8 @@ The tools come in the container hpretl/iic-osic-tools:2026.12. They are used, no
 | Icarus Verilog | 14.0 devel | GPL-2.0-or-later |
 | Verilator | 5.054 | LGPL-3.0-only or Artistic-2.0 |
 | Yosys | 0.71 | ISC |
+| nextpnr (ECP5) | 0.11.1 | ISC |
+| Project Trellis (ecppack) | part of the container | ISC |
 | GNU Binutils | 2.47.20260726 | GPL-3.0-or-later |
 | Spike | 1.1.1-dev | BSD-3-Clause |
 | GTKWave | 4.0.0-prealpha | GPL-2.0-or-later |

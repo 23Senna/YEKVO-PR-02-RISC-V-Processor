@@ -1,0 +1,8 @@
+request,question,owner,why this block is needed
+Instruction fetch,Which instruction is at address 0?,edurv32_boot_rom,Without it the first fetch has no answer
+Data load and store,Which device is addressed?,edurv32_addr_decode,Without it two devices could answer or none
+Changeable data,Where does a stored byte stay?,edurv32_ram_be,Without it a store has no effect
+Output that a person can see,Who sends the byte?,edurv32_uart_tx,Without it a result stays inside the chip
+Wrong address,What happens without an owner?,edurv32_soc (flag),Without it the error is not visible
+Start,When does the program begin?,edurv32_reset_sync,The board button has no relation to the clock
+Clock and pins,Which wire of the board?,board top and constraint file,The SoC must not know the board

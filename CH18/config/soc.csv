@@ -1,0 +1,7 @@
+name,value,unit,source
+CLOCK_HZ,25000000,Hz,WBS: target fabric 25 MHz
+BAUD,115200,bit/s,project decision ADR-CH18-001
+UART_DIV,217,clock cycles per bit,CLOCK_HZ / BAUD rounded
+RESET_PC,00000000,hex address,Chapter 17 core
+UART_TXDATA,00000000,hex offset,project decision ADR-CH18-001
+UART_STATUS,00000004,hex offset,project decision ADR-CH18-001
