@@ -49,6 +49,7 @@ No design or testbench needed a correction to pass a test.
 | 18 | RAM contents of the address test changed | The first run did not detect one defect, because the words were 0 | a224fe9 |
 | 18 | RAM assertion is off during reset; board test starts after the first clock edge | The test loads the RAM during reset; flip-flops are unknown in simulation before the first edge | a224fe9 |
 | All | run.py: a test may ask for lint without synthesis | The board tops are synthesized by CH18/fpga/build.sh | a224fe9 |
+| 18 | Arty A7-100T built with Vivado | Earlier files said that Vivado is not installed. That was wrong: it is on drive E (evidence/ENVIRONMENT.md) | This commit |
 
 No function of the RTL needed a correction to pass a test.
 

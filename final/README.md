@@ -11,6 +11,6 @@
 | Gate | Status |
 |---|---|
 | P0 - Processor Integration | All 20 technical conditions PASS. Second-person review OPEN |
-| P1 - FPGA SoC Integration | OPEN: no board was used, no Vivado build |
+| P1 - FPGA SoC Integration | OPEN: no board was used |
 
 P0 and P1 are not ASIC sign-off, DFT, GDSII, fabrication or certification.

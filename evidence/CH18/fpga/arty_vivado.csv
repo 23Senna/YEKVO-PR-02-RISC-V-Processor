@@ -1,0 +1,10 @@
+item,value
+Clock,clk25
+Required,"25.00 MHz, 40.00 ns"
+Reached,"65.92 MHz, 15.17 ns"
+"Margin, setup and hold",24.83 ns and 0.031 ns
+"LUT, logic and memory",1070 and 172
+Flip-flops,453
+Nets with routing errors,0
+DRC and methodology violations,0 and 0
+Result,met

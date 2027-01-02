@@ -2,5 +2,5 @@ stage,strongest claim,evidence,not proven yet
 MODEL,The memory map has no overlap and every address has at most one owner,CH18/model; evidence/CH18/address_cases.csv,The RTL does the same
 SIMULATION,The RTL equals the models in every cycle of the tested programs and sends the text,evidence/CH18/results.csv,The RTL can be built for an FPGA
 SYNTHESIS,Both tops fit; the synthesized netlists send the same text,evidence/CH18/fpga/resources.csv; gate_arty.log; gate_ulx3s.log,The placed design reaches 25 MHz
-TIMING,The ULX3S design is placed and routed and reaches 25 MHz in the tool model,evidence/CH18/fpga/timing.csv,Arty A7-100T timing; input and output timing; a real board
-FPGA,None. A bitstream file exists for the ULX3S; it was never loaded,evidence/CH18/fpga/hashes.csv,The text appears on a real serial terminal
+TIMING,Both designs are placed and routed and reach 25 MHz in the tool model,evidence/CH18/fpga/timing.csv; arty_vivado.csv,Input and output timing; a real board
+FPGA,None. Bitstream files exist for both boards; they were never loaded,evidence/CH18/fpga/hashes.csv,The text appears on a real serial terminal

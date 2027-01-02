@@ -4,8 +4,8 @@ Memory-map ledger and oracle,CH18/config/memory_map.csv; CH18/model/address_orac
 ROM; RAM; UART integration and tests,CH18/rtl; CH18/tb; evidence/CH18,SIMULATION,PASS
 FPGA top and constraints,CH18/fpga,implementation input,PASS
 Synthesis and resource report,evidence/CH18/fpga/resources.csv,SYNTHESIS,PASS
-Implementation and timing report,evidence/CH18/fpga/timing.csv,TIMING,PASS for ULX3S; OPEN for Arty
-Bitstream and hashes,evidence/CH18/fpga/ulx3s_top.bit; hashes.csv,FPGA provenance,PASS for ULX3S; OPEN for Arty
+Implementation and timing report,evidence/CH18/fpga/timing.csv; arty_vivado.csv,TIMING,PASS
+Bitstream and hashes,evidence/CH18/fpga/arty_a7_100t_top.bit; ulx3s_top.bit,FPGA provenance,PASS
 Board observation,none,FPGA,OPEN
 Mutation and repaired regression,evidence/CH18/defects.csv,SIMULATION,PASS
 Open-claim ledger,CH18/docs/open_claims.csv,release,PASS
