@@ -17,7 +17,7 @@ Write Yes or Not yet. Status until then: OPEN.
 | 10 | I can distinguish the L4 integrated core from the L5 edurv32_core module hierarchy. | Not yet |
 | 11 | I can review a structural top-level without moving leaf functionality into anonymous glue. | Not yet |
 | 12 | I can run the complete golden program and predict forwarding, redirect, store, and commits. | Not yet |
-| 13 | I can explain why L6 evaluates the integrated core rather than becoming functional processor state. | Yes |
+| 13 | I can explain why L6 evaluates the integrated core rather than becoming functional processor state. | Not yet |
 | 14 | I can design a connection-only mutation and predict first divergence. | Not yet |
 | 15 | I can prove whether a failure belongs to producer, connection/state capture, or consumer. | Not yet |
-| 16 | I can state exactly what Chapter 17 does not prove about FPGA or ASIC readiness. | Not yet |
+| 16 | I can state exactly what Chapter 17 does not prove about FPGA or ASIC readiness. | Yes |
